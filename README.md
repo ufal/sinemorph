@@ -1,1 +1,1 @@
-A repo (probably a provisional one) for developing a word-formation database of Chinese lexemes.
+A repo (perhaps a provisional one) for developing a word-formation database of Chinese lexemes.
