@@ -31,5 +31,4 @@ cat $file | cut -f1 | sort | uniq -c | sed -E 's/^\s+//' | cut -f1 -d " " | sort
 echo
 
 echo "The distribution of lengths of lemmas (in terms of the number of characters):"
-cat $file | cut -f1 | awk '{ print length($0) }' | sort | uniq -c | sort -n -k2,2
-
+cat $file | cut -f1 | perl -CSAD -nlE 'print length($_)' | sort | uniq -c | sort -n -k2,2
