@@ -12,3 +12,4 @@ filter:
 
 stats:
 	../../bin/first_column_stats.sh ${OUTPUT}
+
