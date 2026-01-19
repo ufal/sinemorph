@@ -9,4 +9,4 @@ unzip:
 	tar -xzf zho_wikipedia_2018_1M.tar.gz
 
 convert:
-	cat zho_wikipedia_2018_1M/zho_wikipedia_2018_1M-words.txt | cut -f2,3 | perl -CSAD -nlE 'print if /^(\p{Han})+\t/' | perl -ne 'print if /\t\d\d+$$/' | ../../bin/prepend_column_in_traditional_chars.py  > $(OUTPUT)
+	cat zho_wikipedia_2018_1M/zho_wikipedia_2018_1M-words.txt | cut -f2,3 | perl -CSAD -nlE 'print if /^(\p{Unified_Ideograph})+\t/' | perl -ne 'print if /\t\d\d+$$/' | ../../bin/prepend_column_in_traditional_chars.py  > $(OUTPUT)

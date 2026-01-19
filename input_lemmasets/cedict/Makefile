@@ -9,7 +9,7 @@ download:
 filter:
 	cat cedict_ts.u8 | \
 	perl -CSAD -ne 'next if /^#/; chomp; if (/^(\S+) (\S+) \[(.+)\] \/(.+)\//) {print "$$1\t$$2\t$$3\t$$4\n"} else {print "ERROR: $$_\n"}' | \
-	perl -CSAD -nlE 'print if /^(\p{Han})+\t/' > ${OUTPUT}
+	perl -CSAD -nlE 'print if /^(\p{Unified_Ideograph})+\t/' > ${OUTPUT}
 	
 
 stats:
