@@ -1,0 +1,12 @@
+OUTPUT=leipzig.tsv
+
+all: download unzip convert
+
+download:
+	wget https://downloads.wortschatz-leipzig.de/corpora/zho_wikipedia_2018_1M.tar.gz
+
+unzip:
+	tar -xzf zho_wikipedia_2018_1M.tar.gz
+
+convert:
+	cat zho_wikipedia_2018_1M/zho_wikipedia_2018_1M-words.txt | cut -f2,3 | perl -CSAD -nlE 'print if /^(\p{Han})+\t/' | perl -ne 'print if /\t\d\d+$$/'  > $(OUTPUT)
