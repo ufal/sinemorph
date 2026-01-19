@@ -12,14 +12,17 @@ download:
 
 #convert to CSV. Requires `pip install csvkit`
 	in2csv dict_revised_1.xlsx >moedict.u8
-	
+
 filter:
-	cat moedict.u8 | csvcut -c 1,4,12,16,17 > moedict-min.csv 
-	cat moedict-min.csv | csvformat --out-tabs > moedict-min.tsv
+	cat moedict.u8 | csvcut -c 1,4,12,16,17 > moedict-min.csv
+	./remove_multiline_cells.py moedict-min.csv moedict-min.tsv
+	cat moedict-min.tsv | grep -v '\.gif' > $(OUTPUT)
+
+
+#> moedict-min.tsv
 
 #	perl -CSAD -ne 'next if /^#/; chomp; if (/^(\S+) (\S+) \[(.+)\] \/(.+)\//) {print "$$1\t$$2\t$$3\t$$4\n"} else {print "ERROR: $$_\n"}' | \
 #	perl -CSAD -nlE 'print if /^(\p{Han})+\t/' > ${OUTPUT}
-	
 #not yet working, moedict CSV has too many columns so far
 stats:
 	../../bin/first_column_stats.sh ${OUTPUT}
