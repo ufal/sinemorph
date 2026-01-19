@@ -17,3 +17,8 @@ CSVKit is good for processing the tables:
 ## Related stuff
 The SoTA (few years ago) segmenter: https://github.com/fxsjy/jieba/
 - should be much better than whatever was used to segment Araneum Sinicum
+
+## Python dependencies
+
+pip install opencc-python-reimplemented
+pip install csvkit
