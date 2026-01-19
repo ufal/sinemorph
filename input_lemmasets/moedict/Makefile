@@ -15,8 +15,8 @@ download:
 
 filter:
 	cat moedict.u8 | csvcut -c 1,4,12,16,17 > moedict-min.csv
-	./remove_multiline_cells.py moedict-min.csv moedict-min.tsv
-	cat moedict-min.tsv | grep -v '\.gif' > $(OUTPUT)
+	./remove_multiline_cells.py moedict-min.csv moedict-min.tmp
+	cat moedict-min.tmp | grep -v '\.gif' > $(OUTPUT)
 
 
 #> moedict-min.tsv
