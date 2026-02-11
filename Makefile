@@ -16,3 +16,6 @@ intersections:
 	cat tmp/union-both-corpora.tsv tmp/union-both-dicts.tsv | sort | uniq -d > tmp/any_corp_AND_any_dict.tsv
 
 	wc -l tmp/*tsv
+
+threelettersubstrings:
+	cat tmp/any_corp_AND_any_dict.tsv | bin/substrings_of_3char_words.py > 3char_words_with_substrings.tsv
