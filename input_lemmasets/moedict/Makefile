@@ -7,14 +7,14 @@ download:
 #	python3 - <<'PY'
 #	import pandas as pd
 #	df = pd.read_excel('dict_revised_1.xlsx', sheet_name=0)
-#	df.to_csv('moedict.u8', sep='\t', index=False, encoding='utf-8')
+#	df.to_csv('moedict.csv', sep='\t', index=False, encoding='utf-8')
 #	PY
 
 #convert to CSV. Requires `pip install csvkit`
-	in2csv dict_revised_1.xlsx >moedict.u8
+	in2csv dict_revised_1.xlsx >moedict.csv
 
 filter:
-	cat moedict.u8 | csvcut -c 1,4,12,16,17 > moedict-min.csv
+	cat moedict.csv | csvcut -c 1,4,12,16,17 > moedict-min.csv
 	./remove_multiline_cells.py moedict-min.csv moedict-min.tmp
 	cat moedict-min.tmp | grep -v '\.gif' > $(OUTPUT)
 
