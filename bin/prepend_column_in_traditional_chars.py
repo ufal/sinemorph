@@ -4,7 +4,10 @@ import csv
 import sys
 from opencc import OpenCC
 
-cc = OpenCC("s2t")  # Simplified → Traditional
+### cc = OpenCC("s2t")  # Simplified → Traditional
+# More aggressive Simplified → Traditional
+cc = OpenCC("s2tw")
+
 
 def process_tsv():
     reader = csv.reader(sys.stdin, delimiter="\t")
