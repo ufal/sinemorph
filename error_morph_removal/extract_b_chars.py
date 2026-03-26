@@ -2,7 +2,7 @@ import csv
 import os
 
 input_file = "Tříznaková slova a existence jejich podřetězců jako samostatných slov - THE annotation.tsv"
-output_file = "filter morphs.txt"
+output_file = "filter_morphs.txt"
 
 b_chars = set()
 
