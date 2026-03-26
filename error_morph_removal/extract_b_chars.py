@@ -1,7 +1,7 @@
 import csv
 import os
 
-input_file = "Tříznaková slova a existence jejich podřetězců jako samostatných slov - incorrect, dont use.tsv"
+input_file = "Tříznaková slova a existence jejich podřetězců jako samostatných slov - THE annotation.tsv"
 output_file = "filter morphs.txt"
 
 b_chars = set()
@@ -18,13 +18,17 @@ with open(input_file, 'r', encoding='utf-8') as f:
         if len(word) != 3:
             continue
             
-        for i in range(1, len(cells) - 1):
+        for i in range(1, len(cells)):
             cell = cells[i].strip()
-            next_cell = cells[i+1].strip()
+            if not cell:
+                continue
             
-            if len(cell) >= 2 and cell[0] in word and cell[1] == ' ':
-                if next_cell.lower() == 'b':
-                    b_chars.add(cell[0])
+            if i + 2 < len(cells):
+                next_next_cell = cells[i+2].strip()
+                if next_next_cell.lower() == 'no' or next_next_cell.lower() == 'b':
+                    cand = cell.split(' ')[0]
+                    if cand and cand in word:
+                        b_chars.add(cand)
 
 # save the list
 with open(output_file, 'w', encoding='utf-8') as f:
