@@ -51,7 +51,7 @@ data-raw: venv
 	$(MAKE) -C $(DATA_RAW)/wiktionary all
 
 init:
-	mkdir -p $(DATA_INTERIM) $(DATA_PROCESSED)
+	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_INTERIM)', exist_ok=True); os.makedirs('$(DATA_PROCESSED)', exist_ok=True)"
 
 # 1. Build unified lemmas
 build-unified: init

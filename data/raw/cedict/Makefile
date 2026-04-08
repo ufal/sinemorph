@@ -4,7 +4,7 @@ all: download filter stats
 
 download:
 	curl -fL --retry 3 --retry-delay 2 -o downloaded.zip 'https://cc-cedict.org/editor/editor_export_cedict.php?c=zip&v=0'
-	unzip downloaded.zip
+	unzip -o downloaded.zip
 	
 filter:
 	cat cedict_ts.u8 | \
@@ -13,5 +13,5 @@ filter:
 	
 
 stats:
-	../../../scripts/first_column_stats.sh ${OUTPUT}
+	bash ../../../scripts/first_column_stats.sh ${OUTPUT}
 

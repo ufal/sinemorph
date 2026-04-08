@@ -26,5 +26,5 @@ filter:
 #	perl -CSAD -nlE 'print if /^(\p{Han})+\t/' > ${OUTPUT}
 #not yet working, moedict CSV has too many columns so far
 stats:
-	../../scripts/first_column_stats.sh ${OUTPUT}
+	bash ../../../scripts/first_column_stats.sh ${OUTPUT}
 
