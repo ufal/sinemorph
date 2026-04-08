@@ -13,10 +13,11 @@ while True:
         maxInt = int(maxInt / 10)
 
 
-def is_proper_noun(pos_str):
+def is_proper_noun_or_name(pos_str):
     if not pos_str:
         return False
-    return "propn" in pos_str.lower()
+    p = pos_str.lower()
+    return "propn" in p or "name" in p
 
 
 def merge_strings(s1, s2, col_name):
@@ -99,8 +100,8 @@ def main():
             pinyin = row.get("pinyin", "").strip()
             pos = row.get("pos", "").strip()
 
-            # 1. DO NOT merge a row if it has 'pos' proper noun.
-            if is_proper_noun(pos):
+            # 1. DO NOT merge a row if it has 'pos' proper noun or name.
+            if is_proper_noun_or_name(pos):
                 unmergeable_rows.append(row)
                 continue
 
