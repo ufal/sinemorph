@@ -34,10 +34,12 @@ ANNOTATION := $(DATA_RAW)/error_morph_removal/Tříznaková slova a existence je
 # Interim outputs
 UNIFIED_TSV := $(DATA_INTERIM)/unified_lemmas.tsv
 MERGED_TSV := $(DATA_INTERIM)/merged_unified_lemmas.tsv
-FILTER_MORPHS := $(DATA_INTERIM)/filter_morphs.txt
+BAD_MORPHS := $(DATA_INTERIM)/bad_morphs.txt
 FILTERED_TSV := $(DATA_INTERIM)/filtered_unified_lemmas.tsv
+ANALYSIS_3CHAR := $(DATA_PROCESSED)/3char_words_with_substrings.tsv
+CONFIDENCE_LIST := $(DATA_INTERIM)/any_corp_AND_any_dict.tsv
 
-all: init venv data-raw build-unified merge-unified extract-b-chars filter-unified intersections threelettersubstrings
+all: init venv data-raw build-unified merge-unified threelettersubstrings filter-unified
 
 venv:
 	$(PYTHON_SYSTEM) -m venv $(VENV)
@@ -67,31 +69,27 @@ build-unified: init
 merge-unified: init build-unified
 	$(PYTHON) $(SCRIPTS)/merge_rows.py --input $(UNIFIED_TSV) --output $(MERGED_TSV)
 
-# 3. Extract problematic B characters
-extract-b-chars: init
-	$(PYTHON) $(SCRIPTS)/extract_b_chars.py --input "$(ANNOTATION)" --output $(FILTER_MORPHS)
+# 3. Build Confidence List (Union of Corpora intersected with Intersection of Dictionaries)
+$(CONFIDENCE_LIST): build-unified
+	$(PYTHON) $(SCRIPTS)/build_confidence_list.py \
+		$(DATA_RAW)/intercorp/intercorp.tsv \
+		$(DATA_RAW)/leipzig/leipzig.tsv \
+		$(DATA_RAW)/cedict/cedict.tsv \
+		$(DATA_RAW)/moedict/moedict.tsv \
+		$@
 
-# 4. Filter out bad rows from the unified TSV
-filter-unified: init extract-b-chars build-unified
-	$(PYTHON) $(SCRIPTS)/filter_unified_tsv.py --input $(UNIFIED_TSV) --output $(FILTERED_TSV) --filter-list $(FILTER_MORPHS)
+# 4. Extract 3-character substrings for analysis
+threelettersubstrings: $(CONFIDENCE_LIST)
+	cat $(CONFIDENCE_LIST) | $(PYTHON) $(SCRIPTS)/substrings_of_3char_words.py > $(ANALYSIS_3CHAR)
 
-# 5. Intersections steps
-intersections: init
-	wc -l $(DATA_RAW)/*/*tsv || true
-	bash $(SCRIPTS)/intersect_1st_col.sh $(DATA_RAW)/cedict/cedict.tsv $(DATA_RAW)/moedict/moedict.tsv > $(DATA_INTERIM)/intersection-cedict-moedict.tsv
-	bash $(SCRIPTS)/intersect_1st_col.sh $(DATA_RAW)/cedict/cedict.tsv $(DATA_RAW)/wiktionary/wiktionary.tsv > $(DATA_INTERIM)/intersection-cedict-wiktionary.tsv
-	bash $(SCRIPTS)/intersect_1st_col.sh $(DATA_RAW)/moedict/moedict.tsv $(DATA_RAW)/wiktionary/wiktionary.tsv > $(DATA_INTERIM)/intersection-moedict-wiktionary.tsv
-	bash $(SCRIPTS)/intersect_1st_col.sh $(DATA_INTERIM)/intersection-cedict-moedict.tsv $(DATA_RAW)/wiktionary/wiktionary.tsv > $(DATA_INTERIM)/intersection-all-dicts.tsv
-	bash $(SCRIPTS)/intersect_1st_col.sh $(DATA_RAW)/intercorp/intercorp.tsv $(DATA_RAW)/leipzig/leipzig.tsv > $(DATA_INTERIM)/intersection-both-corpora.tsv
-	bash $(SCRIPTS)/intersect_1st_col.sh $(DATA_INTERIM)/intersection-all-dicts.tsv $(DATA_INTERIM)/intersection-both-corpora.tsv > $(DATA_INTERIM)/intersection-all.tsv
-	cat $(DATA_RAW)/intercorp/intercorp.tsv $(DATA_RAW)/leipzig/leipzig.tsv | cut -f1 | sort | uniq > $(DATA_INTERIM)/union-both-corpora.tsv
-	bash $(SCRIPTS)/intersect_1st_col.sh $(DATA_RAW)/cedict/cedict.tsv $(DATA_RAW)/moedict/moedict.tsv | cut -f1 | sort | uniq > $(DATA_INTERIM)/union-both-dicts.tsv
-	cat $(DATA_INTERIM)/union-both-corpora.tsv $(DATA_INTERIM)/union-both-dicts.tsv | sort | uniq -d > $(DATA_INTERIM)/any_corp_AND_any_dict.tsv
-	wc -l $(DATA_INTERIM)/*tsv
+# 5. Extract bad morphs from 3-character analysis
+extract-bad-morphs: threelettersubstrings
+	$(PYTHON) $(SCRIPTS)/extract_bad_morphs.py --input $(ANALYSIS_3CHAR) --output $(BAD_MORPHS)
 
-# 6. Extract 3-character substrings
-threelettersubstrings: intersections
-	cat $(DATA_INTERIM)/any_corp_AND_any_dict.tsv | $(PYTHON) $(SCRIPTS)/substrings_of_3char_words.py > $(DATA_PROCESSED)/3char_words_with_substrings.tsv
+# 6. Filter out bad morphs from the unified TSV
+filter-unified: extract-bad-morphs
+	$(PYTHON) $(SCRIPTS)/filter_unified_tsv.py --input $(UNIFIED_TSV) --output $(FILTERED_TSV) --filter-list $(BAD_MORPHS)
 
+# Clean up
 clean:
 	rm -rf $(DATA_INTERIM)/* $(DATA_PROCESSED)/*
