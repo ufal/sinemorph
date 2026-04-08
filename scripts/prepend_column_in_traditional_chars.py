@@ -23,5 +23,6 @@ def process_tsv():
 
         writer.writerow([traditional] + row)
 
+
 if __name__ == "__main__":
     process_tsv()

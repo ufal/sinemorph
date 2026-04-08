@@ -1,4 +1,5 @@
 OUTPUT=moedict.tsv
+PYTHON ?= python
 
 all: download filter stats
 
@@ -11,11 +12,11 @@ download:
 #	PY
 
 #convert to CSV. Requires `pip install csvkit`
-	in2csv dict_revised_1.xlsx >moedict.csv
+	$(VENV_BIN)/in2csv dict_revised_1.xlsx >moedict.csv
 
 filter:
-	cat moedict.csv | csvcut -c 1,4,12,16,17 > moedict-min.csv
-	./remove_multiline_cells.py moedict-min.csv moedict-min.tmp
+	cat moedict.csv | $(VENV_BIN)/csvcut -c 1,4,12,16,17 > moedict-min.csv
+	$(PYTHON) ./remove_multiline_cells.py moedict-min.csv moedict-min.tmp
 	cat moedict-min.tmp | grep -v '\.gif' > $(OUTPUT)
 
 
@@ -25,5 +26,5 @@ filter:
 #	perl -CSAD -nlE 'print if /^(\p{Han})+\t/' > ${OUTPUT}
 #not yet working, moedict CSV has too many columns so far
 stats:
-	../../bin/first_column_stats.sh ${OUTPUT}
+	../../scripts/first_column_stats.sh ${OUTPUT}
 

@@ -6,7 +6,7 @@ URL = https://kaikki.org/dictionary/downloads/zh/zh-extract.jsonl
 all: $(OUTPUT)
 
 $(OUTPUT): $(INPUT) $(SCRIPT)
-	python $(SCRIPT)
+	$(PYTHON) $(SCRIPT)
 
 $(INPUT):
 	curl -L -o $(INPUT) $(URL)

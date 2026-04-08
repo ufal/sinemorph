@@ -1,9 +1,44 @@
+# Sinemorph Project
+
 A repo (perhaps a provisional one) for developing a word-formation database of Chinese lexemes.
 
+## Getting Started
 
+This project has been updated to follow a standard data pipeline format. 
 
-# Notes about processing
-Perl handles unicode well and can supports the latest Unicode features.
+### Prerequisites
+
+Install the required python dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+### Directory Structure
+
+- `data/raw/`: External, original source data (e.g. CEDICT, Intercorp, Leipzig, Moedict, Wiktionary).
+- `data/interim/`: Intermediate outputs from scripts (intersections, unified schemas).
+- `data/processed/`: Final aggregated or computed files.
+- `scripts/`: Contains Python and bash scripts used in the Makefile pipeline.
+
+### Running the Pipeline
+
+A unified `Makefile` is located in the root. You can run individual data stages or the entire pipeline using `make`:
+
+```sh
+# Clean the generated outputs in interim/ and processed/
+make clean
+
+# Run the complete pipeline
+make all
+
+# Run specific stages (see Makefile for all targets):
+make build-unified
+make merge-unified
+make intersections
+```
+
+## Notes about processing
+Perl handles unicode well and can support the latest Unicode features.
 - `perl -C -nlE` is useful for setting up Unicode IO + @ARGV
 - `\p{Han}` … character property set to *Han (=Chinese) script*
     - means Chinese characters (called "CJK Ideographs" in Unicode), but also radicals, special codepoints for individual strokes, and several other Chinese-related graphemes that are not regular characters.
@@ -17,8 +52,3 @@ CSVKit is good for processing the tables:
 ## Related stuff
 The SoTA (few years ago) segmenter: https://github.com/fxsjy/jieba/
 - should be much better than whatever was used to segment Araneum Sinicum
-
-## Python dependencies
-
-pip install opencc-python-reimplemented
-pip install csvkit
