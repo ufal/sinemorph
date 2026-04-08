@@ -1,0 +1,22 @@
+# Environments
+venv/
+
+# Data Outputs
+data/interim/
+data/processed/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Temporary Downloads
+*.zip
+*.tar.gz
+*.xlsx
+moedict.csv
+moedict-min.csv
+moedict-min.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
