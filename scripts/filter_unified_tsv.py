@@ -35,36 +35,33 @@ def main():
         temp_tsv, "w", encoding="utf-8", newline=""
     ) as fout:
 
-        reader = csv.reader(fin, delimiter="\t")
-        writer = csv.writer(fout, delimiter="\t")
-
-        headers = next(reader, None)
-        meaning_en_idx = -1
-        if headers:
-            writer.writerow(headers)
-            try:
-                meaning_en_idx = headers.index("meaning_en")
-            except ValueError:
-                pass
+        reader = csv.DictReader(fin, delimiter="\t")
+        headers = reader.fieldnames
+        writer = csv.DictWriter(fout, fieldnames=headers, delimiter="\t")
+        writer.writeheader()
 
         for row in reader:
             if not row:
                 continue
             total_count += 1
-            trad = row[0]
+            trad = row["traditional"]
+
+            # 1. Filter by bad morphs list
             if trad in filter_morphs:
                 removed_error_morphs += 1
                 continue
-            if len(trad) > 3:
+
+            # 2. Filter by length (keep shorter than 6)
+            if len(trad) >= 6:
                 removed_phrases += 1
                 continue
-            if (
-                meaning_en_idx != -1
-                and meaning_en_idx < len(row)
-                and "used in" in row[meaning_en_idx].lower()
-            ):
+
+            # 3. Filter by CEDICT "used in" marker
+            cedict_meaning = row.get("cedict_meaning_en", "").lower()
+            if "used in" in cedict_meaning:
                 removed_used_in += 1
                 continue
+
             writer.writerow(row)
 
     print(f"Updated {temp_tsv}.")

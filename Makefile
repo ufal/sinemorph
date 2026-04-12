@@ -29,17 +29,14 @@ INTERCORP := $(DATA_RAW)/intercorp/intercorp.tsv
 LEIPZIG := $(DATA_RAW)/leipzig/leipzig.tsv
 MOEDICT := $(DATA_RAW)/moedict/moedict.csv
 WIKTIONARY := $(DATA_RAW)/wiktionary/zh-extract.jsonl
-ANNOTATION := $(DATA_RAW)/error_morph_removal/Tříznaková slova a existence jejich podřetězců jako samostatných slov - THE annotation.tsv
-
 # Interim outputs
 UNIFIED_TSV := $(DATA_INTERIM)/unified_lemmas.tsv
-MERGED_TSV := $(DATA_INTERIM)/merged_unified_lemmas.tsv
 BAD_MORPHS := $(DATA_INTERIM)/bad_morphs.txt
 FILTERED_TSV := $(DATA_INTERIM)/filtered_unified_lemmas.tsv
 ANALYSIS_3CHAR := $(DATA_PROCESSED)/3char_words_with_substrings.tsv
 CONFIDENCE_LIST := $(DATA_INTERIM)/any_corp_AND_any_dict.tsv
 
-all: init venv data-raw build-unified merge-unified threelettersubstrings filter-unified
+all: init venv data-raw build-unified
 
 venv:
 	$(PYTHON_SYSTEM) -m venv $(VENV)
@@ -55,19 +52,31 @@ data-raw: venv
 init:
 	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_INTERIM)', exist_ok=True); os.makedirs('$(DATA_PROCESSED)', exist_ok=True)"
 
-# 1. Build unified lemmas
-build-unified: init
-	$(PYTHON) $(SCRIPTS)/build_unified_tsv.py \
-		--output $(UNIFIED_TSV) \
-		--cedict $(CEDICT) \
-		--intercorp $(INTERCORP) \
-		--leipzig $(LEIPZIG) \
-		--moedict $(MOEDICT) \
-		--wiktionary $(WIKTIONARY)
+# 1. Extract sources individually
+$(DATA_INTERIM)/cedict.tsv: $(CEDICT) init
+	$(PYTHON) $(SCRIPTS)/extract_source.py --source cedict --input $(CEDICT) --output $@
 
-# 2. Merge duplicate rows
-merge-unified: init build-unified
-	$(PYTHON) $(SCRIPTS)/merge_rows.py --input $(UNIFIED_TSV) --output $(MERGED_TSV)
+$(DATA_INTERIM)/intercorp.tsv: $(INTERCORP) init
+	$(PYTHON) $(SCRIPTS)/extract_source.py --source intercorp --input $(INTERCORP) --output $@
+
+$(DATA_INTERIM)/leipzig.tsv: $(LEIPZIG) init
+	$(PYTHON) $(SCRIPTS)/extract_source.py --source leipzig --input $(LEIPZIG) --output $@
+
+$(DATA_INTERIM)/moedict.tsv: $(MOEDICT) init
+	$(PYTHON) $(SCRIPTS)/extract_source.py --source moedict --input $(MOEDICT) --output $@
+
+$(DATA_INTERIM)/wiktionary.tsv: $(WIKTIONARY) init
+	$(PYTHON) $(SCRIPTS)/extract_source.py --source wiktionary --input $(WIKTIONARY) --output $@
+
+# 2. Build wide unified lemmas (with polyphone/proper noun protection)
+build-unified: $(DATA_INTERIM)/cedict.tsv $(DATA_INTERIM)/intercorp.tsv $(DATA_INTERIM)/leipzig.tsv $(DATA_INTERIM)/moedict.tsv $(DATA_INTERIM)/wiktionary.tsv
+	$(PYTHON) $(SCRIPTS)/merge_sources.py \
+		--output $(UNIFIED_TSV) \
+		--cedict $(DATA_INTERIM)/cedict.tsv \
+		--intercorp $(DATA_INTERIM)/intercorp.tsv \
+		--leipzig $(DATA_INTERIM)/leipzig.tsv \
+		--moedict $(DATA_INTERIM)/moedict.tsv \
+		--wiktionary $(DATA_INTERIM)/wiktionary.tsv
 
 # 3. Build Confidence List (Union of Corpora intersected with Intersection of Dictionaries)
 $(CONFIDENCE_LIST): build-unified
@@ -80,13 +89,13 @@ $(CONFIDENCE_LIST): build-unified
 
 # 4. Extract 3-character substrings for analysis
 threelettersubstrings: $(CONFIDENCE_LIST)
-	cat $(CONFIDENCE_LIST) | $(PYTHON) $(SCRIPTS)/substrings_of_3char_words.py > $(ANALYSIS_3CHAR)
+	$(PYTHON) $(SCRIPTS)/substrings_of_3char_words.py < $(CONFIDENCE_LIST) > $(ANALYSIS_3CHAR)
 
 # 5. Extract bad morphs from 3-character analysis
 extract-bad-morphs: threelettersubstrings
 	$(PYTHON) $(SCRIPTS)/extract_bad_morphs.py --input $(ANALYSIS_3CHAR) --output $(BAD_MORPHS)
 
-# 6. Filter out bad morphs from the unified TSV
+# 6. Filter the unified TSV (Length < 6, CEDICT 'used in' check, and Bad Morphs list)
 filter-unified: extract-bad-morphs
 	$(PYTHON) $(SCRIPTS)/filter_unified_tsv.py --input $(UNIFIED_TSV) --output $(FILTERED_TSV) --filter-list $(BAD_MORPHS)
 
