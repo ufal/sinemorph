@@ -1,0 +1,41 @@
+#!/bin/env python3
+
+import sys
+import math
+
+# read attribute names from the header
+header_line = sys.stdin.readline().rstrip()
+column_names = header_line.split("\t")
+
+# the rest
+for line in sys.stdin:
+    values = line.rstrip("\r\n").split("\t")
+    row_dict = dict(zip(column_names, values))
+#    print(row_dict)
+    
+    score = 0
+    
+    if row_dict['cedict_pinyin']:
+    	score += 2
+    	
+    if row_dict['moedict_meaning_zh']:
+    	score += 3
+    	
+    if row_dict['wiktionary_pos']:
+    	score += 0.5
+    	
+    if row_dict['intercorp_freq']:
+    	freq_sum = sum ([int(value) for value in row_dict['intercorp_freq'].split(" | ")])
+    	score += math.log10(freq_sum)
+    	
+    if row_dict['leipzig_freq']:
+    	freq_sum = sum ([int(value) for value in row_dict['leipzig_freq'].split(" | ")])
+    	score += math.log10(freq_sum)
+    	
+    if row_dict['intercorp_freq'] and row_dict['leipzig_freq']: # dispersion bonus
+    	score += 1
+    	
+    print(score)
+    	
+    	
+    	
