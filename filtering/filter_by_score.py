@@ -15,27 +15,37 @@ for line in sys.stdin:
     
     score = 0
     
+    weights = ""
+    
     if row_dict['cedict_pinyin']:
     	score += 2
+    	weights += " + "+str(2)
     	
     if row_dict['moedict_meaning_zh']:
     	score += 3
+    	weights += " + "+str(3)
+
     	
     if row_dict['wiktionary_pos']:
     	score += 0.5
+    	weights += " + "+str(0.5)
     	
     if row_dict['intercorp_freq']:
     	freq_sum = sum ([int(value) for value in row_dict['intercorp_freq'].split(" | ")])
-    	score += math.log10(freq_sum)
+    	score += 0.5*math.log10(freq_sum)
+    	weights += " + "+str(0.5*math.log10(freq_sum))
+    	
     	
     if row_dict['leipzig_freq']:
     	freq_sum = sum ([int(value) for value in row_dict['leipzig_freq'].split(" | ")])
-    	score += math.log10(freq_sum)
+    	score += 0.5*math.log10(freq_sum)
+    	weights += " + "+str(0.5*math.log10(freq_sum))
     	
     if row_dict['intercorp_freq'] and row_dict['leipzig_freq']: # dispersion bonus
     	score += 1
+    	weights += " + "+str(1)
     	
-    print(score)
+    print(line.rstrip()+"\t"+str(score)+"\t"+weights)
     	
     	
     	
