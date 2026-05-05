@@ -5,6 +5,7 @@ import json
 import sys
 import argparse
 from collections import defaultdict
+from opencc import OpenCC
 
 # Increase CSV structural limits
 maxInt = sys.maxsize
@@ -14,6 +15,9 @@ while True:
         break
     except OverflowError:
         maxInt = int(maxInt / 10)
+
+# Initialize OpenCC for Simplified to Traditional conversion
+s2t = OpenCC('s2t')
 
 def clean_list(l):
     seen = set()
@@ -107,10 +111,18 @@ def group_and_merge_rows(rows, headers):
                 for h in headers:
                     if h in ["traditional", "pinyin"]:
                         continue
-                    v1 = merged[h]
                     v2 = r.get(h, "").strip()
                     if not v2:
                         continue
+                        
+                    if h == "freq":
+                        v1 = merged[h]
+                        freq1 = int(v1) if v1 and v1.isdigit() else 0
+                        freq2 = int(v2) if v2 and v2.isdigit() else 0
+                        merged[h] = str(freq1 + freq2)
+                        continue
+
+                    v1 = merged[h]
                     if not v1:
                         merged[h] = v2
                     elif v1 == v2:
@@ -154,10 +166,21 @@ def parse_intercorp(input_path):
     data = defaultdict(list)
     try:
         with open(input_path, "r", encoding="utf-8") as f:
-            for line in f:
-                parts = line.strip().split("\t")
-                if len(parts) >= 6:
-                    trad, simp, lemma, pos, morph, freq = parts[:6]
+            # Intercorp CSV uses ";" as delimiter and quoted fields
+            reader = csv.reader(f, delimiter=";")
+            header_row = next(reader) # skip header
+            for row in reader:
+                if len(row) >= 6:
+                    # Column 1: rank, 2: word, 3: lemma, 4: upos, 5: feats, 6: freq
+                    simp = row[1].strip()
+                    pos = row[3].strip()
+                    freq = row[5].strip()
+                    
+                    # Filter for Han characters
+                    if not re.match(r"^[\u4e00-\u9fff]+$", simp):
+                        continue
+                        
+                    trad = s2t.convert(simp)
                     data[trad].append({
                         "traditional": trad,
                         "simplified": simp if simp != trad else "",
@@ -176,7 +199,17 @@ def parse_leipzig(input_path):
             for line in f:
                 parts = line.strip().split("\t")
                 if len(parts) >= 3:
-                    trad, simp, freq = parts[:3]
+                    # rank, word, freq
+                    simp = parts[1].strip()
+                    freq = parts[2].strip()
+                    
+                    # Filter for Han characters and meaningful frequency
+                    if not re.match(r"^[\u4e00-\u9fff]+$", simp):
+                        continue
+                    if not freq.isdigit() or int(freq) < 10:
+                        continue
+                        
+                    trad = s2t.convert(simp)
                     data[trad].append({
                         "traditional": trad,
                         "simplified": simp if simp != trad else "",

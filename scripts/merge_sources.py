@@ -109,8 +109,13 @@ def main():
                         if not v1:
                             combined_data[key][col_name] = v2
                         elif v1 != v2:
-                            # Concatenate if they differ
-                            combined_data[key][col_name] = v1 + " | " + v2
+                            if h == "freq":
+                                freq1 = int(v1) if v1 and v1.isdigit() else 0
+                                freq2 = int(v2) if v2 and v2.isdigit() else 0
+                                combined_data[key][col_name] = str(freq1 + freq2)
+                            else:
+                                # Concatenate if they differ
+                                combined_data[key][col_name] = v1 + " | " + v2
 
     # Final headers
     final_headers = ["traditional"]

@@ -25,8 +25,8 @@ SCRIPTS := scripts
 
 # Raw files to check
 CEDICT := $(DATA_RAW)/cedict/cedict_ts.u8
-INTERCORP := $(DATA_RAW)/intercorp/intercorp.tsv
-LEIPZIG := $(DATA_RAW)/leipzig/leipzig.tsv
+INTERCORP := $(DATA_RAW)/intercorp/freqlists_downloaded_from_KonText/InterCorp_v16ud_100k.csv
+LEIPZIG := $(DATA_RAW)/leipzig/zho_wikipedia_2018_1M/zho_wikipedia_2018_1M-words.txt
 MOEDICT := $(DATA_RAW)/moedict/moedict.csv
 WIKTIONARY := $(DATA_RAW)/wiktionary/zh-extract.jsonl
 # Interim outputs
@@ -46,7 +46,6 @@ data-raw: venv
 	$(MAKE) -C $(DATA_RAW)/cedict all
 	$(MAKE) -C $(DATA_RAW)/moedict all
 	$(MAKE) -C $(DATA_RAW)/leipzig all
-	$(MAKE) -C $(DATA_RAW)/intercorp csv2tsv
 	$(MAKE) -C $(DATA_RAW)/wiktionary all
 
 init:
@@ -102,3 +101,5 @@ filter-unified: extract-bad-morphs
 # Clean up
 clean:
 	rm -rf $(DATA_INTERIM)/* $(DATA_PROCESSED)/*
+
+.PHONY: all venv data-raw init threelettersubstrings extract-bad-morphs filter-unified clean build-unified

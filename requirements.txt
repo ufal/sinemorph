@@ -1,3 +1,5 @@
 opencc-python-reimplemented
 csvkit
 black
+pandas
+openpyxl

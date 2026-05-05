@@ -1,12 +1,9 @@
 INPUT = zh-extract.jsonl
 OUTPUT = wiktionary.tsv
 SCRIPT = wiktionary_extractor.py
-URL = https://kaikki.org/dictionary/downloads/zh/zh-extract.jsonl
+URL = https://kaikki.org/dictionary/Chinese/kaikki.org-dictionary-Chinese.jsonl
 
-all: $(OUTPUT)
-
-$(OUTPUT): $(INPUT) $(SCRIPT)
-	$(PYTHON) $(SCRIPT)
+all: $(INPUT)
 
 $(INPUT):
 	curl -L -o $(INPUT) $(URL)
