@@ -48,6 +48,23 @@ data-raw: venv
 	$(MAKE) -C $(DATA_RAW)/leipzig all
 	$(MAKE) -C $(DATA_RAW)/wiktionary all
 
+# Leipzig Pipeline
+LEIPZIG_SENTENCES := $(DATA_RAW)/leipzig/zho_wikipedia_2018_1M/zho_wikipedia_2018_1M-sentences.txt
+LEIPZIG_CLEAN := $(DATA_INTERIM)/leipzig/leipzig_clean_sentences.txt
+LEIPZIG_FILTERED := $(DATA_INTERIM)/leipzig/leipzig_filtered.txt
+LEIPZIG_CONLLU := $(DATA_PROCESSED)/leipzig/leipzig_tagged_trankit.conllu
+
+prepare-leipzig: init venv
+	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_INTERIM)/leipzig', exist_ok=True)"
+	$(PYTHON) $(SCRIPTS)/prepare_leipzig_sentences.py --input $(LEIPZIG_SENTENCES) --output $(LEIPZIG_CLEAN)
+
+filter-leipzig: prepare-leipzig
+	$(PYTHON) $(SCRIPTS)/filter_leipzig.py --input $(LEIPZIG_CLEAN) --output $(LEIPZIG_FILTERED)
+
+tag-leipzig: filter-leipzig
+	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_PROCESSED)/leipzig', exist_ok=True)"
+	$(PYTHON) $(SCRIPTS)/run_trankit.py --input $(LEIPZIG_FILTERED) --output $(LEIPZIG_CONLLU)
+
 init:
 	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_INTERIM)', exist_ok=True); os.makedirs('$(DATA_PROCESSED)', exist_ok=True)"
 
@@ -100,6 +117,6 @@ filter-unified: extract-bad-morphs
 
 # Clean up
 clean:
-	rm -rf $(DATA_INTERIM)/* $(DATA_PROCESSED)/*
+	rm -rf $(DATA_INTERIM)/* $(DATA_PROCESSED)/* cache/
 
 .PHONY: all venv data-raw init threelettersubstrings extract-bad-morphs filter-unified clean build-unified

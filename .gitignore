@@ -4,6 +4,14 @@ venv/
 # Data Outputs
 data/interim/
 data/processed/
+data/raw/**/*.txt
+data/raw/**/*.csv
+data/raw/**/*.tsv
+data/raw/**/*.jsonl
+data/raw/**/*.u8
+data/raw/**/*.xlsx
+data/raw/**/*.zip
+data/raw/**/*.tar.gz
 
 # Python Cache
 __pycache__/
@@ -20,3 +28,6 @@ moedict-min.tmp
 # OS files
 .DS_Store
 Thumbs.db
+
+# Trankit cache
+cache/
