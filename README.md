@@ -49,6 +49,11 @@ CSVKit is good for processing the tables:
 - https://csvkit.readthedocs.io/en/latest/
 - `pip install csvkit`
 
+## Tagging with Trankit
+The pipeline uses [Trankit](https://github.com/nlp-uoregon/trankit) (Version `1.1.1`) for POS tagging and dependency parsing of the Chinese corpora (e.g., Leipzig).
+- The `run_trankit.py` script includes GPU support (activated automatically if a CUDA-capable GPU is detected or via the `--gpu` flag) to significantly speed up processing.
+- Note: The `trankit` library in the virtual environment was patched to use the Hugging Face mirror (`huggingface.co/uonlp/trankit`) for model downloads, as the original University of Oregon servers were unreliable.
+
 ## Related stuff
 The SoTA (few years ago) segmenter: https://github.com/fxsjy/jieba/
 - should be much better than whatever was used to segment Araneum Sinicum

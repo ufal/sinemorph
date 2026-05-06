@@ -26,7 +26,7 @@ SCRIPTS := scripts
 # Raw files to check
 CEDICT := $(DATA_RAW)/cedict/cedict_ts.u8
 INTERCORP := $(DATA_RAW)/intercorp/freqlists_downloaded_from_KonText/InterCorp_v16ud_100k.csv
-LEIPZIG := $(DATA_RAW)/leipzig/zho_wikipedia_2018_1M/zho_wikipedia_2018_1M-words.txt
+LEIPZIG := $(DATA_PROCESSED)/leipzig/leipzig_pos_frequencies.tsv
 MOEDICT := $(DATA_RAW)/moedict/moedict.csv
 WIKTIONARY := $(DATA_RAW)/wiktionary/zh-extract.jsonl
 # Interim outputs
@@ -68,6 +68,9 @@ tag-leipzig: filter-leipzig
 	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_PROCESSED)/leipzig', exist_ok=True)"
 	$(PYTHON) $(SCRIPTS)/run_trankit.py --input $(LEIPZIG_FILTERED) --output $(LEIPZIG_CONLLU)
 
+freq-leipzig: tag-leipzig
+	$(PYTHON) $(SCRIPTS)/extract_pos_frequencies.py $(LEIPZIG_CONLLU) $(LEIPZIG)
+
 init:
 	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_INTERIM)', exist_ok=True); os.makedirs('$(DATA_PROCESSED)', exist_ok=True)"
 
@@ -100,10 +103,10 @@ build-unified: $(DATA_INTERIM)/cedict.tsv $(DATA_INTERIM)/intercorp.tsv $(DATA_I
 # 3. Build Confidence List (Union of Corpora intersected with Intersection of Dictionaries)
 $(CONFIDENCE_LIST): build-unified
 	$(PYTHON) $(SCRIPTS)/build_confidence_list.py \
-		$(DATA_RAW)/intercorp/intercorp.tsv \
-		$(DATA_RAW)/leipzig/leipzig.tsv \
-		$(DATA_RAW)/cedict/cedict.tsv \
-		$(DATA_RAW)/moedict/moedict.tsv \
+		$(DATA_INTERIM)/intercorp.tsv \
+		$(DATA_INTERIM)/leipzig.tsv \
+		$(DATA_INTERIM)/cedict.tsv \
+		$(DATA_INTERIM)/moedict.tsv \
 		$@
 
 # 4. Extract 3-character substrings for analysis

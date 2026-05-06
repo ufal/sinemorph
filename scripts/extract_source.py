@@ -192,15 +192,18 @@ def parse_intercorp(input_path):
     return headers, data
 
 def parse_leipzig(input_path):
-    headers = ["traditional", "simplified", "freq"]
+    headers = ["traditional", "simplified", "pos", "freq"]
     data = defaultdict(list)
     try:
         with open(input_path, "r", encoding="utf-8") as f:
+            # Skip the header
+            next(f, None)
             for line in f:
                 parts = line.strip().split("\t")
                 if len(parts) >= 3:
-                    # rank, word, freq
-                    simp = parts[1].strip()
+                    # word, pos, count
+                    simp = parts[0].strip()
+                    pos = parts[1].strip()
                     freq = parts[2].strip()
                     
                     # Filter for Han characters and meaningful frequency
@@ -213,6 +216,7 @@ def parse_leipzig(input_path):
                     data[trad].append({
                         "traditional": trad,
                         "simplified": simp if simp != trad else "",
+                        "pos": pos,
                         "freq": freq
                     })
     except FileNotFoundError:

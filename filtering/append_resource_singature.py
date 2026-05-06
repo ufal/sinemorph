@@ -41,9 +41,9 @@ for line in sys.stdin:
 		else:
 			resource_signature += "I"
 			
-		if cols[22] == "":  # leipzig
+		if cols[23] == "":  # leipzig (shifted by 1 due to new pos column)
 			resource_signature += "l"
 		else:
 			resource_signature += "L"
 			
-		print(("\t".join([""+value for value in cols[:23]])) +"\t"+resource_signature)	
+		print(("\t".join([""+value for value in cols[:24]])) +"\t"+resource_signature)	
