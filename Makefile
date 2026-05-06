@@ -38,11 +38,14 @@ CONFIDENCE_LIST := $(DATA_INTERIM)/any_corp_AND_any_dict.tsv
 
 all: init venv data-raw build-unified
 
-venv:
-	$(PYTHON_SYSTEM) -m venv $(VENV)
+$(VENV_BIN)/activate: requirements.txt
+	$(PYTHON_SYSTEM) -c "import os, subprocess; subprocess.run(['$(PYTHON_SYSTEM)', '-m', 'venv', '$(VENV)'], check=True) if not os.path.exists('$(VENV)') else print('Venv exists')"
 	$(VENV_BIN)/pip install -r requirements.txt
+	touch $(VENV_BIN)/activate
 
-data-raw: venv
+venv: $(VENV_BIN)/activate
+
+data-raw: $(VENV_BIN)/activate
 	$(MAKE) -C $(DATA_RAW)/cedict all
 	$(MAKE) -C $(DATA_RAW)/moedict all
 	$(MAKE) -C $(DATA_RAW)/leipzig all
@@ -119,4 +122,4 @@ filter-unified: extract-bad-morphs
 clean:
 	rm -rf $(DATA_INTERIM)/* $(DATA_PROCESSED)/* cache/
 
-.PHONY: all venv data-raw init threelettersubstrings extract-bad-morphs filter-unified clean build-unified
+.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified clean build-unified
