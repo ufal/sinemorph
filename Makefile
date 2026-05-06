@@ -47,11 +47,22 @@ WIKTIONARY := $(DATA_RAW)/wiktionary/zh-extract.jsonl
 UNIFIED_TSV := $(DATA_INTERIM)/unified_lemmas.tsv
 BAD_MORPHS := $(DATA_INTERIM)/bad_morphs.txt
 FILTERED_TSV := $(DATA_INTERIM)/filtered_unified_lemmas.tsv
+CEDICT_FILTERED_TSV := $(DATA_INTERIM)/cedict_proposal_filtered_lemmas.tsv
+TREEBANK_FILTERED_TSV := $(DATA_INTERIM)/treebank_filtered_lemmas.tsv
 SCORE_FILTERED_TSV := $(DATA_INTERIM)/score_filtered_lemmas.tsv
 SIGNATURE_TSV := $(DATA_PROCESSED)/final_lemmas_with_signature.tsv
 ANALYSIS_3CHAR := $(DATA_PROCESSED)/3char_words_with_substrings.tsv
 CONFIDENCE_LIST := $(DATA_INTERIM)/any_corp_AND_any_dict.tsv
 TREEBANK_POS := $(DATA_PROCESSED)/treebank_pos_list.tsv
+
+# CEDICT filter-proposal lists
+CEDICT_PROPOSALS_DIR := $(DATA_RAW)/cedict/filter-proposals
+CEDICT_PROPOSALS := \
+	$(CEDICT_PROPOSALS_DIR)/grep-idiom.tsv \
+	$(CEDICT_PROPOSALS_DIR)/grep-literary.tsv \
+	$(CEDICT_PROPOSALS_DIR)/grep-numeral.tsv \
+	$(CEDICT_PROPOSALS_DIR)/grep-used_in.tsv \
+	$(CEDICT_PROPOSALS_DIR)/grep-variant.tsv
 
 # ==============================================================================
 # Main Targets
@@ -72,6 +83,7 @@ data-raw: $(VENV_BIN)/activate
 	$(MAKE) -C $(DATA_RAW)/moedict all
 	$(MAKE) -C $(DATA_RAW)/leipzig all
 	$(MAKE) -C $(DATA_RAW)/wiktionary all
+	$(MAKE) -C $(DATA_RAW)/ud_chinese_gsd all
 
 # ==============================================================================
 # Pipeline Stage 1: Leipzig NLP Processing
@@ -148,13 +160,29 @@ threelettersubstrings: $(CONFIDENCE_LIST)
 extract-bad-morphs: threelettersubstrings
 	$(PYTHON) $(SCRIPTS)/extract_bad_morphs.py --input $(ANALYSIS_3CHAR) --output $(BAD_MORPHS)
 
-# Filter the unified TSV (Length < 6, CEDICT 'used in' check, and Bad Morphs list)
+# Filter the unified TSV using bad morphs and baseline score validation
 filter-unified: extract-bad-morphs
 	$(PYTHON) $(SCRIPTS)/filter_unified_tsv.py --input $(UNIFIED_TSV) --output $(FILTERED_TSV) --filter-list $(BAD_MORPHS)
 
-# Filter the filtered TSV by calculated score
-filter-score: filter-unified
-	$(PYTHON) filtering/filter_by_score.py < $(FILTERED_TSV) > $(SCORE_FILTERED_TSV)
+# Filter out words listed in the CEDICT filter proposals (idioms, variants, literary, etc.)
+cedict-filter: filter-unified
+	$(PYTHON) filtering/filter_cedict_proposals.py \
+		--input $(FILTERED_TSV) \
+		--output $(CEDICT_FILTERED_TSV) \
+		--proposals $(CEDICT_PROPOSALS)
+
+# Filter the POS using treebank list
+treebank-filter: cedict-filter treebank-pos
+	$(PYTHON) filtering/filter_pos_by_treebank.py \
+		--treebank $(TREEBANK_POS) \
+		--leipzig-freqs data/processed/leipzig/leipzig_pos_frequencies.tsv \
+		--intercorp-freqs data/raw/intercorp/freqlists_downloaded_from_KonText/InterCorp_v16ud_100k.csv \
+		--input $(CEDICT_FILTERED_TSV) \
+		--output $(TREEBANK_FILTERED_TSV)
+
+# Filter the treebank-filtered TSV by calculated score
+filter-score: treebank-filter
+	$(PYTHON) filtering/filter_by_score.py < $(TREEBANK_FILTERED_TSV) > $(SCORE_FILTERED_TSV)
 
 # Append final resource signature based on sources present
 append-signatures: filter-score
@@ -173,4 +201,4 @@ treebank-pos: init venv
 clean:
 	rm -rf $(DATA_INTERIM)/* $(DATA_PROCESSED)/* cache/
 
-.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified filter-score append-signatures clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig treebank-pos
+.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified cedict-filter treebank-filter filter-score append-signatures clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig treebank-pos
