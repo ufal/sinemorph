@@ -1,3 +1,7 @@
+"""
+Filters noise from the cleaned Leipzig sentences.
+"""
+
 import argparse
 import os
 import re

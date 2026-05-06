@@ -1,3 +1,7 @@
+"""
+Parses the substring analysis to output a definitive list of bad morphs.
+"""
+
 import argparse
 import sys
 

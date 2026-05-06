@@ -1,3 +1,7 @@
+"""
+Parses CoNLL-U files to extract frequencies grouped by Part-Of-Speech.
+"""
+
 import sys
 from collections import defaultdict
 import time

@@ -1,3 +1,7 @@
+"""
+Parses specific raw datasets (cedict, wiktionary, etc.) into uniform TSV schemas.
+"""
+
 import os
 import re
 import csv

@@ -1,3 +1,7 @@
+"""
+Merges individual standardized TSVs into a single, wide unified schema.
+"""
+
 import csv
 import sys
 import argparse

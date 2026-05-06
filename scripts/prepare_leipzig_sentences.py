@@ -1,3 +1,7 @@
+"""
+Extracts and cleans sentences from the raw Leipzig corpus.
+"""
+
 import argparse
 import os
 import opencc

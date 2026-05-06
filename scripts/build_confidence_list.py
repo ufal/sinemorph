@@ -1,3 +1,7 @@
+"""
+Generates a high-confidence list of lemmas found in both a corpus and a dictionary.
+"""
+
 import sys
 
 def get_first_col(filepath):

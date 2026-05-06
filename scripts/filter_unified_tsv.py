@@ -1,3 +1,7 @@
+"""
+Applies the bad morph list to remove noisy entries from the unified dataset.
+"""
+
 import csv
 import os
 import argparse

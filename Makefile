@@ -1,7 +1,15 @@
+# ==============================================================================
+# Sinemorph Project Pipeline
+# ==============================================================================
+# This Makefile orchestrates the downloading, processing, parsing, and merging 
+# of multiple Chinese dictionaries and corpora into a single unified TSV dataset.
+# ==============================================================================
+
 SHELL := bash
 PYTHON_SYSTEM := python
 VENV := venv
 
+# Setup virtual environment paths
 ifeq ($(OS),Windows_NT)
 	VENV_BIN := $(CURDIR)/$(VENV)/Scripts
 else
@@ -17,27 +25,40 @@ endif
 export VENV_BIN
 export PYTHON
 
-# Directories
+# ==============================================================================
+# Directory Definitions
+# ==============================================================================
 DATA_RAW := data/raw
 DATA_INTERIM := data/interim
 DATA_PROCESSED := data/processed
 SCRIPTS := scripts
 
+# ==============================================================================
+# File Definitions
+# ==============================================================================
 # Raw files to check
 CEDICT := $(DATA_RAW)/cedict/cedict_ts.u8
 INTERCORP := $(DATA_RAW)/intercorp/freqlists_downloaded_from_KonText/InterCorp_v16ud_100k.csv
 LEIPZIG := $(DATA_PROCESSED)/leipzig/leipzig_pos_frequencies.tsv
 MOEDICT := $(DATA_RAW)/moedict/moedict.csv
 WIKTIONARY := $(DATA_RAW)/wiktionary/zh-extract.jsonl
-# Interim outputs
+
+# Interim and Processed outputs
 UNIFIED_TSV := $(DATA_INTERIM)/unified_lemmas.tsv
 BAD_MORPHS := $(DATA_INTERIM)/bad_morphs.txt
 FILTERED_TSV := $(DATA_INTERIM)/filtered_unified_lemmas.tsv
+SCORE_FILTERED_TSV := $(DATA_INTERIM)/score_filtered_lemmas.tsv
+SIGNATURE_TSV := $(DATA_PROCESSED)/final_lemmas_with_signature.tsv
 ANALYSIS_3CHAR := $(DATA_PROCESSED)/3char_words_with_substrings.tsv
 CONFIDENCE_LIST := $(DATA_INTERIM)/any_corp_AND_any_dict.tsv
+TREEBANK_POS := $(DATA_PROCESSED)/treebank_pos_list.tsv
 
-all: init venv data-raw build-unified
+# ==============================================================================
+# Main Targets
+# ==============================================================================
+all: init venv data-raw build-unified treebank-pos append-signatures
 
+# Python virtual environment setup
 $(VENV_BIN)/activate: requirements.txt
 	$(PYTHON_SYSTEM) -c "import os, subprocess; subprocess.run(['$(PYTHON_SYSTEM)', '-m', 'venv', '$(VENV)'], check=True) if not os.path.exists('$(VENV)') else print('Venv exists')"
 	$(VENV_BIN)/pip install -r requirements.txt
@@ -45,13 +66,16 @@ $(VENV_BIN)/activate: requirements.txt
 
 venv: $(VENV_BIN)/activate
 
+# Download and set up raw data
 data-raw: $(VENV_BIN)/activate
 	$(MAKE) -C $(DATA_RAW)/cedict all
 	$(MAKE) -C $(DATA_RAW)/moedict all
 	$(MAKE) -C $(DATA_RAW)/leipzig all
 	$(MAKE) -C $(DATA_RAW)/wiktionary all
 
-# Leipzig Pipeline
+# ==============================================================================
+# Pipeline Stage 1: Leipzig NLP Processing
+# ==============================================================================
 LEIPZIG_SENTENCES := $(DATA_RAW)/leipzig/zho_wikipedia_2018_1M/zho_wikipedia_2018_1M-sentences.txt
 LEIPZIG_CLEAN := $(DATA_INTERIM)/leipzig/leipzig_clean_sentences.txt
 LEIPZIG_FILTERED := $(DATA_INTERIM)/leipzig/leipzig_filtered.txt
@@ -71,10 +95,14 @@ tag-leipzig: filter-leipzig
 freq-leipzig: tag-leipzig
 	$(PYTHON) $(SCRIPTS)/extract_pos_frequencies.py $(LEIPZIG_CONLLU) $(LEIPZIG)
 
+# Helper target to ensure directories exist
 init:
 	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_INTERIM)', exist_ok=True); os.makedirs('$(DATA_PROCESSED)', exist_ok=True)"
 
-# 1. Extract sources individually
+# ==============================================================================
+# Pipeline Stage 2: Unified Dataset Generation
+# ==============================================================================
+# Extract each source format into a standardized interim format
 $(DATA_INTERIM)/cedict.tsv: $(CEDICT) init
 	$(PYTHON) $(SCRIPTS)/extract_source.py --source cedict --input $(CEDICT) --output $@
 
@@ -90,7 +118,7 @@ $(DATA_INTERIM)/moedict.tsv: $(MOEDICT) init
 $(DATA_INTERIM)/wiktionary.tsv: $(WIKTIONARY) init
 	$(PYTHON) $(SCRIPTS)/extract_source.py --source wiktionary --input $(WIKTIONARY) --output $@
 
-# 2. Build wide unified lemmas (with polyphone/proper noun protection)
+# Build the wide unified lemmas file mapping all data sources
 build-unified: $(DATA_INTERIM)/cedict.tsv $(DATA_INTERIM)/intercorp.tsv $(DATA_INTERIM)/leipzig.tsv $(DATA_INTERIM)/moedict.tsv $(DATA_INTERIM)/wiktionary.tsv
 	$(PYTHON) $(SCRIPTS)/merge_sources.py \
 		--output $(UNIFIED_TSV) \
@@ -100,7 +128,10 @@ build-unified: $(DATA_INTERIM)/cedict.tsv $(DATA_INTERIM)/intercorp.tsv $(DATA_I
 		--moedict $(DATA_INTERIM)/moedict.tsv \
 		--wiktionary $(DATA_INTERIM)/wiktionary.tsv
 
-# 3. Build Confidence List (Union of Corpora intersected with Intersection of Dictionaries)
+# ==============================================================================
+# Pipeline Stage 3: Filtering & Validation
+# ==============================================================================
+# Build Confidence List (Union of Corpora intersected with Intersection of Dictionaries)
 $(CONFIDENCE_LIST): build-unified
 	$(PYTHON) $(SCRIPTS)/build_confidence_list.py \
 		$(DATA_INTERIM)/intercorp.tsv \
@@ -109,20 +140,37 @@ $(CONFIDENCE_LIST): build-unified
 		$(DATA_INTERIM)/moedict.tsv \
 		$@
 
-# 4. Extract 3-character substrings for analysis
+# Extract 3-character substrings for morphological analysis
 threelettersubstrings: $(CONFIDENCE_LIST)
 	$(PYTHON) $(SCRIPTS)/substrings_of_3char_words.py < $(CONFIDENCE_LIST) > $(ANALYSIS_3CHAR)
 
-# 5. Extract bad morphs from 3-character analysis
+# Extract bad morphs from 3-character analysis (i.e. finding non-word subsets)
 extract-bad-morphs: threelettersubstrings
 	$(PYTHON) $(SCRIPTS)/extract_bad_morphs.py --input $(ANALYSIS_3CHAR) --output $(BAD_MORPHS)
 
-# 6. Filter the unified TSV (Length < 6, CEDICT 'used in' check, and Bad Morphs list)
+# Filter the unified TSV (Length < 6, CEDICT 'used in' check, and Bad Morphs list)
 filter-unified: extract-bad-morphs
 	$(PYTHON) $(SCRIPTS)/filter_unified_tsv.py --input $(UNIFIED_TSV) --output $(FILTERED_TSV) --filter-list $(BAD_MORPHS)
 
-# Clean up
+# Filter the filtered TSV by calculated score
+filter-score: filter-unified
+	$(PYTHON) filtering/filter_by_score.py < $(FILTERED_TSV) > $(SCORE_FILTERED_TSV)
+
+# Append final resource signature based on sources present
+append-signatures: filter-score
+	$(PYTHON) filtering/append_resource_signature.py < $(SCORE_FILTERED_TSV) > $(SIGNATURE_TSV)
+
+# ==============================================================================
+# Pipeline Stage 4: Additional Datasets
+# ==============================================================================
+# Extract POS lists from Treebanks
+treebank-pos: init venv
+	$(PYTHON) $(SCRIPTS)/extract_treebank_pos.py
+
+# ==============================================================================
+# Utility Commands
+# ==============================================================================
 clean:
 	rm -rf $(DATA_INTERIM)/* $(DATA_PROCESSED)/* cache/
 
-.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified clean build-unified
+.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified filter-score append-signatures clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig treebank-pos

@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 
+"""
+Analyzes 3-character words to find common potentially invalid morphological substrings.
+"""
+
+
 import sys
 
 mydict = {}

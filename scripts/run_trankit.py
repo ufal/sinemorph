@@ -1,3 +1,7 @@
+"""
+Executes the Trankit pipeline (with GPU support) to perform POS tagging on text corpora.
+"""
+
 import argparse
 import os
 import sys

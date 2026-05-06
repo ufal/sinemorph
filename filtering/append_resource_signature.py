@@ -1,5 +1,10 @@
 #!/bin/env python3
 
+"""
+Calculates and appends a character signature denoting the origin sources of each lemma.
+"""
+
+
 import sys
 import re
 
@@ -12,7 +17,7 @@ for line in sys.stdin:
 	line = line.rstrip()
 	
 	if line_number ==1:
-		print(line)
+		print(line + "\t" + "resource_signature")
 		line_number += 1
 	else:
 		cols = [re.sub('\s+',' ',value.rstrip()) for value in line.split("\t")] + ["" for x in range(100)]

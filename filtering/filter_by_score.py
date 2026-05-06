@@ -1,5 +1,10 @@
 #!/bin/env python3
 
+"""
+Filters rows in the unified lemmas based on computed scores.
+"""
+
+
 import sys
 import math
 
