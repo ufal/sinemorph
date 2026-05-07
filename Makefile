@@ -5,7 +5,7 @@
 # of multiple Chinese dictionaries and corpora into a single unified TSV dataset.
 # ==============================================================================
 
-SHELL := bash
+# SHELL := bash
 PYTHON_SYSTEM := python
 VENV := venv
 
@@ -73,7 +73,7 @@ all: init venv data-raw build-unified treebank-pos append-signatures
 $(VENV_BIN)/activate: requirements.txt
 	$(PYTHON_SYSTEM) -c "import os, subprocess; subprocess.run(['$(PYTHON_SYSTEM)', '-m', 'venv', '$(VENV)'], check=True) if not os.path.exists('$(VENV)') else print('Venv exists')"
 	$(VENV_BIN)/pip install -r requirements.txt
-	touch $(VENV_BIN)/activate
+	$(PYTHON_SYSTEM) -c "from pathlib import Path; Path(r'$(VENV_BIN)/activate').touch()"
 
 venv: $(VENV_BIN)/activate
 
@@ -83,7 +83,7 @@ data-raw: $(VENV_BIN)/activate
 	$(MAKE) -C $(DATA_RAW)/moedict all
 	$(MAKE) -C $(DATA_RAW)/leipzig all
 	$(MAKE) -C $(DATA_RAW)/wiktionary all
-	$(MAKE) -C $(DATA_RAW)/ud_chinese_gsd all
+	$(PYTHON_SYSTEM) -c "import os, subprocess; subprocess.run(['make', '-C', r'$(DATA_RAW)/ud_chinese_gsd', 'all']) if os.path.exists(r'$(DATA_RAW)/ud_chinese_gsd') else print('Warning: ud_chinese_gsd directory not found, skipping.')"
 
 # ==============================================================================
 # Pipeline Stage 1: Leipzig NLP Processing
@@ -93,19 +93,27 @@ LEIPZIG_CLEAN := $(DATA_INTERIM)/leipzig/leipzig_clean_sentences.txt
 LEIPZIG_FILTERED := $(DATA_INTERIM)/leipzig/leipzig_filtered.txt
 LEIPZIG_CONLLU := $(DATA_PROCESSED)/leipzig/leipzig_tagged_trankit.conllu
 
-prepare-leipzig: init venv
+$(LEIPZIG_CLEAN): $(LEIPZIG_SENTENCES)
+
 	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_INTERIM)/leipzig', exist_ok=True)"
 	$(PYTHON) $(SCRIPTS)/prepare_leipzig_sentences.py --input $(LEIPZIG_SENTENCES) --output $(LEIPZIG_CLEAN)
 
-filter-leipzig: prepare-leipzig
+$(LEIPZIG_FILTERED): $(LEIPZIG_CLEAN)
 	$(PYTHON) $(SCRIPTS)/filter_leipzig.py --input $(LEIPZIG_CLEAN) --output $(LEIPZIG_FILTERED)
 
-tag-leipzig: filter-leipzig
+$(LEIPZIG_CONLLU): $(LEIPZIG_FILTERED)
 	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_PROCESSED)/leipzig', exist_ok=True)"
 	$(PYTHON) $(SCRIPTS)/run_trankit.py --input $(LEIPZIG_FILTERED) --output $(LEIPZIG_CONLLU)
 
-freq-leipzig: tag-leipzig
+$(LEIPZIG): $(LEIPZIG_CONLLU)
 	$(PYTHON) $(SCRIPTS)/extract_pos_frequencies.py $(LEIPZIG_CONLLU) $(LEIPZIG)
+
+# Convenience Phony Targets
+prepare-leipzig: $(LEIPZIG_CLEAN)
+filter-leipzig: $(LEIPZIG_FILTERED)
+tag-leipzig: $(LEIPZIG_CONLLU)
+freq-leipzig: $(LEIPZIG)
+
 
 # Helper target to ensure directories exist
 init:
@@ -115,19 +123,24 @@ init:
 # Pipeline Stage 2: Unified Dataset Generation
 # ==============================================================================
 # Extract each source format into a standardized interim format
-$(DATA_INTERIM)/cedict.tsv: $(CEDICT) init
+$(DATA_INTERIM)/cedict.tsv: $(CEDICT)
+
 	$(PYTHON) $(SCRIPTS)/extract_source.py --source cedict --input $(CEDICT) --output $@
 
-$(DATA_INTERIM)/intercorp.tsv: $(INTERCORP) init
+$(DATA_INTERIM)/intercorp.tsv: $(INTERCORP)
+
 	$(PYTHON) $(SCRIPTS)/extract_source.py --source intercorp --input $(INTERCORP) --output $@
 
-$(DATA_INTERIM)/leipzig.tsv: $(LEIPZIG) init
+$(DATA_INTERIM)/leipzig.tsv: $(LEIPZIG)
+
 	$(PYTHON) $(SCRIPTS)/extract_source.py --source leipzig --input $(LEIPZIG) --output $@
 
-$(DATA_INTERIM)/moedict.tsv: $(MOEDICT) init
+$(DATA_INTERIM)/moedict.tsv: $(MOEDICT)
+
 	$(PYTHON) $(SCRIPTS)/extract_source.py --source moedict --input $(MOEDICT) --output $@
 
-$(DATA_INTERIM)/wiktionary.tsv: $(WIKTIONARY) init
+$(DATA_INTERIM)/wiktionary.tsv: $(WIKTIONARY)
+
 	$(PYTHON) $(SCRIPTS)/extract_source.py --source wiktionary --input $(WIKTIONARY) --output $@
 
 # Build the wide unified lemmas file mapping all data sources
@@ -192,13 +205,14 @@ append-signatures: filter-score
 # Pipeline Stage 4: Additional Datasets
 # ==============================================================================
 # Extract POS lists from Treebanks
-treebank-pos: init venv
+treebank-pos:
+
 	$(PYTHON) $(SCRIPTS)/extract_treebank_pos.py
 
 # ==============================================================================
 # Utility Commands
 # ==============================================================================
 clean:
-	rm -rf $(DATA_INTERIM)/* $(DATA_PROCESSED)/* cache/
+	$(PYTHON_SYSTEM) -c "import shutil, os; [shutil.rmtree(d, ignore_errors=True) for d in [r'$(DATA_INTERIM)', r'$(DATA_PROCESSED)', 'cache']]; os.makedirs(r'$(DATA_INTERIM)', exist_ok=True); os.makedirs(r'$(DATA_PROCESSED)', exist_ok=True)"
 
 .PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified cedict-filter treebank-filter filter-score append-signatures clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig treebank-pos
