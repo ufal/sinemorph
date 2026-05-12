@@ -31,3 +31,8 @@ Thumbs.db
 
 # Trankit cache
 cache/
+data/raw/cedict/cedict_ts.u8
+data/raw/leipzig/zho_wikipedia_2018_1M/zho_wikipedia_2018_1M-import.sql
+data/raw/ud_chinese_gsd/zh_gsd-ud-dev.conllu
+data/raw/ud_chinese_gsd/zh_gsd-ud-test.conllu
+data/raw/ud_chinese_gsd/zh_gsd-ud-train.conllu

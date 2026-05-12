@@ -23,8 +23,31 @@ The pipeline processes multiple raw data sources and standardizes them into a si
 2. **NLP Tagging (Leipzig)**: The Leipzig corpus is cleaned, filtered, and run through the `Trankit` NLP pipeline to generate POS tags and frequency counts.
 3. **Merging**: Interim TSV files are merged into `unified_lemmas.tsv`.
 4. **Filtering & Confidence Building**: The merged file is filtered based on substring anomalies, bad morphs, and length constraints. A "Confidence List" is created based on words appearing in multiple sources.
-5. **Resource Signatures**: Final scripts append signatures indicating exactly which sources a lemma appears in.
-6. **Treebank POS Extraction**: Generates reference POS lists from Chinese Treebank (CTB) and Universal Dependencies GSD.
+5. **Treebank POS Extraction**: Generates reference POS lists from Chinese Treebank (CTB) and Universal Dependencies GSD.
+6. **Resource Signatures**: Final scripts append signatures indicating exactly which sources a lemma appears in.
+
+## Data Artifacts
+
+The project generates several intermediate and final data files.
+
+### Standardized Source TSVs (`data/interim/`)
+These files contain lemmas extracted from raw sources into a uniform schema (Lemma, Pinyin, POS, Definition, etc.):
+- `cedict.tsv`: Data from CC-CEDICT.
+- `moedict.tsv`: Data from Moedict (revised edition).
+- `wiktionary.tsv`: Data from Wiktionary (extracted via `zh-extract.jsonl`).
+- `leipzig.tsv`: Word frequencies and POS tags derived from the Leipzig Wikipedia corpus.
+- `intercorp.tsv`: Frequency data from InterCorp v16.
+
+### Unified & Filtered Datasets (`data/interim/` & `data/processed/`)
+- `unified_lemmas.tsv`: The primary wide-schema table merging all sources.
+- `any_corp_AND_any_dict.tsv`: The "Confidence List" – lemmas appearing in at least one corpus AND one dictionary.
+- `bad_morphs.txt`: A list of potentially invalid morphological components identified during analysis.
+- `filtered_unified_lemmas.tsv`: The unified dataset after removing noise and bad morphs.
+- `final_lemmas_with_signature.tsv`: The final project output, including resource signatures (e.g., `cMiL`).
+
+### Analysis & Reference (`data/processed/`)
+- `3char_words_with_substrings.tsv`: Detailed analysis of 3-character words and their constituent parts.
+- `treebank_pos_list.tsv`: Reference POS tags extracted from CTB and GSD treebanks.
 
 ## Makefile Targets
 
@@ -56,16 +79,24 @@ A unified `Makefile` orchestrates the entire pipeline.
 - `merge_sources.py`: Merges individual standardized TSVs into a single, wide unified schema.
 - `build_confidence_list.py`: Generates a high-confidence list of lemmas found in both a corpus and a dictionary.
 
-### NLP & Analysis (`scripts/`)
+### NLP & Leipzig Processing (`scripts/`)
+- `prepare_leipzig_sentences.py`: Cleans raw Leipzig corpus files by stripping metadata and formatting sentences.
+- `filter_leipzig.py`: Filters cleaned sentences based on character set validation and length constraints.
 - `run_trankit.py`: Executes the Trankit pipeline (with GPU support) to perform POS tagging on text corpora.
 - `extract_pos_frequencies.py`: Parses CoNLL-U files to extract frequencies grouped by Part-Of-Speech.
-- `extract_treebank_pos.py`: Extracts and normalizes POS lists from the Chinese Treebank (CTB) and GSD treebanks.
 
-### Filtering & Quality Control (`scripts/` and `filtering/`)
-- `substrings_of_3char_words.py`: Analyzes 3-character words to find common potentially invalid morphological substrings.
-- `extract_bad_morphs.py`: Parses the substring analysis to output a definitive list of bad morphs.
-- `filter_unified_tsv.py`: Applies the bad morph list to remove noisy entries from the unified dataset.
-- `filtering/append_resource_signature.py`: Calculates and appends a character signature denoting the origin sources of each lemma.
+### Filtering & Refinement (`filtering/` and `scripts/`)
+- `substrings_of_3char_words.py`: Analyzes 3-character words in the confidence list to find frequent substrings.
+- `extract_bad_morphs.py`: Identifies "bad morphs" from the substring analysis to help filter out noise.
+- `filter_unified_tsv.py`: Applies the bad morph list to remove noisy or incorrect entries from the unified dataset.
+- `filtering/filter_cedict_proposals.py`: Refines the dataset by applying specific filter-proposal lists from CEDICT (idioms, variants, etc.).
+- `filtering/filter_pos_by_treebank.py`: Cross-references POS tags against treebank data to ensure validity.
+- `filtering/filter_by_score.py`: Final scoring filter to keep only high-relevance lemmas.
+- `filtering/append_resource_signature.py`: Calculates and appends a character signature (e.g. `cMiL`) denoting the origin sources of each lemma.
+
+### Miscellaneous (`scripts/`)
+- `extract_treebank_pos.py`: Extracts and normalizes POS lists from the Chinese Treebank (CTB) and GSD treebanks.
+- `extract_used_in_morphs.py`: Extracts morphological relations from specialized CEDICT "used in" lists.
 
 ## Getting Started
 
