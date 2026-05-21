@@ -67,7 +67,7 @@ CEDICT_PROPOSALS := \
 # ==============================================================================
 # Main Targets
 # ==============================================================================
-all: init venv data-raw build-unified treebank-pos append-signatures
+all: init venv data-raw build-unified treebank-pos append-signatures extract-morphemes calculate-similarity generate-disambiguation run-morpheme-analysis
 
 # Python virtual environment setup
 $(VENV_BIN)/activate: requirements.txt
@@ -167,7 +167,7 @@ $(CONFIDENCE_LIST): build-unified
 
 # Extract 3-character substrings for morphological analysis
 threelettersubstrings: $(CONFIDENCE_LIST)
-	$(PYTHON) $(SCRIPTS)/substrings_of_3char_words.py < $(CONFIDENCE_LIST) > $(ANALYSIS_3CHAR)
+	$(PYTHON) $(SCRIPTS)/substrings_of_3char_words.py --input $(CONFIDENCE_LIST) --output $(ANALYSIS_3CHAR)
 
 # Extract bad morphs from 3-character analysis (i.e. finding non-word subsets)
 extract-bad-morphs: threelettersubstrings
@@ -195,11 +195,28 @@ treebank-filter: cedict-filter treebank-pos
 
 # Filter the treebank-filtered TSV by calculated score
 filter-score: treebank-filter
-	$(PYTHON) filtering/filter_by_score.py < $(TREEBANK_FILTERED_TSV) > $(SCORE_FILTERED_TSV)
+	$(PYTHON) filtering/filter_by_score.py --input $(TREEBANK_FILTERED_TSV) --output $(SCORE_FILTERED_TSV)
 
 # Append final resource signature based on sources present
 append-signatures: filter-score
-	$(PYTHON) filtering/append_resource_signature.py < $(SCORE_FILTERED_TSV) > $(SIGNATURE_TSV)
+	$(PYTHON) filtering/append_resource_signature.py --input $(SCORE_FILTERED_TSV) --output $(SIGNATURE_TSV)
+
+# Extract compound words where constituents also exist as 1-character words
+extract-morphemes: append-signatures
+	$(MAKE) -C data/morphemes extract-morphemes
+
+# Calculate cosine similarities for used_in_morphs and compound_words
+calculate-similarity: extract-morphemes
+	$(MAKE) -C data/morphemes calculate-similarity
+
+# Generate unified disambiguation dataset with semantic drift features
+generate-disambiguation: calculate-similarity
+	$(MAKE) -C data/morphemes generate-dataset
+
+# Run statistical analysis and classification reports on morphemes
+run-morpheme-analysis: generate-disambiguation
+	$(MAKE) -C data/morphemes run-analysis
+
 
 # ==============================================================================
 # Pipeline Stage 4: Additional Datasets
@@ -215,4 +232,4 @@ treebank-pos:
 clean:
 	$(PYTHON_SYSTEM) -c "import shutil, os; [shutil.rmtree(d, ignore_errors=True) for d in [r'$(DATA_INTERIM)', r'$(DATA_PROCESSED)', 'cache']]; os.makedirs(r'$(DATA_INTERIM)', exist_ok=True); os.makedirs(r'$(DATA_PROCESSED)', exist_ok=True)"
 
-.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified cedict-filter treebank-filter filter-score append-signatures clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig treebank-pos
+.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified cedict-filter treebank-filter filter-score append-signatures extract-morphemes calculate-similarity clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig treebank-pos

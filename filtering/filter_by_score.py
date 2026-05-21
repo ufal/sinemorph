@@ -17,45 +17,77 @@ columns: "score" and "score_breakdown").
 
 import sys
 import math
+import argparse
 
-# Pass header through with new columns
-header_line = sys.stdin.readline().rstrip("\r\n")
-column_names = header_line.split("\t")
-print(header_line + "\tscore\tscore_breakdown")
+def main():
+    parser = argparse.ArgumentParser(description="Append a numeric confidence score to each row in the unified lemmas TSV.")
+    parser.add_argument("--input", help="Input file (defaults to stdin)")
+    parser.add_argument("--output", help="Output file (defaults to stdout)")
+    args = parser.parse_args()
 
-for line in sys.stdin:
-    values = line.rstrip("\r\n").split("\t")
-    row = dict(zip(column_names, values))
+    if args.input:
+        f_in = open(args.input, "r", encoding="utf-8")
+    else:
+        f_in = sys.stdin
 
-    score = 0.0
-    breakdown = []
+    if args.output:
+        f_out = open(args.output, "w", encoding="utf-8", newline="\n")
+    else:
+        f_out = sys.stdout
 
-    if row.get("cedict_pinyin", ""):
-        score += 2
-        breakdown.append("cedict=2")
+    try:
+        # Pass header through with new columns
+        header_line = f_in.readline()
+        if not header_line:
+            return
+        header_line = header_line.rstrip("\r\n")
+        column_names = header_line.split("\t")
+        f_out.write(header_line + "\tscore\tscore_breakdown\n")
 
-    if row.get("moedict_meaning_zh", ""):
-        score += 3
-        breakdown.append("moedict=3")
+        for line in f_in:
+            line_stripped = line.rstrip("\r\n")
+            if not line_stripped:
+                continue
+            values = line_stripped.split("\t")
+            row = dict(zip(column_names, values))
 
-    if row.get("wiktionary_pos", ""):
-        score += 0.5
-        breakdown.append("wiktionary=0.5")
+            score = 0.0
+            breakdown = []
 
-    if row.get("intercorp_freq", ""):
-        freq_sum = sum(int(v) for v in row["intercorp_freq"].split(" | "))
-        contrib = round(0.5 * math.log10(freq_sum), 4)
-        score += contrib
-        breakdown.append(f"intercorp={contrib}")
+            if row.get("cedict_pinyin", ""):
+                score += 2
+                breakdown.append("cedict=2")
 
-    if row.get("leipzig_freq", ""):
-        freq_sum = sum(int(v) for v in row["leipzig_freq"].split(" | "))
-        contrib = round(0.5 * math.log10(freq_sum), 4)
-        score += contrib
-        breakdown.append(f"leipzig={contrib}")
+            if row.get("moedict_meaning_zh", ""):
+                score += 3
+                breakdown.append("moedict=3")
 
-    if row.get("intercorp_freq", "") and row.get("leipzig_freq", ""):
-        score += 1
-        breakdown.append("dispersion=1")
+            if row.get("wiktionary_pos", ""):
+                score += 0.5
+                breakdown.append("wiktionary=0.5")
 
-    print(f"{line.rstrip()}\t{round(score, 4)}\t{' + '.join(breakdown)}")
+            if row.get("intercorp_freq", ""):
+                freq_sum = sum(int(v) for v in row["intercorp_freq"].split(" | "))
+                contrib = round(0.5 * math.log10(freq_sum), 4)
+                score += contrib
+                breakdown.append(f"intercorp={contrib}")
+
+            if row.get("leipzig_freq", ""):
+                freq_sum = sum(int(v) for v in row["leipzig_freq"].split(" | "))
+                contrib = round(0.5 * math.log10(freq_sum), 4)
+                score += contrib
+                breakdown.append(f"leipzig={contrib}")
+
+            if row.get("intercorp_freq", "") and row.get("leipzig_freq", ""):
+                score += 1
+                breakdown.append("dispersion=1")
+
+            f_out.write(f"{line_stripped}\t{round(score, 4)}\t{' + '.join(breakdown)}\n")
+    finally:
+        if args.input:
+            f_in.close()
+        if args.output:
+            f_out.close()
+
+if __name__ == "__main__":
+    main()
