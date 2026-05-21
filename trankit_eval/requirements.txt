@@ -1,0 +1,12 @@
+opencc-python-reimplemented
+csvkit
+black
+pandas
+openpyxl
+trankit
+transformers
+sentencepiece
+safetensors
+tqdm
+torch
+datasets
