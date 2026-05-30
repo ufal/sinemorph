@@ -114,6 +114,27 @@ filter-leipzig: $(LEIPZIG_FILTERED)
 tag-leipzig: $(LEIPZIG_CONLLU)
 freq-leipzig: $(LEIPZIG)
 
+# ==============================================================================
+# Pipeline Stage 1.5: Intercorp NLP Processing
+# ==============================================================================
+INTERCORP_XML_DIR := $(DATA_RAW)/intercorp/corpus
+INTERCORP_CONLLU_DIR := $(DATA_PROCESSED)/intercorp
+
+# Split subtitles file into chunks of ~500k sentences at text boundaries
+split-subtitles:
+	$(PYTHON) $(SCRIPTS)/split_subtitles.py
+
+# Run Trankit tagging on the 8 smaller files
+tag-intercorp:
+	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(INTERCORP_CONLLU_DIR)', exist_ok=True)"
+	$(PYTHON_SYSTEM) -c "import subprocess, os; \
+		files = ['_SYNDICATE_2017.zh-00.xml', '_SYNDICATE_2018.zh-00.xml', '_SYNDICATE_2019.zh-00.xml', '_SYNDICATE_2020.zh-00.xml', '_SYNDICATE_2021.zh-00.xml', 'jen-ctyri_knihy.zh-00.xml', 'ju-dva_liangy_ryzoveho.zh-00.xml', 'su-manzelky_a_konkubin.zh-00.xml']; \
+		[subprocess.run(['$(PYTHON)', r'$(SCRIPTS)/run_trankit_intercorp.py', '--input', os.path.join(r'$(INTERCORP_XML_DIR)', f), '--output', os.path.join(r'$(INTERCORP_CONLLU_DIR)', f.replace('.xml', '.conllu'))], check=True) for f in files]"
+
+# Combine all individual conllu files in data/processed/intercorp/ into a unified conllu
+combine-intercorp:
+	$(PYTHON) $(SCRIPTS)/combine_conllu.py
+
 
 # Helper target to ensure directories exist
 init:
@@ -232,4 +253,4 @@ treebank-pos:
 clean:
 	$(PYTHON_SYSTEM) -c "import shutil, os; [shutil.rmtree(d, ignore_errors=True) for d in [r'$(DATA_INTERIM)', r'$(DATA_PROCESSED)', 'cache']]; os.makedirs(r'$(DATA_INTERIM)', exist_ok=True); os.makedirs(r'$(DATA_PROCESSED)', exist_ok=True)"
 
-.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified cedict-filter treebank-filter filter-score append-signatures extract-morphemes calculate-similarity clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig treebank-pos
+.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified cedict-filter treebank-filter filter-score append-signatures extract-morphemes calculate-similarity clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig treebank-pos split-subtitles tag-intercorp combine-intercorp
