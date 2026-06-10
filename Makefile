@@ -191,9 +191,9 @@ $(CONFIDENCE_LIST): build-unified
 threelettersubstrings: $(CONFIDENCE_LIST)
 	$(PYTHON) $(SCRIPTS)/substrings_of_3char_words.py --input $(CONFIDENCE_LIST) --output $(ANALYSIS_3CHAR)
 
-# Extract bad morphs from 3-character analysis (i.e. finding non-word subsets)
-extract-bad-morphs: threelettersubstrings
-	$(PYTHON) $(SCRIPTS)/extract_bad_morphs.py --input $(ANALYSIS_3CHAR) --output $(BAD_MORPHS)
+# Extract bad morphs from the manually annotated 3-character CSV file
+extract-bad-morphs:
+	$(PYTHON) $(SCRIPTS)/extract_bad_morphs.py --input "data/raw/error_morph_removal/Tříznaková slova a existence jejich podřetězců jako samostatných slov - new ann. for B..csv" --output $(BAD_MORPHS)
 
 # Filter the unified TSV using bad morphs and baseline score validation
 filter-unified: extract-bad-morphs
