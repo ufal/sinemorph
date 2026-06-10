@@ -170,18 +170,20 @@ def parse_intercorp(input_path):
     data = defaultdict(list)
     try:
         with open(input_path, "r", encoding="utf-8") as f:
-            # Intercorp CSV uses ";" as delimiter and quoted fields
-            reader = csv.reader(f, delimiter=";")
-            header_row = next(reader) # skip header
-            for row in reader:
-                if len(row) >= 6:
-                    # Column 1: rank, 2: word, 3: lemma, 4: upos, 5: feats, 6: freq
-                    simp = row[1].strip()
-                    pos = row[3].strip()
-                    freq = row[5].strip()
+            # Skip the header
+            next(f, None)
+            for line in f:
+                parts = line.strip().split("\t")
+                if len(parts) >= 3:
+                    # word, pos, count
+                    simp = parts[0].strip()
+                    pos = parts[1].strip()
+                    freq = parts[2].strip()
                     
-                    # Filter for Han characters
+                    # Filter for Han characters and meaningful frequency
                     if not re.match(r"^[\u4e00-\u9fff]+$", simp):
+                        continue
+                    if not freq.isdigit() or int(freq) < 10:
                         continue
                         
                     trad = s2t.convert(simp)

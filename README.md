@@ -20,7 +20,7 @@ The project is structured following standard data pipeline patterns:
 The pipeline processes multiple raw data sources and standardizes them into a single `unified_lemmas.tsv`. It follows these general steps:
 
 1. **Source Extraction**: Raw data from dictionaries (CEDICT, Moedict, Wiktionary) and corpora (Intercorp, Leipzig) is parsed into standardized interim TSV files.
-2. **NLP Tagging (Leipzig)**: The Leipzig corpus is cleaned, filtered, and run through the `Trankit` NLP pipeline to generate POS tags and frequency counts.
+2. **NLP Tagging (Leipzig & Intercorp)**: Both the Leipzig and Intercorp corpora are processed and run through the `Trankit` NLP pipeline to generate POS tags and frequency counts.
 3. **Merging**: Interim TSV files are merged into `unified_lemmas.tsv`.
 4. **Filtering & Confidence Building**: The merged file is filtered based on substring anomalies, bad morphs, and length constraints. A "Confidence List" is created based on words appearing in multiple sources.
 5. **Treebank POS Extraction**: Generates reference POS lists from Chinese Treebank (CTB) and Universal Dependencies GSD.
@@ -36,7 +36,7 @@ These files contain lemmas extracted from raw sources into a uniform schema (Lem
 - `moedict.tsv`: Data from Moedict (revised edition).
 - `wiktionary.tsv`: Data from Wiktionary (extracted via `zh-extract.jsonl`).
 - `leipzig.tsv`: Word frequencies and POS tags derived from the Leipzig Wikipedia corpus.
-- `intercorp.tsv`: Frequency data from InterCorp v16.
+- `intercorp.tsv`: Word frequencies and POS tags derived from the Trankit-tagged Intercorp subtitles and books corpus.
 
 ### Unified & Filtered Datasets (`data/interim/` & `data/processed/`)
 - `unified_lemmas.tsv`: The primary wide-schema table merging all sources.
@@ -64,6 +64,13 @@ A unified `Makefile` orchestrates the entire pipeline.
 - `make tag-leipzig`: Runs Trankit on the sentences to produce a CoNLL-U file.
 - `make freq-leipzig`: Extracts Word/POS frequencies from the CoNLL-U file.
 
+### Intercorp Pipeline
+- `make split-subtitles`: Splits raw subtitles XML files into chunks.
+- `make tag-intercorp`: Runs Trankit tagging on XML files to produce CoNLL-U chunks.
+- `make combine-intercorp`: Combines individual CoNLL-U chunks into a single unified `intercorp_combined.conllu` file.
+- `make freq-intercorp`: Extracts Word/POS frequencies from `intercorp_combined.conllu` to `intercorp_pos_frequencies.tsv`.
+
+
 ### Aggregation Pipeline
 - `make build-unified`: Extracts all raw sources to standardized interim TSVs and merges them into `unified_lemmas.tsv`.
 - `make extract-bad-morphs`: Generates a list of bad morphs by analyzing 3-character substrings against the confidence list.
@@ -79,11 +86,16 @@ A unified `Makefile` orchestrates the entire pipeline.
 - `merge_sources.py`: Merges individual standardized TSVs into a single, wide unified schema.
 - `build_confidence_list.py`: Generates a high-confidence list of lemmas found in both a corpus and a dictionary.
 
-### NLP & Leipzig Processing (`scripts/`)
+### NLP & Corpus Processing (`scripts/`)
 - `prepare_leipzig_sentences.py`: Cleans raw Leipzig corpus files by stripping metadata and formatting sentences.
 - `filter_leipzig.py`: Filters cleaned sentences based on character set validation and length constraints.
 - `run_trankit.py`: Executes the Trankit pipeline (with GPU support) to perform POS tagging on text corpora.
+- `run_trankit_intercorp.py`: Tagging script specifically tailored for streaming XML subtitles in the Intercorp corpus array.
 - `extract_pos_frequencies.py`: Parses CoNLL-U files to extract frequencies grouped by Part-Of-Speech.
+- `split_subtitles.py`: Helper script to partition large XML files into chunks.
+- `combine_conllu.py`: Alphabetically merges CoNLL-U file chunks into a single combined CoNLL-U file.
+- `combine_chunks.py`: Helper script to merge processed chunk CoNLL-U files.
+
 
 ### Filtering & Refinement (`filtering/` and `scripts/`)
 - `substrings_of_3char_words.py`: Analyzes 3-character words in the confidence list to find frequent substrings.

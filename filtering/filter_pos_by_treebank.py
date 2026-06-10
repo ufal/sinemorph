@@ -91,11 +91,11 @@ def main():
     print("Loading Leipzig frequencies...", file=sys.stderr)
     leipzig_freqs = defaultdict(lambda: defaultdict(int))
     with open(args.leipzig_freqs, "r", encoding="utf-8") as f:
-        reader = csv.DictReader(f, delimiter="\t")
+        reader = csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
         for row in reader:
-            simp = row.get("word", "").strip()
-            pos = row.get("pos", "").strip().upper()
-            freq = row.get("count", "").strip()
+            simp = (row.get("word") or "").strip()
+            pos = (row.get("pos") or "").strip().upper()
+            freq = (row.get("count") or "").strip()
             if not re.match(r"^[\u4e00-\u9fff]+$", simp):
                 continue
             if not freq.isdigit() or int(freq) < 10:
@@ -107,26 +107,25 @@ def main():
     print("Loading Intercorp frequencies...", file=sys.stderr)
     intercorp_freqs = defaultdict(lambda: defaultdict(int))
     with open(args.intercorp_freqs, "r", encoding="utf-8") as f:
-        reader = csv.reader(f, delimiter=";")
-        next(reader, None) # skip header
+        reader = csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
         for row in reader:
-            if len(row) >= 6:
-                simp = row[1].strip()
-                pos = row[3].strip().upper()
-                freq = row[5].strip()
-                if not re.match(r"^[\u4e00-\u9fff]+$", simp):
-                    continue
-                if freq.isdigit():
-                    trad = s2t.convert(simp)
-                    intercorp_freqs[trad][pos] += int(freq)
+            simp = (row.get("word") or "").strip()
+            pos = (row.get("pos") or "").strip().upper()
+            freq = (row.get("count") or "").strip()
+            if not re.match(r"^[\u4e00-\u9fff]+$", simp):
+                continue
+            if not freq.isdigit() or int(freq) < 10:
+                continue
+            trad = s2t.convert(simp)
+            intercorp_freqs[trad][pos] += int(freq)
 
     # 4. Filter input TSV
     print("Filtering input TSV...", file=sys.stderr)
     with open(args.input, "r", encoding="utf-8") as fin, open(args.output, "w", encoding="utf-8", newline="") as fout:
-        reader = csv.DictReader(fin, delimiter="\t")
+        reader = csv.DictReader(fin, delimiter="\t", quoting=csv.QUOTE_NONE)
         fieldnames = reader.fieldnames
         
-        writer = csv.DictWriter(fout, fieldnames=fieldnames, delimiter="\t", lineterminator="\n")
+        writer = csv.DictWriter(fout, fieldnames=fieldnames, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, escapechar='\\')
         writer.writeheader()
 
         for row in reader:

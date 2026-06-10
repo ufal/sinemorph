@@ -36,3 +36,11 @@ data/raw/leipzig/zho_wikipedia_2018_1M/zho_wikipedia_2018_1M-import.sql
 data/raw/ud_chinese_gsd/zh_gsd-ud-dev.conllu
 data/raw/ud_chinese_gsd/zh_gsd-ud-test.conllu
 data/raw/ud_chinese_gsd/zh_gsd-ud-train.conllu
+
+# Raw XML and corpus files
+data/raw/**/*.xml
+data/raw/**/*.conllu
+
+# IDE settings and scratch space
+.vscode/
+scratch/

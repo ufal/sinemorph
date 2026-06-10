@@ -38,7 +38,8 @@ SCRIPTS := scripts
 # ==============================================================================
 # Raw files to check
 CEDICT := $(DATA_RAW)/cedict/cedict_ts.u8
-INTERCORP := $(DATA_RAW)/intercorp/freqlists_downloaded_from_KonText/InterCorp_v16ud_100k.csv
+INTERCORP := $(DATA_PROCESSED)/intercorp/intercorp_pos_frequencies.tsv
+INTERCORP_CONLLU := $(DATA_PROCESSED)/intercorp/intercorp_combined.conllu
 LEIPZIG := $(DATA_PROCESSED)/leipzig/leipzig_pos_frequencies.tsv
 MOEDICT := $(DATA_RAW)/moedict/moedict.csv
 WIKTIONARY := $(DATA_RAW)/wiktionary/zh-extract.jsonl
@@ -135,6 +136,11 @@ tag-intercorp:
 combine-intercorp:
 	$(PYTHON) $(SCRIPTS)/combine_conllu.py
 
+$(INTERCORP): $(INTERCORP_CONLLU)
+	$(PYTHON) $(SCRIPTS)/extract_pos_frequencies.py $(INTERCORP_CONLLU) $(INTERCORP)
+
+freq-intercorp: $(INTERCORP)
+
 
 # Helper target to ensure directories exist
 init:
@@ -210,7 +216,7 @@ treebank-filter: cedict-filter treebank-pos
 	$(PYTHON) filtering/filter_pos_by_treebank.py \
 		--treebank $(TREEBANK_POS) \
 		--leipzig-freqs data/processed/leipzig/leipzig_pos_frequencies.tsv \
-		--intercorp-freqs data/raw/intercorp/freqlists_downloaded_from_KonText/InterCorp_v16ud_100k.csv \
+		--intercorp-freqs $(INTERCORP) \
 		--input $(CEDICT_FILTERED_TSV) \
 		--output $(TREEBANK_FILTERED_TSV)
 
@@ -253,4 +259,4 @@ treebank-pos:
 clean:
 	$(PYTHON_SYSTEM) -c "import shutil, os; [shutil.rmtree(d, ignore_errors=True) for d in [r'$(DATA_INTERIM)', r'$(DATA_PROCESSED)', 'cache']]; os.makedirs(r'$(DATA_INTERIM)', exist_ok=True); os.makedirs(r'$(DATA_PROCESSED)', exist_ok=True)"
 
-.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified cedict-filter treebank-filter filter-score append-signatures extract-morphemes calculate-similarity clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig treebank-pos split-subtitles tag-intercorp combine-intercorp
+.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified cedict-filter treebank-filter filter-score append-signatures extract-morphemes calculate-similarity clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig freq-intercorp treebank-pos split-subtitles tag-intercorp combine-intercorp

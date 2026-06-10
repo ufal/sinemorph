@@ -18,10 +18,9 @@
 #SBATCH -o logs/trankit_subtitles_%A_%a.out
 #SBATCH -e logs/trankit_subtitles_%A_%a.err
 
-# Create a Job Array for indices 0 to 23 (24 subtitle chunks)
-# We throttle the array with %4 to limit the number of parallel tasks to 4,
-# preventing GPU node flooding and respecting cluster priority limits.
-#SBATCH --array=0-23%4
+# Create a Job Array for indices 0-7 (8 target Intercorp XML files)
+# We throttle the array with %4 to limit the number of parallel tasks to 4.
+#SBATCH --array=0-7%4
 
 # Select the GPU partition queue (gpu-ms is standard for Deep Learning Lab nodes)
 #SBATCH -p gpu-ms
@@ -81,19 +80,29 @@ else
   echo "Warning: Virtual environment 'venv' not found. Running with global python."
 fi
 
-# 4. Ensure target directories exist
-mkdir -p data/chunks logs
+# 5. Ensure target directories exist
+mkdir -p logs
 
 # ------------------------------------------------------------------------------
 # Dynamic File Mapping & Script Execution
 # ------------------------------------------------------------------------------
-# Map the Task ID to a two-digit zero-padded string (e.g. 1 -> "01")
-CHUNK_ID=$(printf "%02d" $SLURM_ARRAY_TASK_ID)
+# List of target files to process in the array
+FILES=(
+  "data/chunks/_SYNDICATE_2017.zh-00.xml"
+  "data/chunks/_SYNDICATE_2018.zh-00.xml"
+  "data/chunks/_SYNDICATE_2019.zh-00.xml"
+  "data/chunks/_SYNDICATE_2020.zh-00.xml"
+  "data/chunks/_SYNDICATE_2021.zh-00.xml"
+  "data/chunks/jen-ctyri_knihy.zh-00.xml"
+  "data/chunks/ju-dva_liangy_ryzoveho.zh-00.xml"
+  "data/chunks/su-manzelky_a_konkubin.zh-00.xml"
+)
 
-# Define paths aligned with your cluster_computing workspace layout:
-# 'chunks' directory resides inside the 'data' directory.
-INPUT_XML="data/chunks/_SUBTITLES_part_${CHUNK_ID}.xml"
-OUTPUT_CONLLU="data/chunks/_SUBTITLES_part_${CHUNK_ID}.conllu"
+# Map the Task ID to the corresponding input file
+INPUT_XML="${FILES[$SLURM_ARRAY_TASK_ID]}"
+
+# Determine output CoNLL-U path in the same directory as the input XML
+OUTPUT_CONLLU="${INPUT_XML%.xml}.conllu"
 
 echo "Input XML Path:  $INPUT_XML"
 echo "Output CoNLL-U:  $OUTPUT_CONLLU"
