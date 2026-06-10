@@ -38,9 +38,8 @@ SCRIPTS := scripts
 # ==============================================================================
 # Raw files to check
 CEDICT := $(DATA_RAW)/cedict/cedict_ts.u8
-INTERCORP := $(DATA_PROCESSED)/intercorp/intercorp_pos_frequencies.tsv
-INTERCORP_CONLLU := $(DATA_PROCESSED)/intercorp/intercorp_combined.conllu
-LEIPZIG := $(DATA_PROCESSED)/leipzig/leipzig_pos_frequencies.tsv
+INTERCORP := $(DATA_RAW)/intercorp/freqlists_downloaded_from_KonText/InterCorp_v16ud_100k.csv
+LEIPZIG := $(DATA_RAW)/leipzig/zho_wikipedia_2018_1M/zho_wikipedia_2018_1M-words.txt
 MOEDICT := $(DATA_RAW)/moedict/moedict.csv
 WIKTIONARY := $(DATA_RAW)/wiktionary/zh-extract.jsonl
 
@@ -106,8 +105,7 @@ $(LEIPZIG_CONLLU): $(LEIPZIG_FILTERED)
 	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_PROCESSED)/leipzig', exist_ok=True)"
 	$(PYTHON) $(SCRIPTS)/run_trankit.py --input $(LEIPZIG_FILTERED) --output $(LEIPZIG_CONLLU)
 
-$(LEIPZIG): $(LEIPZIG_CONLLU)
-	$(PYTHON) $(SCRIPTS)/extract_pos_frequencies.py $(LEIPZIG_CONLLU) $(LEIPZIG)
+# Raw Leipzig data is used directly; no extraction required.
 
 # Convenience Phony Targets
 prepare-leipzig: $(LEIPZIG_CLEAN)
@@ -136,10 +134,7 @@ tag-intercorp:
 combine-intercorp:
 	$(PYTHON) $(SCRIPTS)/combine_conllu.py
 
-$(INTERCORP): $(INTERCORP_CONLLU)
-	$(PYTHON) $(SCRIPTS)/extract_pos_frequencies.py $(INTERCORP_CONLLU) $(INTERCORP)
-
-freq-intercorp: $(INTERCORP)
+# Raw data is used directly; no extraction required.
 
 
 # Helper target to ensure directories exist
