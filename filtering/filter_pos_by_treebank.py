@@ -87,41 +87,7 @@ def main():
     for word in treebank_valid:
         treebank_valid[word] = get_allowed_upos(treebank_valid[word])
 
-    # 2. Load leipzig freqs
-    print("Loading Leipzig frequencies...", file=sys.stderr)
-    leipzig_freqs = defaultdict(lambda: defaultdict(int))
-    with open(args.leipzig_freqs, "r", encoding="utf-8") as f:
-        for line in f:
-            parts = line.strip().split("\t")
-            if len(parts) >= 3:
-                # rank, word, freq
-                simp = parts[1].strip()
-                freq = parts[2].strip()
-                if not re.match(r"^[\u4e00-\u9fff]+$", simp):
-                    continue
-                if not freq.isdigit() or int(freq) < 10:
-                    continue
-                trad = s2t.convert(simp)
-                leipzig_freqs[trad][""] += int(freq)
- 
-    # 3. Load intercorp freqs
-    print("Loading Intercorp frequencies...", file=sys.stderr)
-    intercorp_freqs = defaultdict(lambda: defaultdict(int))
-    with open(args.intercorp_freqs, "r", encoding="utf-8") as f:
-        reader = csv.reader(f, delimiter=";")
-        next(reader, None) # skip header
-        for row in reader:
-            if len(row) >= 6:
-                simp = row[1].strip()
-                pos = row[3].strip().upper()
-                freq = row[5].strip()
-                if not re.match(r"^[\u4e00-\u9fff]+$", simp):
-                    continue
-                if freq.isdigit():
-                    trad = s2t.convert(simp)
-                    intercorp_freqs[trad][pos] += int(freq)
-
-    # 4. Filter input TSV
+    # 2. Filter input TSV
     print("Filtering input TSV...", file=sys.stderr)
     with open(args.input, "r", encoding="utf-8") as fin, open(args.output, "w", encoding="utf-8", newline="") as fout:
         reader = csv.DictReader(fin, delimiter="\t", quoting=csv.QUOTE_NONE)
@@ -140,10 +106,21 @@ def main():
                 l_pos_str = row.get("leipzig_pos", "")
                 if l_pos_str:
                     l_pos_list = [p.strip().upper() for p in l_pos_str.split("|") if p.strip()]
-                    kept_l_pos = [p for p in l_pos_list if p in valid_pos_set]
+                    kept_l_pos = []
+                    for p in l_pos_list:
+                        parts = p.split(":")
+                        pos_tag = parts[0].strip()
+                        if pos_tag in valid_pos_set:
+                            kept_l_pos.append(p)
+                    
                     if len(kept_l_pos) != len(l_pos_list):
                         row["leipzig_pos"] = " | ".join(sorted(kept_l_pos))
-                        new_freq = sum(leipzig_freqs[trad].get(p, 0) for p in kept_l_pos)
+                        # Recalculate Leipzig freq sum
+                        new_freq = 0
+                        for p in kept_l_pos:
+                            parts = p.split(":")
+                            if len(parts) >= 2 and parts[1].strip().isdigit():
+                                new_freq += int(parts[1].strip())
                         row["leipzig_freq"] = str(new_freq) if new_freq > 0 else ""
                         if not row["leipzig_pos"]:
                             row["leipzig_freq"] = ""
@@ -152,10 +129,21 @@ def main():
                 i_pos_str = row.get("intercorp_pos", "")
                 if i_pos_str:
                     i_pos_list = [p.strip().upper() for p in i_pos_str.split("|") if p.strip()]
-                    kept_i_pos = [p for p in i_pos_list if p in valid_pos_set]
+                    kept_i_pos = []
+                    for p in i_pos_list:
+                        parts = p.split(":")
+                        pos_tag = parts[0].strip()
+                        if pos_tag in valid_pos_set:
+                            kept_i_pos.append(p)
+                    
                     if len(kept_i_pos) != len(i_pos_list):
                         row["intercorp_pos"] = " | ".join(sorted(kept_i_pos))
-                        new_freq = sum(intercorp_freqs[trad].get(p, 0) for p in kept_i_pos)
+                        # Recalculate Intercorp freq sum
+                        new_freq = 0
+                        for p in kept_i_pos:
+                            parts = p.split(":")
+                            if len(parts) >= 2 and parts[1].strip().isdigit():
+                                new_freq += int(parts[1].strip())
                         row["intercorp_freq"] = str(new_freq) if new_freq > 0 else ""
                         if not row["intercorp_pos"]:
                             row["intercorp_freq"] = ""
