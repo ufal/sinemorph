@@ -190,7 +190,7 @@ def parse_intercorp(input_path):
                     data[trad].append({
                         "traditional": trad,
                         "simplified": simp if simp != trad else "",
-                        "pos": pos,
+                        "pos": f"{pos}:{freq}",
                         "freq": freq
                     })
     except FileNotFoundError:
@@ -222,7 +222,7 @@ def parse_leipzig(input_path):
                     data[trad].append({
                         "traditional": trad,
                         "simplified": simp if simp != trad else "",
-                        "pos": pos,
+                        "pos": f"{pos}:{freq}",
                         "freq": freq
                     })
     except FileNotFoundError:
