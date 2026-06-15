@@ -18,6 +18,9 @@ columns: "score" and "score_breakdown").
 import sys
 import math
 import argparse
+import regex
+
+HAN_PATTERN = regex.compile(r'^\p{Han}+$')
 
 def main():
     parser = argparse.ArgumentParser(description="Append a numeric confidence score to each row in the unified lemmas TSV.")
@@ -51,12 +54,20 @@ def main():
             values = line_stripped.split("\t")
             row = dict(zip(column_names, values))
 
+            trad_word = row.get("traditional", "")
+            if not trad_word or len(trad_word) > 5 or not HAN_PATTERN.match(trad_word):
+                continue
+
+            cedict_meaning = row.get("cedict_meaning_en", "").strip()
+            if cedict_meaning.lower().startswith("(bound form)"):
+                continue
+
             score = 0.0
             breakdown = []
 
             if row.get("cedict_pinyin", ""):
-                score += 2
-                breakdown.append("cedict=2")
+                score += 3
+                breakdown.append("cedict=3")
 
             if row.get("moedict_meaning_zh", ""):
                 score += 3
@@ -82,7 +93,8 @@ def main():
                 score += 1
                 breakdown.append("dispersion=1")
 
-            f_out.write(f"{line_stripped}\t{round(score, 4)}\t{' + '.join(breakdown)}\n")
+            if score > 3.0:
+                f_out.write(f"{line_stripped}\t{round(score, 4)}\t{' + '.join(breakdown)}\n")
     finally:
         if args.input:
             f_in.close()
