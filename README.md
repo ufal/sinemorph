@@ -62,13 +62,13 @@ A unified `Makefile` orchestrates the entire pipeline.
 - `make prepare-leipzig`: Extracts and cleans sentences from the raw Leipzig corpus.
 - `make filter-leipzig`: Filters the cleaned Leipzig sentences.
 - `make tag-leipzig`: Runs Trankit on the sentences to produce a CoNLL-U file.
-- `make freq-leipzig`: Extracts Word/POS frequencies from the CoNLL-U file.
+- `make freq-leipzig`: Extracts Word/POS frequencies from the simplified CoNLL-U file (`leipzig_tagged_trankit_simplified.conllu`).
 
 ### Intercorp Pipeline
 - `make split-subtitles`: Splits raw subtitles XML files into chunks.
 - `make tag-intercorp`: Runs Trankit tagging on XML files to produce CoNLL-U chunks.
 - `make combine-intercorp`: Combines individual CoNLL-U chunks into a single unified `intercorp_combined.conllu` file.
-- `make freq-intercorp`: Extracts Word/POS frequencies from `intercorp_combined.conllu` to `intercorp_pos_frequencies.tsv`.
+- `make freq-intercorp`: Extracts Word/POS frequencies from the simplified combined CoNLL-U file (`intercorp_combined_simplified.conllu`) to `intercorp_pos_frequencies.tsv`.
 
 
 ### Aggregation Pipeline

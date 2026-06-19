@@ -40,6 +40,8 @@ SCRIPTS := scripts
 CEDICT := $(DATA_RAW)/cedict/cedict_ts.u8
 INTERCORP := $(DATA_PROCESSED)/intercorp/intercorp_pos_frequencies.tsv
 INTERCORP_CONLLU := $(DATA_PROCESSED)/intercorp/intercorp_combined.conllu
+INTERCORP_CONLLU_REVERTED := $(DATA_PROCESSED)/intercorp/intercorp_combined_reverted.conllu
+INTERCORP_CONLLU_SIMPLIFIED := $(DATA_PROCESSED)/intercorp/intercorp_combined_simplified.conllu
 LEIPZIG := $(DATA_PROCESSED)/leipzig/leipzig_pos_frequencies.tsv
 MOEDICT := $(DATA_RAW)/moedict/moedict.csv
 WIKTIONARY := $(DATA_RAW)/wiktionary/zh-extract.jsonl
@@ -93,6 +95,8 @@ LEIPZIG_SENTENCES := $(DATA_RAW)/leipzig/zho_wikipedia_2018_1M/zho_wikipedia_201
 LEIPZIG_CLEAN := $(DATA_INTERIM)/leipzig/leipzig_clean_sentences.txt
 LEIPZIG_FILTERED := $(DATA_INTERIM)/leipzig/leipzig_filtered.txt
 LEIPZIG_CONLLU := $(DATA_PROCESSED)/leipzig/leipzig_tagged_trankit.conllu
+LEIPZIG_CONLLU_REVERTED := $(DATA_PROCESSED)/leipzig/leipzig_tagged_trankit_reverted.conllu
+LEIPZIG_CONLLU_SIMPLIFIED := $(DATA_PROCESSED)/leipzig/leipzig_tagged_trankit_simplified.conllu
 
 $(LEIPZIG_CLEAN): $(LEIPZIG_SENTENCES)
 
@@ -106,8 +110,11 @@ $(LEIPZIG_CONLLU): $(LEIPZIG_FILTERED)
 	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_PROCESSED)/leipzig', exist_ok=True)"
 	$(PYTHON) $(SCRIPTS)/run_trankit.py --input $(LEIPZIG_FILTERED) --output $(LEIPZIG_CONLLU)
 
-$(LEIPZIG): $(LEIPZIG_CONLLU)
-	$(PYTHON) $(SCRIPTS)/extract_pos_frequencies.py $(LEIPZIG_CONLLU) $(LEIPZIG)
+$(LEIPZIG_CONLLU_SIMPLIFIED) $(LEIPZIG_CONLLU_REVERTED): $(LEIPZIG_CONLLU)
+	$(PYTHON) $(SCRIPTS)/revert_and_simplify_all.py
+
+$(LEIPZIG): $(LEIPZIG_CONLLU_SIMPLIFIED)
+	$(PYTHON) $(SCRIPTS)/extract_pos_frequencies.py $(LEIPZIG_CONLLU_SIMPLIFIED) $(LEIPZIG)
 
 # Convenience Phony Targets
 prepare-leipzig: $(LEIPZIG_CLEAN)
@@ -132,12 +139,17 @@ tag-intercorp:
 		files = ['_SYNDICATE_2017.zh-00.xml', '_SYNDICATE_2018.zh-00.xml', '_SYNDICATE_2019.zh-00.xml', '_SYNDICATE_2020.zh-00.xml', '_SYNDICATE_2021.zh-00.xml', 'jen-ctyri_knihy.zh-00.xml', 'ju-dva_liangy_ryzoveho.zh-00.xml', 'su-manzelky_a_konkubin.zh-00.xml']; \
 		[subprocess.run(['$(PYTHON)', r'$(SCRIPTS)/run_trankit_intercorp.py', '--input', os.path.join(r'$(INTERCORP_XML_DIR)', f), '--output', os.path.join(r'$(INTERCORP_CONLLU_DIR)', f.replace('.xml', '.conllu'))], check=True) for f in files]"
 
-# Combine all individual conllu files in data/processed/intercorp/ into a unified conllu
-combine-intercorp:
+$(INTERCORP_CONLLU):
 	$(PYTHON) $(SCRIPTS)/combine_conllu.py
 
-$(INTERCORP): $(INTERCORP_CONLLU)
-	$(PYTHON) $(SCRIPTS)/extract_pos_frequencies.py $(INTERCORP_CONLLU) $(INTERCORP)
+# Combine all individual conllu files in data/processed/intercorp/ into a unified conllu
+combine-intercorp: $(INTERCORP_CONLLU)
+
+$(INTERCORP_CONLLU_SIMPLIFIED) $(INTERCORP_CONLLU_REVERTED): $(INTERCORP_CONLLU)
+	$(PYTHON) $(SCRIPTS)/revert_and_simplify_all.py
+
+$(INTERCORP): $(INTERCORP_CONLLU_SIMPLIFIED)
+	$(PYTHON) $(SCRIPTS)/extract_pos_frequencies.py $(INTERCORP_CONLLU_SIMPLIFIED) $(INTERCORP)
 
 freq-intercorp: $(INTERCORP)
 

@@ -17,8 +17,18 @@ def main():
     conllu_pattern = os.path.join(chunks_dir, "*.conllu")
     files = glob.glob(conllu_pattern)
     
-    # Filter out the combined file itself if it already exists
-    files = [f for f in files if os.path.basename(f) != "intercorp_combined.conllu"]
+    # Filter out the combined files and any generated reverted/simplified files
+    files = [
+        f for f in files 
+        if os.path.basename(f) not in [
+            "intercorp_combined.conllu",
+            "intercorp_combined_reverted.conllu",
+            "intercorp_combined_simplified.conllu"
+        ] and not f.endswith("_reverted.conllu")
+        and not f.endswith("_simplified.conllu")
+        and not f.endswith("_reverted.zh-00.conllu")
+        and not f.endswith("_simplified.zh-00.conllu")
+    ]
     
     if not files:
         print("No processed CoNLL-U files found in data/chunks/ to merge.")
