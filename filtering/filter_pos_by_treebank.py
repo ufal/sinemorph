@@ -98,56 +98,56 @@ def main():
 
         for row in reader:
             trad = row.get("traditional", "")
-            
-            if trad in treebank_valid:
-                valid_pos_set = treebank_valid[trad]
+            valid_pos_set = treebank_valid.get(trad, None)
+
+            def filter_corpus_pos(pos_str):
+                if not pos_str:
+                    return pos_str, ""
+                pos_list = [p.strip().upper() for p in pos_str.split("|") if p.strip()]
                 
-                # Filter leipzig
-                l_pos_str = row.get("leipzig_pos", "")
-                if l_pos_str:
-                    l_pos_list = [p.strip().upper() for p in l_pos_str.split("|") if p.strip()]
-                    kept_l_pos = []
-                    for p in l_pos_list:
+                # 1. Treebank filtering (only if the word exists in the treebank)
+                if valid_pos_set is not None:
+                    kept_by_treebank = []
+                    for p in pos_list:
                         parts = p.split(":")
-                        pos_tag = parts[0].strip()
-                        if pos_tag in valid_pos_set:
-                            kept_l_pos.append(p)
-                    
-                    if len(kept_l_pos) != len(l_pos_list):
-                        row["leipzig_pos"] = " | ".join(sorted(kept_l_pos))
-                        # Recalculate Leipzig freq sum
-                        new_freq = 0
-                        for p in kept_l_pos:
-                            parts = p.split(":")
-                            if len(parts) >= 2 and parts[1].strip().isdigit():
-                                new_freq += int(parts[1].strip())
-                        row["leipzig_freq"] = str(new_freq) if new_freq > 0 else ""
-                        if not row["leipzig_pos"]:
-                            row["leipzig_freq"] = ""
+                        if parts[0].strip() in valid_pos_set:
+                            kept_by_treebank.append(p)
+                    pos_list = kept_by_treebank
+
+                # 2. Parse remaining tags and calculate total frequency
+                total_freq = 0
+                parsed_tags = []
+                for p in pos_list:
+                    parts = p.split(":")
+                    if len(parts) >= 2 and parts[1].strip().isdigit():
+                        count = int(parts[1].strip())
+                        total_freq += count
+                        parsed_tags.append((parts[0].strip(), count, p))
                 
-                # Filter intercorp
-                i_pos_str = row.get("intercorp_pos", "")
-                if i_pos_str:
-                    i_pos_list = [p.strip().upper() for p in i_pos_str.split("|") if p.strip()]
-                    kept_i_pos = []
-                    for p in i_pos_list:
-                        parts = p.split(":")
-                        pos_tag = parts[0].strip()
-                        if pos_tag in valid_pos_set:
-                            kept_i_pos.append(p)
-                    
-                    if len(kept_i_pos) != len(i_pos_list):
-                        row["intercorp_pos"] = " | ".join(sorted(kept_i_pos))
-                        # Recalculate Intercorp freq sum
-                        new_freq = 0
-                        for p in kept_i_pos:
-                            parts = p.split(":")
-                            if len(parts) >= 2 and parts[1].strip().isdigit():
-                                new_freq += int(parts[1].strip())
-                        row["intercorp_freq"] = str(new_freq) if new_freq > 0 else ""
-                        if not row["intercorp_pos"]:
-                            row["intercorp_freq"] = ""
-            
+                # 3. 10% filter (drop any tag occurring less than 10% of the total frequency)
+                final_kept = []
+                new_freq = 0
+                threshold = total_freq * 0.10
+                for tag, count, orig_str in parsed_tags:
+                    if count >= threshold:
+                        final_kept.append(orig_str)
+                        new_freq += count
+                
+                new_pos_str = " | ".join(sorted(final_kept))
+                new_freq_str = str(new_freq) if new_freq > 0 else ""
+                return new_pos_str, new_freq_str
+
+            for corpus in ["leipzig", "intercorp"]:
+                pos_col = f"{corpus}_pos"
+                freq_col = f"{corpus}_freq"
+                orig_pos_str = row.get(pos_col, "")
+                
+                if orig_pos_str:
+                    new_pos_str, new_freq_str = filter_corpus_pos(orig_pos_str)
+                    if new_pos_str != orig_pos_str:
+                        row[pos_col] = new_pos_str
+                        row[freq_col] = new_freq_str
+
             writer.writerow(row)
 
 if __name__ == "__main__":
