@@ -37,5 +37,11 @@ Because Trankit outputs Universal Dependency (UPOS) tags but our frequency extra
 
 After applying both filters, the total frequencies are mathematically recalculated to reflect only the valid morphological roles.
 
-### 4. Finalizing the Graph (`append_resource_signature.py`)
-Once the dataset is fully filtered, this script generates a `resource_signature` (e.g., marking which dictionaries and corpora validate the lemma). This signature becomes a permanent metadata field in the final `nodes.tsv`, allowing end-users to filter the graph based on their own confidence thresholds.
+### 4. Machine Learning Lexical Scoring (`train_ml_scorer.py`)
+While the previous steps utilize strict heuristics, this step introduces a supervised learning approach. Using a manually annotated gold-standard subset of words, this script trains Random Forest models to predict human lexicographical judgments (ranging from `0`=Noise to `2`=Core Vocabulary). 
+*   **Feature Extraction:** It calculates 16 morphosyntactic features for every word, such as length, corpus dispersion, polyfunctionality (POS entropy), and dictionary backing.
+*   **Prediction:** Through 5-Fold Cross Validation, it trains a classifier and a regressor, applying the learned models across the entire `unified_lemmas.tsv` to assign a predicted validity score to all ~490,000 extractions.
+*   *For a detailed breakdown of the model's performance and feature importances, see `filtering/ml_scoring/README.md`.*
+
+### 5. Finalizing the Graph (`append_resource_signature.py`)
+Once the dataset is fully filtered and scored, this script generates a `resource_signature` (e.g., marking which dictionaries and corpora validate the lemma). This signature, alongside the ML predicted scores, becomes a permanent metadata field in the final `nodes.tsv`, allowing end-users to filter the graph based on their own confidence thresholds.

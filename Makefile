@@ -241,8 +241,12 @@ append-signatures: filter-score
 	$(PYTHON) filtering/append_resource_signature.py --input $(SCORE_FILTERED_TSV) --output $(SIGNATURE_TSV)
 
 # Extract compound words where constituents also exist as 1-character words
-extract-morphemes: append-signatures
+extract-morphemes: ml-score
 	$(MAKE) -C data/morphemes extract-morphemes
+
+# Run ML Scorer
+ml-score: append-signatures
+	$(MAKE) -C filtering/ml_scoring score
 
 # Calculate cosine similarities for used_in_morphs and compound_words
 calculate-similarity: extract-morphemes
