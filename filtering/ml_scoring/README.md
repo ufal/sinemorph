@@ -1,53 +1,80 @@
-# ML Lexical Scoring & Annotation Prediction
+# ML Lexical Scoring & Annotation Pipeline
 
-This directory contains the machine learning pipeline used to automatically score and rank the validity of every lemma in the `unified_lemmas.tsv` dataset. 
-
-While the previous filtering steps rely on strict rule-based heuristics (e.g., dropping anything `< 10` frequency or not in the treebank), this module uses **Logistic Regression** to mimic human lexicographical judgment.
+This directory contains the machine learning pipeline used to automatically score and rank the validity of every lemma in the `unified_lemmas.tsv` dataset.
 
 ---
 
-## 1. The Goal
-We had a small gold-standard dataset of ~222 lemmas (`gold_standard_scores.csv`) that were manually reviewed and scored by human annotators (Viktorie) and an LLM (ChatGPT). 
+## 1. Pipeline Overview
 
-To make the learning task mathematically viable for such a tiny dataset, the original 0-1-2 scoring was simplified into a **Binary Classification**:
-*   `1` = Keep (Core vocabulary, idioms, rare words)
-*   `0` = Discard (Parser errors, noise, OCR artifacts)
+We support two distinct machine learning pipelines in this module:
 
-Because it is impossible to manually review all ~490,000 extracted words, this script extracts 20 morphological and statistical features from the `unified_lemmas.tsv` file and trains supervised ML models to predict whether Viktorie or ChatGPT would "Keep" or "Discard" any given word.
+### A. Gold-Standard Binary Classifier (`make score`)
+*   **Source Data:** `gold_standard_scores.csv` (~222 human-annotated lemmas).
+*   **Target:** Binary classification (`1` = Keep, `0` = Discard).
+*   **Model:** Logistic Regression with balanced class weights.
+*   **Outputs:** 
+    *   `ml_scored_lemmas.tsv` (Inference across the entire corpus).
+    *   `ml_scoring_report.md` (Cross-validation metrics and learned coefficients).
+
+### B. Synthetic-Guided Dual-Head Annotator (`make score_synthetic`)
+*   **Source Data:** `synthetic_scores_5k.csv` (5,000 diverse lemmas randomly sampled from our corpus and annotated by `deepseek-v4-pro` using a decoupled prompting schema).
+*   **Target:** Continuous dual-head annotation:
+    1.  **Predicted Quality Score (1.00 - 10.00):** Predicting quality/typicality.
+    2.  **Phrase Probability (0.00 - 1.00):** Predicting probability of being an idiom, proper name, or syntactic phrase.
+*   **Models:**
+    *   **Score Regressor:** Support Vector Regressor (SVR) with RBF Kernel.
+    *   **Phrase Detector Classifier:** Logistic Regression.
+*   **Outputs:**
+    *   `synthetic_ml_scored_lemmas.tsv` (Continuous annotations across all 490k+ lemmas).
+    *   `synthetic_ml_scoring_report.md` (Cross-validation error rates and F1 scores).
+
+---
 
 ## 2. Feature Engineering
-The script (`train_ml_scorer.py`) extracts the following features for every word:
 
-### A. Dictionary Presence (Binary & Combinations)
-*   `in_cedict`, `in_moedict`, `in_wiktionary`
-*   `total_dictionaries_count` (0-3): The sheer number of dictionaries corroborating the word.
+The pipeline extracts **24 distinct morphological and statistical features** from `unified_lemmas.tsv`:
 
-### B. Corpus Statistics & Interactions
-*   `in_intercorp`, `in_leipzig`: Does it appear in these corpora?
-*   `corpus_dispersion`: Does it appear in *both*? (Highly indicative of a real word).
-*   `log_intercorp_freq`, `log_leipzig_freq`: Log-10 transformed frequencies to prevent massive outliers from dominating the weights.
-*   **Mathematical Interactions:** e.g., `treebank_x_intercorp`, `cedict_x_intercorp`. The model learns that high frequency *with* dictionary backing is good, but high frequency *without* it might be an OCR error.
+### A. Dictionary Presence
+*   `in_cedict`, `in_moedict`, `in_wiktionary`: Binary dictionary existence flags.
+*   `total_dictionaries_count`: The number of dictionaries containing the lemma (0-3).
 
-### C. Morphosyntactic Features
-*   `word_length`: Longer words (4+ chars) are heavily penalized as they are often un-split phrases.
-*   `num_pos_tags`: Polyfunctionality.
-*   `is_noun`, `is_verb`, `is_adj`: Explicit flags for core grammatical classes.
-*   `pos_dominance`: The percentage of time a word acts as its primary POS tag.
-*   `in_treebank`: Is it validated by the CTB/GSD Treebanks?
-*   **`freq_ratio`**: The frequency of the word divided by the maximum standalone frequency of its constituent characters. This helps flag parser chunking errors when highly independent characters are hallucinated as a single compound word.
+### B. Corpus Frequency
+*   `in_intercorp`, `in_leipzig`: Existence in the corpora.
+*   `log_intercorp_freq`, `log_leipzig_freq`: Log-transformed frequencies ($\log(1 + \text{freq})$).
+*   `corpus_dispersion`: Binary flag (1 if present in both Intercorp and Leipzig, else 0).
 
-## 3. Methodology & Evaluation
-Because the gold dataset is extremely small (~222 rows), Random Forests and Deep Learning were heavily overfitting. We utilize **Logistic Regression** (a robust, linear model) equipped with `class_weight='balanced'` to prevent overfitting and force generalization based on broad linguistic trends.
+### C. Part-of-Speech (POS) Distribution
+*   `num_pos_tags`: Count of unique POS tags associated with the lemma.
+*   `is_noun`, `is_verb`, `is_adj`: Flags indicating if the lemma behaves as a noun, verb, or adjective.
+*   `pos_dominance`: Ratio of the most common POS tag count to the total POS count.
 
-To rigorously evaluate the model without a traditional train/test split, the script uses **5-Fold Cross-Validation**. The dataset is split into 5 chunks, training on 4 and testing on 1, rotating until every word has been evaluated exactly once as unseen data. 
+### D. Structural & Tokenization Boundaries
+*   `word_length`: Character length of the lemma.
+*   `in_treebank`: Binary flag indicating if the lemma exists in the Universal Dependency treebank word list. Since UD tokenizers segment text at word boundaries, syntactic phrases (e.g. `有統計學意義`) will never exist as single treebank tokens.
+*   `freq_ratio`: The ratio of the lemma's total frequency to the maximum standalone frequency of its constituent characters. Low ratios flag hallucinated compound words.
 
-## 4. Output
-1.  **`ml_scoring_report.md`**: An automatically generated report detailing the 5-fold cross-validation accuracy, F1 scores, and exactly which features pushed the model to output "Keep" vs "Discard" (Learned Coefficients).
-2.  **`ml_scored_lemmas.tsv`**: The final output. The models are trained on the full gold dataset, and then inference is run across the *entire* `unified_lemmas.tsv`. This TSV assigns a binary prediction (1 or 0) from Viktorie and ChatGPT to every word in the Sinemorph project.
+### E. Mathematical Interaction Terms
+*   `cedict_x_intercorp`: Dictionary presence scaled by corpus frequency.
+*   `cedict_x_leipzig`
+*   `treebank_x_intercorp`
 
-## 5. Usage
-To run the model training and inference pipeline, simply execute:
-```bash
-make
-```
-*(Note: This is automatically executed as part of the `make ml-score` step in the root Makefile).*
+### F. Phrase & Name Detection Heuristics (Synthetic Scorer only)
+*   `has_pinyin_spaces`: Flags if the Pinyin representation contains spaces, signaling multi-word segments.
+*   `has_particle`: Flags lemmas of length $\ge 3$ containing grammatical particles (`的`, `之`, `了`, `在`, `與`, `而`, `以`, `於`, `得`, `著`), which signal phrase structure.
+*   `has_idiom_gloss`: Flags if the English translation contains keywords like `"idiom"`, `"chengyu"`, or `"phrase"`.
+*   `has_capitalized_gloss`: Flags capitalized words in translations (excluding common stopwords), indicating proper noun phrases.
+
+---
+
+## 3. Makefile Commands
+
+A localized `Makefile` manages the end-to-end execution of both pipelines:
+
+*   **`make score`** (or just `make`):
+    Runs `train_ml_scorer.py` on the 222 gold-standard rows, executes 5-fold cross validation, writes the coefficient analysis report, and runs binary inference on all 490k lemmas.
+    
+*   **`make score_synthetic`**:
+    Runs `train_synthetic_ml_scorer.py` on the 5,000 synthetic rows, cross-validates SVR Regressors and Logistic Regression Classifiers, writes the annotator performance report, and annotates the entire corpus with predicted scores and phrase probabilities.
+    
+*   **`make clean`**:
+    Deletes generated output files (`ml_scored_lemmas.tsv`, `synthetic_ml_scored_lemmas.tsv`).

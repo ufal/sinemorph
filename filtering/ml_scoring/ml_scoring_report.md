@@ -1,35 +1,42 @@
 # ML Scoring Model Report
 
 **Training Set Size:** 222 labeled examples.
+**Cost Strategy:** Evaluated asymmetric weights from 1:1 to 1:4 (Penalizing false negatives).
 
-## 1. Cross-Validation Performance (5-Fold)
-| Target | Metric 1 | Metric 2 |
-| :--- | :--- | :--- |
-| **Viktorie's Score** | Accuracy: 0.6841 | Macro F1: 0.6531 |
-| **ChatGPT's Score** | Accuracy: 0.6975 | Macro F1: 0.6597 |
+## 1. Classifier & Weight Comparison (5-Fold CV)
 
-## 2. Feature Importances (Learned Coefficients)
-*Note: Positive coefficients predict 'Keep' (1), negative coefficients predict 'Discard' (0).*
+### Viktorie's Score
+| Model | Weight Ratio | Accuracy | Macro F1 | Recall (Keep) |
+| :--- | :---: | :---: | :---: | :---: |
+| Logistic Regression | 1:1 | 0.6986 | 0.6509 | 0.5000 |
+| SVM (Poly Kernel) | 1:1 | 0.6893 | 0.6112 | 0.3462 |
+| Random Forest | 1:1 | 0.7120 | 0.6691 | 0.5322 |
+| Logistic Regression | 1:2 | 0.6400 | 0.6206 | 0.7082 |
+| SVM (Poly Kernel) | 1:2 | 0.6130 | 0.5896 | 0.6971 |
+| Random Forest | 1:2 | 0.7034 | 0.6926 | 0.7614 |
+| Logistic Regression | 1:3 | 0.6127 | 0.6040 | 0.8602 |
+| SVM (Poly Kernel) | 1:3 | 0.5585 | 0.5322 | 0.9146 |
+| Random Forest | 1:3 | 0.5858 | 0.5718 | 0.8602 |
+| Logistic Regression | 1:4 | 0.6216 | 0.6104 | 0.9146 |
+| SVM (Poly Kernel) | 1:4 | 0.5452 | 0.5149 | 0.9146 |
+| Random Forest | 1:4 | 0.6126 | 0.5983 | 0.9351 |
 
-| Feature Name | Viktorie Coef | ChatGPT Coef |
-| :--- | :---: | :---: |
-| `in_cedict` | 0.8863 | 0.3587 |
-| `in_moedict` | -0.3408 | -0.5172 |
-| `in_wiktionary` | 0.3976 | 0.5553 |
-| `in_intercorp` | 0.6307 | 0.4574 |
-| `in_leipzig` | 0.0007 | 0.0028 |
-| `log_intercorp_freq` | -0.3274 | 0.3861 |
-| `log_leipzig_freq` | 0.0006 | 0.0022 |
-| `num_pos_tags` | 0.0757 | 0.3072 |
-| `is_noun` | 0.4340 | 0.1702 |
-| `is_verb` | -0.3685 | 0.1964 |
-| `is_adj` | -0.5141 | 0.5910 |
-| `pos_dominance` | 0.5466 | 0.4800 |
-| `word_length` | 0.0839 | 0.4540 |
-| `total_dictionaries_count` | 0.5892 | 0.2593 |
-| `corpus_dispersion` | 0.0007 | 0.0028 |
-| `in_treebank` | 1.0551 | 0.0368 |
-| `freq_ratio` | -0.3673 | -0.9754 |
-| `cedict_x_intercorp` | -0.9171 | 0.2459 |
-| `cedict_x_leipzig` | 0.0006 | 0.0022 |
-| `treebank_x_intercorp` | 0.7592 | 0.2560 |
+### ChatGPT's Score
+| Model | Weight Ratio | Accuracy | Macro F1 | Recall (Keep) |
+| :--- | :---: | :---: | :---: | :---: |
+| Logistic Regression | 1:1 | 0.7484 | 0.6999 | 0.4838 |
+| SVM (Poly Kernel) | 1:1 | 0.7661 | 0.7023 | 0.4213 |
+| Random Forest | 1:1 | 0.7617 | 0.7137 | 0.4824 |
+| Logistic Regression | 1:2 | 0.7038 | 0.6810 | 0.6199 |
+| SVM (Poly Kernel) | 1:2 | 0.7436 | 0.6971 | 0.4824 |
+| Random Forest | 1:2 | 0.7034 | 0.6779 | 0.5934 |
+| Logistic Regression | 1:3 | 0.6905 | 0.6821 | 0.7441 |
+| SVM (Poly Kernel) | 1:3 | 0.6767 | 0.6677 | 0.7426 |
+| Random Forest | 1:3 | 0.6857 | 0.6775 | 0.7559 |
+| Logistic Regression | 1:4 | 0.5997 | 0.5976 | 0.7684 |
+| SVM (Poly Kernel) | 1:4 | 0.5316 | 0.5196 | 0.9154 |
+| Random Forest | 1:4 | 0.5949 | 0.5923 | 0.8037 |
+
+## 2. Final Selection (Best F1 Score)
+- **Viktorie**: Automatically selected `Random Forest` (Weight 1:2) for final inference.
+- **ChatGPT**: Automatically selected `Random Forest` (Weight 1:1) for final inference.

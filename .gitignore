@@ -44,3 +44,4 @@ data/raw/**/*.conllu
 # IDE settings and scratch space
 .vscode/
 scratch/
+.env

@@ -14,6 +14,8 @@ import pandas as pd
 import numpy as np
 from collections import defaultdict
 from sklearn.linear_model import LogisticRegression
+from sklearn.svm import SVC
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import cross_validate
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
@@ -147,13 +149,13 @@ def main():
                 continue
             
             try:
-                # Binarize: >= 1 is Keep (1), else Discard (0)
-                vik_score = 1 if int(row[1].strip()) >= 1 else 0
+                # Binarize: ONLY 2 is Keep (1), else 1 and 0 are Discard (0)
+                vik_score = 1 if int(row[1].strip()) == 2 else 0
             except ValueError:
                 continue
             
             try:
-                chatgpt_score = 1 if int(row[3].strip()) >= 1 else 0
+                chatgpt_score = 1 if int(row[3].strip()) == 2 else 0
             except ValueError:
                 continue
                 
@@ -187,50 +189,86 @@ def main():
 
     feature_cols = X.columns.tolist()
 
-    # Pipelines using Linear Models
-    clf_vik = Pipeline([
-        ('scaler', StandardScaler()),
-        ('lr', LogisticRegression(class_weight='balanced', random_state=42, max_iter=1000))
-    ])
-    clf_chat = Pipeline([
-        ('scaler', StandardScaler()),
-        ('lr', LogisticRegression(class_weight='balanced', random_state=42, max_iter=1000))
-    ])
+    weights_to_test = [1, 2, 3, 4]
+    
+    vik_results = []
+    chat_results = []
+    
+    print("Evaluating models with 5-Fold CV using Asymmetric Custom Weights...")
+    for w in weights_to_test:
+        custom_weights = {0: 1, 1: w}
+        models_to_evaluate = {
+            'Logistic Regression': LogisticRegression(class_weight=custom_weights, random_state=42, max_iter=1000),
+            'SVM (Poly Kernel)': SVC(kernel='poly', degree=2, class_weight=custom_weights, random_state=42),
+            'Random Forest': RandomForestClassifier(n_estimators=100, max_depth=5, class_weight=custom_weights, random_state=42)
+        }
+        for name, clf in models_to_evaluate.items():
+            pipeline = Pipeline([('scaler', StandardScaler()), ('classifier', clf)])
+            
+            res_vik = cross_validate(pipeline, X, y_vik, cv=5, scoring=['accuracy', 'f1_macro', 'recall'])
+            res_chat = cross_validate(pipeline, X, y_chat, cv=5, scoring=['accuracy', 'f1_macro', 'recall'])
+            
+            vik_results.append({
+                'weight': w,
+                'name': name,
+                'acc': np.mean(res_vik['test_accuracy']),
+                'f1': np.mean(res_vik['test_f1_macro']),
+                'recall': np.mean(res_vik['test_recall'])
+            })
+            chat_results.append({
+                'weight': w,
+                'name': name,
+                'acc': np.mean(res_chat['test_accuracy']),
+                'f1': np.mean(res_chat['test_f1_macro']),
+                'recall': np.mean(res_chat['test_recall'])
+            })
 
-    print("Evaluating models with 5-Fold CV...")
-    res_vik = cross_validate(clf_vik, X, y_vik, cv=5, scoring=['accuracy', 'f1_macro'])
-    res_chat = cross_validate(clf_chat, X, y_chat, cv=5, scoring=['accuracy', 'f1_macro'])
+    best_vik = max(vik_results, key=lambda k: k['f1'])
+    best_chat = max(chat_results, key=lambda k: k['f1'])
+    
+    print(f"Best Viktorie Model: {best_vik['name']} (Weight 1:{best_vik['weight']})")
+    print(f"Best ChatGPT Model: {best_chat['name']} (Weight 1:{best_chat['weight']})")
+    
+    def get_clf(name, w):
+        cw = {0: 1, 1: w}
+        if 'Logistic' in name:
+            return LogisticRegression(class_weight=cw, random_state=42, max_iter=1000)
+        elif 'SVM' in name:
+            return SVC(kernel='poly', degree=2, class_weight=cw, random_state=42)
+        else:
+            return RandomForestClassifier(n_estimators=100, max_depth=5, class_weight=cw, random_state=42)
 
-    vik_acc = np.mean(res_vik['test_accuracy'])
-    vik_f1 = np.mean(res_vik['test_f1_macro'])
-    chat_acc = np.mean(res_chat['test_accuracy'])
-    chat_f1 = np.mean(res_chat['test_f1_macro'])
-
-    # Train on full gold dataset
-    clf_vik.fit(X, y_vik)
-    clf_chat.fit(X, y_chat)
-
-    # Feature importances (Linear Coefficients)
-    imp_vik = clf_vik.named_steps['lr'].coef_[0]
-    imp_chat = clf_chat.named_steps['lr'].coef_[0]
+    best_vik_pipeline = Pipeline([('scaler', StandardScaler()), ('classifier', get_clf(best_vik['name'], best_vik['weight']))])
+    best_chat_pipeline = Pipeline([('scaler', StandardScaler()), ('classifier', get_clf(best_chat['name'], best_chat['weight']))])
+    
+    best_vik_pipeline.fit(X, y_vik)
+    best_chat_pipeline.fit(X, y_chat)
 
     # Write Report
     with open(args.report, "w", encoding="utf-8") as f:
         f.write("# ML Scoring Model Report\n\n")
-        f.write(f"**Training Set Size:** {len(gold_data)} labeled examples.\n\n")
+        f.write(f"**Training Set Size:** {len(gold_data)} labeled examples.\n")
+        f.write("**Cost Strategy:** Evaluated asymmetric weights from 1:1 to 1:4 (Penalizing false negatives).\n\n")
         
-        f.write("## 1. Cross-Validation Performance (5-Fold)\n")
-        f.write("| Target | Metric 1 | Metric 2 |\n")
-        f.write("| :--- | :--- | :--- |\n")
-        f.write(f"| **Viktorie's Score** | Accuracy: {vik_acc:.4f} | Macro F1: {vik_f1:.4f} |\n")
-        f.write(f"| **ChatGPT's Score** | Accuracy: {chat_acc:.4f} | Macro F1: {chat_f1:.4f} |\n\n")
+        f.write("## 1. Classifier & Weight Comparison (5-Fold CV)\n\n")
         
-        f.write("## 2. Feature Importances (Learned Coefficients)\n")
-        f.write("*Note: Positive coefficients predict 'Keep' (1), negative coefficients predict 'Discard' (0).*\n\n")
-        f.write("| Feature Name | Viktorie Coef | ChatGPT Coef |\n")
-        f.write("| :--- | :---: | :---: |\n")
-        for idx, col in enumerate(feature_cols):
-            f.write(f"| `{col}` | {imp_vik[idx]:.4f} | {imp_chat[idx]:.4f} |\n")
+        f.write("### Viktorie's Score\n")
+        f.write("| Model | Weight Ratio | Accuracy | Macro F1 | Recall (Keep) |\n")
+        f.write("| :--- | :---: | :---: | :---: | :---: |\n")
+        for res in vik_results:
+            f.write(f"| {res['name']} | 1:{res['weight']} | {res['acc']:.4f} | {res['f1']:.4f} | {res['recall']:.4f} |\n")
+        f.write("\n")
+        
+        f.write("### ChatGPT's Score\n")
+        f.write("| Model | Weight Ratio | Accuracy | Macro F1 | Recall (Keep) |\n")
+        f.write("| :--- | :---: | :---: | :---: | :---: |\n")
+        for res in chat_results:
+            f.write(f"| {res['name']} | 1:{res['weight']} | {res['acc']:.4f} | {res['f1']:.4f} | {res['recall']:.4f} |\n")
+        f.write("\n")
+        
+        f.write("## 2. Final Selection (Best F1 Score)\n")
+        f.write(f"- **Viktorie**: Automatically selected `{best_vik['name']}` (Weight 1:{best_vik['weight']}) for final inference.\n")
+        f.write(f"- **ChatGPT**: Automatically selected `{best_chat['name']}` (Weight 1:{best_chat['weight']}) for final inference.\n")
 
     print(f"Models trained. Cross-validation performance written to {args.report}")
 
@@ -242,8 +280,8 @@ def main():
         all_features.append(extract_features(lemma, row, treebank_set, char_freqs))
 
     X_all = pd.DataFrame(all_features)
-    pred_vik = clf_vik.predict(X_all)
-    pred_chat = clf_chat.predict(X_all)
+    pred_vik = best_vik_pipeline.predict(X_all)
+    pred_chat = best_chat_pipeline.predict(X_all)
 
     # Export
     with open(args.output, "w", encoding="utf-8", newline="") as f:
