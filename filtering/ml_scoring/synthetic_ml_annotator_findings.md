@@ -73,7 +73,11 @@ traditional          predicted_score    predicted_is_phrase    phrase_probabilit
 ```
 
 ### Suggested Filtering Rules:
+*   **Optimal Viktorie-Matching Lexicon:** `predicted_score >= 5.80 AND phrase_probability < 0.48`
+    *   *Note: This threshold was mathematically optimized against Viktorie's 222 gold annotations (binarizing score 2 as Keep and scores 0 & 1 as Discard), achieving 68% accuracy and 83.7% recall.*
 *   **Strict Morphological Core:** `predicted_score >= 8.0 AND phrase_probability < 0.5`
+    *   *Sizing:* Retains **57,237 lemmas** (12.84% of the 445k corpus).
+    *   *Validation:* Achieves **71.62% accuracy**, **85.37% precision** (extremely clean, minimal false positives), and **38.04% recall** (conservative, high false negatives) against Viktorie's gold annotations. Throws out lots of words that Viktorie kept.
 *   **Inclusive Vocabulary (rejecting only syntax/noise):** `predicted_score >= 5.0 AND phrase_probability < 0.5`
 *   **Idiom Collection:** `predicted_score >= 8.0 AND phrase_probability >= 0.5`
 
