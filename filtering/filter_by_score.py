@@ -1,31 +1,33 @@
 #!/usr/bin/env python3
 
 """
-Appends a numeric confidence score to each row in the unified lemmas TSV.
+Appends a numeric confidence score to each row in the unified lemmas TSV using
+the Synthetic ML Annotator models (Strategy E: Composite Rank).
 
 Scoring components:
-  +2     cedict entry present
-  +3     moedict entry present
-  +0.5   wiktionary POS present
-  +0.5 * log10(freq)  intercorp frequency contribution
-  +0.5 * log10(freq)  leipzig frequency contribution
-  +1     dispersion bonus (word present in both intercorp AND leipzig)
+  score = predicted_score * log(1 + corpus_frequency)
 
-Reads from stdin, writes to stdout (header is passed through with two new
-columns: "score" and "score_breakdown").
+Filters:
+  - Drops rows where phrase_probability >= 0.5
+  - Drops rows where combined_rank <= 0.0 (e.g. 0 occurrences in corpus)
+
+Reads from stdin or file, writes to stdout or file.
 """
 
 import sys
 import math
 import argparse
 import regex
+import csv
 
 HAN_PATTERN = regex.compile(r'^\p{Han}+$')
 
 def main():
-    parser = argparse.ArgumentParser(description="Append a numeric confidence score to each row in the unified lemmas TSV.")
+    parser = argparse.ArgumentParser(description="Append a numeric confidence score using Synthetic ML predictions.")
     parser.add_argument("--input", help="Input file (defaults to stdin)")
     parser.add_argument("--output", help="Output file (defaults to stdout)")
+    parser.add_argument("--ml-scores", default="filtering/ml_scoring/synthetic_ml_scored_lemmas.tsv", help="Path to ML scored TSV")
+    parser.add_argument("--min-score", type=float, default=0.0, help="Minimum combined rank to keep")
     args = parser.parse_args()
 
     if args.input:
@@ -39,6 +41,16 @@ def main():
         f_out = sys.stdout
 
     try:
+        # Load ML scores into a dict keyed by simplified
+        ml_scores = {}
+        with open(args.ml_scores, "r", encoding="utf-8") as f_ml:
+            ml_reader = csv.DictReader(f_ml, delimiter="\t", quoting=csv.QUOTE_NONE)
+            for row in ml_reader:
+                ml_scores[row['simplified']] = {
+                    'predicted_score': float(row.get('predicted_score', 0)),
+                    'phrase_probability': float(row.get('phrase_probability', 1.0))
+                }
+
         # Pass header through with new columns
         header_line = f_in.readline()
         if not header_line:
@@ -54,51 +66,42 @@ def main():
             values = line_stripped.split("\t")
             row = dict(zip(column_names, values))
 
-            trad_word = row.get("traditional", "")
-            if not trad_word or len(trad_word) > 5 or not HAN_PATTERN.match(trad_word):
+            simp_word = row.get("simplified", "")
+            if not simp_word or len(simp_word) > 5 or not HAN_PATTERN.match(simp_word):
                 continue
 
             cedict_meaning = row.get("cedict_meaning_en", "").strip()
             if cedict_meaning.lower().startswith("(bound form)"):
                 continue
 
-            score = 0.0
-            breakdown = []
+            # Calculate total freq for Strategy E
+            intercorp_freq = row.get("intercorp_freq", "")
+            leipzig_freq = row.get("leipzig_freq", "")
+            freq_sum = 0
+            if intercorp_freq:
+                freq_sum += sum(int(v) for v in intercorp_freq.split(" | "))
+            if leipzig_freq:
+                freq_sum += sum(int(v) for v in leipzig_freq.split(" | "))
 
-            if row.get("cedict_pinyin", ""):
-                score += 3
-                breakdown.append("cedict=3")
-
-            if row.get("moedict_meaning_zh", ""):
-                score += 3
-                breakdown.append("moedict=3")
-
-            if row.get("wiktionary_pos", ""):
-                score += 0.5
-                breakdown.append("wiktionary=0.5")
-
-            if row.get("intercorp_freq", ""):
-                freq_sum = sum(int(v) for v in row["intercorp_freq"].split(" | "))
-                contrib = round(0.5 * math.log10(freq_sum), 4)
-                score += contrib
-                breakdown.append(f"intercorp={contrib}")
-
-            if row.get("leipzig_freq", ""):
-                freq_sum = sum(int(v) for v in row["leipzig_freq"].split(" | "))
-                contrib = round(0.5 * math.log10(freq_sum), 4)
-                score += contrib
-                breakdown.append(f"leipzig={contrib}")
-
-            if row.get("intercorp_freq", "") and row.get("leipzig_freq", ""):
-                score += 1
-                breakdown.append("dispersion=1")
-
-            if score > 3.0:
-                f_out.write(f"{line_stripped}\t{round(score, 4)}\t{' + '.join(breakdown)}\n")
+            if simp_word in ml_scores:
+                ml_data = ml_scores[simp_word]
+                predicted_score = ml_data['predicted_score']
+                phrase_probability = ml_data['phrase_probability']
+                
+                # Strategy E filtering: must not be a phrase
+                if phrase_probability >= 0.5:
+                    continue
+                
+                # Strategy E combined rank
+                combined_rank = predicted_score * math.log1p(freq_sum)
+                
+                if combined_rank > args.min_score:
+                    breakdown = f"ML_score={predicted_score:.2f} * log(1+freq)={math.log1p(freq_sum):.2f}"
+                    f_out.write(f"{line_stripped}\t{round(combined_rank, 4)}\t{breakdown}\n")
     finally:
-        if args.input:
+        if args.input and args.input != sys.stdin.name:
             f_in.close()
-        if args.output:
+        if args.output and args.output != sys.stdout.name:
             f_out.close()
 
 if __name__ == "__main__":

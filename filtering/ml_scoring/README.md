@@ -32,7 +32,7 @@ We support two distinct machine learning pipelines in this module:
 
 ## 2. Feature Engineering
 
-The pipeline extracts **24 distinct morphological and statistical features** from `unified_lemmas.tsv`:
+The pipeline extracts **24 distinct morphological and statistical features** from `unified_lemmas.tsv` using the `simplified` character as the fundamental anchor:
 
 ### A. Dictionary Presence
 *   `in_cedict`, `in_moedict`, `in_wiktionary`: Binary dictionary existence flags.

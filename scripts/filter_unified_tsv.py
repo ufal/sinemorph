@@ -48,15 +48,15 @@ def main():
             if not row:
                 continue
             total_count += 1
-            trad = row["traditional"]
+            simp = row["simplified"]
 
             # 1. Filter by bad morphs list
-            if trad in filter_morphs:
+            if simp in filter_morphs:
                 removed_error_morphs += 1
                 continue
 
             # 2. Filter by length (keep shorter than 6)
-            if len(trad) >= 6:
+            if len(simp) >= 6:
                 removed_phrases += 1
                 continue
 
@@ -64,6 +64,11 @@ def main():
             cedict_meaning = row.get("cedict_meaning_en", "").lower()
             if "used in" in cedict_meaning:
                 removed_used_in += 1
+                continue
+
+            # 4. Filter by Wiktionary tags (archaic, slang, colloquial, obsolete)
+            wikt_tags = row.get("wiktionary_tags", "").lower()
+            if any(t in wikt_tags for t in ["colloquial", "archaic", "slang", "obsolete", "dialectal", "historical", "vulgar"]):
                 continue
 
             writer.writerow(row)

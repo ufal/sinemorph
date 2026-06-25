@@ -28,20 +28,23 @@ Even if a word is real (and thus scores highly), it might not belong in our core
 *   **Variants & Literary:** Archaic or highly variant characters that muddy the relationships between standard modern lemmas.
 *   **Numerals:** To prevent infinite graph nodes (e.g., 三十三, 三十四...).
 
-This script sweeps the TSV and drops any lemma present in the proposal blocklists.
+This script dynamically converts the traditional proposal lists to **Simplified Chinese** to match the dataset's primary key before sweeping the TSV.
 
-### 3. POS Tag Disambiguation & Frequency Pruning (`filter_pos_by_treebank.py`)
+### 3. Wiktionary Tag Filtering (`filter_unified_tsv.py`)
+In addition to bad morph lists, the pipeline leverages the rich semantic metadata from Wiktionary. Any lemma that contains specific Wiktionary tags (e.g., `colloquial`, `archaic`, `slang`, `obsolete`, `dialectal`, `vulgar`, `historical`) is automatically discarded. This ensures that the final morphological graph strictly models the core, standard lexicon.
+
+### 4. POS Tag Disambiguation & Frequency Pruning (`filter_pos_by_treebank.py`)
 Because Trankit outputs Universal Dependency (UPOS) tags but our frequency extraction inevitably captures anomalous or hallucinatory tags, this script applies a dual-layer filter to the POS distributions:
 *   **Treebank Cross-Referencing:** The parser might occasionally tag `貓` (cat) as a VERB in a highly anomalous sentence. To combat this, the script cross-references the extracted POS tags against a whitelist of valid POS tags for that specific word in standard Chinese Treebanks (CTB). Theoretically impossible tags are instantly dropped.
 *   **The 10% Frequency Threshold:** Even if a word is not explicitly mapped in the treebank, it is subject to a strict statistical constraint. The script calculates the total frequency of all POS tags for a given word in a corpus. Any specific POS tag that accounts for less than 10% of that word's total frequency is considered a parser anomaly (or a statistically insignificant morphological edge-case) and is dropped. 
 
 After applying both filters, the total frequencies are mathematically recalculated to reflect only the valid morphological roles.
 
-### 4. Machine Learning Lexical Scoring (`train_ml_scorer.py`)
-While the previous steps utilize strict heuristics, this step introduces a supervised learning approach. Using a manually annotated gold-standard subset of words, this script trains Random Forest models to predict human lexicographical judgments (ranging from `0`=Noise to `2`=Core Vocabulary). 
-*   **Feature Extraction:** It calculates 16 morphosyntactic features for every word, such as length, corpus dispersion, polyfunctionality (POS entropy), and dictionary backing.
-*   **Prediction:** Through 5-Fold Cross Validation, it trains a classifier and a regressor, applying the learned models across the entire `unified_lemmas.tsv` to assign a predicted validity score to all ~490,000 extractions.
+### 5. Machine Learning Lexical Scoring (`train_synthetic_ml_scorer.py`)
+While the previous steps utilize strict heuristics, this step introduces a supervised learning approach using a combination of regression and classification.
+*   **Feature Extraction:** It calculates over 20 morphosyntactic features for every word anchored on its **Simplified** key, such as length, corpus dispersion, polyfunctionality (POS entropy), dictionary backing, and structural particles.
+*   **Prediction:** Through 5-Fold Cross Validation, it trains a classifier and a regressor, applying the learned models across the entire `unified_lemmas.tsv` to assign a predicted validity score (1-10) and a Phrase Probability to all ~490,000 extractions.
 *   *For a detailed breakdown of the model's performance and feature importances, see `filtering/ml_scoring/README.md`.*
 
-### 5. Finalizing the Graph (`append_resource_signature.py`)
+### 6. Finalizing the Graph (`append_resource_signature.py`)
 Once the dataset is fully filtered and scored, this script generates a `resource_signature` (e.g., marking which dictionaries and corpora validate the lemma). This signature, alongside the ML predicted scores, becomes a permanent metadata field in the final `nodes.tsv`, allowing end-users to filter the graph based on their own confidence thresholds.

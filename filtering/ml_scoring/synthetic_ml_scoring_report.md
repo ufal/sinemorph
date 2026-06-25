@@ -8,17 +8,17 @@ This model annotates the full Chinese lemmas corpus with two continuous scores:
 
 | Regressor Model | Mean Absolute Error (MAE) | Pearson Correlation ($r$) |
 | :--- | :---: | :---: |
-| Ridge Regression | 1.9972 | 0.4919 |
-| SVR (RBF Kernel) | 1.7055 | 0.5451 |
-| Random Forest Regressor | 1.8247 | 0.5624 |
+| Ridge Regression | 2.0829 | 0.4282 |
+| SVR (RBF Kernel) | 1.7700 | 0.5012 |
+| Random Forest Regressor | 1.9099 | 0.5157 |
 
 ## 2. Phrase Detection Performance (5-Fold CV)
 
 | Classifier Model | Macro F1 | Accuracy | Recall (Phrase) | Precision (Phrase) |
 | :--- | :---: | :---: | :---: | :---: |
-| Logistic Regression | 0.8322 | 0.8712 | 0.7652 | 0.7430 |
-| SVM (RBF, Prob) | 0.7748 | 0.7984 | 0.9382 | 0.5617 |
-| Random Forest Classifier | 0.7843 | 0.8078 | 0.9444 | 0.5737 |
+| Logistic Regression | 0.8009 | 0.8280 | 0.9077 | 0.6075 |
+| SVM (RBF, Prob) | 0.7747 | 0.7994 | 0.9277 | 0.5635 |
+| Random Forest Classifier | 0.7820 | 0.8058 | 0.9405 | 0.5711 |
 
 ## 3. Selected Architectures
 - Score Regressor: `SVR (RBF Kernel)`

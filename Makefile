@@ -163,24 +163,19 @@ init:
 # ==============================================================================
 # Extract each source format into a standardized interim format
 $(DATA_INTERIM)/cedict.tsv: $(CEDICT)
-
-	$(PYTHON) $(SCRIPTS)/extract_source.py --source cedict --input $(CEDICT) --output $@
+	$(PYTHON) $(SCRIPTS)/extract_cedict.py --input $(CEDICT) --output $@
 
 $(DATA_INTERIM)/intercorp.tsv: $(INTERCORP)
-
-	$(PYTHON) $(SCRIPTS)/extract_source.py --source intercorp --input $(INTERCORP) --output $@
+	$(PYTHON) $(SCRIPTS)/extract_intercorp.py --input $(INTERCORP) --output $@
 
 $(DATA_INTERIM)/leipzig.tsv: $(LEIPZIG)
-
-	$(PYTHON) $(SCRIPTS)/extract_source.py --source leipzig --input $(LEIPZIG) --output $@
+	$(PYTHON) $(SCRIPTS)/extract_leipzig.py --input $(LEIPZIG) --output $@
 
 $(DATA_INTERIM)/moedict.tsv: $(MOEDICT)
-
-	$(PYTHON) $(SCRIPTS)/extract_source.py --source moedict --input $(MOEDICT) --output $@
+	$(PYTHON) $(SCRIPTS)/extract_moedict.py --input $(MOEDICT) --output $@
 
 $(DATA_INTERIM)/wiktionary.tsv: $(WIKTIONARY)
-
-	$(PYTHON) $(SCRIPTS)/extract_source.py --source wiktionary --input $(WIKTIONARY) --output $@
+	$(PYTHON) $(SCRIPTS)/extract_wiktionary.py --input $(WIKTIONARY) --output $@
 
 # Build the wide unified lemmas file mapping all data sources
 build-unified: $(DATA_INTERIM)/cedict.tsv $(DATA_INTERIM)/intercorp.tsv $(DATA_INTERIM)/leipzig.tsv $(DATA_INTERIM)/moedict.tsv $(DATA_INTERIM)/wiktionary.tsv
@@ -233,7 +228,10 @@ treebank-filter: cedict-filter treebank-pos
 		--output $(TREEBANK_FILTERED_TSV)
 
 # Filter the treebank-filtered TSV by calculated score
-filter-score: treebank-filter
+ml-synthetic: build-unified treebank-pos
+	$(MAKE) -C filtering/ml_scoring score_synthetic
+
+filter-score: treebank-filter ml-synthetic
 	$(PYTHON) filtering/filter_by_score.py --input $(TREEBANK_FILTERED_TSV) --output $(SCORE_FILTERED_TSV)
 
 # Append final resource signature based on sources present

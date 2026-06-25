@@ -74,16 +74,54 @@ traditional          predicted_score    predicted_is_phrase    phrase_probabilit
 
 ### Suggested Filtering Rules:
 *   **Optimal Viktorie-Matching Lexicon:** `predicted_score >= 5.80 AND phrase_probability < 0.48`
-    *   *Note: This threshold was mathematically optimized against Viktorie's 222 gold annotations (binarizing score 2 as Keep and scores 0 & 1 as Discard), achieving 68% accuracy and 83.7% recall.*
+    *   *Sizing:* Retains **344,440 lemmas** (61.08% of the 563k total pool).
+    *   *Corpus Coverage:* Covers **98.88%** of all active occurrences.
+    *   *Validation:* Mathematically optimized against Viktorie's 222 gold annotations (binarizing score 2 as Keep and scores 0 & 1 as Discard), achieving **62.44% accuracy**, **52.90% precision**, **89.13% recall**, and an **F1-Score of 66.40%**.
 *   **Strict Morphological Core:** `predicted_score >= 8.0 AND phrase_probability < 0.5`
-    *   *Sizing:* Retains **57,237 lemmas** (12.84% of the 445k corpus).
-    *   *Validation:* Achieves **71.62% accuracy**, **85.37% precision** (extremely clean, minimal false positives), and **38.04% recall** (conservative, high false negatives) against Viktorie's gold annotations. Throws out lots of words that Viktorie kept.
+    *   *Sizing:* Retains **87,759 lemmas** (15.56% of the 563k total pool).
+    *   *Corpus Coverage:* Covers **97.77%** of all active occurrences.
+    *   *Validation:* Achieves **71.49% accuracy**, **80.85% precision** (extremely clean, minimal false positives), **41.30% recall** (conservative, high false negatives), and an **F1-Score of 54.68%**.
 *   **Inclusive Vocabulary (rejecting only syntax/noise):** `predicted_score >= 5.0 AND phrase_probability < 0.5`
+    *   *Sizing:* Retains **377,023 lemmas** (66.86% of the 563k total pool).
+    *   *Corpus Coverage:* Covers **98.98%** of all active occurrences.
 *   **Idiom Collection:** `predicted_score >= 8.0 AND phrase_probability >= 0.5`
+    *   *Sizing:* Retains **68,381 lemmas** (12.12% of the 563k total pool).
+    *   *Corpus Coverage:* Covers **0.51%** of all active occurrences (reflecting the sparse, low-frequency distribution of idiomatic expressions).
 
 ---
 
-## 7. Model Feature Glossary
+## 7. Corpus Coverage & Ranking Analysis
+
+To evaluate the utility of the predicted lexicon in actual language use, we analyzed how the **cumulative corpus coverage** (measured across 147.8M total occurrences in Intercorp and Leipzig) grows across different headword ranking strategies.
+
+This analysis directly addresses the trade-off between dictionary legacy (words that appear in traditional dictionaries but are never used) and active language usage.
+
+![Cumulative Corpus Coverage Chart](file:///e:/sinemorph/filtering/ml_scoring/corpus_coverage_chart.png)
+
+### Ranking Strategies and Coverage Growth
+
+| Rank (Headwords) | Strategy A (Frequency Max) | Strategy C (Non-Phrases by Quality Score) | Strategy E (Non-Phrases by Combined Rank)* |
+| :---: | :---: | :---: | :---: |
+| **10,000** | 94.29% | 16.69% | 93.71% |
+| **25,000** | 97.63% | 85.23% | 96.92% |
+| **50,000** | 99.17% | 92.47% | **98.41%** |
+| **100,000** | 99.97% | **97.79%** | **99.30%** |
+| **150,000** | 100.00% | 98.04% | 99.30% |
+| **200,000** | 100.00% | 98.05% | 99.30% |
+| *Final Pool* | *100.00% (563k)* | *99.30% (430k)* | *99.30% (430k)* |
+
+*\*Note: Strategy E sorts non-phrases (phrase_probability < 0.5) by a composite rank defined as `predicted_score * log(1 + frequency)`. This balances quality (weeding out noise) with actual occurrence in the corpus.*
+
+### Key Takeaways
+1.  **High Utility at 100k:** Under **Strategy C** (sorting non-phrases strictly by predicted score), we achieve **97.79% coverage** at 100,000 headwords. This proves that the low recall of the "Strict Core" is primarily a struggle with traditional dictionary legacy—rare words that have zero actual usage in the corpus.
+2.  **Optimal Composite Ranking (Strategy E):** By using the combined ranking score (`predicted_score * log(1 + frequency)`):
+    *   At **50,000 headwords**, we already cover **98.41%** of the active corpus.
+    *   At **100,000 headwords**, we cover **99.30%** of the active corpus.
+    This provides an excellent operational lexicon that covers >98% of the language while successfully filtering out phrases and noise.
+
+---
+
+## 8. Model Feature Glossary
 
 The dual-head annotator uses **24 distinct features** extracted from dictionary meta-data, corpora frequencies, POS distributions, and string patterns. They are grouped into six main categories:
 
@@ -116,7 +154,7 @@ The dual-head annotator uses **24 distinct features** extracted from dictionary 
 *   **`treebank_x_intercorp`:** `in_treebank` multiplied by `log_intercorp_freq`. High value indicates common, well-attested morphological words.
 
 ### F. Phrase & Name Detection Heuristics
-*   **`has_pinyin_spaces`:** Binary flag indicating if the Pinyin representation in any dictionary contains spaces (e.g. `da bai lang`), which immediately signals multi-word segmentation.
+*   **`has_pinyin_spaces`:** Binary flag (1/0) checking if the Pinyin representation in any dictionary contains *any* spaces. Since dictionaries like CC-CEDICT natively separate every syllable with a space (e.g. `da4 bai2`), this evaluates to 1 for almost all multi-character words (74.7% of the dataset) and functions as a proxy for `word_length >= 2`.
 *   **`has_particle`:** Flags lemmas of length $\ge 3$ containing grammatical particles (`的`, `之`, `了`, `在`, `與`, `而`, `以`, `於`, `得`, `著`). These are strong indicators of syntactic phrase structures.
 *   **`has_idiom_gloss`:** Flags entries whose English glosses contain keywords like `"idiom"`, `"chengyu"`, or `"phrase"`.
 *   **`has_capitalized_gloss`:** Detects capital letters in the middle of English translations (excluding common lowercase words), indicating proper noun phrases (e.g., place or person names).

@@ -159,13 +159,13 @@ def main():
     with open(args.unified, "r", encoding="utf-8") as f:
         reader = csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
         for row in reader:
-            trad = row.get("traditional", "")
-            if trad:
-                unified_dict[trad] = row
-                if len(trad) == 1:
+            simp = row.get("simplified", "")
+            if simp:
+                unified_dict[simp] = row
+                if len(simp) == 1:
                     i_f = float(row.get('intercorp_freq')) if row.get('intercorp_freq') else 0.0
                     l_f = float(row.get('leipzig_freq')) if row.get('leipzig_freq') else 0.0
-                    char_freqs[trad] = i_f + l_f
+                    char_freqs[simp] = i_f + l_f
 
     # Load Synthetic Scores
     print("Loading synthetic scores dataset...")
@@ -353,7 +353,7 @@ def main():
     print(f"Exporting annotations to {args.output}...")
     with open(args.output, "w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, delimiter="\t", lineterminator="\n")
-        writer.writerow(["traditional", "predicted_score", "predicted_is_phrase", "phrase_probability"])
+        writer.writerow(["simplified", "predicted_score", "predicted_is_phrase", "phrase_probability"])
         for i in range(len(all_lemmas)):
             is_phrase_bool = "true" if pred_phrase_bin[i] == 1 else "false"
             writer.writerow([

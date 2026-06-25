@@ -30,7 +30,7 @@ def main():
         reader = csv.DictReader(f, delimiter="\t")
         fieldnames = reader.fieldnames
         for row in reader:
-            word = row.get("traditional", "").strip()
+            word = row.get("simplified", "").strip()
             if not word:
                 continue
             
@@ -54,7 +54,7 @@ def main():
     matching_words = []
     
     for row in words_2char:
-        word = row["traditional"]
+        word = row["simplified"]
         char1 = word[0]
         char2 = word[1]
         
@@ -73,7 +73,7 @@ def main():
             os.makedirs(os.path.dirname(args.output_txt), exist_ok=True)
         with open(args.output_txt, "w", encoding="utf-8", newline="\n") as f:
             for row in matching_words:
-                f.write(row["traditional"] + "\n")
+                f.write(row["simplified"] + "\n")
         print(f"Saved list to {args.output_txt}")
 
     # Write output TSV

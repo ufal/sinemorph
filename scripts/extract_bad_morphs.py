@@ -5,6 +5,9 @@ Parses the new CSV annotations to output a list of bad morphs.
 import argparse
 import sys
 import csv
+import opencc
+
+t2s = opencc.OpenCC('t2s')
 
 def main():
     parser = argparse.ArgumentParser(description="Extract bad morphs from the new CSV annotation file.")
@@ -42,14 +45,14 @@ def main():
                 char_val = row[char_idx].strip()
                 ann_val = row[ann_idx].strip().lower()
                 if char_val and ann_val != 'f':
-                    bad_morphs.add(char_val)
+                    bad_morphs.add(t2s.convert(char_val))
 
             # 2-character portions (ab, bc)
             for char_idx, ann_idx in [(4, 10), (5, 11)]:
                 char_val = row[char_idx].strip()
                 ann_val = row[ann_idx].strip().lower()
                 if char_val and ann_val != 'f':
-                    bad_morphs.add(char_val)
+                    bad_morphs.add(t2s.convert(char_val))
 
     with open(args.output, "w", encoding="utf-8", newline="\n") as f:
         for morph in sorted(list(bad_morphs)):

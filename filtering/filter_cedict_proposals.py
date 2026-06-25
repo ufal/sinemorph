@@ -15,7 +15,9 @@ Usage:
 
 import argparse
 import sys
+import opencc
 
+t2s = opencc.OpenCC('t2s')
 
 def load_blocklist(filepaths: list[str]) -> set[str]:
     """Load all words from the first column of each proposal TSV."""
@@ -28,7 +30,7 @@ def load_blocklist(filepaths: list[str]) -> set[str]:
                     continue
                 word = line.split("\t")[0].strip()
                 if word:
-                    blocklist.add(word)
+                    blocklist.add(t2s.convert(word))
     return blocklist
 
 
@@ -58,15 +60,15 @@ def main():
         fout.write(header)
         col_names = header.rstrip("\n\r").split("\t")
 
-        # The primary key is always "traditional" (first column)
+        # The primary key is always "simplified" (first column)
         try:
-            trad_idx = col_names.index("traditional")
+            simp_idx = col_names.index("simplified")
         except ValueError:
-            trad_idx = 0
+            simp_idx = 0
 
         for line in fin:
             cols = line.rstrip("\n\r").split("\t")
-            word = cols[trad_idx] if len(cols) > trad_idx else ""
+            word = cols[simp_idx] if len(cols) > simp_idx else ""
             if word in blocklist:
                 removed += 1
             else:

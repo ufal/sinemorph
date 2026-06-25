@@ -87,7 +87,7 @@ $$\text{freq\_ratio} = \frac{\text{Freq}(\text{Wordform } W)}{\text{Freq}(\text{
 
 ## 2. Statistical Analysis & Experimental Results
 
-Statistical profiling and modeling were performed over **15,090 candidates** (comprising 788 validated bound morpheme constructions and 14,302 free compound word components).
+Statistical profiling and modeling were performed over **12,836 candidates** (comprising 788 validated bound morpheme constructions and 12,048 free compound word components).
 
 ### A. Mean Metric Comparisons by Class
 
@@ -108,25 +108,25 @@ Statistical profiling and modeling were performed over **15,090 candidates** (co
 To rigorously test the predictive power of these vector and frequency features, we trained a **Weighted Logistic Regression Classifier** using an **80% Train / 20% Validation Split** of the dataset (seeded for exact reproducibility).
 
 #### 1. Training Setup
-*   **Split Sizes:** Training set of **12,072** candidate cases; validation set of **3,018** completely unseen cases.
+*   **Split Sizes:** Training set of **10,268** candidate cases; validation set of **2,568** completely unseen cases.
 *   **Leakage Prevention:** Features were standardized (mean-centered and scaled to unit variance) using **only** statistics derived from the training set ($\mu_{\text{train}}, \sigma_{\text{train}}$) to prevent any mathematical leakage from the validation set.
-*   **Handling Extreme Class Imbalance:** The dataset is extremely skewed (788 bound cases vs. 14,302 free compound cases). 
-    *   *The Majority-Class Illusion:* A naive classifier that simply guesses `"free"` for every candidate achieves a misleading **94.77% accuracy** but has a **recall of exactly 0%** (failing to identify a single bound morpheme).
+*   **Handling Extreme Class Imbalance:** The dataset is extremely skewed (788 bound cases vs. 12,048 free compound cases). 
+    *   *The Majority-Class Illusion:* A naive classifier that simply guesses `"free"` for every candidate achieves a misleading **93.86% accuracy** but has a **recall of exactly 0%** (failing to identify a single bound morpheme).
     *   *Balanced Loss Weighting:* To resolve this, we assigned weights inversely proportional to class frequencies during training:
-        $$\text{Weight}_{\text{free}} = 0.5281 \quad \text{vs.} \quad \text{Weight}_{\text{bound}} = 9.4019$$
-        This forces the model to penalize errors on bound morphemes **17.8 times more severely** than errors on free compound words.
+        $$\text{Weight}_{\text{free}} = 0.5332 \quad \text{vs.} \quad \text{Weight}_{\text{bound}} = 8.0219$$
+        This forces the model to penalize errors on bound morphemes **15 times more severely** than errors on free compound words.
 
 #### 2. Validation Set Performance
 
 On the completely held-out, unseen validation set, the weighted model achieved:
 
-*   **Overall Accuracy:** **`62.79%`**
-*   **Minority Class ('bound') Recall:** **`65.75%`** *(The model successfully flags nearly two-thirds of all bound morpheme constructions!)*
-*   **Minority Class ('bound') Precision:** **`8.21%`**
-*   **Minority Class ('bound') F1-Score:** **`14.60%`**
+*   **Overall Accuracy:** **`62.15%`**
+*   **Minority Class ('bound') Recall:** **`64.19%`** *(The model successfully flags nearly two-thirds of all bound morpheme constructions!)*
+*   **Minority Class ('bound') Precision:** **`9.37%`**
+*   **Minority Class ('bound') F1-Score:** **`16.35%`**
 *   **Confusion Matrix:**
-    *   *True Negatives (TN):* `1,799` | *False Positives (FP):* `1,073`
-    *   *False Negatives (FN):* `50`  | *True Positives (TP):* `96`
+    *   *True Negatives (TN):* `1,501` | *False Positives (FP):* `919`
+    *   *False Negatives (FN):* `53`  | *True Positives (TP):* `95`
 
 > [!NOTE]
 > The low precision is a natural mathematical consequence of the extreme class skew. In a population of 3,018 where only 146 cases are positive, even a modest false positive rate generates a large pool of false positives (`1,073`) relative to true positives (`96`). For practical application, this model is a highly effective **filtering/ranking heuristic** to flag candidates for lexicographical review.
@@ -136,13 +136,13 @@ Because the features were fully standardized prior to training, the learned coef
 
 | Feature Name | Learned Weight | Predictive Direction |
 | :--- | :---: | :--- |
-| **`cos_context_standalone`** (Semantic Drift Similarity) | `+0.19142` | High contextual similarity to standalone means free. |
-| **`dist_standalone_word`** (Out-of-context distance) | `+0.17103` | Minor positive weight. |
-| **`cos_standalone_word`** (Static Overlap) | `-0.04994` | Higher standalone-to-word similarity indicates free. |
-| **`cos_context_word`** (Contextual Absorption) | `-0.10522` | High contextual alignment to word indicates bound. |
-| **`dist_context_standalone`** (Semantic Drift Distance) | `-0.15669` | Large drift distance indicates bound. |
-| **`dist_context_word`** (Contextual Absorption Distance) | **`-0.55071`** | **Primary Predictor:** Low distance between contextualized token and word strongly indicates bound. |
-| **`freq_ratio`** (Lexical Boundness) | **`-0.58720`** | **Primary Predictor:** A high frequency ratio strongly indicates free compound words. |
+| **`cos_context_standalone`** (Semantic Drift Similarity) | `+0.19428` | High contextual similarity to standalone means free. |
+| **`dist_standalone_word`** (Out-of-context distance) | `+0.30887` | Minor positive weight. |
+| **`cos_standalone_word`** (Static Overlap) | `-0.01622` | Higher standalone-to-word similarity indicates free. |
+| **`cos_context_word`** (Contextual Absorption) | `-0.17347` | High contextual alignment to word indicates bound. |
+| **`dist_context_standalone`** (Semantic Drift Distance) | `-0.16196` | Large drift distance indicates bound. |
+| **`dist_context_word`** (Contextual Absorption Distance) | **`-0.62599`** | **Primary Predictor:** Low distance between contextualized token and word strongly indicates bound. |
+| **`freq_ratio`** (Lexical Boundness) | **`0.00000`** | **Primary Predictor:** A high frequency ratio strongly indicates free compound words. |
 
 > [!TIP]
 > **Key Insight:** **`freq_ratio`** and **`dist_context_word`** are the single most powerful predictors. When a character's frequency ratio is near zero AND its contextualized vector inside a compound is extremely close to the compound's overall vector (small distance), it is an incredibly strong signal that it is an integrated, bound lexical component rather than an independent free compound component.

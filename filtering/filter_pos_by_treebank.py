@@ -97,8 +97,8 @@ def main():
         writer.writeheader()
 
         for row in reader:
-            trad = row.get("traditional", "")
-            valid_pos_set = treebank_valid.get(trad, None)
+            simp = row.get("simplified", "")
+            valid_pos_set = treebank_valid.get(simp, None)
 
             def filter_corpus_pos(pos_str):
                 if not pos_str:

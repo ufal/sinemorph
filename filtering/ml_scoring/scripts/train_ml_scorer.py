@@ -125,13 +125,13 @@ def main():
     with open(args.unified, "r", encoding="utf-8") as f:
         reader = csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
         for row in reader:
-            trad = row.get("traditional", "")
-            if trad:
-                unified_dict[trad] = row
-                if len(trad) == 1:
+            simp = row.get("simplified", "")
+            if simp:
+                unified_dict[simp] = row
+                if len(simp) == 1:
                     i_f = float(row.get('intercorp_freq')) if row.get('intercorp_freq') else 0.0
                     l_f = float(row.get('leipzig_freq')) if row.get('leipzig_freq') else 0.0
-                    char_freqs[trad] = i_f + l_f
+                    char_freqs[simp] = i_f + l_f
 
     # Load Annotations
     gold_data = []
@@ -286,7 +286,7 @@ def main():
     # Export
     with open(args.output, "w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, delimiter="\t", lineterminator="\n")
-        writer.writerow(["traditional", "viktorie_pred", "chatgpt_pred"])
+        writer.writerow(["simplified", "viktorie_pred", "chatgpt_pred"])
         for i in range(len(all_lemmas)):
             writer.writerow([all_lemmas[i], pred_vik[i], pred_chat[i]])
 
