@@ -2,14 +2,15 @@
 
 """
 Appends a numeric confidence score to each row in the unified lemmas TSV using
-the Synthetic ML Annotator models (Strategy E: Composite Rank).
+the Synthetic ML Annotator models (Strategy F: Scaled Composite Rank).
 
 Scoring components:
-  score = predicted_score * log(1 + corpus_frequency)
+  score = predicted_score + log10(1 + corpus_frequency)
 
 Filters:
   - Drops rows where phrase_probability >= 0.5
-  - Drops rows where combined_rank <= 0.0 (e.g. 0 occurrences in corpus)
+  - Drops rows where combined_rank <= min_score
+  - Sorts descending by combined_rank and extracts top K (if specified)
 
 Reads from stdin or file, writes to stdout or file.
 """
@@ -28,6 +29,7 @@ def main():
     parser.add_argument("--output", help="Output file (defaults to stdout)")
     parser.add_argument("--ml-scores", default="filtering/ml_scoring/synthetic_ml_scored_lemmas.tsv", help="Path to ML scored TSV")
     parser.add_argument("--min-score", type=float, default=0.0, help="Minimum combined rank to keep")
+    parser.add_argument("--top-k", type=int, default=0, help="If > 0, sorts by rank and extracts only the top K rows")
     args = parser.parse_args()
 
     if args.input:
@@ -59,6 +61,7 @@ def main():
         column_names = header_line.split("\t")
         f_out.write(header_line + "\tscore\tscore_breakdown\n")
 
+        passed_rows = []
         for line in f_in:
             line_stripped = line.rstrip("\r\n")
             if not line_stripped:
@@ -88,16 +91,24 @@ def main():
                 predicted_score = ml_data['predicted_score']
                 phrase_probability = ml_data['phrase_probability']
                 
-                # Strategy E filtering: must not be a phrase
+                # Strategy F filtering: must not be a phrase
                 if phrase_probability >= 0.5:
                     continue
                 
-                # Strategy E combined rank
-                combined_rank = predicted_score * math.log1p(freq_sum)
+                # Strategy F combined rank
+                combined_rank = predicted_score + math.log10(1 + freq_sum)
                 
                 if combined_rank > args.min_score:
-                    breakdown = f"ML_score={predicted_score:.2f} * log(1+freq)={math.log1p(freq_sum):.2f}"
-                    f_out.write(f"{line_stripped}\t{round(combined_rank, 4)}\t{breakdown}\n")
+                    breakdown = f"ML_score={predicted_score:.2f} + log10(1+freq)={math.log10(1+freq_sum):.2f}"
+                    passed_rows.append((combined_rank, breakdown, line_stripped))
+
+        # Sort and write
+        passed_rows.sort(key=lambda x: x[0], reverse=True)
+        if args.top_k > 0:
+            passed_rows = passed_rows[:args.top_k]
+            
+        for rank, breakdown, line_stripped in passed_rows:
+            f_out.write(f"{line_stripped}\t{round(rank, 4)}\t{breakdown}\n")
     finally:
         if args.input and args.input != sys.stdin.name:
             f_in.close()

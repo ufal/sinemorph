@@ -232,7 +232,7 @@ ml-synthetic: build-unified treebank-pos
 	$(MAKE) -C filtering/ml_scoring score_synthetic
 
 filter-score: treebank-filter ml-synthetic
-	$(PYTHON) filtering/filter_by_score.py --input $(TREEBANK_FILTERED_TSV) --output $(SCORE_FILTERED_TSV)
+	$(PYTHON) filtering/filter_by_score.py --input $(TREEBANK_FILTERED_TSV) --output $(SCORE_FILTERED_TSV) --top-k 50000
 
 # Append final resource signature based on sources present
 append-signatures: filter-score

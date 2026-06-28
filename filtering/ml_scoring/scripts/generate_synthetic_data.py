@@ -27,7 +27,8 @@ sem = asyncio.Semaphore(3)
 # Batched System Prompt (Prompt 5) - Requests score and is_phrase classification
 PROMPT_BATCH = """
 You are a master lexicographer. Rate the following list of words for inclusion in a strict CHINESE ONLY morphological lexicon.
-Provide a score from 1 to 10 for each word (1 = absolute noise/garbage/foreign/entire phrase, 10 = core essential vocabulary).
+Provide a score from 1 to 10 for each word (1 = absolute noise/garbage/foreign/entire phrase/not a word, 10 = core essential vocabulary).
+The goal is to include only words that are real so give not real words a low score.
 
 Also, you must identify if each item is a multi-word phrase, an idiom (e.g. chengyu), or a full sentence.
 Set "is_phrase" to true if the item is an idiom, chengyu, multi-word phrase, or sentence.
@@ -118,7 +119,7 @@ async def score_batch(words: List[str], retries: int = 3, delay: float = 2.0) ->
 
 async def main():
     input_file = "data/interim/unified_lemmas.tsv"
-    output_file = "filtering/ml_scoring/synthetic_scores_5k.csv"
+    output_file = "filtering/ml_scoring/synthetic_scores_20k.csv"
     
     print("Loading unified lemmas...")
     if not os.path.exists(input_file):
@@ -136,9 +137,9 @@ async def main():
     unique_words = list(dict.fromkeys(all_words))
     print(f"Loaded {len(unique_words)} unique lemmas out of {len(all_words)} total rows.")
     
-    # Sample 5,000 words randomly (using seed for reproducibility)
+    # Sample 20,000 words randomly (using seed for reproducibility)
     random.seed(42)
-    sampled_words = random.sample(unique_words, min(5000, len(unique_words)))
+    sampled_words = random.sample(unique_words, min(20000, len(unique_words)))
     print(f"Sampled {len(sampled_words)} words for scoring.")
     
     # Load existing progress if file exists and schema matches
