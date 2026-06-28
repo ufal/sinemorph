@@ -12,15 +12,14 @@
 # Slurm Job Allocation Directives (SBATCH)
 # ------------------------------------------------------------------------------
 # Set the human-readable job name
-#SBATCH --job-name=trankit_subtitles_array
+#SBATCH --job-name=trankit_tedtalks_array
 
 # Define output log files. %A is the master job ID, %a is the task ID in the array.
-#SBATCH -o logs/trankit_subtitles_%A_%a.out
-#SBATCH -e logs/trankit_subtitles_%A_%a.err
+#SBATCH -o logs/trankit_tedtalks_%A_%a.out
+#SBATCH -e logs/trankit_tedtalks_%A_%a.err
 
-# Create a Job Array for indices 0-7 (8 target Intercorp XML files)
-# We throttle the array with %4 to limit the number of parallel tasks to 4.
-#SBATCH --array=0-7%4
+# Target ONLY files 00 and 01 for TEDTALKS
+#SBATCH --array=0-1
 
 # Select the GPU partition queue (gpu-ms is standard for Deep Learning Lab nodes)
 #SBATCH -p gpu-ms
@@ -34,7 +33,7 @@
 # Memory limit per task (Trankit models need ~6-8GB RAM)
 #SBATCH --mem=12G
 
-# Set the maximum run time limit (each chunk of ~500k sentences on GPU at ~9.3 sent/s takes ~15 hours)
+# Set the maximum run time limit 
 #SBATCH --time=20:00:00
 
 # ------------------------------------------------------------------------------
@@ -81,28 +80,17 @@ else
 fi
 
 # 5. Ensure target directories exist
-mkdir -p logs
+mkdir -p data/chunks logs
 
 # ------------------------------------------------------------------------------
 # Dynamic File Mapping & Script Execution
 # ------------------------------------------------------------------------------
-# List of target files to process in the array
-FILES=(
-  "data/chunks/_SYNDICATE_2017.zh-00.xml"
-  "data/chunks/_SYNDICATE_2018.zh-00.xml"
-  "data/chunks/_SYNDICATE_2019.zh-00.xml"
-  "data/chunks/_SYNDICATE_2020.zh-00.xml"
-  "data/chunks/_SYNDICATE_2021.zh-00.xml"
-  "data/chunks/jen-ctyri_knihy.zh-00.xml"
-  "data/chunks/ju-dva_liangy_ryzoveho.zh-00.xml"
-  "data/chunks/su-manzelky_a_konkubin.zh-00.xml"
-)
+# Map the Task ID to a two-digit zero-padded string (e.g. 00 -> "00")
+CHUNK_ID=$(printf "%02d" $SLURM_ARRAY_TASK_ID)
 
-# Map the Task ID to the corresponding input file
-INPUT_XML="${FILES[$SLURM_ARRAY_TASK_ID]}"
-
-# Determine output CoNLL-U path in the same directory as the input XML
-OUTPUT_CONLLU="${INPUT_XML%.xml}.conllu"
+# Define paths aligned with your cluster_computing workspace layout:
+INPUT_XML="data/chunks/_TEDTALKS_part_${CHUNK_ID}.xml"
+OUTPUT_CONLLU="data/chunks/_TEDTALKS_part_${CHUNK_ID}.conllu"
 
 echo "Input XML Path:  $INPUT_XML"
 echo "Output CoNLL-U:  $OUTPUT_CONLLU"
@@ -113,7 +101,6 @@ if [ ! -f "$INPUT_XML" ]; then
 fi
 
 # Run the python script using the activated venv python
-# We pass --gpu to instruct Trankit to leverage PyTorch CUDA on this GPU node
 python scripts/run_trankit_intercorp.py \
     --input "$INPUT_XML" \
     --output "$OUTPUT_CONLLU" \
@@ -122,4 +109,3 @@ python scripts/run_trankit_intercorp.py \
 echo "=================================================="
 echo "Task $SLURM_ARRAY_TASK_ID completed at $(date)"
 echo "=================================================="
-

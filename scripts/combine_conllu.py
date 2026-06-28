@@ -7,15 +7,19 @@ import os
 import glob
 
 def main():
-    processed_dir = r"data/processed/intercorp"
-    output_file = os.path.join(processed_dir, "intercorp_combined.conllu")
+    chunks_dir = r"data/processed/intercorp/chunks"
+    output_dir = r"data/processed/intercorp"
+    output_file = os.path.join(output_dir, "intercorp_combined.conllu")
 
-    if not os.path.exists(processed_dir):
-        print(f"Error: Processed directory {processed_dir} does not exist.")
+    if not os.path.exists(chunks_dir):
+        print(f"Error: Chunks directory {chunks_dir} does not exist.")
         return
 
-    # Find all .conllu files in the directory
-    conllu_pattern = os.path.join(processed_dir, "*.conllu")
+    # Ensure output directory exists
+    os.makedirs(output_dir, exist_ok=True)
+
+    # Find all .conllu files in the chunks directory
+    conllu_pattern = os.path.join(chunks_dir, "*.conllu")
     files = glob.glob(conllu_pattern)
     
     # Filter out the combined files and any generated reverted/simplified files
@@ -44,7 +48,7 @@ def main():
     total_bytes = 0
     merged_count = 0
 
-    with open(output_file, "w", encoding="utf-8") as outfile:
+    with open(output_file, "wb") as outfile:
         for fpath in files:
             fname = os.path.basename(fpath)
             size_mb = os.path.getsize(fpath) / (1024 * 1024)
@@ -52,16 +56,16 @@ def main():
             
             # Stream read/write in blocks of 64KB
             try:
-                with open(fpath, "r", encoding="utf-8") as infile:
+                with open(fpath, "rb") as infile:
                     while True:
                         block = infile.read(65536)
                         if not block:
                             break
                         outfile.write(block)
-                        total_bytes += len(block.encode("utf-8"))
+                        total_bytes += len(block)
                 
                 # Ensure each file's content ends with a newline to separate neatly
-                outfile.write("\n")
+                outfile.write(b"\n")
                 merged_count += 1
             except Exception as e:
                 print(f"Error merging {fname}: {e}")

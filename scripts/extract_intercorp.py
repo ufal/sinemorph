@@ -6,6 +6,7 @@ from extract_utils import write_extracted_data
 
 # Initialize OpenCC for Simplified to Traditional conversion
 s2t = OpenCC('s2t')
+t2s = OpenCC('t2s')
 
 def parse_intercorp(input_path):
     headers = ["simplified", "traditional", "pos", "freq"]
@@ -18,7 +19,7 @@ def parse_intercorp(input_path):
                 parts = line.strip().split("\t")
                 if len(parts) >= 3:
                     # word, pos, count
-                    simp = parts[0].strip()
+                    simp = t2s.convert(parts[0].strip())
                     pos = parts[1].strip()
                     freq = parts[2].strip()
                     

@@ -8,7 +8,25 @@ This phase contains the logic for refining the massive, noisy list of raw lemmas
 
 The filtering pipeline applies a funnel approach: we start with millions of unique tokens extracted from Intercorp and Leipzig, and progressively disqualify tokens that do not meet strict linguistic, morphological, and statistical criteria.
 
-### 1. Statistical Confidence Scoring (`filter_by_score.py`)
+### 1. Wiktionary Tag & Bad Morph Filtering (`filter_unified_tsv.py`)
+In addition to a manual bad morph list, the pipeline leverages the rich semantic metadata from Wiktionary. Any lemma that contains specific Wiktionary tags (e.g., `colloquial`, `archaic`, `slang`, `obsolete`, `dialectal`, `vulgar`, `historical`) is automatically discarded. This ensures that the final morphological graph strictly models the core, standard lexicon.
+
+### 2. Exclusion Blocklists (`filter_cedict_proposals.py`)
+Even if a word is real (and thus scores highly), it might not belong in our core morphological dictionary. We maintain explicit TSV blocklists to filter out specific subsets of the Chinese lexicon:
+*   **Idioms (Chengyu):** Highly restricted 4-character idioms that do not undergo standard morphological derivation.
+*   **Variants & Literary:** Archaic or highly variant characters that muddy the relationships between standard modern lemmas.
+*   **Numerals:** To prevent infinite graph nodes (e.g., 三十三, 三十四...).
+
+This script dynamically converts the traditional proposal lists to **Simplified Chinese** to match the dataset's primary key before sweeping the TSV.
+
+### 3. POS Tag Disambiguation & Frequency Pruning (`filter_pos_by_treebank.py`)
+Because Trankit outputs Universal Dependency (UPOS) tags but our frequency extraction inevitably captures anomalous or hallucinatory tags, this script applies a dual-layer filter to the POS distributions:
+*   **Treebank Cross-Referencing:** The parser might occasionally tag `貓` (cat) as a VERB in a highly anomalous sentence. To combat this, the script cross-references the extracted POS tags against a whitelist of valid POS tags for that specific word in standard Chinese Treebanks (CTB). Theoretically impossible tags are instantly dropped.
+*   **The 10% Frequency Threshold:** Even if a word is not explicitly mapped in the treebank, it is subject to a strict statistical constraint. The script calculates the total frequency of all POS tags for a given word in a corpus. Any specific POS tag that accounts for less than 10% of that word's total frequency is considered a parser anomaly (or a statistically insignificant morphological edge-case) and is dropped. 
+
+After applying both filters, the total frequencies are mathematically recalculated to reflect only the valid morphological roles.
+
+### 4. Statistical Confidence Scoring (`filter_by_score.py`)
 NLP parsers generate a lot of "one-off" errors (e.g., mis-tokenizing `Lockedroom` as a Chinese noun). To combat this, we developed a composite scoring algorithm that calculates a numeric confidence score for every lemma.
 
 **The Scoring Rules:**
@@ -21,24 +39,6 @@ NLP parsers generate a lot of "one-off" errors (e.g., mis-tokenizing `Lockedroom
 *   **Length:** Words longer than 5 characters are dropped. True Chinese morphological roots and standard compounds rarely exceed 4-5 characters. Anything longer is usually an un-split phrase (a parser tokenization error).
 *   **Bound Forms:** Lemmas strictly defined as `(bound form)` in CEDICT are dropped, as they cannot stand alone as independent nodes in our morphological graph.
 *   **Score Threshold:** Any lemma with a final score $\le 3.0$ is discarded as "low confidence noise."
-
-### 2. Exclusion Blocklists (`filter_cedict_proposals.py`)
-Even if a word is real (and thus scores highly), it might not belong in our core morphological dictionary. We maintain explicit TSV blocklists to filter out specific subsets of the Chinese lexicon:
-*   **Idioms (Chengyu):** Highly restricted 4-character idioms that do not undergo standard morphological derivation.
-*   **Variants & Literary:** Archaic or highly variant characters that muddy the relationships between standard modern lemmas.
-*   **Numerals:** To prevent infinite graph nodes (e.g., 三十三, 三十四...).
-
-This script dynamically converts the traditional proposal lists to **Simplified Chinese** to match the dataset's primary key before sweeping the TSV.
-
-### 3. Wiktionary Tag Filtering (`filter_unified_tsv.py`)
-In addition to bad morph lists, the pipeline leverages the rich semantic metadata from Wiktionary. Any lemma that contains specific Wiktionary tags (e.g., `colloquial`, `archaic`, `slang`, `obsolete`, `dialectal`, `vulgar`, `historical`) is automatically discarded. This ensures that the final morphological graph strictly models the core, standard lexicon.
-
-### 4. POS Tag Disambiguation & Frequency Pruning (`filter_pos_by_treebank.py`)
-Because Trankit outputs Universal Dependency (UPOS) tags but our frequency extraction inevitably captures anomalous or hallucinatory tags, this script applies a dual-layer filter to the POS distributions:
-*   **Treebank Cross-Referencing:** The parser might occasionally tag `貓` (cat) as a VERB in a highly anomalous sentence. To combat this, the script cross-references the extracted POS tags against a whitelist of valid POS tags for that specific word in standard Chinese Treebanks (CTB). Theoretically impossible tags are instantly dropped.
-*   **The 10% Frequency Threshold:** Even if a word is not explicitly mapped in the treebank, it is subject to a strict statistical constraint. The script calculates the total frequency of all POS tags for a given word in a corpus. Any specific POS tag that accounts for less than 10% of that word's total frequency is considered a parser anomaly (or a statistically insignificant morphological edge-case) and is dropped. 
-
-After applying both filters, the total frequencies are mathematically recalculated to reflect only the valid morphological roles.
 
 ### 5. Machine Learning Lexical Scoring (`train_synthetic_ml_scorer.py`)
 While the previous steps utilize strict heuristics, this step introduces a supervised learning approach using a combination of regression and classification.

@@ -53,11 +53,11 @@ def process_sentence(text, text_trad, lines, rev_file, simp_file, s2t, t2s):
                 continue
             
             # Found alignment!
-            trad_form = text_trad[pos : pos + len(token_form)]
-            simp_form = text[pos : pos + len(token_form)]
+            trad_form = text[pos : pos + len(token_form)]
+            simp_form = t2s.convert(text[pos : pos + len(token_form)])
             
             if token_lemma == token_form:
-                trad_lemma = trad_form
+                trad_lemma = text_trad[pos : pos + len(token_form)]
             else:
                 trad_lemma = s2t.convert(token_lemma)
                 
@@ -180,46 +180,6 @@ def main():
             r"data/processed/intercorp/intercorp_combined_simplified.conllu"
         ),
         (
-            r"data/processed/intercorp/_SYNDICATE_2017.zh-00.conllu",
-            r"data/processed/intercorp/_SYNDICATE_2017_reverted.zh-00.conllu",
-            r"data/processed/intercorp/_SYNDICATE_2017_simplified.zh-00.conllu"
-        ),
-        (
-            r"data/processed/intercorp/_SYNDICATE_2018.zh-00.conllu",
-            r"data/processed/intercorp/_SYNDICATE_2018_reverted.zh-00.conllu",
-            r"data/processed/intercorp/_SYNDICATE_2018_simplified.zh-00.conllu"
-        ),
-        (
-            r"data/processed/intercorp/_SYNDICATE_2019.zh-00.conllu",
-            r"data/processed/intercorp/_SYNDICATE_2019_reverted.zh-00.conllu",
-            r"data/processed/intercorp/_SYNDICATE_2019_simplified.zh-00.conllu"
-        ),
-        (
-            r"data/processed/intercorp/_SYNDICATE_2020.zh-00.conllu",
-            r"data/processed/intercorp/_SYNDICATE_2020_reverted.zh-00.conllu",
-            r"data/processed/intercorp/_SYNDICATE_2020_simplified.zh-00.conllu"
-        ),
-        (
-            r"data/processed/intercorp/_SYNDICATE_2021.zh-00.conllu",
-            r"data/processed/intercorp/_SYNDICATE_2021_reverted.zh-00.conllu",
-            r"data/processed/intercorp/_SYNDICATE_2021_simplified.zh-00.conllu"
-        ),
-        (
-            r"data/processed/intercorp/jen-ctyri_knihy.zh-00.conllu",
-            r"data/processed/intercorp/jen-ctyri_knihy_reverted.zh-00.conllu",
-            r"data/processed/intercorp/jen-ctyri_knihy_simplified.zh-00.conllu"
-        ),
-        (
-            r"data/processed/intercorp/ju-dva_liangy_ryzoveho.zh-00.conllu",
-            r"data/processed/intercorp/ju-dva_liangy_ryzoveho_reverted.zh-00.conllu",
-            r"data/processed/intercorp/ju-dva_liangy_ryzoveho_simplified.zh-00.conllu"
-        ),
-        (
-            r"data/processed/intercorp/su-manzelky_a_konkubin.zh-00.conllu",
-            r"data/processed/intercorp/su-manzelky_a_konkubin_reverted.zh-00.conllu",
-            r"data/processed/intercorp/su-manzelky_a_konkubin_simplified.zh-00.conllu"
-        ),
-        (
             r"data/processed/leipzig/leipzig_tagged_trankit.conllu",
             r"data/processed/leipzig/leipzig_tagged_trankit_reverted.conllu",
             r"data/processed/leipzig/leipzig_tagged_trankit_simplified.conllu"
@@ -229,6 +189,10 @@ def main():
     for input_path, reverted_dest, simplified_dest in targets:
         if not os.path.exists(input_path):
             print(f"Skipping non-existent target: {input_path}")
+            continue
+            
+        if os.path.exists(reverted_dest) and os.path.exists(simplified_dest):
+            print(f"Destination files already exist. Skipping target: {input_path}")
             continue
             
         temp_rev = input_path + ".rev_tmp"

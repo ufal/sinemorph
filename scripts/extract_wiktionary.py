@@ -2,8 +2,10 @@ import argparse
 import json
 from collections import defaultdict
 from extract_utils import clean_list, clean_meaning, write_extracted_data
+from opencc import OpenCC
 
 def parse_wiktionary(input_path):
+    t2s = OpenCC('t2s')
     headers = ["simplified", "traditional", "pinyin", "bopomofo", "pos", "meaning_en", "meaning_zh", "synonyms", "antonyms", "tags"]
     data = defaultdict(list)
     try:
@@ -31,7 +33,8 @@ def parse_wiktionary(input_path):
                         trad = form.get("form", "")
                         simp = word
                 
-                actual_simp = simp if simp else trad
+                raw_simp = simp if simp else trad
+                actual_simp = t2s.convert(raw_simp)
                 actual_trad = trad if trad != actual_simp else ""
 
                 pos = item.get("pos", "")

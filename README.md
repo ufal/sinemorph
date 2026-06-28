@@ -45,7 +45,7 @@ If you are executing the pipeline from scratch via the `Makefile`, the data flow
 4. **Aggregation & Feature Mining**
    The chunks are unified. Scripts sweep the massive `intercorp_combined.conllu` to extract raw morphological frequencies, POS distributions, and document-level metadata.
 5. **The Filtering Funnel**
-   The extracted frequencies are merged with the dictionary TSVs into a `unified_lemmas.tsv`. This massive, noisy list is sequentially passed through the scoring algorithms, POS constraints, and blocklists.
+   The extracted frequencies are merged with the dictionary TSVs into a `unified_lemmas.tsv`. This massive, noisy list is sequentially passed through the tag filters, blocklists, POS constraints, and scoring algorithms.
 6. **Final Output (`data/processed/`)**
    The surviving high-confidence lemmas are assigned a `resource_signature` (e.g., `cMiL` denoting CEDICT + Moedict + Intercorp + Leipzig) and exported as the final, clean morphological graph.
 
@@ -57,5 +57,7 @@ The entire pipeline is orchestrated via a unified `Makefile`.
 
 *   `make venv`: Initializes the Python environment.
 *   `make build-unified`: Runs the extraction and aggregation phases to build the initial noisy TSV.
-*   `make filter-unified`: Runs the filtering funnel to produce the clean dataset.
+*   `make filter-all`: Runs all filtering steps (Wiktionary tags, bad morphs, blocklists, POS constraints, and score thresholding).
+*   `make filter-except-score`: Runs the entire filtering funnel except for the final score thresholding.
+*   `make append-signatures`: Runs all filtering steps and appends the final resource signatures to output the final morphological graph.
 *   *(Note: Processing the full Intercorp corpus via `make tag-intercorp` requires access to an HPC GPU cluster and is meant to be executed via `scripts/run_trankit_array.sh`).*

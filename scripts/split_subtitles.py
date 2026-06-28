@@ -1,14 +1,13 @@
 """
-Splits the massive _SUBTITLES.zh-00.xml file into smaller well-formed XML chunks.
+Splits the massive _TEDTALKS.zh-00.xml file into smaller well-formed XML chunks.
 Splits are made strictly at <text> tag boundaries to preserve source metadata and sentence contexts.
 """
 
 import os
-import xml.etree.ElementTree as ET
-from html.entities import name2codepoint
+import re
 
 def main():
-    input_file = r"e:\sinemorph\data\raw\intercorp\corpus\_SUBTITLES.zh-00.xml"
+    input_file = r"e:\sinemorph\data\raw\intercorp\corpus\_TEDTALKS.zh-00.xml"
     output_dir = r"e:\sinemorph\data\raw\intercorp\corpus\chunks"
     target_sentences = 500000
 
@@ -20,11 +19,6 @@ def main():
 
     print(f"Splitting {input_file} into chunks of ~{target_sentences:,} sentences...")
 
-    # Set up custom XML parser with all HTML entities pre-loaded
-    parser = ET.XMLParser()
-    for name, codepoint in name2codepoint.items():
-        parser.entity[name] = chr(codepoint)
-
     # State tracking variables
     chunk_index = 0
     chunk_sentences = 0
@@ -33,52 +27,54 @@ def main():
     total_texts = 0
 
     def write_chunk(texts, index):
-        out_path = os.path.join(output_dir, f"_SUBTITLES_part_{index:02d}.xml")
+        out_path = os.path.join(output_dir, f"_TEDTALKS_part_{index:02d}.xml")
         print(f"Writing chunk {index} to {out_path} ({len(texts)} texts, {chunk_sentences:,} sentences)...")
         with open(out_path, "w", encoding="utf-8") as f:
             f.write('<?xml version="1.0" encoding="utf-8"?>\n')
-            f.write(f'<doc id="_SUBTITLES_part_{index:02d}">\n')
+            f.write(f'<doc id="_TEDTALKS_part_{index:02d}">\n')
             for text_str in texts:
                 f.write(text_str)
-                f.write("\n")
+                if not text_str.endswith("\n"):
+                    f.write("\n")
             f.write('</doc>\n')
 
-    # Streaming parsing of XML using iterparse
-    context = ET.iterparse(input_file, events=("start", "end"), parser=parser)
-    root = None
+    # Read line-by-line to avoid strict XML parsing errors
+    current_text_lines = []
+    in_text = False
+    text_s_count = 0
 
-    for event, elem in context:
-        if event == "start":
-            if root is None:
-                root = elem
-            continue
-
-        # Process at the end of each <text> tag (fully populated with children)
-        if event == "end" and (elem.tag == "text" or elem.tag.endswith("}text")):
-            # Count <s> elements inside this <text>
-            s_tags = elem.findall(".//s") + elem.findall(".//{*}s")
-            s_count = len(s_tags)
-
-            # If adding this would exceed target, write current chunk first (if not empty)
-            if chunk_sentences + s_count > target_sentences and chunk_texts:
-                write_chunk(chunk_texts, chunk_index)
-                chunk_index += 1
-                chunk_texts = []
-                chunk_sentences = 0
-
-            # Serialize <text> to string
-            # We use encoding="utf-8" and decode to string
-            text_str = ET.tostring(elem, encoding="utf-8").decode("utf-8")
-            chunk_texts.append(text_str)
-            chunk_sentences += s_count
+    with open(input_file, "r", encoding="utf-8") as infile:
+        for line in infile:
+            stripped = line.strip()
             
-            total_sentences += s_count
-            total_texts += 1
+            # Check if this line starts a new <text> block
+            if stripped.startswith("<text") or stripped.startswith("<{*}text"):
+                in_text = True
+                current_text_lines = [line]
+                text_s_count = len(re.findall(r'<s\b', line))
+                continue
 
-            # Clear elements to free memory
-            elem.clear()
-            if root is not None:
-                root.clear()
+            if in_text:
+                current_text_lines.append(line)
+                text_s_count += len(re.findall(r'<s\b', line))
+
+                # Check if this line ends the <text> block
+                if stripped.endswith("</text>") or stripped.endswith("</{*}text>"):
+                    in_text = False
+                    text_str = "".join(current_text_lines)
+
+                    # If adding this would exceed target, write current chunk first (if not empty)
+                    if chunk_sentences + text_s_count > target_sentences and chunk_texts:
+                        write_chunk(chunk_texts, chunk_index)
+                        chunk_index += 1
+                        chunk_texts = []
+                        chunk_sentences = 0
+
+                    chunk_texts.append(text_str)
+                    chunk_sentences += text_s_count
+                    
+                    total_sentences += text_s_count
+                    total_texts += 1
 
     # Write final chunk if there are any remaining texts
     if chunk_texts:

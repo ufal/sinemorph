@@ -2,8 +2,10 @@ import argparse
 import re
 from collections import defaultdict
 from extract_utils import clean_meaning, write_extracted_data
+from opencc import OpenCC
 
 def parse_cedict(input_path):
+    t2s = OpenCC('t2s')
     headers = ["simplified", "traditional", "pinyin", "meaning_en"]
     data = defaultdict(list)
     try:
@@ -13,7 +15,8 @@ def parse_cedict(input_path):
                     continue
                 match = re.match(r"^(\S+)\s+(\S+)\s+\[(.*?)\]\s+/(.*)/", line)
                 if match:
-                    trad, simp, pinyin, meaning = match.groups()
+                    trad, simp_raw, pinyin, meaning = match.groups()
+                    simp = t2s.convert(simp_raw)
                     data[simp].append({
                         "simplified": simp,
                         "traditional": trad if trad != simp else "",

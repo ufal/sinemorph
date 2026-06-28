@@ -106,7 +106,7 @@ $(LEIPZIG_CLEAN): $(LEIPZIG_SENTENCES)
 $(LEIPZIG_FILTERED): $(LEIPZIG_CLEAN)
 	$(PYTHON) $(SCRIPTS)/filter_leipzig.py --input $(LEIPZIG_CLEAN) --output $(LEIPZIG_FILTERED)
 
-$(LEIPZIG_CONLLU): $(LEIPZIG_FILTERED)
+$(LEIPZIG_CONLLU): | $(LEIPZIG_FILTERED)
 	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_PROCESSED)/leipzig', exist_ok=True)"
 	$(PYTHON) $(SCRIPTS)/run_trankit.py --input $(LEIPZIG_FILTERED) --output $(LEIPZIG_CONLLU)
 
@@ -126,7 +126,7 @@ freq-leipzig: $(LEIPZIG)
 # Pipeline Stage 1.5: Intercorp NLP Processing
 # ==============================================================================
 INTERCORP_XML_DIR := $(DATA_RAW)/intercorp/corpus
-INTERCORP_CONLLU_DIR := $(DATA_PROCESSED)/intercorp
+INTERCORP_CONLLU_DIR := $(DATA_PROCESSED)/intercorp/chunks
 
 # Split subtitles file into chunks of ~500k sentences at text boundaries
 split-subtitles:
@@ -238,6 +238,13 @@ filter-score: treebank-filter ml-synthetic
 append-signatures: filter-score
 	$(PYTHON) filtering/append_resource_signature.py --input $(SCORE_FILTERED_TSV) --output $(SIGNATURE_TSV)
 
+# New filtering commands requested by user
+filter-all: filter-score
+	@echo "All filtering steps completed. Output written to $(SCORE_FILTERED_TSV)"
+
+filter-except-score: treebank-filter
+	@echo "Filtering completed (excluding score filter). Output written to $(TREEBANK_FILTERED_TSV)"
+
 # Extract compound words where constituents also exist as 1-character words
 extract-morphemes: ml-score
 	$(MAKE) -C data/morphemes extract-morphemes
@@ -271,6 +278,6 @@ treebank-pos:
 # Utility Commands
 # ==============================================================================
 clean:
-	$(PYTHON_SYSTEM) -c "import shutil, os; [shutil.rmtree(d, ignore_errors=True) for d in [r'$(DATA_INTERIM)', r'$(DATA_PROCESSED)', 'cache']]; os.makedirs(r'$(DATA_INTERIM)', exist_ok=True); os.makedirs(r'$(DATA_PROCESSED)', exist_ok=True)"
+	$(PYTHON_SYSTEM) -c "import shutil, os; [shutil.rmtree(d, ignore_errors=True) for d in [r'$(DATA_INTERIM)', 'cache']]; os.makedirs(r'$(DATA_INTERIM)', exist_ok=True); os.makedirs(r'$(DATA_PROCESSED)', exist_ok=True)"
 
-.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified cedict-filter treebank-filter filter-score append-signatures extract-morphemes calculate-similarity clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig freq-intercorp treebank-pos split-subtitles tag-intercorp combine-intercorp
+.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified cedict-filter treebank-filter filter-score append-signatures filter-all filter-except-score extract-morphemes calculate-similarity clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig freq-intercorp treebank-pos split-subtitles tag-intercorp combine-intercorp
