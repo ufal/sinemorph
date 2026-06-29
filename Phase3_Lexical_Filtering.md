@@ -27,18 +27,19 @@ Because Trankit outputs Universal Dependency (UPOS) tags but our frequency extra
 After applying both filters, the total frequencies are mathematically recalculated to reflect only the valid morphological roles.
 
 ### 4. Statistical Confidence Scoring (`filter_by_score.py`)
-NLP parsers generate a lot of "one-off" errors (e.g., mis-tokenizing `Lockedroom` as a Chinese noun). To combat this, we developed a composite scoring algorithm that calculates a numeric confidence score for every lemma.
+NLP parsers generate a lot of "one-off" errors (e.g., mis-tokenizing `Lockedroom` as a Chinese noun). To combat this and transition to a high-precision architecture, we replaced our previous heuristic scoring with **Strategy F (Scaled Composite Rank)** derived from our Machine Learning annotator.
 
 **The Scoring Rules:**
-*   **Dictionary Backing:** Lemmas found in established dictionaries receive massive bonuses (+3 for CEDICT, +3 for Moedict, +0.5 for Wiktionary POS). A lemma with dictionary backing is almost certainly a real word.
-*   **Corpus Frequency (Logarithmic):** We add `0.5 * log10(frequency)` for appearances in Intercorp and Leipzig. We use logarithmic scaling because the difference between 1 and 10 occurrences is highly significant (ruling out one-off parser errors), but the difference between 10,000 and 100,000 is merely a reflection of commonality, not validity.
-*   **Dispersion Bonus (+1):** If a word appears in *both* Intercorp and Leipzig, it receives a +1 bonus. This is a crucial heuristic: a parser might make a systematic error on a specific document in Intercorp, but if the exact same word appears independently in the Leipzig news corpus, it is highly likely to be a genuine word.
+*   **Predicted Score:** We ingest the baseline validity score (`predicted_score`) output by the Synthetic ML Annotator models for each lemma.
+*   **Corpus Frequency (Logarithmic):** We add `log10(1 + corpus_frequency)` based on total appearances in Intercorp and Leipzig. Logarithmic scaling ensures that the difference between 1 and 10 occurrences provides a meaningful boost, while massive frequencies (e.g., 10,000 vs 100,000) merely reflect commonality without heavily skewing the ranking.
+*   **Composite Formula:** The final score is calculated as `combined_rank = predicted_score + log10(1 + frequency)`.
 
 **Hard Disqualifications:**
 *   **Non-Han Characters:** Any lemma that contains a non-Han character (e.g., English, numbers, Cyrillic) is instantly dropped via the `^\p{Han}+$` regex. We are building a Chinese morphological graph, so mixed-script tokens are considered noise.
 *   **Length:** Words longer than 5 characters are dropped. True Chinese morphological roots and standard compounds rarely exceed 4-5 characters. Anything longer is usually an un-split phrase (a parser tokenization error).
 *   **Bound Forms:** Lemmas strictly defined as `(bound form)` in CEDICT are dropped, as they cannot stand alone as independent nodes in our morphological graph.
-*   **Score Threshold:** Any lemma with a final score $\le 3.0$ is discarded as "low confidence noise."
+*   **Phrase Probability:** Any lemma flagged by the ML model as highly likely to be a phrase or conversational fragment (`phrase_probability >= 0.5`) is strictly discarded.
+*   **Thresholding & Top-K Slicing:** Lemmas failing to meet a minimum `combined_rank` threshold are dropped. The remaining lemmas are then sorted by rank in descending order, and the pipeline extracts only the top K (e.g., 50,000) to balance corpus coverage against morphological purity.
 
 ### 5. Machine Learning Lexical Scoring (`train_synthetic_ml_scorer.py`)
 While the previous steps utilize strict heuristics, this step introduces a supervised learning approach using a combination of regression and classification.

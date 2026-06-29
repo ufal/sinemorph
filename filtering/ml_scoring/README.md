@@ -17,10 +17,10 @@ We support two distinct machine learning pipelines in this module:
     *   `ml_scoring_report.md` (Cross-validation metrics and learned coefficients).
 
 ### B. Synthetic-Guided Dual-Head Annotator (`make score_synthetic`)
-*   **Source Data:** `synthetic_scores_5k.csv` (5,000 diverse lemmas randomly sampled from our corpus and annotated by `deepseek-v4-pro` using a decoupled prompting schema).
+*   **Source Data:** `synthetic_scores_20k.csv` (20,000 diverse lemmas randomly sampled from our corpus and annotated by `deepseek-v4-pro` using a decoupled prompting schema).
 *   **Target:** Continuous dual-head annotation:
-    1.  **Predicted Quality Score (1.00 - 10.00):** Predicting quality/typicality.
-    2.  **Phrase Probability (0.00 - 1.00):** Predicting probability of being an idiom, proper name, or syntactic phrase.
+    1.  **Predicted Quality Score (1.00 - 10.00):** Predicting quality/typicality. (SVR RBF Kernel MAE: `2.2060`)
+    2.  **Phrase Probability (0.00 - 1.00):** Predicting probability of being an idiom, proper name, or syntactic phrase. (Logistic Regression Accuracy: `0.8668`, Macro F1: `0.8435`)
 *   **Models:**
     *   **Score Regressor:** Support Vector Regressor (SVR) with RBF Kernel.
     *   **Phrase Detector Classifier:** Logistic Regression.
