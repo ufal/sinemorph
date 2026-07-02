@@ -22,11 +22,11 @@ import re
 
 # Source presence fields: (signature_char, column_name)
 SOURCES = [
-    ("C", "c", "cedict_pinyin"),
-    ("M", "m", "moedict_meaning_zh"),
-    ("W", "w", "wiktionary_pos"),
-    ("I", "i", "intercorp_freq"),
-    ("L", "l", "leipzig_freq"),
+    ("C", "c", ["cedict_pinyin", "cedict_meaning_en"]),
+    ("M", "m", ["moedict_pinyin", "moedict_bopomofo", "moedict_meaning_zh", "moedict_pos", "moedict_synonyms", "moedict_antonyms"]),
+    ("W", "w", ["wiktionary_pinyin", "wiktionary_bopomofo", "wiktionary_pos", "wiktionary_meaning_en", "wiktionary_meaning_zh", "wiktionary_synonyms", "wiktionary_antonyms", "wiktionary_tags"]),
+    ("I", "i", ["intercorp_freq", "intercorp_pos"]),
+    ("L", "l", ["leipzig_freq", "leipzig_pos"]),
 ]
 import argparse
 
@@ -63,11 +63,16 @@ def main():
             cols = line_stripped.split("\t")
 
             sig = "__"
-            for upper, lower, field in SOURCES:
-                idx = col_index.get(field)
-                # Normalize whitespace when checking presence
-                value = re.sub(r"\s+", " ", cols[idx].strip()) if idx is not None and idx < len(cols) else ""
-                sig += upper if value else lower
+            for upper, lower, fields in SOURCES:
+                has_value = False
+                for field in fields:
+                    idx = col_index.get(field)
+                    if idx is not None and idx < len(cols):
+                        value = re.sub(r"\s+", " ", cols[idx].strip())
+                        if value:
+                            has_value = True
+                            break
+                sig += upper if has_value else lower
 
             f_out.write(f"{line_stripped}\t{sig}\n")
     finally:

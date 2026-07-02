@@ -48,6 +48,8 @@ WIKTIONARY := $(DATA_RAW)/wiktionary/zh-extract.jsonl
 
 # Interim and Processed outputs
 UNIFIED_TSV := $(DATA_INTERIM)/unified_lemmas.tsv
+UNIFIED_SIMP_TSV := $(DATA_INTERIM)/unified_lemmas_simp_only.tsv
+SIGNATURE_SIMP_TSV := $(DATA_INTERIM)/unified_lemmas_simp_only_signature.tsv
 BAD_MORPHS := $(DATA_INTERIM)/bad_morphs.txt
 FILTERED_TSV := $(DATA_INTERIM)/filtered_unified_lemmas.tsv
 CEDICT_FILTERED_TSV := $(DATA_INTERIM)/cedict_proposal_filtered_lemmas.tsv
@@ -191,6 +193,16 @@ build-unified: $(DATA_INTERIM)/cedict.tsv $(DATA_INTERIM)/intercorp.tsv $(DATA_I
 		--leipzig $(DATA_INTERIM)/leipzig.tsv \
 		--moedict $(DATA_INTERIM)/moedict.tsv \
 		--wiktionary $(DATA_INTERIM)/wiktionary.tsv
+	$(PYTHON) $(SCRIPTS)/merge_sources_simplified_only.py \
+		--output $(UNIFIED_SIMP_TSV) \
+		--cedict $(DATA_INTERIM)/cedict.tsv \
+		--intercorp $(DATA_INTERIM)/intercorp.tsv \
+		--leipzig $(DATA_INTERIM)/leipzig.tsv \
+		--moedict $(DATA_INTERIM)/moedict.tsv \
+		--wiktionary $(DATA_INTERIM)/wiktionary.tsv
+	$(PYTHON) filtering/append_resource_signature.py \
+		--input $(UNIFIED_SIMP_TSV) \
+		--output $(SIGNATURE_SIMP_TSV)
 
 # ==============================================================================
 # Pipeline Stage 3: Filtering & Validation
