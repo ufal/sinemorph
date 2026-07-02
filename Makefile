@@ -245,14 +245,14 @@ treebank-filter: cedict-filter treebank-pos
 		--output $(TREEBANK_FILTERED_TSV)
 
 # Filter the treebank-filtered TSV by calculated score
-ml-synthetic: build-unified treebank-pos
+ml-synthetic: treebank-pos
 	$(MAKE) -C filtering/ml_scoring score_synthetic
 
 filter-score: treebank-filter ml-synthetic
 	$(PYTHON) filtering/filter_by_score.py --input $(TREEBANK_FILTERED_TSV) --output $(SCORE_FILTERED_TSV) --top-k 50000
 
 # Append final resource signature based on sources present
-append-signatures: filter-score
+append-signatures:
 	$(PYTHON) filtering/append_resource_signature.py --input $(SCORE_FILTERED_TSV) --output $(SIGNATURE_TSV)
 
 # New filtering commands requested by user

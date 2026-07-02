@@ -123,8 +123,8 @@ def group_and_merge_rows(rows, headers):
                     else:
                         sep = " / " if "meaning" in h else " | "
                         # Deduplicate while joining
-                        parts1 = [p.strip() for p in v1.replace(" / ", " | ").split(" | ")]
-                        parts2 = [p.strip() for p in v2.replace(" / ", " | ").split(" | ")]
+                        parts1 = [p.strip() for p in v1.replace(" / ", " | ").split(" | ") if p.strip()]
+                        parts2 = [p.strip() for p in v2.replace(" / ", " | ").split(" | ") if p.strip()]
                         seen = set(parts1)
                         to_add = [p for p in parts2 if p not in seen]
                         if to_add:

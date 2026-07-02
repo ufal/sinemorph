@@ -61,7 +61,7 @@ def main():
                     v2 = row[h]
                     if not v1:
                         combined_data[simp][col_name] = v2
-                    elif v1 != v2:
+                    elif v2 and v1 != v2:
                         if h == "freq":
                             freq1 = int(v1) if v1 and v1.isdigit() else 0
                             freq2 = int(v2) if v2 and v2.isdigit() else 0

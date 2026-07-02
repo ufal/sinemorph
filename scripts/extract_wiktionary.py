@@ -63,6 +63,9 @@ def parse_wiktionary(input_path):
                 syn = [s.get("word", "") for s in item.get("synonyms", []) if s.get("word")]
                 ant = [a.get("word", "") for a in item.get("antonyms", []) if a.get("word")]
 
+                if pos == "soft-redirect" and "no-gloss" in w_tags:
+                    continue
+
                 data[actual_simp].append({
                     "simplified": actual_simp,
                     "traditional": actual_trad,
