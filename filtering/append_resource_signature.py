@@ -21,10 +21,11 @@ import sys
 import re
 
 # Source presence fields: (signature_char, column_name)
+# Wiktionary: ignore pinyin/bopomofo (use meaning/pos fields instead)
 SOURCES = [
     ("C", "c", ["cedict_pinyin", "cedict_meaning_en"]),
     ("M", "m", ["moedict_pinyin", "moedict_bopomofo", "moedict_meaning_zh", "moedict_pos", "moedict_synonyms", "moedict_antonyms"]),
-    ("W", "w", ["wiktionary_pinyin", "wiktionary_bopomofo", "wiktionary_pos", "wiktionary_meaning_en", "wiktionary_meaning_zh", "wiktionary_synonyms", "wiktionary_antonyms", "wiktionary_tags"]),
+    ("W", "w", ["wiktionary_pos", "wiktionary_meaning_en", "wiktionary_meaning_zh", "wiktionary_synonyms", "wiktionary_antonyms", "wiktionary_tags"]),
     ("I", "i", ["intercorp_freq", "intercorp_pos"]),
     ("L", "l", ["leipzig_freq", "leipzig_pos"]),
 ]

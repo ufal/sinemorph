@@ -46,10 +46,11 @@ def main():
     args = parser.parse_args()
 
     # Define sources and whether they have pinyin
+    # Wiktionary: has_pinyin=False to merge by simplified only (ignore its pronunciations)
     sources_config = [
         ("cedict", args.cedict, True),
         ("moedict", args.moedict, True),
-        ("wiktionary", args.wiktionary, True),
+        ("wiktionary", args.wiktionary, False),
         ("intercorp", args.intercorp, False),
         ("leipzig", args.leipzig, False),
     ]
