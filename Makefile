@@ -106,9 +106,14 @@ $(LEIPZIG_CLEAN): $(LEIPZIG_SENTENCES)
 $(LEIPZIG_FILTERED): $(LEIPZIG_CLEAN)
 	$(PYTHON) $(SCRIPTS)/filter_leipzig.py --input $(LEIPZIG_CLEAN) --output $(LEIPZIG_FILTERED)
 
-$(LEIPZIG_CONLLU): | $(LEIPZIG_FILTERED)
+ifeq (,$(wildcard $(LEIPZIG_CONLLU)))
+$(LEIPZIG_CONLLU): $(LEIPZIG_FILTERED)
 	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_PROCESSED)/leipzig', exist_ok=True)"
 	$(PYTHON) $(SCRIPTS)/run_trankit.py --input $(LEIPZIG_FILTERED) --output $(LEIPZIG_CONLLU)
+else
+$(LEIPZIG_CONLLU):
+	@echo "Leipzig CONLLU already exists. Skipping Trankit prerequisites."
+endif
 
 $(LEIPZIG_CONLLU_SIMPLIFIED) $(LEIPZIG_CONLLU_REVERTED): $(LEIPZIG_CONLLU)
 	$(PYTHON) $(SCRIPTS)/revert_and_simplify_all.py
