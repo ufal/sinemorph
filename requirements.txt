@@ -4,10 +4,10 @@ black
 pandas
 openpyxl
 trankit
-transformers
+transformers>=4.25.0,<4.36.0
 sentencepiece
 safetensors
 tqdm
-torch
-datasets
+torch>=2.0.0,<2.2.0
+datasets>=2.8.0,<2.15.0
 regex
