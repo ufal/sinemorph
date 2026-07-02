@@ -60,4 +60,5 @@ The entire pipeline is orchestrated via a unified `Makefile`.
 *   `make filter-all`: Runs all filtering steps (Wiktionary tags, bad morphs, blocklists, POS constraints, and score thresholding).
 *   `make filter-except-score`: Runs the entire filtering funnel except for the final score thresholding.
 *   `make append-signatures`: Runs all filtering steps and appends the final resource signatures to output the final morphological graph.
+*   `make calculate-coverage`: Analyzes the generated simplified schema and outputs a Markdown table showing the pairwise percentage overlap of all dictionaries and corpora.
 *   *(Note: Processing the full Intercorp corpus via `make tag-intercorp` requires access to an HPC GPU cluster and is meant to be executed via `scripts/run_trankit_array.sh`).*

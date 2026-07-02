@@ -294,7 +294,11 @@ treebank-pos:
 # ==============================================================================
 # Utility Commands
 # ==============================================================================
+# Calculate coverage matrix for data sources
+calculate-coverage:
+	$(PYTHON) $(SCRIPTS)/calculate_coverage.py --input $(SIGNATURE_SIMP_TSV)
+
 clean:
 	$(PYTHON_SYSTEM) -c "import shutil, os; [shutil.rmtree(d, ignore_errors=True) for d in [r'$(DATA_INTERIM)', 'cache']]; os.makedirs(r'$(DATA_INTERIM)', exist_ok=True); os.makedirs(r'$(DATA_PROCESSED)', exist_ok=True)"
 
-.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified cedict-filter treebank-filter filter-score append-signatures filter-all filter-except-score extract-morphemes calculate-similarity clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig freq-intercorp treebank-pos split-subtitles tag-intercorp combine-intercorp
+.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified cedict-filter treebank-filter filter-score append-signatures filter-all filter-except-score extract-morphemes calculate-similarity clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig freq-intercorp treebank-pos split-subtitles tag-intercorp combine-intercorp calculate-coverage
