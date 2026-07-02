@@ -127,7 +127,7 @@ def revert_and_simplify(input_path, reverted_path, simplified_path, s2t, t2s):
     processed_bytes = 0
     last_reported_pct = -1
     
-    with open(input_path, 'r', encoding='utf-8') as infile, \
+    with open(input_path, 'r', encoding='utf-8', errors='replace') as infile, \
          open(reverted_path, 'w', encoding='utf-8') as rev_file, \
          open(simplified_path, 'w', encoding='utf-8') as simp_file:
          
@@ -188,8 +188,8 @@ def main():
     
     for input_path, reverted_dest, simplified_dest in targets:
         if not os.path.exists(input_path):
-            print(f"Skipping non-existent target: {input_path}")
-            continue
+            print(f"Error: Required input {input_path} does not exist! Please ensure Phase 1 is complete and the corpus is parsed.")
+            sys.exit(1)
             
         if os.path.exists(reverted_dest) and os.path.exists(simplified_dest):
             print(f"Destination files already exist. Skipping target: {input_path}")
@@ -215,6 +215,7 @@ def main():
             print(f"Error processing {input_path}: {e}")
             if os.path.exists(temp_rev): os.remove(temp_rev)
             if os.path.exists(temp_simp): os.remove(temp_simp)
+            sys.exit(1)
 
 if __name__ == "__main__":
     main()

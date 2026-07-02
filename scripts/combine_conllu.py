@@ -5,6 +5,7 @@ Alphabetically sorts files to ensure deterministic merging, and explicitly exclu
 
 import os
 import glob
+import sys
 
 def main():
     chunks_dir = r"data/processed/intercorp/chunks"
@@ -13,7 +14,7 @@ def main():
 
     if not os.path.exists(chunks_dir):
         print(f"Error: Chunks directory {chunks_dir} does not exist.")
-        return
+        sys.exit(1)
 
     # Ensure output directory exists
     os.makedirs(output_dir, exist_ok=True)
@@ -36,8 +37,8 @@ def main():
     ]
     
     if not files:
-        print("No processed CoNLL-U files found to merge.")
-        return
+        print("Error: No processed CoNLL-U files found to merge.")
+        sys.exit(1)
 
     # Sort files to ensure stable, reproducible order
     files.sort()

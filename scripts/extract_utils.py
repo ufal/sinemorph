@@ -135,6 +135,9 @@ def group_and_merge_rows(rows, headers):
 
 def write_extracted_data(data, headers, output_path):
     import csv
+    import os
+    if os.path.dirname(output_path):
+        os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8", newline="") as fout:
         writer = csv.DictWriter(fout, fieldnames=headers, delimiter="\t")
         writer.writeheader()
