@@ -6,7 +6,7 @@
 # ==============================================================================
 
 # SHELL := bash
-PYTHON_SYSTEM := python
+PYTHON_SYSTEM := python3
 VENV := venv
 
 # Setup virtual environment paths
