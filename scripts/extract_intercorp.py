@@ -22,12 +22,6 @@ def parse_intercorp(input_path):
                     simp = t2s.convert(parts[0].strip())
                     pos = parts[1].strip()
                     freq = parts[2].strip()
-                    
-                    # Filter for Han characters and meaningful frequency
-                    if not regex.match(r"^\p{Han}+$", simp):
-                        continue
-                    if not freq.isdigit() or int(freq) < 10:
-                        continue
                         
                     trad = s2t.convert(simp)
                     data[simp].append({
