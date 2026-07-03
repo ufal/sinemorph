@@ -1,5 +1,5 @@
 import argparse
-import re
+import regex
 from collections import defaultdict
 from opencc import OpenCC
 from extract_utils import write_extracted_data
@@ -24,7 +24,7 @@ def parse_intercorp(input_path):
                     freq = parts[2].strip()
                     
                     # Filter for Han characters and meaningful frequency
-                    if not re.match(r"^[\u4e00-\u9fff]+$", simp):
+                    if not regex.match(r"^\p{Han}+$", simp):
                         continue
                     if not freq.isdigit() or int(freq) < 10:
                         continue
