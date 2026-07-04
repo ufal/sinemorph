@@ -33,6 +33,11 @@ DATA_INTERIM := data/interim
 DATA_PROCESSED := data/processed
 SCRIPTS := scripts
 
+# Shared corpora location (can be overridden)
+SHARED_CORPORA_PATH ?= /lnet/work/projects/sinemorph/processed-corpora/
+SHARED_LEIPZIG_CONLLU := $(SHARED_CORPORA_PATH)/leipzig/leipzig_tagged_trankit.conllu
+SHARED_INTERCORP_CHUNKS := $(SHARED_CORPORA_PATH)/intercorp/chunks
+
 # ==============================================================================
 # File Definitions
 # ==============================================================================
@@ -139,12 +144,20 @@ INTERCORP_CONLLU_DIR := $(DATA_PROCESSED)/intercorp/chunks
 split-subtitles:
 	$(PYTHON) $(SCRIPTS)/split_subtitles.py
 
-# Run Trankit tagging on the 8 smaller files
+# Run Trankit tagging on the 8 smaller files (skip if conllu already exists)
 tag-intercorp:
 	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(INTERCORP_CONLLU_DIR)', exist_ok=True)"
 	$(PYTHON_SYSTEM) -c "import subprocess, os; \
 		files = ['_SYNDICATE_2017.zh-00.xml', '_SYNDICATE_2018.zh-00.xml', '_SYNDICATE_2019.zh-00.xml', '_SYNDICATE_2020.zh-00.xml', '_SYNDICATE_2021.zh-00.xml', 'jen-ctyri_knihy.zh-00.xml', 'ju-dva_liangy_ryzoveho.zh-00.xml', 'su-manzelky_a_konkubin.zh-00.xml']; \
-		[subprocess.run(['$(PYTHON)', r'$(SCRIPTS)/run_trankit_intercorp.py', '--input', os.path.join(r'$(INTERCORP_XML_DIR)', f), '--output', os.path.join(r'$(INTERCORP_CONLLU_DIR)', f.replace('.xml', '.conllu'))], check=True) for f in files]"
+		for f in files; do \
+			input_file = os.path.join(r'$(INTERCORP_XML_DIR)', f); \
+			output_file = os.path.join(r'$(INTERCORP_CONLLU_DIR)', f.replace('.xml', '.conllu')); \
+			if os.path.exists(output_file); then \
+				print('Intercorp CONLLU already exists for {}: {}'.format(f, output_file)); \
+			else: \
+				print('Processing {}...'.format(f)); \
+				subprocess.run(['$(PYTHON)', r'$(SCRIPTS)/run_trankit_intercorp.py', '--input', input_file, '--output', output_file], check=True); \
+		done"
 
 $(INTERCORP_CONLLU):
 	$(PYTHON) $(SCRIPTS)/combine_conllu.py
@@ -161,9 +174,24 @@ $(INTERCORP): $(INTERCORP_CONLLU_SIMPLIFIED)
 freq-intercorp: $(INTERCORP)
 
 
-# Helper target to ensure directories exist
+# Helper target to ensure directories exist and optionally link to shared corpora
 init:
 	$(PYTHON_SYSTEM) -c "import os; os.makedirs('$(DATA_INTERIM)', exist_ok=True); os.makedirs('$(DATA_PROCESSED)', exist_ok=True)"
+	# Check if shared corpora exist and create symlinks if they do
+	@if [ -f "$(SHARED_LEIPZIG_CONLLU)" ] && [ -d "$(SHARED_INTERCORP_CHUNKS)" ]; then \
+		echo "Shared corpora found at $(SHARED_CORPORA_PATH). Creating symlinks..."; \
+		mkdir -p $(DATA_PROCESSED)/leipzig; \
+		mkdir -p $(DATA_PROCESSED)/intercorp; \
+		if [ ! -L $(DATA_PROCESSED)/leipzig/leipzig_tagged_trankit.conllu ] || [ ! -e $(DATA_PROCESSED)/leipzig/leipzig_tagged_trankit.conllu ]; then \
+			ln -sf $(SHARED_LEIPZIG_CONLLU) $(DATA_PROCESSED)/leipzig/leipzig_tagged_trankit.conllu; \
+		fi; \
+		if [ ! -L $(DATA_PROCESSED)/intercorp/chunks ] || [ ! -e $(DATA_PROCESSED)/intercorp/chunks ]; then \
+			ln -sf $(SHARED_INTERCORP_CHUNKS) $(DATA_PROCESSED)/intercorp/chunks; \
+		fi; \
+		echo "Symlinks created for Leipzig CONLLU and Intercorp chunks."; \
+	else \
+		echo "Shared corpora not found at $(SHARED_CORPORA_PATH). Using local processing."; \
+	fi
 
 # ==============================================================================
 # Pipeline Stage 2: Unified Dataset Generation
