@@ -1,0 +1,4 @@
+https://bcc.blcu.edu.cn/download
+
+Bejing University of Language and Culture. Seems to be (one of) the corpus used
+in sinology and by academics in China.
