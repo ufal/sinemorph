@@ -35,7 +35,8 @@ entries = []
 
 for line in sys.stdin:
     line = line.rstrip()
-    print(line)
+    if line != "":
+        print(line)
     columns = line.split('\t')
 
     linetype = columns[0]

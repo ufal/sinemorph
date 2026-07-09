@@ -4,7 +4,7 @@ import sys
 import random
 
 HEADWORD = "HEADWORD"
-SAMPLE_SIZE = 100
+SAMPLE_SIZE = 1000
 
 
 def sample_entries(stream, size):

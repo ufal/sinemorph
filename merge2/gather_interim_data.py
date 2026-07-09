@@ -38,7 +38,7 @@ tone_map = {
 
 def accented_to_numbered_syllable(syllable):
     tone = 0
-    syllable = syllable.lower()
+    #syllable = syllable.lower()  # casing needed because it represents something in CEDICT
 
     # najdi tón a nahradíme ho základním písmenem
     for base, accented in tone_map.items():
