@@ -43,9 +43,9 @@ def parse_wiktionary(input_path):
                 bopo = []
                 for sound in item.get("sounds", []):
                     tags = sound.get("tags", [])
-                    if "Mandarin" in tags and "Pinyin" in tags and "zh_pron" in sound:
+                    if "Mandarin" in tags and "Standard-Chinese" in tags and "Pinyin" in tags and "Taiwan" not in tags and "zh_pron" in sound:
                         pinyin.append(sound["zh_pron"])
-                    if "Mandarin" in tags and "Bopomofo" in tags and "zh_pron" in sound:
+                    if "Mandarin" in tags and "Standard-Chinese" in tags and "Bopomofo" in tags and "Taiwan" not in tags and "zh_pron" in sound:
                         bopo.append(sound["zh_pron"])
                 
                 m_zh = []

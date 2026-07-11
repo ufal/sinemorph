@@ -35,11 +35,16 @@ def create_modern_chinese_dict(input_jsonl, output_tsv):
             if not modern_senses:
                 continue
 
-            # 4. Extract Mandarin pinyin (prefer pinyin field over IPA)
+            # 4. Extract Mandarin pinyin (Standard Mandarin Hanyu Pinyin only)
+            # Tags must include: "Mandarin", "Standard-Chinese", "Pinyin" and
+            # NOT "Taiwan"
             pinyins = []
             for sound in sounds:
-                if sound.get('tags') and 'Mandarin' in sound['tags']:
-                    if 'pinyin' in sound:
+                tags = sound.get('tags', [])
+                if tags and 'Mandarin' in tags and 'Standard-Chinese' in tags and 'Pinyin' in tags and 'Taiwan' not in tags:
+                    if 'zh_pron' in sound:
+                        pinyins.append(sound['zh_pron'])
+                    elif 'pinyin' in sound:
                         pinyins.append(sound['pinyin'])
             pinyin_string = " | ".join(dict.fromkeys(pinyins)) if pinyins else "N/A"
 
