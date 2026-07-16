@@ -1,3 +1,5 @@
+all: aggregate_entries merge_entries filter
+
 aggregate_entries:
 	./gather_interim_data.py > aggregated_interim.tsv
 

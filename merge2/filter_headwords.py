@@ -47,6 +47,7 @@ def accept_headword(headword, short_signature, long_signature, entries):
     for entry in entries:
          if entry['signature'] == "__Cilmw" and "(idiom)" in entry['json_long']['ced_meaning_en']:
               return False
+    # pokles na 171875
 
     return True
 

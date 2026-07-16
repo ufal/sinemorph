@@ -137,7 +137,7 @@ def wik_pos_to_ud_upos(tag):
         #"infix": "X",             # morphology, not a syntactic POS
     }
 
-    return mapping.get(tag.lower(), tag)
+    return mapping.get(tag.lower(), tag.upper())
 
 
 
