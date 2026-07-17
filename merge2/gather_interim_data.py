@@ -17,75 +17,67 @@ def is_han_char(c):
 def is_chinese_only(text):
     return all(is_han_char(c) for c in text)
 
-# -------- pinyin conversion using Unicode decomposition and tone numbers
+# -------- pinyin conversion from numbered to accented vowels, I did not find a library for that
 
-import unicodedata
+sup_map = str.maketrans({
+    "¹": "1",
+    "²": "2",
+    "³": "3",
+    "⁴": "4",
+    "⁵": "5",
+})
 
-_TONE_MAP = {
-    '\u0304': '1',  # COMBINING MACRON   → tone 1
-    '\u0301': '2',  # COMBINING ACUTE ACCENT → tone 2
-    '\u030C': '3',  # COMBINING CARON    → tone 3
-    '\u0300': '4',  # COMBINING GRAVE ACCENT → tone 4
+tone_map = {
+    "a": "aāáǎà",
+    "e": "eēéěè",
+    "i": "iīíǐì",
+    "o": "oōóǒò",
+    "u": "uūúǔù",
+    "ü": "üǖǘǚǜ",
 }
 
-def _tone_number(ch: str) -> str | None:
-    """Return tone number for a combining mark, or None."""
-    return _TONE_MAP.get(ch)
+def accented_to_numbered_syllable(syllable):
+    tone = 0
+    #syllable = syllable.lower()  # casing needed because it represents something in CEDICT
 
-def pinyin_to_canonical(pinyin: str) -> str:
-    """
-    Convert a pinyin string to a tone‑neutral, space‑independent canonical form:
-    1. NFD decompose.
-    2. Replace tone marks with numbers 1‑4.
-    3. If a syllable has no tone, add a neutral tone (0).
-    4. Remove spaces.
-    5. Move all numbers to the end while preserving their original order.
-    """
-    letters: list[str] = []
-    numbers: list[str] = []
+    # najdi tón a nahradíme ho základním písmenem
+    for base, accented in tone_map.items():
+        for i, ch in enumerate(accented):
+            if ch in syllable:
+                tone = i
+                syllable = syllable.replace(ch, base)
+                break
 
-    for syllable in pinyin.split():
-        # Decompose to separate base letters from combining marks
-        decomposed = unicodedata.normalize('NFD', syllable)
-        has_tone = False
+    return syllable + (str(tone) if tone else "")
 
-        for ch in decomposed:
-            if ch == ' ':
-                continue
-            if ch.isdigit():
-                numbers.append(ch)
-                has_tone = True
-            elif (tone := _tone_number(ch)) is not None:
-                numbers.append(tone)
-                has_tone = True
-            else:
-                letters.append(ch)
 
-        # No explicit tone → neutral tone (0) for this syllable
-        if not has_tone:
-            numbers.append('0')
+def accented_to_numbered(text):
+    return " ".join(accented_to_numbered_syllable(s) for s in text.split())
 
-    # Remove any stray spaces that might have gotten into letters (shouldn't happen)
-    letters = [c for c in letters if c != ' ']
-    return ''.join(letters + numbers)
 
-def normalize_pinyin(pinyin: str) -> str:
-    """
-    Normalize a pinyin field possibly containing multiple pronunciations
-    separated by ' | '. Each pronunciation is converted to its canonical
-    form and duplicates are removed while preserving order.
-    """
-    if not pinyin:
-        return ""
-    pronunciations = [p.strip() for p in pinyin.split(" | ") if p.strip()]
-    seen = set()
-    result = []
-    for pron in pronunciations:
-        canon = pinyin_to_canonical(pron)
-        if canon not in seen:
-            seen.add(canon)
-            result.append(canon)
-    return " | ".join(result)
+def normalize_pinyin(input_pinyin):
+   
+    pinyin = input_pinyin
+
+    # step 1: remove parenthesis
+    pinyin = re.sub(r"[\[\]]", "", pinyin)
+    pinyin = re.sub(r" \(.+?\)", "", pinyin)
+
+    # step 2: replace upper script by numbers
+    pinyin = pinyin.translate(sup_map)
+
+    # step 3: replace numbers by vowel accents
+    pinyin = accented_to_numbered(pinyin)
+    
+    # step 4: add spaces between adjacent syllables, e.g. in yi1yi1
+    pinyin = re.sub(r'([1-5])(?=[a-zü])', r'\1 ', pinyin)
+    
+    # step 5: remove repeated identical pronunciations
+    pinyin = " | ".join(set(pinyin.split(" | ")))
+
+    #print (f"PPP\t{input_pinyin}\t{pinyin}")
+
+    return pinyin
 
 # --------------- end of pinyin part
 

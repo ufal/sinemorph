@@ -45,7 +45,7 @@ for line in fh:
                     if attr_name in entry['json_short'] and entry['json_short'][attr_name] != "":
                         pinyin = entry['json_short'][attr_name]
                         continue
-            features['pinyin'] = pinyin
+            features['pinyin'] = pinyin.split(" | ")[0]
 
             # pos
             pos_counts = {}
