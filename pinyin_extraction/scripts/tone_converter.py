@@ -95,7 +95,62 @@ def convert_moedict_pinyin(pinyin_str: str) -> str:
     # Split by spaces or slashes
     parts = pinyin_str.split()
     converted_parts = [convert_syllable(part) for part in parts if part]
-    return " ".join(converted_parts)
+    return format_syllable_spacing(" ".join(converted_parts))
+
+
+def format_syllable_spacing(pinyin_str: str) -> str:
+    """
+    Ensure spaces exist between numbered Pinyin syllables (e.g. 'gong1zi1mao4' -> 'gong1 zi1 mao4').
+    """
+    if not pinyin_str:
+        return ""
+    # Insert space whenever a tone digit (1-5) is immediately followed by a letter (a-zA-Z)
+    return re.sub(r'([1-5])([a-zA-Z])', r'\1 \2', pinyin_str)
+
+
+def validate_pinyin_capitalization(pinyin_str: str, pos: str = "") -> str:
+    """
+    Validates and cleans Pinyin capitalization according to Sinemorph POS rules:
+    - Capitalization is ONLY permitted for PROPN (or explicit proper noun readings).
+    - Non-PROPN entries must be entirely lowercase.
+    - Eliminates mid-word stray capitalization (e.g., 'you3 Shi3' -> 'you3 shi3').
+    """
+    if not pinyin_str:
+        return ""
+
+    if pinyin_str.startswith('[') and pinyin_str.endswith(']'):
+        return pinyin_str
+
+    readings = pinyin_str.split(" / ")
+    cleaned_readings = []
+    pos_upper = (pos or "").strip().upper()
+    is_propn = "PROPN" in pos_upper or "PROP" in pos_upper
+
+    for rd in readings:
+        if rd.startswith('[') and rd.endswith(']'):
+            if rd not in cleaned_readings:
+                cleaned_readings.append(rd)
+            continue
+
+        syllables = rd.split()
+        if not syllables:
+            continue
+
+        if not is_propn:
+            rd_cleaned = rd.lower()
+        else:
+            # If PROPN, if first syllable is lowercase, lower the rest (no mid-word stray caps like 'di4 shi2 San1')
+            if syllables[0][0].islower():
+                rd_cleaned = rd.lower()
+            else:
+                rd_cleaned = rd
+
+        if rd_cleaned not in cleaned_readings:
+            cleaned_readings.append(rd_cleaned)
+
+    return " / ".join(cleaned_readings)
+
+
 
 
 if __name__ == "__main__":

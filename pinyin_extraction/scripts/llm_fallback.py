@@ -5,6 +5,7 @@ Phase 5: Context-Aware LLM Fallback Pinyin Generation for Residual Headwords
 - Gathers linguistic context (POS tags, POS distribution, word length, character breakdown).
 - Generates structured LLM prompts in pinyin_extraction/output/llm_prompts.jsonl.
 - Constructs character-aware CEDICT-formatted baseline Pinyin (with bracketed Latin/number handling like [san1-C]).
+- Enforces POS-aware capitalization rules (PROPN only) across all entries.
 - Output: pinyin_extraction/output/sinemorph_0.6_final.tsv.
 """
 
@@ -15,6 +16,7 @@ import json
 import re
 import pandas as pd
 from opencc import OpenCC
+from tone_converter import format_syllable_spacing, validate_pinyin_capitalization
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -31,42 +33,65 @@ while True:
 def clean_pinyin_reading(pinyin: str) -> str:
     """Strip stray raw bracket artifacts around standard Pinyin."""
     pinyin = pinyin.strip()
-    match = re.match(r'^\[+(?P<inner>[a-zA-Z1-5\s:\':]+)\]+$', pinyin)
+    match = re.match(r'^\[+(?P<inner>[a-zA-Z1-5\s:\':-]+)\]+$', pinyin)
     if match:
-        return match.group('inner')
-    return pinyin
+        pinyin = match.group('inner')
+    return format_syllable_spacing(pinyin)
 
 def build_char_pinyin_dict(cedict_path: str, moedict_path: str):
-    """Build a mapping of single Chinese characters to their most frequent Pinyin readings."""
+    """Build a mapping of single Chinese characters to their most frequent lowercase Pinyin readings."""
     char_map = {}
     t2s = OpenCC('t2s')
 
-    # Read CEDICT
+    # Read CEDICT (raw .u8 or .tsv)
     if os.path.exists(cedict_path):
-        with open(cedict_path, 'r', encoding='utf-8') as f:
-            reader = csv.DictReader(f, delimiter='\t')
-            for row in reader:
-                raw_pinyin = row.get("pinyin", "").strip()
-                if not raw_pinyin:
-                    continue
-                pinyin = clean_pinyin_reading(raw_pinyin)
-                simp = row.get("simplified", "").strip()
-                trad = row.get("traditional", "").strip()
-                
-                chars = set()
-                if len(simp) == 1:
-                    chars.add(simp)
-                if len(trad) == 1:
-                    chars.add(trad)
-                    chars.add(t2s.convert(trad))
+        if cedict_path.endswith('.u8'):
+            with open(cedict_path, 'r', encoding='utf-8') as f:
+                for line in f:
+                    if line.startswith("#"):
+                        continue
+                    match = re.match(r"^(\S+)\s+(\S+)\s+\[(.*?)\]\s+/(.*)/", line)
+                    if match:
+                        trad, simp_raw, pinyin_raw, _ = match.groups()
+                        pinyin = clean_pinyin_reading(pinyin_raw)
+                        if not pinyin:
+                            continue
+                        simp = t2s.convert(simp_raw)
+                        chars = set()
+                        if len(simp) == 1:
+                            chars.add(simp)
+                        if len(trad) == 1:
+                            chars.add(trad)
+                            chars.add(t2s.convert(trad))
+                        for c in chars:
+                            # Prioritize lowercase reading for single character dictionary fallback
+                            if c not in char_map or (char_map[c][0].isupper() and pinyin[0].islower()):
+                                char_map[c] = pinyin.lower()
+        else:
+            with open(cedict_path, 'r', encoding='utf-8') as f:
+                reader = csv.DictReader(f, delimiter='\t')
+                for row in reader:
+                    raw_pinyin = row.get("pinyin", "").strip()
+                    if not raw_pinyin:
+                        continue
+                    pinyin = clean_pinyin_reading(raw_pinyin)
+                    simp = row.get("simplified", "").strip()
+                    trad = row.get("traditional", "").strip()
+                    
+                    chars = set()
+                    if len(simp) == 1:
+                        chars.add(simp)
+                    if len(trad) == 1:
+                        chars.add(trad)
+                        chars.add(t2s.convert(trad))
 
-                for c in chars:
-                    if c not in char_map:
-                        char_map[c] = pinyin
+                    for c in chars:
+                        if c not in char_map or (char_map[c][0].isupper() and pinyin[0].islower()):
+                            char_map[c] = pinyin.lower()
 
     return char_map
 
-def generate_fallback_pinyin_for_word(word: str, char_map: dict) -> str:
+def generate_fallback_pinyin_for_word(word: str, char_map: dict, pos: str = "") -> str:
     """Fallback generator using character lookups and CEDICT bracketed conventions."""
     syllables = []
     has_non_chinese = False
@@ -85,11 +110,11 @@ def generate_fallback_pinyin_for_word(word: str, char_map: dict) -> str:
         # Format as CEDICT bracketed convention, e.g., [san1-C]
         res = f"[{res.replace(' ', '-')}]"
 
-    return res
+    return validate_pinyin_capitalization(res, pos)
 
 def run_llm_fallback(
     moedict_dataset_path: str = "pinyin_extraction/output/sinemorph_0.5_moedict.tsv",
-    cedict_path: str = "data/interim/cedict.tsv",
+    cedict_path: str = "data/raw/cedict/cedict_ts.u8",
     moedict_path: str = "data/interim/moedict.tsv",
     output_dataset_path: str = "pinyin_extraction/output/sinemorph_0.6_final.tsv",
     prompts_output_path: str = "pinyin_extraction/output/llm_prompts.jsonl"
@@ -106,7 +131,7 @@ def run_llm_fallback(
     print(f"Residual uncovered headwords requiring LLM fallback: {len(uncovered_df)}")
 
     prompt_records = []
-    updated_pronunc = list(df['pronunc'])
+    updated_pronunc = []
 
     os.makedirs(os.path.dirname(prompts_output_path), exist_ok=True)
 
@@ -114,9 +139,13 @@ def run_llm_fallback(
 
     for idx, row in df.iterrows():
         existing_pinyin = row['pronunc'].strip()
-        if not existing_pinyin:
+        pos = row.get('main_pos', '')
+        
+        if existing_pinyin:
+            validated_pinyin = validate_pinyin_capitalization(existing_pinyin, pos)
+            updated_pronunc.append(validated_pinyin)
+        else:
             hw = row['headword']
-            pos = row.get('main_pos', '')
             pos_dist = row.get('pos_distrib', '')
 
             # Generate context prompt for LLM
@@ -135,8 +164,8 @@ def run_llm_fallback(
             prompt_records.append(prompt_obj)
 
             # Generate fallback Pinyin
-            fallback_pinyin = generate_fallback_pinyin_for_word(hw, char_map)
-            updated_pronunc[idx] = fallback_pinyin
+            fallback_pinyin = generate_fallback_pinyin_for_word(hw, char_map, pos)
+            updated_pronunc.append(fallback_pinyin)
             llm_generated_count += 1
 
     # Save LLM Prompts jsonl
@@ -165,7 +194,7 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Generate LLM fallback Pinyin for remaining Sinemorph headwords.")
     parser.add_argument("--input", default="pinyin_extraction/output/sinemorph_0.5_moedict.tsv", help="Input dataset")
-    parser.add_argument("--cedict", default="data/interim/cedict.tsv", help="CEDICT path")
+    parser.add_argument("--cedict", default="data/raw/cedict/cedict_ts.u8", help="CEDICT path")
     parser.add_argument("--moedict", default="data/interim/moedict.tsv", help="Moedict path")
     parser.add_argument("--output", default="pinyin_extraction/output/sinemorph_0.6_final.tsv", help="Output dataset")
     parser.add_argument("--prompts", default="pinyin_extraction/output/llm_prompts.jsonl", help="Prompts jsonl output")

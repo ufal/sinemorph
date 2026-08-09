@@ -2,8 +2,9 @@
 Phase 1: Extract CEDICT Pinyin Readings for Sinemorph 0.5
 -------------------------------------------------------
 - Resets column 2 ('pronunc') of sinemorph-0.5.tsv.
-- Matches headwords against data/interim/cedict.tsv (simplified & converted traditional).
+- Parses raw CEDICT (data/raw/cedict/cedict_ts.u8) directly to prevent lossy deduplication of readings (e.g. guan3 vs Guan3).
 - Cleans raw CEDICT double-bracket artifacts (e.g., [[liao3]] -> liao3).
+- Formats syllable spacing for unspaced CEDICT entries (e.g., gong1zi1mao4 -> gong1 zi1 mao4).
 - Preserves original CEDICT capitalization (e.g., proper nouns, loanwords).
 - Joins multiple readings per headword using ' / ' (slash delimiter).
 - Outputs result to pinyin_extraction/output/sinemorph_0.5_cedict.tsv.
@@ -15,6 +16,7 @@ import csv
 import re
 import pandas as pd
 from opencc import OpenCC
+from tone_converter import format_syllable_spacing, validate_pinyin_capitalization
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -29,16 +31,16 @@ while True:
         maxInt = int(maxInt / 10)
 
 def clean_pinyin_reading(pinyin: str) -> str:
-    """Strip stray raw CEDICT bracket artifacts around standard Pinyin, keeping bracketed non-Chinese words."""
+    """Strip stray raw CEDICT bracket artifacts around standard Pinyin and format syllable spacing."""
     pinyin = pinyin.strip()
-    match = re.match(r'^\[+(?P<inner>[a-zA-Z1-5\s:\':]+)\]+$', pinyin)
+    match = re.match(r'^\[+(?P<inner>[a-zA-Z1-5\s:\':-]+)\]+$', pinyin)
     if match:
-        return match.group('inner')
-    return pinyin
+        pinyin = match.group('inner')
+    return format_syllable_spacing(pinyin)
 
 def run_cedict_extraction(
     sinemorph_path: str = "sinemorph-0.5.tsv",
-    cedict_path: str = "data/interim/cedict.tsv",
+    cedict_path: str = "data/raw/cedict/cedict_ts.u8",
     output_path: str = "pinyin_extraction/output/sinemorph_0.5_cedict.tsv"
 ):
     print("=== Phase 1: CEDICT Pinyin Extraction ===")
@@ -51,35 +53,62 @@ def run_cedict_extraction(
     # Map headword -> list of distinct Pinyin readings (preserving case and order)
     cedict_map = {}
 
-    print(f"Indexing CEDICT: {cedict_path}")
-    with open(cedict_path, 'r', encoding='utf-8') as f:
-        reader = csv.DictReader(f, delimiter='\t')
-        for row in reader:
-            raw_pinyin = row.get("pinyin", "").strip()
-            if not raw_pinyin:
-                continue
-
-            pinyin = clean_pinyin_reading(raw_pinyin)
-            if not pinyin:
-                continue
-
-            simp = row.get("simplified", "").strip()
-            trad = row.get("traditional", "").strip()
-
-            keys = set()
-            if simp:
-                keys.add(simp)
-            if trad:
-                keys.add(trad)
-                keys.add(t2s.convert(trad))
-
-            for k in keys:
-                if not k:
+    print(f"Indexing raw CEDICT: {cedict_path}")
+    if os.path.exists(cedict_path) and cedict_path.endswith('.u8'):
+        with open(cedict_path, 'r', encoding='utf-8') as f:
+            for line in f:
+                if line.startswith("#"):
                     continue
-                if k not in cedict_map:
-                    cedict_map[k] = []
-                if pinyin not in cedict_map[k]:
-                    cedict_map[k].append(pinyin)
+                match = re.match(r"^(\S+)\s+(\S+)\s+\[(.*?)\]\s+/(.*)/", line)
+                if match:
+                    trad, simp_raw, pinyin_raw, _ = match.groups()
+                    pinyin = clean_pinyin_reading(pinyin_raw)
+                    if not pinyin:
+                        continue
+
+                    simp = t2s.convert(simp_raw)
+                    keys = set()
+                    if simp:
+                        keys.add(simp)
+                    if trad:
+                        keys.add(trad)
+                        keys.add(t2s.convert(trad))
+
+                    for k in keys:
+                        if not k:
+                            continue
+                        if k not in cedict_map:
+                            cedict_map[k] = []
+                        if pinyin not in cedict_map[k]:
+                            cedict_map[k].append(pinyin)
+    else:
+        # Fallback to TSV if raw file is not present
+        print(f"Raw file not found, falling back to TSV: {cedict_path}")
+        with open(cedict_path, 'r', encoding='utf-8') as f:
+            reader = csv.DictReader(f, delimiter='\t')
+            for row in reader:
+                raw_pinyin = row.get("pinyin", "").strip()
+                if not raw_pinyin:
+                    continue
+                pinyin = clean_pinyin_reading(raw_pinyin)
+                if not pinyin:
+                    continue
+                simp = row.get("simplified", "").strip()
+                trad = row.get("traditional", "").strip()
+                keys = set()
+                if simp:
+                    keys.add(simp)
+                if trad:
+                    keys.add(trad)
+                    keys.add(t2s.convert(trad))
+
+                for k in keys:
+                    if not k:
+                        continue
+                    if k not in cedict_map:
+                        cedict_map[k] = []
+                    if pinyin not in cedict_map[k]:
+                        cedict_map[k].append(pinyin)
 
     print(f"Indexed {len(cedict_map)} unique headwords from CEDICT.")
 
@@ -90,16 +119,19 @@ def run_cedict_extraction(
     multi_reading_count = 0
     uncovered_count = 0
 
-    for hw in df['headword']:
+    main_pos_list = df['main_pos'] if 'main_pos' in df.columns else [''] * len(df)
+
+    for hw, pos in zip(df['headword'], main_pos_list):
         readings = cedict_map.get(hw, [])
         if readings:
             joined_pinyin = " / ".join(readings)
-            updated_pronunc.append(joined_pinyin)
+            validated_pinyin = validate_pinyin_capitalization(joined_pinyin, pos)
+            updated_pronunc.append(validated_pinyin)
             covered_count += 1
-            if len(readings) == 1:
-                single_reading_count += 1
-            else:
+            if " / " in validated_pinyin:
                 multi_reading_count += 1
+            else:
+                single_reading_count += 1
         else:
             updated_pronunc.append("")
             uncovered_count += 1
@@ -124,7 +156,7 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Extract CEDICT Pinyin for Sinemorph headwords.")
     parser.add_argument("--sinemorph", default="sinemorph-0.5.tsv", help="Path to input sinemorph-0.5.tsv")
-    parser.add_argument("--cedict", default="data/interim/cedict.tsv", help="Path to input cedict.tsv")
+    parser.add_argument("--cedict", default="data/raw/cedict/cedict_ts.u8", help="Path to input raw cedict_ts.u8")
     parser.add_argument("--output", default="pinyin_extraction/output/sinemorph_0.5_cedict.tsv", help="Output path")
     args = parser.parse_args()
 

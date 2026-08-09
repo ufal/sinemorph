@@ -6,7 +6,7 @@ PYTHON ?= python
 
 # Inputs
 INPUT_SINEMORPH := ../sinemorph-0.5.tsv
-DATA_CEDICT := ../data/interim/cedict.tsv
+DATA_CEDICT := ../data/raw/cedict/cedict_ts.u8
 DATA_MOEDICT := ../data/interim/moedict.tsv
 
 # Directories

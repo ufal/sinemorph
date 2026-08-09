@@ -16,7 +16,7 @@ import csv
 import re
 import pandas as pd
 from opencc import OpenCC
-from tone_converter import convert_moedict_pinyin
+from tone_converter import convert_moedict_pinyin, validate_pinyin_capitalization
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -85,8 +85,9 @@ def run_moedict_extraction(
     remaining_uncovered_count = 0
 
     updated_pronunc = []
+    main_pos_list = df['main_pos'] if 'main_pos' in df.columns else [''] * len(df)
     
-    for hw, existing_pinyin in zip(df['headword'], df['pronunc']):
+    for hw, existing_pinyin, pos in zip(df['headword'], df['pronunc'], main_pos_list):
         existing_pinyin = existing_pinyin.strip()
         if existing_pinyin:
             updated_pronunc.append(existing_pinyin)
@@ -95,12 +96,13 @@ def run_moedict_extraction(
             moe_readings = moedict_map.get(hw, [])
             if moe_readings:
                 joined_moe = " / ".join(moe_readings)
-                updated_pronunc.append(joined_moe)
+                validated_moe = validate_pinyin_capitalization(joined_moe, pos)
+                updated_pronunc.append(validated_moe)
                 moedict_filled_count += 1
-                if len(moe_readings) == 1:
-                    moedict_single_reading += 1
-                else:
+                if " / " in validated_moe:
                     moedict_multi_reading += 1
+                else:
+                    moedict_single_reading += 1
             else:
                 updated_pronunc.append("")
                 remaining_uncovered_count += 1
