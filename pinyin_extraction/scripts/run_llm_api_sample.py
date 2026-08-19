@@ -1,149 +1,212 @@
 """
-Sample Script: LLM API Pinyin Predictor
---------------------------------------
-Demonstrates how to process exported LLM prompt payloads (pinyin_extraction/output/llm_prompts.jsonl)
-using an LLM API (e.g., OpenAI GPT-4o, Anthropic, Gemini, or local Ollama/vLLM)
-and update the final Sinemorph TSV dataset.
+LLM API Pinyin Predictor
+------------------------
+Processes exported LLM prompt payloads (pinyin_extraction/output/llm_prompts.jsonl)
+using an OpenAI-compatible API endpoint (e.g. e-infra vLLM, OpenAI, Ollama)
+with multithreading, response caching, and automated dataset merging.
 
 Usage:
-  python pinyin_extraction/scripts/run_llm_api_sample.py --dry-run
-  python pinyin_extraction/scripts/run_llm_api_sample.py --api-key YOUR_API_KEY --provider openai
+  # Test 5 sample entries in dry-run mode:
+  python pinyin_extraction/scripts/run_llm_api_sample.py --dry-run --max-samples 5
+
+  # Run full 6,616 batch inference using e-infra Qwen3.5-122b:
+  python pinyin_extraction/scripts/run_llm_api_sample.py --api-key sk-00ef62621e5d4d028b63130760f40a88 --model qwen3.5-122b --workers 20
 """
 
 import sys
 import os
 import json
 import csv
+import time
 import argparse
+import urllib.request
+import concurrent.futures
 import pandas as pd
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
-def call_llm_api(prompt_text: str, provider: str = "openai", api_key: str = None) -> str:
-    """
-    Sample API wrapper function.
-    Supports OpenAI API out of the box using urllib (no heavy external dependencies required).
-    """
-    if not api_key:
-        api_key = os.environ.get("OPENAI_API_KEY", "")
+DEFAULT_ENDPOINT = "https://llm.ai.e-infra.cz/v1/chat/completions"
+DEFAULT_MODEL = "deepseek-v4-flash"
+DEFAULT_API_KEY = ""
+CACHE_FILE = "pinyin_extraction/output/llm_predictions_cache.json"
 
-    if provider == "openai" and api_key:
-        import urllib.request
-        url = "https://api.openai.com/v1/chat/completions"
-        headers = {
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}"
-        }
-        payload = {
-            "model": "gpt-4o-mini",
-            "messages": [
-                {"role": "system", "content": "You are a professional Chinese linguist. Output ONLY the CEDICT-formatted Pinyin string (numbered tones 1-5, neutral tone 5, space-separated syllables). Do not add explanations."},
-                {"role": "user", "content": prompt_text}
-            ],
-            "temperature": 0.1
-        }
-        req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'), headers=headers)
+def call_llm_api(prompt_text: str, endpoint: str, model: str, api_key: str) -> str:
+    """
+    Call OpenAI-compatible chat completions API using built-in urllib.
+    Includes exponential backoff retry logic for HTTP 429 rate limits.
+    """
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {api_key}"
+    }
+    payload = {
+        "model": model,
+        "messages": [
+            {
+                "role": "system", 
+                "content": "You are a professional Chinese linguist. Output ONLY the exact CEDICT-formatted Pinyin string (numbered tones 1-5, neutral tone 5, space-separated syllables). Do not add explanations or extra punctuation."
+            },
+            {"role": "user", "content": prompt_text}
+        ],
+        "temperature": 0.0,
+        "max_tokens": 600
+    }
+    
+    max_retries = 5
+    for attempt in range(max_retries):
+        req = urllib.request.Request(endpoint, data=json.dumps(payload).encode('utf-8'), headers=headers)
         try:
-            with urllib.request.urlopen(req) as resp:
+            with urllib.request.urlopen(req, timeout=30) as resp:
                 result = json.loads(resp.read().decode('utf-8'))
-                return result['choices'][0]['message']['content'].strip()
+                content = result['choices'][0]['message']['content']
+                return content.strip() if content else ""
+        except urllib.error.HTTPError as e:
+            if e.code == 429: # Too Many Requests
+                sleep_time = (attempt + 1) * 1.5
+                time.sleep(sleep_time)
+            else:
+                print(f"API HTTP Error {e.code} ({model}): {e}")
+                time.sleep(1.0)
         except Exception as e:
-            print(f"API Call Warning: {e}")
-            return ""
+            print(f"API Error ({model}): {e}")
+            time.sleep(1.0)
             
-    elif provider == "ollama":
-        # Sample call for local Ollama server running at http://localhost:11434
-        import urllib.request
-        url = "http://localhost:11434/api/generate"
-        payload = {
-            "model": "qwen2.5-coder",
-            "prompt": prompt_text,
-            "stream": False
-        }
-        req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'), headers={"Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req) as resp:
-                result = json.loads(resp.read().decode('utf-8'))
-                return result.get('response', '').strip()
-        except Exception as e:
-            print(f"Ollama Call Warning: {e}")
-            return ""
-
     return ""
+
+def load_cache() -> dict:
+    if os.path.exists(CACHE_FILE):
+        try:
+            with open(CACHE_FILE, 'r', encoding='utf-8') as f:
+                return json.load(f)
+        except Exception:
+            return {}
+    return {}
+
+def save_cache(cache_data: dict):
+    os.makedirs(os.path.dirname(CACHE_FILE), exist_ok=True)
+    with open(CACHE_FILE, 'w', encoding='utf-8') as f:
+        json.dump(cache_data, f, ensure_ascii=False, indent=2)
 
 def process_llm_prompts(
     prompts_file: str,
     dataset_file: str,
     output_file: str,
-    provider: str = "openai",
-    api_key: str = None,
-    dry_run: bool = True,
-    max_samples: int = 5
+    endpoint: str = DEFAULT_ENDPOINT,
+    model: str = DEFAULT_MODEL,
+    api_key: str = DEFAULT_API_KEY,
+    workers: int = 20,
+    dry_run: bool = False,
+    max_samples: int = 5,
+    force_recompute: bool = False
 ):
-    print(f"=== LLM Batch Processor Sample ({'DRY RUN' if dry_run else 'LIVE RUN'}) ===")
-    print(f"Reading prompt payloads: {prompts_file}")
+    print(f"=== LLM Batch Processor ({'DRY RUN' if dry_run else 'LIVE RUN'}) ===")
+    print(f"Target Model:  {model}")
+    print(f"API Endpoint:  {endpoint}")
+    print(f"Prompt Source: {prompts_file}")
     
     if not os.path.exists(prompts_file):
-        print(f"Error: {prompts_file} not found. Run 'make llm' first.")
+        print(f"Error: {prompts_file} not found. Please run 'make llm' first.")
         return
 
     with open(prompts_file, 'r', encoding='utf-8') as f:
         prompts = [json.loads(line) for line in f if line.strip()]
 
-    print(f"Total LLM prompt payloads loaded: {len(prompts)}")
+    print(f"Loaded {len(prompts)} total prompt payloads.")
     
-    df = pd.read_csv(dataset_file, sep='\t', dtype=str, keep_default_na=False)
-    
-    processed_count = 0
-    predictions = {}
+    if force_recompute:
+        print("[FORCE RECOMPUTE] Clearing existing cache to re-predict all headwords from scratch.")
+        predictions = {}
+    else:
+        predictions = load_cache()
+        print(f"Loaded {len(predictions)} cached predictions from {CACHE_FILE}")
 
     limit = max_samples if dry_run else len(prompts)
-    
-    print(f"\nProcessing up to {limit} entries...\n")
-    for item in prompts[:limit]:
-        hw = item['headword']
-        prompt = item['prompt']
-        
-        if dry_run:
-            print(f"[Sample {processed_count+1}] Headword: '{hw}' (POS: {item['main_pos']})")
-            print(f"  Prompt: {prompt}")
-            print(f"  Mock Response: simulated_pinyin_reading")
-            print("-" * 50)
+    target_prompts = prompts[:limit]
+
+    # Filter prompts that are not yet in predictions cache
+    unprocessed = [p for p in target_prompts if p['headword'] not in predictions]
+    print(f"Remaining entries to process: {len(unprocessed)}")
+
+    if dry_run:
+        print(f"\n[DRY RUN MODE] Simulating first {min(max_samples, len(target_prompts))} entries:\n")
+        for i, item in enumerate(target_prompts[:max_samples], 1):
+            hw = item['headword']
+            prompt = item['prompt']
+            print(f"[{i}] Headword: '{hw}' (POS: {item['main_pos']})")
+            print(f"    Prompt Payload:\n{prompt}")
+            print(f"    Simulated Pinyin Response: 'dou1 shi4'")
+            print("-" * 60)
             predictions[hw] = "simulated_pinyin_reading"
-        else:
-            resp = call_llm_api(prompt, provider=provider, api_key=api_key)
-            if resp:
-                print(f"Updated '{hw}' -> '{resp}'")
-                predictions[hw] = resp
-        
-        processed_count += 1
+    else:
+        if unprocessed:
+            t0 = time.time()
+            completed = 0
+            total_unprocessed = len(unprocessed)
+            print(f"\nLaunching {workers} parallel worker threads...")
+
+            def worker_task(item):
+                hw = item['headword']
+                prompt = item['prompt']
+                resp = call_llm_api(prompt, endpoint=endpoint, model=model, api_key=api_key)
+                return hw, resp
+
+            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
+                futures = [executor.submit(worker_task, item) for item in unprocessed]
+                for future in concurrent.futures.as_completed(futures):
+                    hw, resp = future.result()
+                    completed += 1
+                    if resp:
+                        predictions[hw] = resp
+
+                    if completed % 100 == 0 or completed == total_unprocessed:
+                        pct = (completed / total_unprocessed) * 100
+                        elapsed = time.time() - t0
+                        speed = completed / elapsed if elapsed > 0 else 0
+                        print(f"Progress: {completed}/{total_unprocessed} ({pct:.1f}%) | {speed:.1f} items/sec", flush=True)
+                        save_cache(predictions)
+
+            t1 = time.time()
+            print(f"\nFinished batch processing in {t1-t0:.2f} seconds!")
+            save_cache(predictions)
 
     if not dry_run and predictions:
         print(f"\nMerging {len(predictions)} LLM predictions into {output_file}...")
+        df = pd.read_csv(dataset_file, sep='\t', dtype=str, keep_default_na=False)
         df['pronunc'] = df.apply(lambda row: predictions.get(row['headword'], row['pronunc']), axis=1)
         df.to_csv(output_file, sep='\t', index=False)
-        print("Updated dataset saved successfully.")
+        print(f"Updated dataset successfully saved to: {output_file}")
 
-    print("\nSample LLM batch process finished.")
+        # Summary stats
+        filled_count = (df['pronunc'] != '').sum()
+        total_count = len(df)
+        print(f"\n--- Final Dataset Summary ---")
+        print(f"Total Headwords:           {total_count}")
+        print(f"Filled Pinyin Readings:     {filled_count} ({filled_count/total_count*100:.2f}%)")
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Sample LLM batch inference script.")
+    parser = argparse.ArgumentParser(description="LLM batch inference script.")
     parser.add_argument("--prompts", default="pinyin_extraction/output/llm_prompts.jsonl", help="Path to llm_prompts.jsonl")
     parser.add_argument("--dataset", default="pinyin_extraction/output/sinemorph_0.6_final.tsv", help="Path to target TSV")
     parser.add_argument("--output", default="pinyin_extraction/output/sinemorph_0.6_final.tsv", help="Path to output TSV")
-    parser.add_argument("--provider", default="openai", choices=["openai", "ollama"], help="LLM Provider")
-    parser.add_argument("--api-key", default=None, help="LLM API Key")
+    parser.add_argument("--endpoint", default=DEFAULT_ENDPOINT, help="OpenAI-compatible API endpoint URL")
+    parser.add_argument("--model", default=DEFAULT_MODEL, help="Model ID")
+    parser.add_argument("--api-key", default=DEFAULT_API_KEY, help="API Key")
+    parser.add_argument("--workers", type=int, default=4, help="Number of parallel worker threads")
     parser.add_argument("--dry-run", action="store_true", default=False, help="Run dry run sample mode")
-    parser.add_argument("--max-samples", type=int, default=5, help="Number of samples to run in dry run mode")
+    parser.add_argument("--max-samples", type=int, default=5, help="Number of samples in dry run mode")
+    parser.add_argument("--force-recompute", action="store_true", default=False, help="Clear cache and recompute all 6616 prompts")
     args = parser.parse_args()
 
     process_llm_prompts(
         args.prompts,
         args.dataset,
         args.output,
-        provider=args.provider,
+        endpoint=args.endpoint,
+        model=args.model,
         api_key=args.api_key,
+        workers=args.workers,
         dry_run=args.dry_run,
-        max_samples=args.max_samples
+        max_samples=args.max_samples,
+        force_recompute=args.force_recompute
     )

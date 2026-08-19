@@ -129,6 +129,43 @@ def run_llm_fallback(
 
     uncovered_df = df[df['pronunc'].str.strip() == ""].copy()
     print(f"Residual uncovered headwords requiring LLM fallback: {len(uncovered_df)}")
+    from extract_sentence_context import batch_extract_sentences_from_conllu_files
+    import glob
+
+    # Collect target (headword, POS) pairs for missing entries across all POS in pos_distrib
+    uncovered_targets = {}
+    for idx, row in uncovered_df.iterrows():
+        hw = row['headword'].strip()
+        main_pos = row.get('main_pos', '').strip()
+        pos_distrib = row.get('pos_distrib', '').strip()
+        
+        all_pos = set()
+        if pos_distrib:
+            for pair in pos_distrib.split('|'):
+                if ':' in pair:
+                    all_pos.add(pair.split(':')[0].strip())
+        if main_pos:
+            all_pos.add(main_pos)
+
+        for p in all_pos:
+            if hw and p:
+                uncovered_targets[(hw, p)] = 2
+
+    print(f"Extracting context sentences for {len(uncovered_targets)} target (headword, POS) pairs across {len(uncovered_df)} headwords...")
+    intercorp_file = "data/processed/intercorp/intercorp_combined_simplified.conllu"
+    leipzig_file = "data/processed/leipzig/leipzig_tagged_trankit_simplified.conllu"
+    
+    conllu_sources = []
+    if os.path.exists(intercorp_file):
+        conllu_sources.append(intercorp_file)
+    if os.path.exists(leipzig_file):
+        conllu_sources.append(leipzig_file)
+
+    extracted_sentences_map = batch_extract_sentences_from_conllu_files(
+        conllu_sources, 
+        targets=uncovered_targets, 
+        max_per_target=2
+    )
 
     prompt_records = []
     updated_pronunc = []
@@ -147,6 +184,48 @@ def run_llm_fallback(
         else:
             hw = row['headword']
             pos_dist = row.get('pos_distrib', '')
+            
+            # Collect sentences across all POS tags in pos_distrib priority
+            context_sentences = []
+            seen_sents = set()
+            
+            all_pos = [pos] if pos else []
+            if pos_dist:
+                for pair in pos_dist.split('|'):
+                    if ':' in pair:
+                        p_tag = pair.split(':')[0].strip()
+                        if p_tag not in all_pos:
+                            all_pos.append(p_tag)
+            
+            for p_tag in all_pos:
+                for s in extracted_sentences_map.get((hw, p_tag), []):
+                    if s not in seen_sents:
+                        seen_sents.add(s)
+                        context_sentences.append(s)
+                    if len(context_sentences) >= 2:
+                        break
+                if len(context_sentences) >= 2:
+                    break
+
+            # Format sentence context for prompt text
+            context_str = ""
+            if context_sentences:
+                formatted_sents = " | ".join([f"\"{s}\"" for s in context_sentences])
+                context_str = f" Example context sentences: {formatted_sents}."
+
+            FEW_SHOT_EXAMPLES_GUIDE = (
+                " Standard CEDICT Formatting Rules & Examples:\n"
+                "[CORRECT EXAMPLES]:\n"
+                "- '什么' -> \"shen2 me5\" (numbered tones 1-5, tone 5 for neutral tone, space between syllables)\n"
+                "- '了' -> \"liao3 / le5\" (multiple readings joined by ' / ')\n"
+                "- '北京' (PROPN) -> \"Bei3 jing1\" (capitalized first letters for proper nouns)\n"
+                "- '3C' -> \"[3C]\" (bracket non-Chinese characters/numbers)\n"
+                "[INCORRECT EXAMPLES - DO NOT DO THIS]:\n"
+                "- DO NOT use tone diacritics like 'shén me' (use numbered tones 1-5).\n"
+                "- DO NOT omit spaces between syllables like 'shen2me5'.\n"
+                "- DO NOT use commas or unspaced slashes like 'liao3, le5' or 'liao3/le5' (use ' / ').\n"
+                "- DO NOT omit neutral tone number like 'wo3 men' or use 0 like 'wo3 men0' (use 5 for neutral tone)."
+            )
 
             # Generate context prompt for LLM
             prompt_obj = {
@@ -154,11 +233,11 @@ def run_llm_fallback(
                 "word_length": len(hw),
                 "main_pos": pos,
                 "pos_distrib": pos_dist,
+                "example_sentences": context_sentences,
                 "prompt": (
                     f"Predict CEDICT-formatted Pinyin for the Chinese headword '{hw}' "
-                    f"with POS '{pos}' and POS distribution '{pos_dist}'. "
-                    "Use numbered tones (1-5, where 5 is neutral tone), space-separated syllables, "
-                    "preserve capitalization for proper nouns, and bracket non-Chinese characters."
+                    f"with POS '{pos}' and POS distribution '{pos_dist}'.{context_str}\n"
+                    f"{FEW_SHOT_EXAMPLES_GUIDE}"
                 )
             }
             prompt_records.append(prompt_obj)
