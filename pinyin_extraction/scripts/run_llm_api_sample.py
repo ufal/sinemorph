@@ -23,13 +23,25 @@ import urllib.request
 import concurrent.futures
 import pandas as pd
 
+from opencc import OpenCC
+from tone_converter import clean_pinyin_formatting
+
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
+# Load .env if present
+env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", ".env")
+if os.path.exists(env_path):
+    with open(env_path, 'r', encoding='utf-8') as f:
+        for line in f:
+            if '=' in line and not line.startswith('#'):
+                k, v = line.strip().split('=', 1)
+                os.environ[k] = v
+
 DEFAULT_ENDPOINT = "https://llm.ai.e-infra.cz/v1/chat/completions"
 DEFAULT_MODEL = "deepseek-v4-flash"
-DEFAULT_API_KEY = ""
-CACHE_FILE = "pinyin_extraction/output/llm_predictions_cache.json"
+DEFAULT_API_KEY = os.environ.get("E_INFRA_API_TOKEN", "")
+CACHE_FILE = "output/llm_predictions_cache.json" if os.path.exists("output") else "pinyin_extraction/output/llm_predictions_cache.json"
 
 def call_llm_api(prompt_text: str, endpoint: str, model: str, api_key: str) -> str:
     """
@@ -173,7 +185,12 @@ def process_llm_prompts(
     if not dry_run and predictions:
         print(f"\nMerging {len(predictions)} LLM predictions into {output_file}...")
         df = pd.read_csv(dataset_file, sep='\t', dtype=str, keep_default_na=False)
-        df['pronunc'] = df.apply(lambda row: predictions.get(row['headword'], row['pronunc']), axis=1)
+        def format_llm_pred(row):
+            hw = row['headword']
+            pred = predictions.get(hw, row['pronunc'])
+            return clean_pinyin_formatting(pred, hw)
+
+        df['pronunc'] = df.apply(format_llm_pred, axis=1)
         df.to_csv(output_file, sep='\t', index=False)
         print(f"Updated dataset successfully saved to: {output_file}")
 

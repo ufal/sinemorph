@@ -156,7 +156,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 最	zui4	525.69	ADV	ADV:1.0
 性	xing4	524.13	PART	PART:0.79|NOUN:0.21
 及	ji2	523.88	CCONJ	CCONJ:0.98
-第一	di4-yi1	522.29	NUM	NUM:1.0
+第一	di4 yi1	522.29	NUM	NUM:1.0
 爱	ai4	519.48	VERB	VERB:0.76|NOUN:0.19
 一直	yi1 zhi2	517.0	ADV	ADV:0.98
 杀	sha1	511.97	VERB	VERB:0.99
@@ -14746,7 +14746,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 颂	song4	2.13	PART	PART:0.42|NOUN:0.3|VERB:0.14|PROPN:0.14
 重症	zhong4 zheng4	2.13	NOUN	NOUN:1.0
 逐年	zhu2 nian2	2.13	ADV	ADV:0.84|NOUN:0.16
-进出口	jin4-chu1 kou3	2.13	NOUN	NOUN:0.74|VERB:0.26
+进出口	jin4 chu1 kou3	2.13	NOUN	NOUN:0.74|VERB:0.26
 超凡	chao1 fan2	2.13	ADJ	ADJ:0.86|ADV:0.14
 谋划	mou2 hua4	2.13	VERB	VERB:0.94|NOUN:0.06
 袋鼠	dai4 shu3	2.13	NOUN	NOUN:0.93|PROPN:0.07
@@ -14983,7 +14983,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 措辞	cuo4 ci2	2.08	NOUN	NOUN:0.83|VERB:0.17
 接生	jie1 sheng1	2.08	VERB	VERB:1.0
 抵触	di3 chu4	2.08	VERB	VERB:0.8|NOUN:0.2
-成败	cheng2-bai4	2.08	VERB	VERB:0.53|NOUN:0.47
+成败	cheng2 bai4	2.08	VERB	VERB:0.53|NOUN:0.47
 形体	xing2 ti3	2.08	NOUN	NOUN:1.0
 弱小	ruo4 xiao3	2.08	ADJ	ADJ:0.92|NOUN:0.08
 开路	kai1 lu4	2.08	VERB	VERB:0.78|NOUN:0.22
@@ -16032,7 +16032,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 日日	ri4 ri4	1.84	NOUN	NOUN:0.87|PROPN:0.13
 断头		1.84	VERB	VERB:0.79|NOUN:0.15|PROPN:0.06
 敬仰	jing4 yang3	1.84	VERB	VERB:0.87|NOUN:0.13
-接送	jie1-song4	1.84	VERB	VERB:1.0
+接送	jie1 song4	1.84	VERB	VERB:1.0
 报业	bao4 ye4	1.84	NOUN	NOUN:0.93|VERB:0.07
 打折	da3 zhe2	1.84	VERB	VERB:0.93|NOUN:0.07
 戮	lu4	1.84	VERB	VERB:0.75|NOUN:0.18|PROPN:0.07
@@ -21512,7 +21512,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 单体	dan1 ti3	1.04	NOUN	NOUN:1.0
 升入	sheng1 ru4	1.04	VERB	VERB:1.0
 制胜	zhi4 sheng4	1.04	VERB	VERB:1.0
-出入境	chu1-ru4 jing4	1.04	NOUN	NOUN:0.69|VERB:0.31
+出入境	chu1 ru4 jing4	1.04	NOUN	NOUN:0.69|VERB:0.31
 内膜	nei4 mo2	1.04	NOUN	NOUN:1.0
 内向	nei4 xiang4	1.04	ADJ	ADJ:0.99
 全剧		1.04	NOUN	NOUN:1.0
@@ -22124,7 +22124,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 流民	liu2 min2	0.98	NOUN	NOUN:1.0
 水木		0.98	PROPN	PROPN:0.85|NOUN:0.15
 氙	xian1	0.98	NOUN	NOUN:1.0
-每分每秒	mei3 fen1-mei3 miao3	0.98	DET	DET:0.67|NOUN:0.33
+每分每秒	mei3 fen1 mei3 miao3	0.98	DET	DET:0.67|NOUN:0.33
 殉国	xun4 guo2	0.98	VERB	VERB:1.0
 楷模	kai3 mo2	0.98	NOUN	NOUN:1.0
 楷书	kai3 shu1	0.98	NOUN	NOUN:1.0
@@ -26257,7 +26257,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 土井		0.67	PROPN	PROPN:0.82|NOUN:0.18
 咸水	xian2 shui3	0.67	NOUN	NOUN:1.0
 呈报	cheng2 bao4	0.67	VERB	VERB:1.0
-各行各业	ge4 hang2-ge4 ye4	0.67	NOUN	NOUN:0.98
+各行各业	ge4 hang2 ge4 ye4	0.67	NOUN	NOUN:0.98
 史观	shi3 guan1	0.67	NOUN	NOUN:0.79|PART:0.21
 可言	ke3 yan2	0.67	VERB	VERB:1.0
 可以上		0.67	AUX	AUX:1.0
@@ -29361,7 +29361,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 擦肩		0.51	VERB	VERB:1.0
 撂	liao4	0.51	VERB	VERB:0.98
 提告	ti2 gao4	0.51	VERB	VERB:1.0
-排满	pai2-man3 / pai2 man3	0.51	VERB	VERB:0.98
+排满	pai2 man3	0.51	VERB	VERB:0.98
 排入	pai2 ru4	0.51	VERB	VERB:1.0
 挥洒	hui1 sa3	0.51	VERB	VERB:1.0
 拜会	bai4 hui4	0.51	VERB	VERB:1.0
@@ -30417,7 +30417,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 尸块	shi1 kuai4	0.46	NOUN	NOUN:1.0
 就诊	jiu4 zhen3	0.46	VERB	VERB:1.0
 少府	shao4 fu3	0.46	NOUN	NOUN:1.0
-少之又少	shao3 zhi1-you4 shao3	0.46	ADJ	ADJ:0.98
+少之又少	shao3 zhi1 you4 shao3	0.46	ADJ	ADJ:0.98
 小娘		0.46	NOUN	NOUN:1.0
 尊荣	zun1 rong2	0.46	NOUN	NOUN:0.98
 寿终	shou4 zhong1	0.46	VERB	VERB:1.0
@@ -34441,7 +34441,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 止息	zhi3 xi1	0.34	VERB	VERB:1.0
 歌后	ge1 hou4	0.34	NOUN	NOUN:1.0
 欲念	yu4 nian4	0.34	NOUN	NOUN:1.0
-欲仙欲死	yu4 xian1-yu4 si3	0.34	VERB	VERB:0.97
+欲仙欲死	yu4 xian1 yu4 si3	0.34	VERB	VERB:0.97
 欠操		0.34	VERB	VERB:1.0
 横额	heng2 e2	0.34	NOUN	NOUN:1.0
 梁柱		0.34	NOUN	NOUN:1.0
@@ -37858,7 +37858,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 书柜	shu1 gui4	0.28	NOUN	NOUN:1.0
 也无妨		0.28	VERB	VERB:1.0
 乘数	cheng2 shu4	0.28	NOUN	NOUN:1.0
-主谓	zhu3-wei4	0.28	NOUN	NOUN:1.0
+主谓	zhu3 wei4	0.28	NOUN	NOUN:1.0
 主卧		0.28	NOUN	NOUN:1.0
 为零		0.28	AUX	AUX:1.0
 丹田	dan1 tian2	0.28	PROPN	PROPN:0.96
@@ -38645,7 +38645,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 放下吧		0.26	VERB	VERB:1.0
 撸管	lu1 guan3	0.26	VERB	VERB:1.0
 撞人		0.26	VERB	VERB:1.0
-撕心裂肺	si1 xin1-lie4 fei4	0.26	VERB	VERB:1.0
+撕心裂肺	si1 xin1 lie4 fei4	0.26	VERB	VERB:1.0
 撅嘴	jue1 zui3	0.26	VERB	VERB:1.0
 摇醒	yao2 xing3	0.26	VERB	VERB:1.0
 搜证	sou1 zheng4	0.26	VERB	VERB:0.54|NOUN:0.46
@@ -40638,7 +40638,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 段位	duan4 wei4	0.22	NOUN	NOUN:1.0
 死皮	si3 pi2	0.22	NOUN	NOUN:1.0
 死撑		0.22	VERB	VERB:1.0
-歪歪扭扭	wai1 wai1-niu3 niu3	0.22	ADJ	ADJ:1.0
+歪歪扭扭	wai1 wai1 niu3 niu3	0.22	ADJ	ADJ:1.0
 武师		0.22	NOUN	NOUN:1.0
 正见		0.22	NOUN	NOUN:1.0
 止损	zhi3 sun3	0.22	VERB	VERB:1.0
@@ -41473,7 +41473,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 冒用	mao4 yong4	0.2	VERB	VERB:1.0
 内需	nei4 xu1	0.2	NOUN	NOUN:1.0
 兵乱	bing1 luan4	0.2	NOUN	NOUN:1.0
-公婆	gong1-po2	0.2	NOUN	NOUN:1.0
+公婆	gong1 po2	0.2	NOUN	NOUN:1.0
 全本	quan2 ben3	0.2	NOUN	NOUN:1.0
 全彩		0.2	NOUN	NOUN:1.0
 免试		0.2	VERB	VERB:1.0
@@ -41686,7 +41686,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 耐磨	nai4 mo2	0.19	VERB	VERB:1.0
 考异		0.19	NOUN	NOUN:0.94|VERB:0.06
 老小	lao3 xiao3	0.19	NOUN	NOUN:1.0
-老夫老妻	lao3 fu1-lao3 qi1	0.19	NOUN	NOUN:0.94|PHRASE:0.06
+老夫老妻	lao3 fu1 lao3 qi1	0.19	NOUN	NOUN:0.94|PHRASE:0.06
 缺位	que1 wei4	0.19	VERB	VERB:1.0
 缴枪	jiao3 qiang1	0.19	VERB	VERB:1.0
 缩略	suo1 lu:e4	0.19	VERB	VERB:1.0
@@ -42632,7 +42632,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 怒斥	nu4 chi4	0.18	VERB	VERB:1.0
 怀古	huai2 gu3	0.18	NOUN	NOUN:0.94|VERB:0.06
 心神不宁	xin1 shen2 bu4 ning2	0.18	ADJ	ADJ:0.94|PHRASE:0.06
-心急如焚	xin1 ji2-ru2 fen2	0.18	VERB	VERB:0.94|PHRASE:0.06
+心急如焚	xin1 ji2 ru2 fen2	0.18	VERB	VERB:0.94|PHRASE:0.06
 微言		0.18	NOUN	NOUN:1.0
 很好玩		0.18	VERB	VERB:1.0
 待定	dai4 ding4	0.18	VERB	VERB:1.0
@@ -45708,7 +45708,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 解决他		0.14	VERB	VERB:1.0
 解人		0.14	VERB	VERB:1.0
 视像	shi4 xiang4	0.14	NOUN	NOUN:1.0
-见义勇为	jian4 yi4-yong3 wei2	0.14	VERB	VERB:0.92|PHRASE:0.08
+见义勇为	jian4 yi4 yong3 wei2	0.14	VERB	VERB:0.92|PHRASE:0.08
 要敢		0.14	AUX	AUX:1.0
 要会		0.14	AUX	AUX:1.0
 西柚	xi1 you4	0.14	NOUN	NOUN:1.0
@@ -46434,7 +46434,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 发奋	fa1 fen4	0.14	VERB	VERB:1.0
 反诉	fan3 su4	0.14	VERB	VERB:1.0
 双十		0.14	NUM	NUM:1.0
-原汁原味	yuan2 zhi1-yuan2 wei4	0.14	NOUN	NOUN:0.92|PHRASE:0.08
+原汁原味	yuan2 zhi1 yuan2 wei4	0.14	NOUN	NOUN:0.92|PHRASE:0.08
 厚皮		0.14	NOUN	NOUN:0.92|ADJ:0.08
 压痕		0.14	NOUN	NOUN:1.0
 卷纸	juan3 zhi3	0.14	NOUN	NOUN:1.0
@@ -46551,7 +46551,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 伊媚儿	yi1 mei4 r5	0.14	PROPN	PROPN:0.85|NOUN:0.08|VERB:0.08
 企求	qi3 qiu2	0.14	VERB	VERB:1.0
 价层	jia4 ceng2	0.14	NOUN	NOUN:1.0
-以身相许	yi3 shen1-xiang1 xu3	0.14	VERB	VERB:0.92|PHRASE:0.08
+以身相许	yi3 shen1 xiang1 xu3	0.14	VERB	VERB:0.92|PHRASE:0.08
 以想象		0.14	VERB	VERB:1.0
 以为荣		0.14	VERB	VERB:1.0
 令状	ling4 zhuang4	0.14	NOUN	NOUN:1.0
@@ -53224,7 +53224,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 涂色		0.02	VERB	VERB:0.5|NOUN:0.5
 浽	sui1	0.02	NOUN	NOUN:1.0
 浸渐		0.02	NOUN	NOUN:0.5|ADV:0.5
-海底捞月	hai3 di3-lao1 yue4	0.02	PHRASE	PHRASE:0.5|VERB:0.5
+海底捞月	hai3 di3 lao1 yue4	0.02	PHRASE	PHRASE:0.5|VERB:0.5
 浴疗		0.02	NOUN	NOUN:0.5|VERB:0.5
 浲	feng2	0.02	NOUN	NOUN:1.0
 浮荡		0.02	VERB	VERB:0.5|ADJ:0.5
@@ -56111,7 +56111,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 领盒饭	ling3 he2 fan4	0.01	VERB	VERB:1.0
 领水		0.01	NOUN	NOUN:1.0
 领带夹		0.01	NOUN	NOUN:1.0
-领属	ling3-shu3	0.01	VERB	VERB:1.0
+领属	ling3 shu3	0.01	VERB	VERB:1.0
 领导者	ling3 dao3 zhe3	0.01	NOUN	NOUN:1.0
 领导班子	ling3 dao3 ban1 zi5	0.01	NOUN	NOUN:1.0
 领导权	ling3 dao3 quan2	0.01	NOUN	NOUN:1.0
@@ -56565,7 +56565,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 雨幕	yu3 mu4	0.01	NOUN	NOUN:1.0
 雨布	yu3 bu4	0.01	NOUN	NOUN:1.0
 雨层云	yu3 ceng2 yun2	0.01	NOUN	NOUN:1.0
-雨女无瓜	yu3 nu:3-wu2 gua1	0.01	PHRASE	PHRASE:1.0
+雨女无瓜	yu3 nu:3 wu2 gua1	0.01	PHRASE	PHRASE:1.0
 雨夹雪	yu3 jia1 xue3	0.01	NOUN	NOUN:1.0
 雨前茶		0.01	NOUN	NOUN:1.0
 雨刮器	yu3 gua1 qi4	0.01	NOUN	NOUN:1.0
@@ -57653,7 +57653,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 金阙	jin1 que4	0.01	NOUN	NOUN:1.0
 金锁		0.01	NOUN	NOUN:1.0
 金铺		0.01	NOUN	NOUN:1.0
-金银铜铁锡	jin1-yin2-tong2-tie3-xi1	0.01	PHRASE	PHRASE:1.0
+金银铜铁锡	jin1 yin2 tong2 tie3 xi1	0.01	PHRASE	PHRASE:1.0
 金银纸		0.01	NOUN	NOUN:1.0
 金铃子	jin1 ling2 zi3	0.01	NOUN	NOUN:1.0
 金钲		0.01	NOUN	NOUN:1.0
@@ -58632,7 +58632,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 运动健将	yun4 dong4 jian4 jiang4	0.01	NOUN	NOUN:1.0
 运动会	yun4 dong4 hui4	0.01	NOUN	NOUN:1.0
 运价	yun4 jia4	0.01	NOUN	NOUN:1.0
-迎风飘舞	ying2 feng1-piao1 wu3	0.01	PHRASE	PHRASE:1.0
+迎风飘舞	ying2 feng1 piao1 wu3	0.01	PHRASE	PHRASE:1.0
 迎迓		0.01	VERB	VERB:1.0
 迎神赛会	ying2 shen2 sai4 hui4	0.01	NOUN	NOUN:1.0
 迎火	ying2 huo3	0.01	NOUN	NOUN:1.0
@@ -60874,7 +60874,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 螺丝帽	luo2 si1 mao4	0.01	NOUN	NOUN:1.0
 螺丝刀	luo2 si1 dao1	0.01	NOUN	NOUN:1.0
 螵蛸	piao1 xiao1	0.01	NOUN	NOUN:1.0
-螳臂挡车	tang2 bi4-dang3 che1	0.01	PHRASE	PHRASE:1.0
+螳臂挡车	tang2 bi4 dang3 che1	0.01	PHRASE	PHRASE:1.0
 螯肢	ao2 zhi1	0.01	NOUN	NOUN:1.0
 螭虎		0.01	NOUN	NOUN:1.0
 螭	chi1	0.01	NOUN	NOUN:1.0
@@ -61100,7 +61100,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 虾皮	xia1 pi2	0.01	NOUN	NOUN:1.0
 虾油	xia1 you2	0.01	NOUN	NOUN:1.0
 虾夷葱	xia1 yi2 cong1	0.01	NOUN	NOUN:1.0
-虽迟但到	sui1 chi2-dan4 dao4	0.01	PHRASE	PHRASE:1.0
+虽迟但到	sui1 chi2 dan4 dao4	0.01	PHRASE	PHRASE:1.0
 虼螂	ge4 lang2	0.01	NOUN	NOUN:1.0
 虼蚤	ge4 zao5	0.01	NOUN	NOUN:1.0
 虺蜮		0.01	NOUN	NOUN:1.0
@@ -63099,7 +63099,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 聚星		0.01	NOUN	NOUN:1.0
 聚散	ju4 san4	0.01	VERB	VERB:1.0
 聚居地	ju4 ju1 di4	0.01	NOUN	NOUN:1.0
-聚少离多	ju4 shao3-li2 duo1	0.01	PHRASE	PHRASE:1.0
+聚少离多	ju4 shao3 li2 duo1	0.01	PHRASE	PHRASE:1.0
 聚宝盆	ju4 bao3 pen2	0.01	NOUN	NOUN:1.0
 聚头	ju4 tou2	0.01	VERB	VERB:1.0
 聚合酶	ju4 he2 mei2	0.01	NOUN	NOUN:1.0
@@ -64134,7 +64134,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 纪念会		0.01	NOUN	NOUN:1.0
 纪录片	ji4 lu4 pian4	0.01	NOUN	NOUN:1.0
 纪元前	ji4 yuan2 qian2	0.01	NOUN	NOUN:1.0
-纨裤子弟	wan2 ku4-zi3 di4	0.01	NOUN	NOUN:1.0
+纨裤子弟	wan2 ku4 zi3 di4	0.01	NOUN	NOUN:1.0
 纨裤		0.01	NOUN	NOUN:1.0
 级长	ji2 zhang3	0.01	NOUN	NOUN:1.0
 级会		0.01	NOUN	NOUN:1.0
@@ -64431,7 +64431,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 粪水	fen4 shui3	0.01	NOUN	NOUN:1.0
 粪凼	fen4 dang4	0.01	NOUN	NOUN:1.0
 粩	lao1	0.01	NOUN	NOUN:1.0
-粨	[{bai3 mi3}]	0.01	NOUN	NOUN:1.0
+粨	[{bai3mi3}]	0.01	NOUN	NOUN:1.0
 粥样硬化	zhou1 yang4 ying4 hua4	0.01	NOUN	NOUN:1.0
 粤讴		0.01	NOUN	NOUN:1.0
 粤胡		0.01	NOUN	NOUN:1.0
@@ -64715,14 +64715,14 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 第三世界	di4 san1 shi4 jie4	0.01	PROPN	PROPN:1.0
 第一线	di4 yi1 xian4	0.01	NOUN	NOUN:1.0
 第一现场		0.01	NOUN	NOUN:1.0
-第一次	di4-yi1 ci4	0.01	NOUN	NOUN:1.0
+第一次	di4 yi1 ci4	0.01	NOUN	NOUN:1.0
 第一桶金	di4 yi1 tong3 jin1	0.01	NOUN	NOUN:1.0
 第一时间	di4 yi1 shi2 jian1	0.01	ADV	ADV:1.0
 第一把手	di4 yi1 ba3 shou3	0.01	NOUN	NOUN:1.0
 第一手	di4 yi1 shou3	0.01	ADJ	ADJ:1.0
 第一性征		0.01	NOUN	NOUN:1.0
 第一志愿		0.01	NOUN	NOUN:1.0
-第一夫人	di4-yi1 fu1 ren2	0.01	NOUN	NOUN:1.0
+第一夫人	di4 yi1 fu1 ren2	0.01	NOUN	NOUN:1.0
 第一国际	di4 yi1 guo2 ji4	0.01	PROPN	PROPN:1.0
 第一名		0.01	NOUN	NOUN:1.0
 第一人称		0.01	NOUN	NOUN:1.0
@@ -65586,7 +65586,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 碳素钢		0.01	NOUN	NOUN:1.0
 碳粉	tan4 fen3	0.01	NOUN	NOUN:1.0
 碳汇	tan4 hui4	0.01	NOUN	NOUN:1.0
-碳水化合物	tan4-shui3 hua4 he2 wu4	0.01	NOUN	NOUN:1.0
+碳水化合物	tan4 shui3 hua4 he2 wu4	0.01	NOUN	NOUN:1.0
 碳氢化合物	tan4 qing1 hua4 he2 wu4	0.01	NOUN	NOUN:1.0
 碳排放	tan4 pai2 fang4	0.01	NOUN	NOUN:1.0
 碳循环		0.01	NOUN	NOUN:1.0
@@ -66012,7 +66012,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 眼尖	yan3 jian1	0.01	ADJ	ADJ:1.0
 眼孔		0.01	NOUN	NOUN:1.0
 眼力见儿	yan3 li4 jian4 r5	0.01	NOUN	NOUN:1.0
-眼前一亮	yan3 qian2-yi1 liang4	0.01	VERB	VERB:1.0
+眼前一亮	yan3 qian2 yi1 liang4	0.01	VERB	VERB:1.0
 眼冒金星	yan3 mao4 jin1 xing1	0.01	VERB	VERB:1.0
 眸子	mou2 zi5	0.01	NOUN	NOUN:1.0
 眷爱	juan4 ai4	0.01	VERB	VERB:1.0
@@ -66031,7 +66031,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 眣	die2	0.01	NOUN	NOUN:1.0
 真鲷	zhen1 diao1	0.01	NOUN	NOUN:1.0
 真题	zhen1 ti2	0.01	NOUN	NOUN:1.0
-真金白银	zhen1 jin1-bai2 yin2	0.01	NOUN	NOUN:1.0
+真金白银	zhen1 jin1 bai2 yin2	0.01	NOUN	NOUN:1.0
 真释	zhen1 shi4	0.01	NOUN	NOUN:1.0
 真空管	zhen1 kong1 guan3	0.01	NOUN	NOUN:1.0
 真空泵	zhen1 kong1 beng4	0.01	NOUN	NOUN:1.0
@@ -66443,7 +66443,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 白鬼笔	bai2 gui3 bi3	0.01	NOUN	NOUN:1.0
 白骨顶	bai2 gu3 ding3	0.01	NOUN	NOUN:1.0
 白驹		0.01	NOUN	NOUN:1.0
-白马王子	bai2 ma3-wang2 zi3	0.01	NOUN	NOUN:1.0
+白马王子	bai2 ma3 wang2 zi3	0.01	NOUN	NOUN:1.0
 白饶	bai2 rao2	0.01	VERB	VERB:1.0
 白颈鹳	bai2 jing3 guan4	0.01	NOUN	NOUN:1.0
 白领犯罪		0.01	NOUN	NOUN:1.0
@@ -67297,7 +67297,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 瓶塞	ping2 sai1	0.01	NOUN	NOUN:1.0
 瓵	yi2	0.01	NOUN	NOUN:1.0
 瓯剧		0.01	NOUN	NOUN:1.0
-瓩	[{qian1 wa3}]	0.01	NOUN	NOUN:1.0
+瓩	[{qian1wa3}]	0.01	NOUN	NOUN:1.0
 瓦舍		0.01	NOUN	NOUN:1.0
 瓦楞子		0.01	NOUN	NOUN:1.0
 瓦楞	wa3 leng2	0.01	NOUN	NOUN:1.0
@@ -67436,7 +67436,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 珦	xiang4	0.01	NOUN	NOUN:1.0
 珠颈斑鸠	zhu1 jing3 ban1 jiu1	0.01	NOUN	NOUN:1.0
 珠花		0.01	NOUN	NOUN:1.0
-珠胎暗结	zhu1 tai1-an4 jie2	0.01	VERB	VERB:1.0
+珠胎暗结	zhu1 tai1 an4 jie2	0.01	VERB	VERB:1.0
 珠翠		0.01	NOUN	NOUN:1.0
 珠算	zhu1 suan4	0.01	NOUN	NOUN:1.0
 珠箔	zhu1 bo2	0.01	NOUN	NOUN:1.0
@@ -70471,7 +70471,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 歮	se4	0.01	NOUN	NOUN:1.0
 歪风	wai1 feng1	0.01	NOUN	NOUN:1.0
 歪话		0.01	NOUN	NOUN:1.0
-歪瓜劣枣	wai1 gua1-lie4 zao3	0.01	PHRASE	PHRASE:1.0
+歪瓜劣枣	wai1 gua1 lie4 zao3	0.01	PHRASE	PHRASE:1.0
 歪歪斜斜	wai1 wai1 xie2 xie2	0.01	ADJ	ADJ:1.0
 歪果仁	wai1 guo3 ren2	0.01	NOUN	NOUN:1.0
 歪斜	wai1 xie2	0.01	ADJ	ADJ:1.0
@@ -71318,7 +71318,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 枚枚		0.01	ADJ	ADJ:1.0
 枙	e4	0.01	NOUN	NOUN:1.0
 林莽		0.01	NOUN	NOUN:1.0
-林荫大道	lin2 yin1-da4 dao4	0.01	NOUN	NOUN:1.0
+林荫大道	lin2 yin1 da4 dao4	0.01	NOUN	NOUN:1.0
 林火	lin2 huo3	0.01	NOUN	NOUN:1.0
 林泉		0.01	NOUN	NOUN:1.0
 林投		0.01	NOUN	NOUN:1.0
@@ -71535,7 +71535,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 杂婚	za2 hun1	0.01	NOUN	NOUN:1.0
 杂件	za2 jian4	0.01	NOUN	NOUN:1.0
 杀鸡给猴看	sha1 ji1 gei3 hou2 kan4	0.01	PHRASE	PHRASE:1.0
-杀鸡吓猴	sha1 ji1-xia4 hou2	0.01	PHRASE	PHRASE:1.0
+杀鸡吓猴	sha1 ji1 xia4 hou2	0.01	PHRASE	PHRASE:1.0
 杀马特	sha1 ma3 te4	0.01	NOUN	NOUN:1.0
 杀软	sha1 ruan3	0.01	NOUN	NOUN:1.0
 杀虫药	sha1 chong2 yao4	0.01	NOUN	NOUN:1.0
@@ -72297,7 +72297,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 明器		0.01	NOUN	NOUN:1.0
 明喻	ming2 yu4	0.01	NOUN	NOUN:1.0
 明哲		0.01	ADJ	ADJ:1.0
-明厨亮灶	ming2 chu2-liang4 zao4	0.01	NOUN	NOUN:1.0
+明厨亮灶	ming2 chu2 liang4 zao4	0.01	NOUN	NOUN:1.0
 明净	ming2 jing4	0.01	ADJ	ADJ:1.0
 明公		0.01	NOUN	NOUN:1.0
 明体	ming2 ti3	0.01	NOUN	NOUN:1.0
@@ -72379,7 +72379,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 早课	zao3 ke4	0.01	NOUN	NOUN:1.0
 早自习	zao3 zi4 xi2	0.01	VERB	VERB:1.0
 早稻	zao3 dao4	0.01	NOUN	NOUN:1.0
-早睡早起	zao3 shui4-zao3 qi3	0.01	PHRASE	PHRASE:1.0
+早睡早起	zao3 shui4 zao3 qi3	0.01	PHRASE	PHRASE:1.0
 早生贵子	zao3 sheng1 gui4 zi3	0.01	PHRASE	PHRASE:1.0
 早点儿	zao3 dian3 r5	0.01	ADV	ADV:1.0
 早日康复	zao3 ri4 kang1 fu4	0.01	PHRASE	PHRASE:1.0
@@ -72535,13 +72535,13 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 无名指	wu2 ming2 zhi3	0.01	NOUN	NOUN:1.0
 无名之辈	wu2 ming2 zhi1 bei4	0.01	PHRASE	PHRASE:1.0
 无叶风扇	wu2 ye4 feng1 shan4	0.01	NOUN	NOUN:1.0
-无可避免	wu2 ke3-bi4 mian3	0.01	PHRASE	PHRASE:1.0
+无可避免	wu2 ke3 bi4 mian3	0.01	PHRASE	PHRASE:1.0
 无原则	wu2 yuan2 ze2	0.01	ADJ	ADJ:1.0
 无动于中	wu2 dong4 yu2 zhong1	0.01	PHRASE	PHRASE:1.0
 无力感	wu2 li4 gan3	0.01	NOUN	NOUN:1.0
 无党派	wu2 dang3 pai4	0.01	ADJ	ADJ:1.0
 无光带		0.01	NOUN	NOUN:1.0
-无倚无靠	wu2 yi3-wu2 kao4	0.01	PHRASE	PHRASE:1.0
+无倚无靠	wu2 yi3 wu2 kao4	0.01	PHRASE	PHRASE:1.0
 无伴奏合唱	wu2 ban4 zou4 he2 chang4	0.01	NOUN	NOUN:1.0
 无伦	wu2 lun2	0.01	ADJ	ADJ:1.0
 无任所大使		0.01	NOUN	NOUN:1.0
@@ -72825,7 +72825,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 数码化	shu4 ma3 hua4	0.01	NOUN	NOUN:1.0
 数目字	shu4 mu4 zi4	0.01	NOUN	NOUN:1.0
 数理逻辑	shu4 li3 luo2 ji2	0.01	NOUN	NOUN:1.0
-数理化	shu4-li3-hua4	0.01	NOUN	NOUN:1.0
+数理化	shu4 li3 hua4	0.01	NOUN	NOUN:1.0
 数珠	shu4 zhu1	0.01	NOUN	NOUN:1.0
 数据集	shu4 ju4 ji2	0.01	NOUN	NOUN:1.0
 数据结构	shu4 ju4 jie2 gou4	0.01	NOUN	NOUN:1.0
@@ -72957,7 +72957,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 故旧不弃	gu4 jiu4 bu4 qi4	0.01	PROVERB	PROVERB:1.0
 故旧	gu4 jiu4	0.01	NOUN	NOUN:1.0
 故家	gu4 jia1	0.01	NOUN	NOUN:1.0
-故地重游	gu4 di4-chong2 you2	0.01	PHRASE	PHRASE:1.0
+故地重游	gu4 di4 chong2 you2	0.01	PHRASE	PHRASE:1.0
 故园	gu4 yuan2	0.01	NOUN	NOUN:1.0
 故剑		0.01	NOUN	NOUN:1.0
 故交	gu4 jiao1	0.01	NOUN	NOUN:1.0
@@ -73017,7 +73017,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 放射化学		0.01	NOUN	NOUN:1.0
 放大镜	fang4 da4 jing4	0.01	NOUN	NOUN:1.0
 放大器	fang4 da4 qi4	0.01	NOUN	NOUN:1.0
-放声大哭	fang4 sheng1-da4 ku1	0.01	VERB	VERB:1.0
+放声大哭	fang4 sheng1 da4 ku1	0.01	VERB	VERB:1.0
 放在眼里	fang4 zai4 yan3 li3	0.01	VERB	VERB:1.0
 放参		0.01	VERB	VERB:1.0
 放卫星	fang4 wei4 xing1	0.01	VERB	VERB:1.0
@@ -74241,7 +74241,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 抛物线	pao1 wu4 xian4	0.01	NOUN	NOUN:1.0
 抛射物	pao1 she4 wu4	0.01	NOUN	NOUN:1.0
 抛媚眼	pao1 mei4 yan3	0.01	VERB	VERB:1.0
-抛妻弃子	pao1 qi1-qi4 zi3	0.01	PHRASE	PHRASE:1.0
+抛妻弃子	pao1 qi1 qi4 zi3	0.01	PHRASE	PHRASE:1.0
 抚髀		0.01	VERB	VERB:1.0
 抚绥	fu3 sui2	0.01	VERB	VERB:1.0
 抚琴	fu3 qin2	0.01	VERB	VERB:1.0
@@ -75297,7 +75297,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 悉力		0.01	VERB	VERB:1.0
 悆	yu4	0.01	NOUN	NOUN:1.0
 悄悄话	qiao1 qiao5 hua4	0.01	NOUN	NOUN:1.0
-悄悄咪咪	qiao1 qiao1-mi1 mi1	0.01	ADV	ADV:1.0
+悄悄咪咪	qiao1 qiao1 mi1 mi1	0.01	ADV	ADV:1.0
 悄咪咪	qiao1 mi1 mi1	0.01	ADV	ADV:1.0
 悃诚		0.01	ADJ	ADJ:1.0
 悀	yong3	0.01	NOUN	NOUN:1.0
@@ -75330,7 +75330,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 恶德	e4 de2	0.01	NOUN	NOUN:1.0
 恶少	e4 shao4	0.01	NOUN	NOUN:1.0
 恶嫌		0.01	VERB	VERB:1.0
-恶名昭著	e4 ming2-zhao1 zhu4	0.01	PHRASE	PHRASE:1.0
+恶名昭著	e4 ming2 zhao1 zhu4	0.01	PHRASE	PHRASE:1.0
 恶口	e4 kou3	0.01	NOUN	NOUN:1.0
 恶党		0.01	NOUN	NOUN:1.0
 恶兆		0.01	NOUN	NOUN:1.0
@@ -75720,7 +75720,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 心肌梗死	xin1 ji1 geng3 si3	0.01	NOUN	NOUN:1.0
 心肌梗塞	xin1 ji1 geng3 se4	0.01	NOUN	NOUN:1.0
 心绞痛	xin1 jiao3 tong4	0.01	NOUN	NOUN:1.0
-心细如尘	xin1 xi4-ru2 chen2	0.01	PHRASE	PHRASE:1.0
+心细如尘	xin1 xi4 ru2 chen2	0.01	PHRASE	PHRASE:1.0
 心细	xin1 xi4	0.01	ADJ	ADJ:1.0
 心累	xin1 lei4	0.01	ADJ	ADJ:1.0
 心算	xin1 suan4	0.01	VERB	VERB:1.0
@@ -77446,7 +77446,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 小儿麻痹症	xiao3 er2 ma2 bi4 zheng4	0.01	NOUN	NOUN:1.0
 小儿麻痹	xiao3 er2 ma2 bi4	0.01	NOUN	NOUN:1.0
 小儿科	xiao3 er2 ke1	0.01	NOUN	NOUN:1.0
-小偷小摸	xiao3 tou1-xiao3 mo1	0.01	NOUN	NOUN:1.0
+小偷小摸	xiao3 tou1 xiao3 mo1	0.01	NOUN	NOUN:1.0
 小偷儿	xiao3 tou1 r5	0.01	NOUN	NOUN:1.0
 小便斗	xiao3 bian4 dou3	0.01	NOUN	NOUN:1.0
 小便宜	xiao3 pian2 yi5	0.01	NOUN	NOUN:1.0
@@ -78807,7 +78807,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 头期款	tou2 qi1 kuan3	0.01	NOUN	NOUN:1.0
 头晚	tou2 wan3	0.01	NOUN	NOUN:1.0
 头显	tou2 xian3	0.01	NOUN	NOUN:1.0
-头昏脑涨	tou2 hun1-nao3 zhang4	0.01	PHRASE	PHRASE:1.0
+头昏脑涨	tou2 hun1 nao3 zhang4	0.01	PHRASE	PHRASE:1.0
 头文字	tou2 wen2 zi4	0.01	NOUN	NOUN:1.0
 头年		0.01	NOUN	NOUN:1.0
 头对头	tou2 dui4 tou2	0.01	ADJ	ADJ:1.0
@@ -78902,7 +78902,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 太阳年		0.01	NOUN	NOUN:1.0
 太阳地		0.01	NOUN	NOUN:1.0
 太阳光	tai4 yang2 guang1	0.01	NOUN	NOUN:1.0
-太长不看	tai4 chang2-bu4 kan4	0.01	PHRASE	PHRASE:1.0
+太长不看	tai4 chang2 bu4 kan4	0.01	PHRASE	PHRASE:1.0
 太空船	tai4 kong1 chuan2	0.01	NOUN	NOUN:1.0
 太空站	tai4 kong1 zhan4	0.01	NOUN	NOUN:1.0
 太空科学		0.01	NOUN	NOUN:1.0
@@ -79183,7 +79183,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 大头照	da4 tou2 zhao4	0.01	NOUN	NOUN:1.0
 大头兵	da4 tou2 bing1	0.01	NOUN	NOUN:1.0
 大大方方	da4 da4 fang1 fang1	0.01	ADJ	ADJ:1.0
-大大小小	da4 da4-xiao3 xiao3	0.01	ADJ	ADJ:1.0
+大大小小	da4 da4 xiao3 xiao3	0.01	ADJ	ADJ:1.0
 大夜班	da4 ye4 ban1	0.01	NOUN	NOUN:1.0
 大夜	da4 ye4	0.01	NOUN	NOUN:1.0
 大外宣	da4 wai4 xuan1	0.01	NOUN	NOUN:1.0
@@ -79800,7 +79800,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 坑洼	keng1 wa1	0.01	NOUN	NOUN:1.0
 坑木	keng1 mu4	0.01	NOUN	NOUN:1.0
 坑害	keng1 hai4	0.01	VERB	VERB:1.0
-坑坑洼洼	keng1 keng5-wa1 wa1	0.01	ADJ	ADJ:1.0
+坑坑洼洼	keng1 keng5 wa1 wa1	0.01	ADJ	ADJ:1.0
 坑儿		0.01	NOUN	NOUN:1.0
 坐骨神经痛	zuo4 gu3 shen2 jing1 tong4	0.01	NOUN	NOUN:1.0
 坐骨神经	zuo4 gu3 shen2 jing1	0.01	NOUN	NOUN:1.0
@@ -79872,7 +79872,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 地蜡		0.01	NOUN	NOUN:1.0
 地脚	di4 jiao3	0.01	NOUN	NOUN:1.0
 地老鼠		0.01	NOUN	NOUN:1.0
-地老天荒	di4 lao3-tian1 huang1	0.01	NOUN	NOUN:1.0
+地老天荒	di4 lao3 tian1 huang1	0.01	NOUN	NOUN:1.0
 地缘政治学	di4 yuan2 zheng4 zhi4 xue2	0.01	NOUN	NOUN:1.0
 地缘政治	di4 yuan2 zheng4 zhi4	0.01	NOUN	NOUN:1.0
 地级市	di4 ji2 shi4	0.01	NOUN	NOUN:1.0
@@ -80727,7 +80727,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 哀矜	ai1 jin1	0.01	VERB	VERB:1.0
 哀的美敦书	ai1 di4 mei3 dun1 shu1	0.01	NOUN	NOUN:1.0
 哀泣	ai1 qi4	0.01	VERB	VERB:1.0
-哀毁瘠立	ai1 hui3-ji2 li4	0.01	PHRASE	PHRASE:1.0
+哀毁瘠立	ai1 hui3 ji2 li4	0.01	PHRASE	PHRASE:1.0
 哀戚	ai1 qi1	0.01	ADJ	ADJ:1.0
 哀恸	ai1 tong4	0.01	ADJ	ADJ:1.0
 哀怜	ai1 lian2	0.01	VERB	VERB:1.0
@@ -80737,7 +80737,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 哀启	ai1 qi3	0.01	NOUN	NOUN:1.0
 哀凄		0.01	ADJ	ADJ:1.0
 咿唔		0.01	NOUN	NOUN:1.0
-咿呀学语	yi1 ya1-xue2 yu3	0.01	VERB	VERB:1.0
+咿呀学语	yi1 ya1 xue2 yu3	0.01	VERB	VERB:1.0
 咾	lao3	0.01	NOUN	NOUN:1.0
 咽鼓管	yan1 gu3 guan3	0.01	NOUN	NOUN:1.0
 咽炎	yan1 yan2	0.01	NOUN	NOUN:1.0
@@ -83739,7 +83739,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 冬阴	dong1 yin1	0.01	NOUN	NOUN:1.0
 冬装		0.01	NOUN	NOUN:1.0
 冬衣	dong1 yi1	0.01	NOUN	NOUN:1.0
-冬虫夏草	dong1 chong2-xia4 cao3	0.01	NOUN	NOUN:1.0
+冬虫夏草	dong1 chong2 xia4 cao3	0.01	NOUN	NOUN:1.0
 冬菜	dong1 cai4	0.01	NOUN	NOUN:1.0
 冬菇	dong1 gu1	0.01	NOUN	NOUN:1.0
 冬笋	dong1 sun3	0.01	NOUN	NOUN:1.0
@@ -84100,7 +84100,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 公庭		0.01	NOUN	NOUN:1.0
 公平审判权	gong1 ping2 shen3 pan4 quan2	0.01	NOUN	NOUN:1.0
 公平合理	gong1 ping2 he2 li3	0.01	PHRASE	PHRASE:1.0
-公对公	gong1-dui4-gong1	0.01	NOUN	NOUN:1.0
+公对公	gong1 dui4 gong1	0.01	NOUN	NOUN:1.0
 公寸	gong1 cun4	0.01	NOUN	NOUN:1.0
 公寓楼	gong1 yu4 lou2	0.01	NOUN	NOUN:1.0
 公寓大楼	gong1 yu4 da4 lou2	0.01	NOUN	NOUN:1.0
@@ -84286,20 +84286,20 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 入侵者	ru4 qin1 zhe3	0.01	NOUN	NOUN:1.0
 入侵物种	ru4 qin1 wu4 zhong3	0.01	NOUN	NOUN:1.0
 入伏	ru4 fu2	0.01	VERB	VERB:1.0
-兣	[{li2 ke4}]	0.01	NOUN	NOUN:1.0
-兡	[{bai3 ke4}]	0.01	NOUN	NOUN:1.0
+兣	[{li2ke4}]	0.01	NOUN	NOUN:1.0
+兡	[{bai3ke4}]	0.01	NOUN	NOUN:1.0
 兟	shen1	0.01	NOUN	NOUN:1.0
-兞	[{hao2 ke4}]	0.01	NOUN	NOUN:1.0
-兝	[{fen1 ke4}]	0.01	NOUN	NOUN:1.0
+兞	[{hao2ke4}]	0.01	NOUN	NOUN:1.0
+兝	[{fen1ke4}]	0.01	NOUN	NOUN:1.0
 兜鍪	dou1 mou2	0.01	NOUN	NOUN:1.0
 兜肚	dou1 du5	0.01	NOUN	NOUN:1.0
 兜罗		0.01	VERB	VERB:1.0
 兜率天		0.01	PROPN	PROPN:1.0
 兜揽	dou1 lan3	0.01	VERB	VERB:1.0
 兜子		0.01	NOUN	NOUN:1.0
-兜兜转转	dou1 dou1-zhuan4 zhuan4	0.01	ADJ	ADJ:1.0
+兜兜转转	dou1 dou1 zhuan4 zhuan4	0.01	ADJ	ADJ:1.0
 兜儿	dou1 r5	0.01	NOUN	NOUN:1.0
-兛	[{qian1 ke4}]	0.01	NOUN	NOUN:1.0
+兛	[{qian1ke4}]	0.01	NOUN	NOUN:1.0
 党龄	dang3 ling2	0.01	NOUN	NOUN:1.0
 党阀		0.01	NOUN	NOUN:1.0
 党证		0.01	NOUN	NOUN:1.0
@@ -84311,7 +84311,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 党参	dang3 shen1	0.01	NOUN	NOUN:1.0
 党八股	dang3 ba1 gu3	0.01	NOUN	NOUN:1.0
 党代会	dang3 dai4 hui4	0.01	PROPN	PROPN:1.0
-兙	[{shi2 ke4}]	0.01	NOUN	NOUN:1.0
+兙	[{shi2ke4}]	0.01	NOUN	NOUN:1.0
 兔缺		0.01	NOUN	NOUN:1.0
 兔狲	tu4 sun1	0.01	NOUN	NOUN:1.0
 兔爸	tu4 ba4	0.01	NOUN	NOUN:1.0
@@ -85014,7 +85014,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 侜	zhou1	0.01	VERB	VERB:1.0
 供食		0.01	VERB	VERB:1.0
 供销	gong1 xiao1	0.01	VERB	VERB:1.0
-供认不讳	gong4 ren4-bu4 hui4	0.01	PHRASE	PHRASE:1.0
+供认不讳	gong4 ren4 bu4 hui4	0.01	PHRASE	PHRASE:1.0
 供稿	gong1 gao3	0.01	VERB	VERB:1.0
 供用		0.01	VERB	VERB:1.0
 供状	gong4 zhuang4	0.01	NOUN	NOUN:1.0
@@ -85351,7 +85351,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 优选	you1 xuan3	0.01	VERB	VERB:1.0
 优越感		0.01	NOUN	NOUN:1.0
 优裕	you1 yu4	0.01	ADJ	ADJ:1.0
-优缺点	you1-que1 dian3	0.01	NOUN	NOUN:1.0
+优缺点	you1 que1 dian3	0.01	NOUN	NOUN:1.0
 优等生	you1 deng3 sheng1	0.01	NOUN	NOUN:1.0
 优礼		0.01	NOUN	NOUN:1.0
 优生学	you1 sheng1 xue2	0.01	NOUN	NOUN:1.0
@@ -85398,7 +85398,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 伏案	fu2 an4	0.01	VERB	VERB:1.0
 伏安	fu2 an1	0.01	NOUN	NOUN:1.0
 伏天	fu2 tian1	0.01	NOUN	NOUN:1.0
-伏地挺身	fu2 di4-ting3 shen1	0.01	NOUN	NOUN:1.0
+伏地挺身	fu2 di4 ting3 shen1	0.01	NOUN	NOUN:1.0
 伏军		0.01	NOUN	NOUN:1.0
 伎馆		0.01	NOUN	NOUN:1.0
 伊蚊	yi1 wen2	0.01	NOUN	NOUN:1.0
@@ -85683,7 +85683,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 人才库		0.01	NOUN	NOUN:1.0
 人才外流	ren2 cai2 wai4 liu2	0.01	NOUN	NOUN:1.0
 人所共知	ren2 suo3 gong4 zhi1	0.01	PHRASE	PHRASE:1.0
-人憎狗厌	ren2 zeng1-gou3 yan4	0.01	ADJ	ADJ:1.0
+人憎狗厌	ren2 zeng1 gou3 yan4	0.01	ADJ	ADJ:1.0
 人情味儿	ren2 qing2 wei4 r5	0.01	NOUN	NOUN:1.0
 人情债	ren2 qing2 zhai4	0.01	NOUN	NOUN:1.0
 人心果	ren2 xin1 guo3	0.01	NOUN	NOUN:1.0
@@ -85892,7 +85892,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 五香粉	wu3 xiang1 fen3	0.01	NOUN	NOUN:1.0
 五项全能	wu3 xiang4 quan2 neng2	0.01	NOUN	NOUN:1.0
 五音	wu3 yin1	0.01	NOUN	NOUN:1.0
-五险一金	wu3 xian3-yi1 jin1	0.01	NOUN	NOUN:1.0
+五险一金	wu3 xian3 yi1 jin1	0.01	NOUN	NOUN:1.0
 五金店	wu3 jin1 dian4	0.01	NOUN	NOUN:1.0
 五金	wu3 jin1	0.01	NOUN	NOUN:1.0
 五边形	wu3 bian1 xing2	0.01	NOUN	NOUN:1.0
@@ -86534,7 +86534,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 丰情		0.01	NOUN	NOUN:1.0
 丰年祭		0.01	NOUN	NOUN:1.0
 丰姿	feng1 zi1	0.01	NOUN	NOUN:1.0
-丰俭由人	feng1 jian3-you2 ren2	0.01	PHRASE	PHRASE:1.0
+丰俭由人	feng1 jian3 you2 ren2	0.01	PHRASE	PHRASE:1.0
 丰产	feng1 chan3	0.01	VERB	VERB:1.0
 中魔	zhong4 mo2	0.01	VERB	VERB:1.0
 中青年	zhong1 qing1 nian2	0.01	NOUN	NOUN:1.0
@@ -86790,7 +86790,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 丘壑	qiu1 he4	0.01	NOUN	NOUN:1.0
 丘八	qiu1 ba1	0.01	NOUN	NOUN:1.0
 世锦赛	shi4 jin3 sai4	0.01	NOUN	NOUN:1.0
-世袭罔替	shi4 xi2-wang3 ti4	0.01	VERB	VERB:1.0
+世袭罔替	shi4 xi2 wang3 ti4	0.01	VERB	VERB:1.0
 世胄	shi4 zhou4	0.01	NOUN	NOUN:1.0
 世纪末	shi4 ji4 mo4	0.01	NOUN	NOUN:1.0
 世界观	shi4 jie4 guan1	0.01	NOUN	NOUN:1.0
@@ -86842,7 +86842,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 丑怪	chou3 guai4	0.01	ADJ	ADJ:1.0
 丐版	gai4 ban3	0.01	NOUN	NOUN:1.0
 与门	yu3 men2	0.01	NOUN	NOUN:1.0
-与此同时	yu3 ci3-tong2 shi2	0.01	ADV	ADV:1.0
+与此同时	yu3 ci3 tong2 shi2	0.01	ADV	ADV:1.0
 与国		0.01	NOUN	NOUN:1.0
 不高兴		0.01	ADJ	ADJ:1.0
 不题	bu4 ti2	0.01	VERB	VERB:1.0
@@ -87003,7 +87003,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 不可抗力	bu4 ke3 kang4 li4	0.01	NOUN	NOUN:1.0
 不可当		0.01	VERB	VERB:1.0
 不可告人	bu4 ke3 gao4 ren2	0.01	PHRASE	PHRASE:1.0
-不可侵犯	bu4 ke3-qin1 fan4	0.01	ADJ	ADJ:1.0
+不可侵犯	bu4 ke3 qin1 fan4	0.01	ADJ	ADJ:1.0
 不变价格	bu4 bian4 jia4 ge2	0.01	NOUN	NOUN:1.0
 不及物动词	bu4 ji2 wu4 dong4 ci2	0.01	NOUN	NOUN:1.0
 不及格	bu4 ji2 ge2	0.01	VERB	VERB:1.0
@@ -87484,9 +87484,9 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 一水儿	yi1 shui3 r5	0.01	ADJ	ADJ:1.0
 一氧化物		0.01	NOUN	NOUN:1.0
 一气之下	yi1 qi4 zhi1 xia4	0.01	ADV	ADV:1.0
-一毛一样	yi1 mao2-yi1 yang4	0.01	PHRASE	PHRASE:1.0
+一毛一样	yi1 mao2 yi1 yang4	0.01	PHRASE	PHRASE:1.0
 一毂辘		0.01	VERB	VERB:1.0
-一步到位	yi1 bu4-dao4 wei4	0.01	PHRASE	PHRASE:1.0
+一步到位	yi1 bu4 dao4 wei4	0.01	PHRASE	PHRASE:1.0
 一歇		0.01	ADV	ADV:1.0
 一次能源		0.01	NOUN	NOUN:1.0
 一次方程式	yi1 ci4 fang1 cheng2 shi4	0.01	NOUN	NOUN:1.0
@@ -87509,7 +87509,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 一推六二五	yi1 tui1 liu4 er4 wu3	0.01	PHRASE	PHRASE:1.0
 一探究竟	yi1 tan4 jiu1 jing4	0.01	VERB	VERB:1.0
 一排	yi1 pai2	0.01	NOUN	NOUN:1.0
-一拍两散	yi1 pai1-liang3 san4	0.01	PHRASE	PHRASE:1.0
+一拍两散	yi1 pai1 liang3 san4	0.01	PHRASE	PHRASE:1.0
 一抓一大把	yi1 zhua1 yi1 da4 ba3	0.01	PHRASE	PHRASE:1.0
 一把抓	yi1 ba3 zhua1	0.01	VERB	VERB:1.0
 一把年纪	yi1 ba3 nian2 ji4	0.01	VERB	VERB:1.0
@@ -87539,7 +87539,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 一头热	yi1 tou2 re4	0.01	NOUN	NOUN:1.0
 一夫多妻	yi1 fu1 duo1 qi1	0.01	NOUN	NOUN:1.0
 一夫一妻制		0.01	NOUN	NOUN:1.0
-一夫一妻	yi1 fu1-yi1 qi1	0.01	NOUN	NOUN:1.0
+一夫一妻	yi1 fu1 yi1 qi1	0.01	NOUN	NOUN:1.0
 一大早	yi1 da4 zao3	0.01	ADV	ADV:1.0
 一大半		0.01	NOUN	NOUN:1.0
 一夜情	yi1 ye4 qing2	0.01	NOUN	NOUN:1.0
@@ -87568,11 +87568,11 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 一元论	yi1 yuan2 lun4	0.01	NOUN	NOUN:1.0
 一元化	yi1 yuan2 hua4	0.01	VERB	VERB:1.0
 一偏		0.01	ADJ	ADJ:1.0
-一倡三叹	yi1 chang4-san1 tan4	0.01	NOUN	NOUN:1.0
+一倡三叹	yi1 chang4 san1 tan4	0.01	NOUN	NOUN:1.0
 一例		0.01	ADV	ADV:1.0
 一体化	yi1 ti3 hua4	0.01	VERB	VERB:1.0
 一似		0.01	VERB	VERB:1.0
-一亩三分地	yi1 mu3-san1 fen1 di4	0.01	NOUN	NOUN:1.0
+一亩三分地	yi1 mu3 san1 fen1 di4	0.01	NOUN	NOUN:1.0
 一串红		0.01	NOUN	NOUN:1.0
 一个劲儿	yi1 ge4 jin4 r5	0.01	ADV	ADV:1.0
 一个劲	yi1 ge4 jin4	0.01	ADV	ADV:1.0
@@ -87777,7 +87777,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 齿髓腔		0.0		
 齿髓		0.0		
 齿颚矫正学	chi3 e4 jiao3 zheng4 xue2	0.0		
-齿轮齿条	chi3 lun2-chi3 tiao2	0.0		
+齿轮齿条	chi3 lun2 chi3 tiao2	0.0		
 齿轮箱	chi3 lun2 xiang1	0.0		
 齿轮传动	chi3 lun2 chuan2 dong4	0.0		
 齿质		0.0		
@@ -87976,7 +87976,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 黑煤	hei1 mei2	0.0		
 黑炭	hei1 tan4	0.0		
 黑灯下火	hei1 deng1 xia4 huo3	0.0		
-黑漆麻花	hei1 qi1-ma2 hua1	0.0		
+黑漆麻花	hei1 qi1 ma2 hua1	0.0		
 黑海番鸭	hei1 hai3 fan1 ya1	0.0		
 黑浮鸥	hei1 fu2 ou1	0.0		
 黑河屯		0.0		
@@ -88512,7 +88512,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 鲮鲤科	ling2 li3 ke1	0.0		
 鲦	tiao2	0.0		
 鲥鱼	shi2 yu2	0.0		
-鲤鱼打挺	li3 yu2-da3 ting3	0.0		
+鲤鱼打挺	li3 yu2 da3 ting3	0.0		
 鲠喉	geng3 hou2	0.0		
 鲠住		0.0		
 鲞蠹		0.0		
@@ -88611,7 +88611,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 魇寐	yan3 mei4	0.0		
 魆魆	xu1 xu1	0.0		
 魅力四射	mei4 li4 si4 she4	0.0		
-魂牵梦绕	hun2 qian1-meng4 rao4	0.0		
+魂牵梦绕	hun2 qian1 meng4 rao4	0.0		
 魁蚶	kui2 han1	0.0		
 魁元	kui2 yuan2	0.0		
 鬼鸮	gui3 xiao1	0.0		
@@ -88841,7 +88841,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 骨碌碌	gu1 lu4 lu4	0.0		
 骨直		0.0		
 骨盆腔		0.0		
-骨瘦如豺	gu3 shou4-ru2 chai2	0.0		
+骨瘦如豺	gu3 shou4 ru2 chai2	0.0		
 骨瘤	gu3 liu2	0.0		
 骨痨		0.0		
 骨痂		0.0		
@@ -88965,7 +88965,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 驴蹄儿		0.0		
 驴肝肺	lu:2 gan1 fei4	0.0		
 驴皮胶		0.0		
-驴唇马嘴	lu:2 chun2-ma3 zui3	0.0		
+驴唇马嘴	lu:2 chun2 ma3 zui3	0.0		
 驳辞	bo2 ci2	0.0		
 驳词	bo2 ci2	0.0		
 驳落	bo2 luo4	0.0		
@@ -89143,8 +89143,8 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 香滑	xiang1 hua2	0.0		
 香港衫		0.0		
 香液	xiang1 ye4	0.0		
-香消玉碎	xiang1 xiao1-yu4 sui4	0.0		
-香消玉损	xiang1 xiao1-yu4 sun3	0.0		
+香消玉碎	xiang1 xiao1 yu4 sui4	0.0		
+香消玉损	xiang1 xiao1 yu4 sun3	0.0		
 香泡树	xiang1 pao1 shu4	0.0		
 香水花		0.0		
 香橼	xiang1 yuan2	0.0		
@@ -89421,7 +89421,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 风泼	feng1 po1	0.0		
 风波亭		0.0		
 风波不断	feng1 bo1 bu4 duan4	0.0		
-风水轮流	feng1 shui3-lun2 liu2	0.0		
+风水轮流	feng1 shui3 lun2 liu2	0.0		
 风档玻璃	feng1 dang4 bo1 li5	0.0		
 风景画		0.0		
 风景特定区		0.0		
@@ -90348,7 +90348,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 隔壁有耳	ge2 bi4 you3 er3	0.0		
 隔壁戏		0.0		
 隔不住		0.0		
-隔三岔五	ge2 san1-cha4 wu3	0.0		
+隔三岔五	ge2 san1 cha4 wu3	0.0		
 隐龟	yin3 gui1	0.0		
 隐饰	yin3 shi4	0.0		
 隐颧	yin3 quan2	0.0		
@@ -90563,7 +90563,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 陆秀夫		0.0		
 陆皓东		0.0		
 陆海空军	lu4 hai3 kong1 jun1	0.0		
-陆海空三军	lu4-hai3-kong1 san1 jun1	0.0		
+陆海空三军	lu4 hai3 kong1 san1 jun1	0.0		
 陆法言		0.0		
 陆棚		0.0		
 陆战队	lu4 zhan4 dui4	0.0		
@@ -91359,7 +91359,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 铲币		0.0		
 铰钉		0.0		
 铰剪		0.0		
-铮铮铁骨	zheng1 zheng1-tie3 gu3	0.0		
+铮铮铁骨	zheng1 zheng1 tie3 gu3	0.0		
 铮亮	zheng4 liang4	0.0		
 铭谢	ming2 xie4	0.0		
 铭言	ming2 yan2	0.0		
@@ -91995,7 +91995,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 采场	cai3 chang3	0.0		
 采取行动	cai3 qu3 xing2 dong4	0.0		
 采出	cai3 chu1	0.0		
-采兰赠药	cai3 lan2-zeng4 yao4	0.0		
+采兰赠药	cai3 lan2 zeng4 yao4	0.0		
 醾	mi2	0.0		
 醵资		0.0		
 醯胺类		0.0		
@@ -92330,7 +92330,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 避煞		0.0		
 避恶	bi4 e4	0.0		
 避弹坑	bi4 dan4 keng1	0.0		
-避实击虚	bi4 shi2-ji1 xu1	0.0		
+避实击虚	bi4 shi2 ji1 xu1	0.0		
 避孕环	bi4 yun4 huan2	0.0		
 避不见面	bi4 bu4 jian4 mian4	0.0		
 遽退		0.0		
@@ -92428,7 +92428,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 遐举	xia2 ju3	0.0		
 遍身	bian4 shen1	0.0		
 遍体	bian4 ti3	0.0		
-遇雨顺延	yu4 yu3-shun4 yan2	0.0		
+遇雨顺延	yu4 yu3 shun4 yan2	0.0		
 遇难船	yu4 nan2 chuan2	0.0		
 遇火	yu4 huo3	0.0		
 遇强则强	yu4 qiang2 ze2 qiang2	0.0		
@@ -93107,7 +93107,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 达达派		0.0		
 达识		0.0		
 达成协议	da2 cheng2 xie2 yi4	0.0		
-达官显贵	da2 guan1-xian3 gui4	0.0		
+达官显贵	da2 guan1 xian3 gui4	0.0		
 达姆达姆弹		0.0		
 达噜噶齐	da2 lu1 ga2 qi2	0.0		
 达加马		0.0		
@@ -93830,9 +93830,9 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 跌宕昭彰	die1 dang4 zhao1 zhang1	0.0		
 跌停板	die1 ting2 ban3	0.0		
 跌交	die1 jiao1	0.0		
-跋胡疐尾	ba2 hu2-zhi4 wei3	0.0		
-跋前踬后	ba2 qian2-zhi4 hou4	0.0		
-跋前疐后	ba2 qian2-zhi4 hou4	0.0		
+跋胡疐尾	ba2 hu2 zhi4 wei3	0.0		
+跋前踬后	ba2 qian2 zhi4 hou4	0.0		
+跋前疐后	ba2 qian2 zhi4 hou4	0.0		
 跄踉	qiang4 liang4	0.0		
 跃龙	yue4 long2	0.0		
 跃起		0.0		
@@ -94008,7 +94008,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 赵伯驹		0.0		
 赵不肖		0.0		
 赴阴曹	fu4 yin1 cao2	0.0		
-赴美	fu4-mei3	0.0		
+赴美	fu4 mei3	0.0		
 赴台	fu4 tai2	0.0		
 赴华	fu4 hua2	0.0		
 赳赳	jiu1 jiu1	0.0		
@@ -94369,7 +94369,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 贫血病		0.0		
 贫血性坏死	pin2 xue4 xing4 huai4 si3	0.0		
 贫腔	pin2 qiang1	0.0		
-贫穷潦倒	pin2 qiong2-liao2 dao3	0.0		
+贫穷潦倒	pin2 qiong2 liao2 dao3	0.0		
 贫矿	pin2 kuang4	0.0		
 贫相	pin2 xiang4	0.0		
 贫液	pin2 ye4	0.0		
@@ -94523,7 +94523,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 貍猫换太子		0.0		
 貍猫		0.0		
 貌若潘安	mao4 ruo4 pan1 an1	0.0		
-貌合心离	mao4 he2-xin1 li2	0.0		
+貌合心离	mao4 he2 xin1 li2	0.0		
 貂羽		0.0		
 貂珰		0.0		
 貂复额		0.0		
@@ -94693,7 +94693,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 谈生意		0.0		
 谈朋友	tan2 peng2 you5	0.0		
 谈星	tan2 xing1	0.0		
-谈性色变	tan2 xing4-se4 bian4	0.0		
+谈性色变	tan2 xing4 se4 bian4	0.0		
 谈得拢		0.0		
 谈开		0.0		
 谈天房		0.0		
@@ -94721,7 +94721,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 调经		0.0		
 调研人员	tiao2 yan2 ren2 yuan2	0.0		
 调相	tiao2 xiang4	0.0		
-调皮捣蛋	tiao2 pi2-dao3 dan4	0.0		
+调皮捣蛋	tiao2 pi2 dao3 dan4	0.0		
 调理食品	tiao2 li3 shi2 pin3	0.0		
 调理室		0.0		
 调班		0.0		
@@ -95032,7 +95032,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 识数	shi2 shu4	0.0		
 识才尊贤	shi2 cai2 zun1 xian2	0.0		
 识才	shi2 cai2	0.0		
-识微知著	shi2 wei1-zhi1 zhu4	0.0		
+识微知著	shi2 wei1 zhi1 zhu4	0.0		
 识度	shi2 du4	0.0		
 识多才广	shi2 duo1 cai2 guang3	0.0		
 识力	shi2 li4	0.0		
@@ -95050,7 +95050,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 评判员		0.0		
 评判人		0.0		
 评价量规	ping2 jia4 liang2 gui1	0.0		
-评价分类	ping2 jia4-fen1 lei4	0.0		
+评价分类	ping2 jia4 fen1 lei4	0.0		
 评事	ping2 shi4	0.0		
 评书帖		0.0		
 评为	ping2 wei2	0.0		
@@ -95096,7 +95096,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 访员	fang3 yuan2	0.0		
 访台	fang3 tai2	0.0		
 访友		0.0		
-访华	fang3-hua2	0.0		
+访华	fang3 hua2	0.0		
 设论		0.0		
 设计规范	she4 ji4 gui1 fan4	0.0		
 设计者	she4 ji4 zhe3	0.0		
@@ -95409,7 +95409,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 视盼		0.0		
 视盲	shi4 mang2	0.0		
 视损伤	shi4 sun3 shang1	0.0		
-视微知著	shi4 wei1-zhi1 zhu4	0.0		
+视微知著	shi4 wei1 zhi1 zhu4	0.0		
 视屏	shi4 ping2	0.0		
 视如粪土	shi4 ru2 fen4 tu3	0.0		
 视如寇仇	shi4 ru2 kou4 chou2	0.0		
@@ -96083,7 +96083,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 螺丝模		0.0		
 螺丝攻		0.0		
 螺丝扣		0.0		
-螳螂捕蝉	tang2 lang2-bu3 chan2	0.0		
+螳螂捕蝉	tang2 lang2 bu3 chan2	0.0		
 螳螂拳		0.0		
 螲蟷		0.0		
 螭首	chi1 shou3	0.0		
@@ -96099,7 +96099,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 融解点		0.0		
 融然	rong2 ran2	0.0		
 融炉	rong2 lu2	0.0		
-融汇贯通	rong2 hui4-guan4 tong1	0.0		
+融汇贯通	rong2 hui4 guan4 tong1	0.0		
 融梗	rong2 geng3	0.0		
 融合为一	rong2 he2 wei2 yi1	0.0		
 融券		0.0		
@@ -96375,7 +96375,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 虚应故事	xu1 ying4 gu4 shi4	0.0		
 虚应了事	xu1 ying4 liao3 shi4	0.0		
 虚宫格	xu1 gong1 ge2	0.0		
-虚头巴脑	xu1 tou2-ba1 nao3	0.0		
+虚头巴脑	xu1 tou2 ba1 nao3	0.0		
 虚头	xu1 tou2	0.0		
 虚劳		0.0		
 虚功		0.0		
@@ -96566,7 +96566,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 蓬莱县		0.0		
 蓬莱仙境	peng2 lai2 xian1 jing4	0.0		
 蓬茸	peng2 rong2	0.0		
-蓬筚生辉	peng2 bi4-sheng1 hui1	0.0		
+蓬筚生辉	peng2 bi4 sheng1 hui1	0.0		
 蓬筚	peng2 bi4	0.0		
 蓬散	peng2 san3	0.0		
 蓬拆		0.0		
@@ -97126,7 +97126,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 茹古涵今	ru2 gu3 han2 jin1	0.0		
 茸毛	rong2 mao2	0.0		
 茶马市		0.0		
-茶饭无心	cha2 fan4-wu2 xin1	0.0		
+茶饭无心	cha2 fan4 wu2 xin1	0.0		
 茶颠		0.0		
 茶隼	cha2 sun3	0.0		
 茶金		0.0		
@@ -97265,7 +97265,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 苟取	gou3 qu3	0.0		
 苞谷	bao1 gu3	0.0		
 苞虫		0.0		
-苞藏祸心	bao1 cang2-huo4 xin1	0.0		
+苞藏祸心	bao1 cang2 huo4 xin1	0.0		
 苞茅		0.0		
 苞粟	bao1 su4	0.0		
 苞米	bao1 mi3	0.0		
@@ -97807,7 +97807,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 自底向上	zi4 di3 xiang4 shang4	0.0		
 自己动手	zi4 ji3 dong4 shou3	0.0		
 自学成才	zi4 xue2 cheng2 cai2	0.0		
-自奉俭约	zi4 feng4-jian3 yue1	0.0		
+自奉俭约	zi4 feng4 jian3 yue1	0.0		
 自失	zi4 shi1	0.0		
 自在画		0.0		
 自喻	zi4 yu4	0.0		
@@ -97840,7 +97840,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 臣虏	chen2 lu3	0.0		
 臣一主二	chen2 yi1 zhu3 er4	0.0		
 臊腥	sao1 xing1	0.0		
-臊眉耷眼	sao4 mei2-da1 yan3	0.0		
+臊眉耷眼	sao4 mei2 da1 yan3	0.0		
 臊味		0.0		
 臆想症	yi4 xiang3 zheng4	0.0		
 臆想狂	yi4 xiang3 kuang2	0.0		
@@ -98169,7 +98169,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 能彀	neng2 gou4	0.0		
 能屈能伸	neng2 qu1 neng2 shen1	0.0		
 能力刑		0.0		
-能伸能屈	neng2 shen1-neng2 qu1	0.0		
+能伸能屈	neng2 shen1 neng2 qu1	0.0		
 能上能下	neng2 shang4 neng2 xia4	0.0		
 胼胚种		0.0		
 胸音	xiong1 yin1	0.0		
@@ -98568,7 +98568,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 职业中学	zhi2 ye4 zhong1 xue2	0.0		
 聋胞	long2 bao1	0.0		
 聋哑症		0.0		
-聊表寸心	liao2 biao3-cun4 xin1	0.0		
+聊表寸心	liao2 biao3 cun4 xin1	0.0		
 聊天区		0.0		
 聊备	liao2 bei4	0.0		
 聊城县		0.0		
@@ -98762,7 +98762,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 老烟鬼	lao3 yan1 gui3	0.0		
 老框框	lao3 kuang4 kuang4	0.0		
 老根人家儿		0.0		
-老来得子	lao3 lai2-de2 zi3	0.0		
+老来得子	lao3 lai2 de2 zi3	0.0		
 老来宝		0.0		
 老杜		0.0		
 老本行		0.0		
@@ -99369,7 +99369,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 绿灯户		0.0		
 绿泥石	lu:4 ni2 shi2	0.0		
 绿椿象		0.0		
-绿林豪客	lu4 lin2-hao2 ke4	0.0		
+绿林豪客	lu4 lin2 hao2 ke4	0.0		
 绿林兵		0.0		
 绿扁帽部队		0.0		
 绿尾虹雉	lu:4 wei3 hong2 zhi4	0.0		
@@ -99971,7 +99971,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 纤悉	xian1 xi1	0.0		
 纤微	xian1 wei1	0.0		
 纤屑	xian1 xie4	0.0		
-纤尘不染	xian1 chen2-bu4 ran3	0.0		
+纤尘不染	xian1 chen2 bu4 ran3	0.0		
 纤尘	xian1 chen2	0.0		
 纤小	xian1 xiao3	0.0		
 纤密	xian1 mi4	0.0		
@@ -100316,7 +100316,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 糁入		0.0		
 精魂	jing1 hun2	0.0		
 精馏		0.0		
-精雕细琢	jing1 diao1-xi4 zhuo2	0.0		
+精雕细琢	jing1 diao1 xi4 zhuo2	0.0		
 精障	jing1 zhang4	0.0		
 精读课	jing1 du2 ke4	0.0		
 精讲多练	jing1 jiang3 duo1 lian4	0.0		
@@ -100398,7 +100398,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 粘聚	nian2 ju4	0.0		
 粘缠	nian2 chan2	0.0		
 粘糯	nian2 nuo4	0.0		
-粘皮着骨	nian2 pi2-zhuo2 gu3	0.0		
+粘皮着骨	nian2 pi2 zhuo2 gu3	0.0		
 粘板岩		0.0		
 粘接	zhan1 jie1	0.0		
 粘乎乎	nian2 hu1 hu1	0.0		
@@ -100777,7 +100777,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 第二代		0.0		
 第二个人	di4 er4 ge5 ren2	0.0		
 第三类接触		0.0		
-第三眼睑	di4-san1 yan3 jian3	0.0		
+第三眼睑	di4 san1 yan3 jian3	0.0		
 第三度空间		0.0		
 第三季度	di4 san1 ji4 du4	0.0		
 第三声	di4 san1 sheng1	0.0		
@@ -100796,7 +100796,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 第一季度	di4 yi1 ji4 du4	0.0		
 第一声	di4 yi1 sheng1	0.0		
 第一准备金		0.0		
-第一作者	di4-yi1 zuo4 zhe3	0.0		
+第一作者	di4 yi1 zuo4 zhe3	0.0		
 第一人		0.0		
 笨鸡	ben4 ji1	0.0		
 笨钝		0.0		
@@ -101288,7 +101288,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 稀里糊涂	xi1 li5 hu2 tu5	0.0		
 稀里光当	xi1 li5 guang1 dang1	0.0		
 稀松骨质	xi1 song1 gu3 zhi4	0.0		
-稀松平常	xi1 song1-ping2 chang2	0.0		
+稀松平常	xi1 song1 ping2 chang2	0.0		
 稀哩哗啦	xi1 li5 hua1 la1	0.0		
 移液管		0.0		
 移液器	yi2 ye4 qi4	0.0		
@@ -101318,7 +101318,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 积祖	ji1 zu3	0.0		
 积物	ji1 wu4	0.0		
 积渐	ji1 jian4	0.0		
-积沙成塔	ji1 sha1-cheng2 ta3	0.0		
+积沙成塔	ji1 sha1 cheng2 ta3	0.0		
 积极进取	ji1 ji2 jin4 qu3	0.0		
 积极反应	ji1 ji2 fan3 ying4	0.0		
 积极分子	ji1 ji2 fen4 zi3	0.0		
@@ -101559,7 +101559,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 禁伐	jin4 fa2	0.0		
 禀陈		0.0		
 禀能		0.0		
-祸首罪魁	huo4 shou3-zui4 kui2	0.0		
+祸首罪魁	huo4 shou3 zui4 kui2	0.0		
 祸福吉凶	huo4 fu2 ji2 xiong1	0.0		
 祷求		0.0		
 祷念	dao3 nian4	0.0		
@@ -102419,7 +102419,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 着衣	zhuo2 yi1	0.0		
 着色书	zhuo2 se4 shu1	0.0		
 着紧	zhao2 jin3	0.0		
-着着失败	zhao1 zhao1-shi1 bai4	0.0		
+着着失败	zhao1 zhao1 shi1 bai4	0.0		
 着然	zhuo2 ran2	0.0		
 着恼	zhuo2 nao3	0.0		
 着处	zhuo2 chu4	0.0		
@@ -102541,7 +102541,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 看得中	kan4 de5 zhong4	0.0		
 看席		0.0		
 看小		0.0		
-看家本事	kan1 jia1-ben3 shi5	0.0		
+看家本事	kan1 jia1 ben3 shi5	0.0		
 看家戏		0.0		
 看天田		0.0		
 看在眼里	kan4 zai4 yan3 li5	0.0		
@@ -102613,7 +102613,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 相差不多	xiang1 cha4 bu5 duo1	0.0		
 相对象	xiang4 dui4 xiang4	0.0		
 相对而言	xiang1 dui4 er2 yan2	0.0		
-相对比较	xiang1 dui4-bi3 jiao4	0.0		
+相对比较	xiang1 dui4 bi3 jiao4	0.0		
 相对密度	xiang1 dui4 mi4 du4	0.0		
 相对地址	xiang1 dui4 di4 zhi3	0.0		
 相对位置	xiang1 dui4 wei4 zhi5	0.0		
@@ -102993,7 +102993,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 百宝盒		0.0		
 百宝嵌		0.0		
 百子莲		0.0		
-百媚千娇	bai3 mei4-qian1 jiao1	0.0		
+百媚千娇	bai3 mei4 qian1 jiao1	0.0		
 百囊奔		0.0		
 百喻经		0.0		
 百合花饰	bai3 he2 hua1 shi4	0.0		
@@ -103417,7 +103417,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 疾驰而过	ji2 chi2 er2 guo4	0.0		
 疾速	ji2 su4	0.0		
 疾控中心	ji2 kong4 zhong1 xin1	0.0		
-疾恶如仇	ji2 e4-ru2 chou2	0.0		
+疾恶如仇	ji2 e4 ru2 chou2	0.0		
 疾书	ji2 shu1	0.0		
 疲惫不堪	pi2 bei4 bu4 kan1	0.0		
 疲态	pi2 tai4	0.0		
@@ -103915,7 +103915,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 生日贺卡	sheng1 ri4 he4 ka3	0.0		
 生料		0.0		
 生教	sheng1 jiao4	0.0		
-生拉活扯	sheng1 la1-huo2 che3	0.0		
+生拉活扯	sheng1 la1 huo2 che3	0.0		
 生技医药	sheng1 ji4 yi1 yao4	0.0		
 生愿	sheng1 yuan4	0.0		
 生意经	sheng1 yi5 jing1	0.0		
@@ -103975,7 +103975,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 甘𫉄		0.0		
 甘露糖醇	gan1 lu4 tang2 chun2	0.0		
 甘露子		0.0		
-甘言蜜语	gan1 yan2-mi4 yu3	0.0		
+甘言蜜语	gan1 yan2 mi4 yu3	0.0		
 甘薯签		0.0		
 甘薯叶		0.0		
 甘蔗板		0.0		
@@ -104724,7 +104724,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 牵涉到	qian1 she4 dao4	0.0		
 牵机药		0.0		
 牵扶	qian1 fu2	0.0		
-牵扯不清	qian1 che3-bu4 qing1	0.0		
+牵扯不清	qian1 che3 bu4 qing1	0.0		
 牵心挂肠	qian1 xin1 gua4 chang2	0.0		
 牵心	qian1 xin1	0.0		
 牵引机		0.0		
@@ -105003,7 +105003,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 熟啤酒	shu2 pi2 jiu3	0.0		
 熟化	shu2 hua4	0.0		
 熟丝	shu2 si1	0.0		
-熙熙壤壤	xi1 xi1-rang3 rang3	0.0		
+熙熙壤壤	xi1 xi1 rang3 rang3	0.0		
 熙壤	xi1 rang3	0.0		
 熔矿炉	rong2 kuang4 lu2	0.0		
 熔炼	rong2 lian4	0.0		
@@ -105316,7 +105316,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 烈马	lie4 ma3	0.0		
 烈阳		0.0		
 烈燄		0.0		
-烈火干柴	lie4 huo3-gan1 chai2	0.0		
+烈火干柴	lie4 huo3 gan1 chai2	0.0		
 烈怒	lie4 nu4	0.0		
 烈士陵	lie4 shi4 ling2	0.0		
 烃蜡	ting1 la4	0.0		
@@ -105800,7 +105800,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 潘妃		0.0		
 潘公展		0.0		
 潍河		0.0		
-潇潇细雨	xiao1 xiao1-xi4 yu3	0.0		
+潇潇细雨	xiao1 xiao1 xi4 yu3	0.0		
 潆潆		0.0		
 潆洄		0.0		
 漳缎		0.0		
@@ -105888,7 +105888,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 漂来户		0.0		
 漂摇	piao1 yao2	0.0		
 漂布		0.0		
-滴里耷拉	di1 li5-da1 la1	0.0		
+滴里耷拉	di1 li5 da1 la1	0.0		
 滴里嘟噜	di1 li3 du1 lu5	0.0		
 滴虫病	di1 chong2 bing4	0.0		
 滴翠	di1 cui4	0.0		
@@ -107320,7 +107320,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 泄痢	xie4 li4	0.0		
 泄流	xie4 liu2	0.0		
 泄洪闸	xie4 hong2 zha2	0.0		
-泄殖肛孔	xie4-zhi2 gang1 kong3	0.0		
+泄殖肛孔	xie4 zhi2 gang1 kong3	0.0		
 泄欲工具	xie4 yu4 gong1 ju4	0.0		
 泄怒	xie4 nu4	0.0		
 泄压		0.0		
@@ -107474,7 +107474,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 没规矩		0.0		
 没落子		0.0		
 没营养		0.0		
-没苦硬吃	mei2 ku3-ying4 chi1	0.0		
+没苦硬吃	mei2 ku3 ying4 chi1	0.0		
 没脸没皮	mei2 lian3 mei2 pi2	0.0		
 没胃口		0.0		
 没肠肚		0.0		
@@ -107615,7 +107615,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 沂山		0.0		
 沁寒		0.0		
 沁凉		0.0		
-沁入心脾	qin4 ru4-xin1 pi2	0.0		
+沁入心脾	qin4 ru4 xin1 pi2	0.0		
 沁入	qin4 ru4	0.0		
 沁人肺腑	qin4 ren2 fei4 fu3	0.0		
 沁人心腑	qin4 ren2 xin1 fu3	0.0		
@@ -108036,7 +108036,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 气爆		0.0		
 气煤	qi4 mei2	0.0		
 气煞车		0.0		
-气焰嚣张	qi4 yan4-xiao1 zhang1	0.0		
+气焰嚣张	qi4 yan4 xiao1 zhang1	0.0		
 气潭	qi4 tan2	0.0		
 气滞	qi4 zhi4	0.0		
 气泡病		0.0		
@@ -108402,8 +108402,8 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 此际	ci3 ji4	0.0		
 此路不通	ci3 lu4 bu4 tong1	0.0		
 此话怎讲	ci3 hua4 zen3 jiang3	0.0		
-此言非虚	ci3 yan2-fei1 xu1	0.0		
-此言不虚	ci3 yan2-bu4 xu1	0.0		
+此言非虚	ci3 yan2 fei1 xu1	0.0		
+此言不虚	ci3 yan2 bu4 xu1	0.0		
 此时此地	ci3 shi2 ci3 di4	0.0		
 此伏彼起	ci3 fu2 bi3 qi3	0.0		
 此事体大	ci3 shi4 ti3 da4	0.0		
@@ -108536,7 +108536,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 欸乃曲		0.0		
 欲速而不达	yu4 su4 er2 bu4 da2	0.0		
 欲堑		0.0		
-欲取姑予	yu4 qu3-gu1 yu3	0.0		
+欲取姑予	yu4 qu3 gu1 yu3	0.0		
 欧鸽	ou1 ge1	0.0		
 欧风		0.0		
 欧阳通		0.0		
@@ -108572,7 +108572,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 欣赏力		0.0		
 欢欣雀跃	huan1 xin1 que4 yue4	0.0		
 欢欢喜喜	huan1 huan1 xi3 xi3	0.0		
-欢忭鼓舞	huan1 bian4-gu3 wu3	0.0		
+欢忭鼓舞	huan1 bian4 gu3 wu3	0.0		
 欢忭	huan1 bian4	0.0		
 欢宴	huan1 yan4	0.0		
 欢客		0.0		
@@ -109094,7 +109094,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 桯子		0.0		
 桯凳		0.0		
 桫椤	suo1 luo2	0.0		
-桩桩件件	zhuang1 zhuang1-jian4 jian4	0.0		
+桩桩件件	zhuang1 zhuang1 jian4 jian4	0.0		
 桩构栈道	zhuang1 gou4 zhan4 dao4	0.0		
 桨板	jiang3 ban3	0.0		
 桨手	jiang3 shou3	0.0		
@@ -109174,7 +109174,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 桁杨	hang2 yang2	0.0		
 桁条		0.0		
 桀骜不顺	jie2 ao4 bu4 shun4	0.0		
-桀骜不逊	jie2 ao4-bu4 xun4	0.0		
+桀骜不逊	jie2 ao4 bu4 xun4	0.0		
 桀溺		0.0		
 栾树		0.0		
 栾城集		0.0		
@@ -109786,7 +109786,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 来扇馆		0.0		
 来头货		0.0		
 来复日		0.0		
-来台	lai2-tai2	0.0		
+来台	lai2 tai2	0.0		
 来俊臣		0.0		
 来件		0.0		
 来令片		0.0		
@@ -109821,7 +109821,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 束线		0.0		
 束紧	shu4 jin3	0.0		
 束狭	shu4 xia2	0.0		
-束手缚脚	shu4 shou3-fu4 jiao3	0.0		
+束手缚脚	shu4 shou3 fu4 jiao3	0.0		
 束手待死	shu4 shou3 dai4 si3	0.0		
 束手就毙	shu4 shou3 jiu4 bi4	0.0		
 束修	shu4 xiu1	0.0		
@@ -109943,7 +109943,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 杀人案件	sha1 ren2 an4 jian4	0.0		
 杀人案	sha1 ren2 an4	0.0		
 杀人未遂	sha1 ren2 wei4 sui4	0.0		
-杀人如草	sha1 ren2-ru2 cao3	0.0		
+杀人如草	sha1 ren2 ru2 cao3	0.0		
 朽蠹	xiu3 du4	0.0		
 朽木虫		0.0		
 机诈	ji1 zha4	0.0		
@@ -110324,7 +110324,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 有亏职守	you3 kui1 zhi2 shou3	0.0		
 有了胎	you3 le5 tai1	0.0		
 有不少名堂	you3 bu4 shao3 ming2 tang5	0.0		
-有一说一	you3 yi1-shuo1 yi1	0.0		
+有一说一	you3 yi1 shuo1 yi1	0.0		
 有一点儿	you3 yi1 dian3 r5	0.0		
 有一次	you3 yi1 ci4	0.0		
 有一拼	you3 yi1 pin1	0.0		
@@ -110508,7 +110508,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 暗桩	an4 zhuang1	0.0		
 暗星云	an4 xing1 yun2	0.0		
 暗扣	an4 kou4	0.0		
-暗察明访	an4 cha2-ming2 fang3	0.0		
+暗察明访	an4 cha2 ming2 fang3	0.0		
 暗哨儿	an4 shao4 r5	0.0		
 暗反应		0.0		
 暗冕鹪莺	an4 mian3 jiao1 ying1	0.0		
@@ -110948,7 +110948,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 旧疮疤		0.0		
 旧瓶装新酒	jiu4 ping2 zhuang1 xin1 jiu3	0.0		
 旧游	jiu4 you2	0.0		
-旧景重现	jiu4 jing3-chong2 xian4	0.0		
+旧景重现	jiu4 jing3 chong2 xian4	0.0		
 旧时代	jiu4 shi2 dai4	0.0		
 旧摊子		0.0		
 旧损	jiu4 sun3	0.0		
@@ -111024,7 +111024,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 无记名	wu2 ji4 ming2	0.0		
 无被花		0.0		
 无衬线	wu2 chen4 xian4	0.0		
-无虞匮乏	wu2 yu2-kui4 fa2	0.0		
+无虞匮乏	wu2 yu2 kui4 fa2	0.0		
 无菌性	wu2 jun1 xing4	0.0		
 无菌室		0.0		
 无船承运人	wu2 chuan2 cheng2 yun4 ren2	0.0		
@@ -111065,7 +111065,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 无牌	wu2 pai2	0.0		
 无烟炭	wu2 yan1 tan4	0.0		
 无烟囱工业		0.0		
-无法可施	wu2 fa3-ke3 shi1	0.0		
+无法可施	wu2 fa3 ke3 shi1	0.0		
 无比较级	wu2 bi3 jiao4 ji2	0.0		
 无期别	wu2 qi1 bie2	0.0		
 无晶圆	wu2 jing1 yuan2	0.0		
@@ -111309,7 +111309,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 新年前夕	xin1 nian2 qian2 xi1	0.0		
 新安派		0.0		
 新嫁娘	xin1 jia4 niang2	0.0		
-新婚宴尔	xin1 hun1-yan4 er3	0.0		
+新婚宴尔	xin1 hun1 yan4 er3	0.0		
 新婚夫妇	xin1 hun1 fu1 fu4	0.0		
 新娘车		0.0		
 新娘花		0.0		
@@ -111428,7 +111428,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 斗鸡台		0.0		
 斗魁		0.0		
 斗饤		0.0		
-斗霜傲雪	dou4 shuang1-ao4 xue3	0.0		
+斗霜傲雪	dou4 shuang1 ao4 xue3	0.0		
 斗雪红		0.0		
 斗闷子		0.0		
 斗闲气		0.0		
@@ -111549,7 +111549,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 文武场		0.0		
 文明病	wen2 ming2 bing4	0.0		
 文昌星		0.0		
-文攻武吓	wen2 gong1-wu3 he4	0.0		
+文攻武吓	wen2 gong1 wu3 he4	0.0		
 文建会		0.0		
 文康活动	wen2 kang1 huo2 dong4	0.0		
 文宣部	wen2 xuan1 bu4	0.0		
@@ -111935,9 +111935,9 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 放冷炮		0.0		
 放假日		0.0		
 放任自流	fang4 ren4 zi4 liu2	0.0		
-放任政策	fang4 ren4-zheng4 ce4	0.0		
+放任政策	fang4 ren4 zheng4 ce4	0.0		
 放不下心	fang4 bu5 xia4 xin1	0.0		
-放下身段	fang4 xia4-shen1 duan4	0.0		
+放下身段	fang4 xia4 shen1 duan4	0.0		
 放下包袱	fang4 xia5 bao1 fu5	0.0		
 放一马	fang4 yi1 ma3	0.0		
 攻队		0.0		
@@ -112053,7 +112053,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 攘羊	rang3 yang2	0.0		
 攘窃	rang3 qie4	0.0		
 攘灾	rang3 zai1	0.0		
-攘攘熙熙	rang3 rang3-xi1 xi1	0.0		
+攘攘熙熙	rang3 rang3 xi1 xi1	0.0		
 攘攘	rang3 rang3	0.0		
 攘场	rang3 chang2	0.0		
 攘善	rang3 shan4	0.0		
@@ -112128,7 +112128,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 擀面棍		0.0		
 擀面		0.0		
 擀皮		0.0		
-撼树蚍蜉	han4 shu4-pi2 fu2	0.0		
+撼树蚍蜉	han4 shu4 pi2 fu2	0.0		
 撺弄		0.0		
 撷英	xie2 ying1	0.0		
 撰稿人	zhuan4 gao3 ren2	0.0		
@@ -112334,7 +112334,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 携挟带		0.0		
 携手并肩	xie2 shou3 bing4 jian1	0.0		
 携手同行	xie2 shou3 tong2 xing2	0.0		
-携家带口	xie2 jia1-dai4 kou3	0.0		
+携家带口	xie2 jia1 dai4 kou3	0.0		
 搴旗	qian1 qi2	0.0		
 搳拳	hua2 quan2	0.0		
 搭馆		0.0		
@@ -112412,7 +112412,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 搕打		0.0		
 搔背爬		0.0		
 搔扰	sao1 rao3	0.0		
-搔头弄姿	sao1 tou2-nong4 zi1	0.0		
+搔头弄姿	sao1 tou2 nong4 zi1	0.0		
 搓麻将	cuo1 ma2 jiang4	0.0		
 搓弄		0.0		
 搓圆仔		0.0		
@@ -112854,7 +112854,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 捧读	peng3 du2	0.0		
 捧角儿	peng3 jue2 r5	0.0		
 捧角	peng3 jue2	0.0		
-捧腹绝倒	peng3 fu4-jue2 dao3	0.0		
+捧腹绝倒	peng3 fu4 jue2 dao3	0.0		
 捧托	peng3 tuo1	0.0		
 捧心效西子		0.0		
 捧哏	peng3 gen2	0.0		
@@ -112998,7 +112998,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 挨头子	ai2 tou2 zi5	0.0		
 挨呲儿	ai2 ci1 r5	0.0		
 挨呲		0.0		
-挨冻受饿	ai2 dong4-shou4 e4	0.0		
+挨冻受饿	ai2 dong4 shou4 e4	0.0		
 挨人儿		0.0		
 挨亲儿		0.0		
 挨不上	ai1 bu4 shang4	0.0		
@@ -113093,7 +113093,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 按键音	an4 jian4 yin1	0.0		
 按跷	an4 qiao1	0.0		
 按诊	an4 zhen3	0.0		
-按步就班	an4 bu4-jiu4 ban1	0.0		
+按步就班	an4 bu4 jiu4 ban1	0.0		
 按次		0.0		
 按时间先后	an4 shi2 jian1 xian1 hou4	0.0		
 按摩袜		0.0		
@@ -113363,8 +113363,8 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 招魂旛	zhao1 hun2 fan1	0.0		
 招魂幡	zhao1 hun2 fan1	0.0		
 招驸马		0.0		
-招风揽火	zhao1 feng1-lan3 huo3	0.0		
-招风惹雨	zhao1 feng1-re3 yu3	0.0		
+招风揽火	zhao1 feng1 lan3 huo3	0.0		
+招风惹雨	zhao1 feng1 re3 yu3	0.0		
 招贴画	zhao1 tie1 hua4	0.0		
 招诱	zhao1 you4	0.0		
 招股说明书	zhao1 gu3 shuo1 ming2 shu1	0.0		
@@ -113460,7 +113460,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 拔脯儿		0.0		
 拔罐法	ba2 guan4 fa3	0.0		
 拔睹儿		0.0		
-拔毛连茹	ba2 mao2-lian2 ru2	0.0		
+拔毛连茹	ba2 mao2 lian2 ru2	0.0		
 拔档		0.0		
 拔根	ba2 gen1	0.0		
 拔染	ba2 ran3	0.0		
@@ -113551,7 +113551,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 拉床		0.0		
 拉广告		0.0		
 拉山		0.0		
-拉家带口	la1 jia1-dai4 kou3	0.0		
+拉家带口	la1 jia1 dai4 kou3	0.0		
 拉孔		0.0		
 拉套		0.0		
 拉大片		0.0		
@@ -113803,7 +113803,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 抢亲	qiang3 qin1	0.0		
 抡元	lun2 yuan2	0.0		
 抠脚	kou1 jiao3	0.0		
-抠抠搜搜	kou1 kou5-sou1 sou1	0.0		
+抠抠搜搜	kou1 kou5 sou1 sou1	0.0		
 抠扒		0.0		
 抟饭	tuan2 fan4	0.0		
 抟风	tuan2 feng1	0.0		
@@ -113818,8 +113818,8 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 抛撒	pao1 sa3	0.0		
 抛摔		0.0		
 抛射体	pao1 she4 ti3	0.0		
-抛家弃子	pao1 jia1-qi4 zi3	0.0		
-抛夫弃子	pao1 fu1-qi4 zi3	0.0		
+抛家弃子	pao1 jia1 qi4 zi3	0.0		
+抛夫弃子	pao1 fu1 qi4 zi3	0.0		
 抛体	pao1 ti3	0.0		
 抚院		0.0		
 抚远县		0.0		
@@ -113942,7 +113942,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 抓小辫子	zhua1 xiao3 bian4 zi5	0.0		
 抓子儿	zhua1 zi3 r5	0.0		
 抓嫖	zhua1 piao2	0.0		
-抓大放小	zhua1 da4-fang4 xiao3	0.0		
+抓大放小	zhua1 da4 fang4 xiao3	0.0		
 抓大头		0.0		
 抓地力	zhua1 di4 li4	0.0		
 抓哏	zhua1 gen2	0.0		
@@ -113959,7 +113959,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 抑且	yi4 qie3	0.0		
 把马子	ba3 ma3 zi5	0.0		
 把钱		0.0		
-把酒言欢	ba3 jiu3-yan2 huan1	0.0		
+把酒言欢	ba3 jiu3 yan2 huan1	0.0		
 把立	ba3 li4	0.0		
 把权		0.0		
 把晤		0.0		
@@ -114744,7 +114744,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 慈蔼	ci2 ai3	0.0		
 慈福行动	ci2 fu2 xing2 dong4	0.0		
 慈石	ci2 shi2	0.0		
-慈眉善眼	ci2 mei2-shan4 yan3	0.0		
+慈眉善眼	ci2 mei2 shan4 yan3	0.0		
 慈湖		0.0		
 慈济功德会		0.0		
 慈晖		0.0		
@@ -115153,7 +115153,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 总吨位	zong3 dun1 wei4	0.0		
 总司令部	zong3 si1 ling4 bu4	0.0		
 总参谋长	zong3 can1 mou2 zhang3	0.0		
-总卵黄管	zong3-luan3 huang2 guan3	0.0		
+总卵黄管	zong3 luan3 huang2 guan3	0.0		
 总决赛	zong3 jue2 sai4	0.0		
 总供给	zong3 gong1 ji3	0.0		
 总体规划	zong3 ti3 gui1 hua4	0.0		
@@ -115338,7 +115338,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 忙忙叨叨	mang2 mang5 dao1 dao1	0.0		
 忙工		0.0		
 忙不过来	mang2 bu4 guo4 lai2	0.0		
-忘餐废寝	wang4 can1-fei4 qin3	0.0		
+忘餐废寝	wang4 can1 fei4 qin3	0.0		
 忘餐	wang4 can1	0.0		
 忘机	wang4 ji1	0.0		
 忘其所以	wang4 qi2 suo3 yi3	0.0		
@@ -115356,7 +115356,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 忏七		0.0		
 忍饥挨饿	ren3 ji1 ai2 e4	0.0		
 忍辱求全	ren3 ru3 qiu2 quan2	0.0		
-忍辱含垢	ren3 ru3-han2 gou4	0.0		
+忍辱含垢	ren3 ru3 han2 gou4	0.0		
 忍耻	ren3 chi3	0.0		
 忍耐力	ren3 nai4 li4	0.0		
 忍痛割爱	ren3 tong4 ge1 ai4	0.0		
@@ -115434,7 +115434,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 心战	xin1 zhan4	0.0		
 心愿单	xin1 yuan4 dan1	0.0		
 心惊胆颤	xin1 jing1 dan3 chan4	0.0		
-心急如火	xin1 ji2-ru2 huo3	0.0		
+心急如火	xin1 ji2 ru2 huo3	0.0		
 心得安	xin1 de2 an1	0.0		
 心影儿	xin1 ying3 er2	0.0		
 心尺		0.0		
@@ -116014,7 +116014,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 开蒙	kai1 meng2	0.0		
 开药方		0.0		
 开花衣	kai1 hua1 yi1	0.0		
-开花结实	kai1 hua1-jie1 shi2	0.0		
+开花结实	kai1 hua1 jie1 shi2	0.0		
 开花期		0.0		
 开花儿	kai1 hua1 r5	0.0		
 开脸	kai1 lian3	0.0		
@@ -116200,7 +116200,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 废然	fei4 ran2	0.0		
 废时	fei4 shi2	0.0		
 废寝食	fei4 qin3 shi2	0.0		
-废寝忘餐	fei4 qin3-wang4 can1	0.0		
+废寝忘餐	fei4 qin3 wang4 can1	0.0		
 废品收购站	fei4 pin3 shou1 gou4 zhan4	0.0		
 废五金		0.0		
 庞统做知县		0.0		
@@ -116364,7 +116364,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 幽特贝		0.0		
 幽灵车		0.0		
 幽浮迷	you1 fu2 mi2	0.0		
-幽明	you1-ming2	0.0		
+幽明	you1 ming2	0.0		
 幽微	you1 wei1	0.0		
 幽寂	you1 ji4	0.0		
 幽囹	you1 ling2	0.0		
@@ -116715,7 +116715,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 希腊共和国		0.0		
 希罕	xi1 han5	0.0		
 希望落空	xi1 wang4 luo4 kong1	0.0		
-希奇古怪	xi1 qi2-gu3 guai4	0.0		
+希奇古怪	xi1 qi2 gu3 guai4	0.0		
 师襄		0.0		
 师范生		0.0		
 师旷		0.0		
@@ -117147,7 +117147,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 山魈	shan1 xiao1	0.0		
 山马蝗		0.0		
 山靛	shan1 dian4	0.0		
-山青水灵	shan1 qing1-shui3 ling2	0.0		
+山青水灵	shan1 qing1 shui3 ling2	0.0		
 山雉	shan1 zhi4	0.0		
 山阿	shan1 e1	0.0		
 山里红		0.0		
@@ -117271,7 +117271,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 居中对齐	ju1 zhong1 dui4 qi2	0.0		
 屄样儿	bi1 yang4 r5	0.0		
 屄屄	bi1 bi5	0.0		
-层见迭出	ceng2 xian4-die2 chu1	0.0		
+层见迭出	ceng2 xian4 die2 chu1	0.0		
 层积法		0.0		
 层理	ceng2 li3	0.0		
 层次分明	ceng2 ci4 fen1 ming2	0.0		
@@ -117884,7 +117884,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 寒害		0.0		
 寒天饮冷水		0.0		
 寒厥		0.0		
-寒光闪闪	han2 guang1-shan3 shan3	0.0		
+寒光闪闪	han2 guang1 shan3 shan3	0.0		
 寒伧相		0.0		
 富铁土	fu4 tie3 tu3	0.0		
 富贵衣		0.0		
@@ -118568,7 +118568,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 存款人	cun2 kuan3 ren2	0.0		
 存栏		0.0		
 存托凭证	cun2 tuo1 ping2 zheng4	0.0		
-存异求同	cun2 yi4-qiu2 tong2	0.0		
+存异求同	cun2 yi4 qiu2 tong2	0.0		
 存底		0.0		
 存包处		0.0		
 存候		0.0		
@@ -118701,7 +118701,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 媒体狂并潮		0.0		
 媒介体		0.0		
 婺女	wu4 nu:3	0.0		
-婷婷玉立	ting2 ting2-yu4 li4	0.0		
+婷婷玉立	ting2 ting2 yu4 li4	0.0		
 婵娟	chan2 juan1	0.0		
 婴儿手推车	ying1 er2 shou3 tui1 che1	0.0		
 婴儿室		0.0		
@@ -118826,7 +118826,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 姊妹盟		0.0		
 姊妹校		0.0		
 姆指	mu3 zhi3	0.0		
-妻妾成群	qi1 qie4-cheng2 qun2	0.0		
+妻妾成群	qi1 qie4 cheng2 qun2	0.0		
 妻亲		0.0		
 妹妹头	mei4 mei5 tou2	0.0		
 妫河		0.0		
@@ -118855,7 +118855,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 妖术师	yao1 shu4 shi1	0.0		
 妖姬	yao1 ji1	0.0		
 妓馆	ji4 guan3	0.0		
-妒贤嫉能	du4 xian2-ji2 neng2	0.0		
+妒贤嫉能	du4 xian2 ji2 neng2	0.0		
 妍丽	yan2 li4	0.0		
 妊娠试验	ren4 shen1 shi4 yan4	0.0		
 妈的法克	ma1 de5 fa3 ke4	0.0		
@@ -118877,7 +118877,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 妃子笑	fei1 zi5 xiao4	0.0		
 如题	ru2 ti2	0.0		
 如诗如画	ru2 shi1 ru2 hua4	0.0		
-如诉如泣	ru2 su4-ru2 qi4	0.0		
+如诉如泣	ru2 su4 ru2 qi4	0.0		
 如草	ru2 cao3	0.0		
 如花	ru2 hua1	0.0		
 如此这般	ru2 ci3 zhe4 ban1	0.0		
@@ -119092,8 +119092,8 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 奇解	qi2 jie3	0.0		
 奇览	qi2 lan3	0.0		
 奇蒿		0.0		
-奇葩异卉	qi2 pa1-yi4 hui4	0.0		
-奇花异卉	qi2 hua1-yi4 hui4	0.0		
+奇葩异卉	qi2 pa1 yi4 hui4	0.0		
+奇花异卉	qi2 hua1 yi4 hui4	0.0		
 奇能异士	qi2 neng2 yi4 shi4	0.0		
 奇能	qi2 neng2	0.0		
 奇羡	ji1 xian4	0.0		
@@ -119374,7 +119374,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 天地头		0.0		
 天地一沙鸥		0.0		
 天发神谶碑		0.0		
-天南海北	tian1 nan2-hai3 bei3	0.0		
+天南海北	tian1 nan2 hai3 bei3	0.0		
 天动说		0.0		
 天刚亮	tian1 gang1 liang4	0.0		
 天凤元年牍		0.0		
@@ -119601,7 +119601,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 大杓鹬	da4 shao2 yu4	0.0		
 大杀风景	da4 sha1 feng1 jing3	0.0		
 大朱雀	da4 zhu1 que4	0.0		
-大有希望	da4 you3-xi1 wang4	0.0		
+大有希望	da4 you3 xi1 wang4	0.0		
 大有学问	da4 you3 xue2 wen4	0.0		
 大春		0.0		
 大星芹	da4 xing1 qin2	0.0		
@@ -119632,7 +119632,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 大拉翅		0.0		
 大抢购		0.0		
 大批特批	da4 pi1 te4 pi1	0.0		
-大才小用	da4 cai2-xiao3 yong4	0.0		
+大才小用	da4 cai2 xiao3 yong4	0.0		
 大手印		0.0		
 大戴		0.0		
 大戟科	da4 ji3 ke1	0.0		
@@ -120123,7 +120123,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 备抵	bei4 di3	0.0		
 备悉	bei4 xi1	0.0		
 备役		0.0		
-备尝艰苦	bei4 chang2-jian1 ku3	0.0		
+备尝艰苦	bei4 chang2 jian1 ku3	0.0		
 备下	bei4 xia4	0.0		
 处警	chu3 jing3	0.0		
 处窝子		0.0		
@@ -120457,7 +120457,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 坠胎	zhui4 tai1	0.0		
 坠琴	zhui4 qin2	0.0		
 坠子戏		0.0		
-坠入爱河	zhui4 ru4-ai4 he2	0.0		
+坠入爱河	zhui4 ru4 ai4 he2	0.0		
 坠入情网	zhui4 ru4 qing2 wang3	0.0		
 坟起		0.0		
 坟穴	fen2 xue2	0.0		
@@ -120588,7 +120588,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 地脉	di4 mai4	0.0		
 地缘战略	di4 yuan2 zhan4 lu:e4	0.0		
 地籍图		0.0		
-地窄人稠	di4 zhai3-ren2 chou2	0.0		
+地窄人稠	di4 zhai3 ren2 chou2	0.0		
 地积单	di4 ji1 dan1	0.0		
 地磁暴	di4 ci2 bao4	0.0		
 地瓜面	di4 gua1 mian4	0.0		
@@ -120797,7 +120797,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 圆形木材	yuan2 xing2 mu4 cai2	0.0		
 圆形剧场	yuan2 xing2 ju4 chang3	0.0		
 圆屋顶	yuan2 wu1 ding3	0.0		
-圆凿方枘	yuan2 zao2-fang1 rui4	0.0		
+圆凿方枘	yuan2 zao2 fang1 rui4	0.0		
 圆函数	yuan2 han2 shu4	0.0		
 圆全		0.0		
 圆作		0.0		
@@ -120944,8 +120944,8 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 团龙儿		0.0		
 团龙		0.0		
 团花	tuan2 hua1	0.0		
-团结一致	tuan2 jie2-yi1 zhi4	0.0		
-团结一心	tuan2 jie2-yi1 xin1	0.0		
+团结一致	tuan2 jie2 yi1 zhi4	0.0		
+团结一心	tuan2 jie2 yi1 xin1	0.0		
 团粒		0.0		
 团管区		0.0		
 团矿		0.0		
@@ -121193,7 +121193,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 嗳气酸腐	ai3 qi4 suan1 fu3	0.0		
 嗳气腐臭	ai3 qi4 fu3 chou4	0.0		
 嗳气呕逆	ai3 qi4 ou3 ni4	0.0		
-嗳气吞酸	ai3 qi4-tun1 suan1	0.0		
+嗳气吞酸	ai3 qi4 tun1 suan1	0.0		
 嗫嗫	nie4 nie4	0.0		
 嗫呫	nie4 tie4	0.0		
 嗨药	hai1 yao4	0.0		
@@ -121335,7 +121335,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 善言辞	shan4 yan2 ci2	0.0		
 善言	shan4 yan2	0.0		
 善自保重	shan4 zi4 bao3 zhong4	0.0		
-善罢干休	shan4 ba4-gan1 xiu1	0.0		
+善罢干休	shan4 ba4 gan1 xiu1	0.0		
 善缘	shan4 yuan2	0.0		
 善策	shan4 ce4	0.0		
 善棍		0.0		
@@ -121606,12 +121606,12 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 咯咯哒	ge1 ge1 da1	0.0		
 咭咭呱呱	ji1 ji1 gua1 gua1	0.0		
 咬舌自尽	yao3 she2 zi4 jin4	0.0		
-咬紧牙根	yao3 jin3-ya2 gen1	0.0		
+咬紧牙根	yao3 jin3 ya2 gen1	0.0		
 咬着耳朵	yao3 zhe5 er3 duo5	0.0		
 咬甲癖	yao3 jia3 pi3	0.0		
 咬手		0.0		
-咬定牙根	yao3 ding4-ya2 gen1	0.0		
-咬定牙关	yao3 ding4-ya2 guan1	0.0		
+咬定牙根	yao3 ding4 ya2 gen1	0.0		
+咬定牙关	yao3 ding4 ya2 guan1	0.0		
 咬字儿		0.0		
 咬唇妆	yao3 chun2 zhuang1	0.0		
 咬人猫		0.0		
@@ -121756,7 +121756,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 周仓		0.0		
 周亚夫		0.0		
 周中	zhou1 zhong1	0.0		
-周三径一	zhou1 san1-jing4 yi1	0.0		
+周三径一	zhou1 san1 jing4 yi1	0.0		
 呦嚄说		0.0		
 呤呤	ling2 ling2	0.0		
 呢衣		0.0		
@@ -121802,7 +121802,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 呆根	dai1 gen1	0.0		
 呆扳手	dai1 ban1 shou3	0.0		
 呆小症		0.0		
-呀呀学语	ya1 ya1-xue2 yu3	0.0		
+呀呀学语	ya1 ya1 xue2 yu3	0.0		
 吽牙	ou2 ya2	0.0		
 吽呀	ou2 ya2	0.0		
 吼鹤		0.0		
@@ -121816,7 +121816,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 吹糠见米	chui1 kang1 jian4 mi3	0.0		
 吹糖		0.0		
 吹箭		0.0		
-吹箫乞食	chui1 xiao1-qi3 shi2	0.0		
+吹箫乞食	chui1 xiao1 qi3 shi2	0.0		
 吹管乐	chui1 guan3 yue4	0.0		
 吹竽手	chui1 yu2 shou3	0.0		
 吹球机	chui1 qiu2 ji1	0.0		
@@ -122062,7 +122062,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 后信号灯	hou4 xin4 hao4 deng1	0.0		
 后付	hou4 fu4	0.0		
 后七子		0.0		
-名𩉜利鞚	ming2 ji1-li4 kong4	0.0		
+名𩉜利鞚	ming2 ji1 li4 kong4	0.0		
 名驹		0.0		
 名闺		0.0		
 名量词	ming2 liang4 ci2	0.0		
@@ -122121,7 +122121,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 同时期	tong2 shi2 qi1	0.0		
 同时代	tong2 shi2 dai4	0.0		
 同斜		0.0		
-同手同脚	tong2 shou3-tong2 jiao3	0.0		
+同手同脚	tong2 shou3 tong2 jiao3	0.0		
 同愿		0.0		
 同意权		0.0		
 同情者	tong2 qing2 zhe3	0.0		
@@ -122369,7 +122369,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 号旗	hao4 qi2	0.0		
 号志灯		0.0		
 号坎儿		0.0		
-号啕大哭	hao2 tao2-da4 ku1	0.0		
+号啕大哭	hao2 tao2 da4 ku1	0.0		
 号啕	hao2 tao2	0.0		
 号令如山	hao4 ling4 ru2 shan1	0.0		
 叶鼻蝠	ye4 bi2 fu2	0.0		
@@ -122614,7 +122614,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 口糊	kou3 hu2	0.0		
 口眼歪斜	kou3 yan3 wai1 xie2	0.0		
 口炎		0.0		
-口沫横飞	kou3 mo4-heng2 fei1	0.0		
+口沫横飞	kou3 mo4 heng2 fei1	0.0		
 口沫	kou3 mo4	0.0		
 口欲期	kou3 yu4 qi1	0.0		
 口服避孕药		0.0		
@@ -122716,7 +122716,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 受器		0.0		
 受命于天	shou4 ming4 yu2 tian1	0.0		
 受刑人	shou4 xing2 ren2	0.0		
-受冻挨饿	shou4 dong4-ai2 e4	0.0		
+受冻挨饿	shou4 dong4 ai2 e4	0.0		
 受冷落		0.0		
 受俸	shou4 feng4	0.0		
 受体拮抗剂	shou4 ti3 jie2 kang4 ji4	0.0		
@@ -122866,7 +122866,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 反角	fan3 jiao3 / fan3 jue2	0.0		
 反袁运动	fan3 yuan2 yun4 dong4	0.0		
 反袁斗争	fan3 yuan2 dou4 zheng1	0.0		
-反袁	fan3-yuan2	0.0		
+反袁	fan3 yuan2	0.0		
 反英	fan3 ying1	0.0		
 反舰艇	fan3 jian4 ting3	0.0		
 反舰导弹	fan3 jian4 dao3 dan4	0.0		
@@ -122989,7 +122989,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 双礼		0.0		
 双碳	shuang1 tan4	0.0		
 双石头		0.0		
-双瞳翦水	shuang1 tong2-jian3 shui3	0.0		
+双瞳翦水	shuang1 tong2 jian3 shui3	0.0		
 双眼视觉	shuang1 yan3 shi4 jue2	0.0		
 双百方针	shuang1 bai3 fang1 zhen1	0.0		
 双画面电视		0.0		
@@ -123006,7 +123006,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 双款		0.0		
 双棒儿		0.0		
 双核	shuang1 he2	0.0		
-双栖双宿	shuang1 qi1-shuang1 su4	0.0		
+双栖双宿	shuang1 qi1 shuang1 su4	0.0		
 双极	shuang1 ji2	0.0		
 双杀		0.0		
 双曲线正弦	shuang1 qu1 xian4 zheng4 xian2	0.0		
@@ -123785,7 +123785,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 十瓦	shi2 wa3	0.0		
 十玄门		0.0		
 十戒	shi2 jie4	0.0		
-十成九稳	shi2 cheng2-jiu3 wen3	0.0		
+十成九稳	shi2 cheng2 jiu3 wen3	0.0		
 十成	shi2 cheng2	0.0		
 十年九不遇		0.0		
 十字转门	shi2 zi4 zhuan4 men2	0.0		
@@ -124031,7 +124031,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 勤密	qin2 mi4	0.0		
 勤学苦练	qin2 xue2 ku3 lian4	0.0		
 勤劳致富	qin2 lao2 zhi4 fu4	0.0		
-勤俭朴实	qin2 jian3-pu3 shi2	0.0		
+勤俭朴实	qin2 jian3 pu3 shi2	0.0		
 勤俭持家	qin2 jian3 chi2 jia1	0.0		
 勤俭务实	qin2 jian3 wu4 shi2	0.0		
 募缘	mu4 yuan2	0.0		
@@ -124132,7 +124132,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 助势		0.0		
 助力车	zhu4 li4 che1	0.0		
 助产婆		0.0		
-动魄惊心	dong4 po4-jing1 xin1	0.0		
+动魄惊心	dong4 po4 jing1 xin1	0.0		
 动魄	dong4 po4	0.0		
 动迁户		0.0		
 动词重叠	dong4 ci2 chong2 die2	0.0		
@@ -124221,7 +124221,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 加封官阶	jia1 feng1 guan1 jie1	0.0		
 加富尔		0.0		
 加害人		0.0		
-加官晋级	jia1 guan1-jin4 ji2	0.0		
+加官晋级	jia1 guan1 jin4 ji2	0.0		
 加官晋爵	jia1 guan1 jin4 jue2	0.0		
 加委	jia1 wei3	0.0		
 加大油门	jia1 da4 you2 men2	0.0		
@@ -124886,7 +124886,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 凿枘	zao2 rui4	0.0		
 凿岩机	zao2 yan2 ji1	0.0		
 凿岩	zao2 yan2	0.0		
-函送法办	han2 song4-fa3 ban4	0.0		
+函送法办	han2 song4 fa3 ban4	0.0		
 函请		0.0		
 函牍		0.0		
 函洞	han2 dong4	0.0		
@@ -125026,7 +125026,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 凭票入场	ping2 piao4 ru4 chang3	0.0		
 凭票		0.0		
 凭眺	ping2 tiao4	0.0		
-凭白无故	ping2 bai2-wu2 gu4	0.0		
+凭白无故	ping2 bai2 wu2 gu4	0.0		
 凭照	ping2 zhao4	0.0		
 凭栏	ping2 lan2	0.0		
 凭本能做事	ping2 ben3 neng2 zuo4 shi4	0.0		
@@ -125491,7 +125491,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 冒暑	mao4 shu3	0.0		
 冒富		0.0		
 冒失鬼	mao4 shi5 gui3	0.0		
-冒名顶替者	mao4 ming2-ding3 ti4 zhe3	0.0		
+冒名顶替者	mao4 ming2 ding3 ti4 zhe3	0.0		
 冒凉腔		0.0		
 冒冷汗		0.0		
 冒了		0.0		
@@ -125895,7 +125895,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 公呈		0.0		
 公名		0.0		
 公合	gong1 ge3	0.0		
-公司行号	gong1 si1-hang2 hao4	0.0		
+公司行号	gong1 si1 hang2 hao4	0.0		
 公司理财	gong1 si1 li3 cai2	0.0		
 公司治理	gong1 si1 zhi4 li3	0.0		
 公司债	gong1 si1 zhai4	0.0		
@@ -126020,7 +126020,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 全等形	quan2 deng3 xing2	0.0		
 全等图形	quan2 deng3 tu2 xing2	0.0		
 全端工程师	quan2 duan1 gong1 cheng2 shi1	0.0		
-全神灌注	quan2 shen2-guan4 zhu4	0.0		
+全神灌注	quan2 shen2 guan4 zhu4	0.0		
 全球而言	quan2 qiu2 er2 yan2	0.0		
 全球电话卡		0.0		
 全球气候	quan2 qiu2 qi4 hou4	0.0		
@@ -126313,7 +126313,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 儿童画		0.0		
 儿童学		0.0		
 儿童图书馆		0.0		
-儿女双全	er2 nu:3-shuang1 quan2	0.0		
+儿女双全	er2 nu:3 shuang1 quan2	0.0		
 儹钱		0.0		
 儤直		0.0		
 儤宿		0.0		
@@ -126356,13 +126356,13 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 傻乐		0.0		
 傻不愣登	sha3 bu4 leng4 deng1	0.0		
 傲霜枝		0.0		
-傲霜斗雪	ao4 shuang1-dou4 xue3	0.0		
-傲霜凌雪	ao4 shuang1-ling2 xue3	0.0		
-傲雪欺霜	ao4 xue3-qi1 shuang1	0.0		
-傲雪凌霜	ao4 xue3-ling2 shuang1	0.0		
+傲霜斗雪	ao4 shuang1 dou4 xue3	0.0		
+傲霜凌雪	ao4 shuang1 ling2 xue3	0.0		
+傲雪欺霜	ao4 xue3 qi1 shuang1	0.0		
+傲雪凌霜	ao4 xue3 ling2 shuang1	0.0		
 傲立	ao4 li4	0.0		
-傲慢少礼	ao4 man4-shao3 li3	0.0		
-傲慢不逊	ao4 man4-bu4 xun4	0.0		
+傲慢少礼	ao4 man4 shao3 li3	0.0		
+傲慢不逊	ao4 man4 bu4 xun4	0.0		
 催魂		0.0		
 催账	cui1 zhang4	0.0		
 催请		0.0		
@@ -126557,8 +126557,8 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 偏口鱼		0.0		
 偏厦	pian1 sha4	0.0		
 偏压	pian1 ya1	0.0		
-偏利共生	pian1 li4-gong4 sheng1	0.0		
-偏利共栖	pian1 li4-gong4 qi1	0.0		
+偏利共生	pian1 li4 gong4 sheng1	0.0		
+偏利共栖	pian1 li4 gong4 qi1	0.0		
 偏光镜	pian1 guang1 jing4	0.0		
 偏三轮	pian1 san1 lun2	0.0		
 偎傍	wei1 bang4	0.0		
@@ -126727,7 +126727,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 倒文		0.0		
 倒数第一名		0.0		
 倒摄		0.0		
-倒持太阿	dao4 chi2-tai4 e1	0.0		
+倒持太阿	dao4 chi2 tai4 e1	0.0		
 倒扣		0.0		
 倒戈卸甲	dao3 ge1 xie4 jia3	0.0		
 倒彩声	dao4 cai3 sheng1	0.0		
@@ -126842,7 +126842,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 信底		0.0		
 信宿	xin4 su4	0.0		
 信号台	xin4 hao4 tai2	0.0		
-信口胡说	xin4 kou3-hu2 shuo1	0.0		
+信口胡说	xin4 kou3 hu2 shuo1	0.0		
 信口开合	xin4 kou3 kai1 he2	0.0		
 信任状		0.0		
 信仰者	xin4 yang3 zhe3	0.0		
@@ -126942,7 +126942,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 便酌	bian4 zhuo2	0.0		
 便衣警察	bian4 yi1 jing3 cha2	0.0		
 便罢		0.0		
-便民利民	bian4 min2-li4 min2	0.0		
+便民利民	bian4 min2 li4 min2	0.0		
 便步走	bian4 bu4 zou3	0.0		
 便条纸	bian4 tiao2 zhi3	0.0		
 便服店	bian4 fu2 dian4	0.0		
@@ -127224,7 +127224,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 低昂	di1 ang2	0.0		
 低收入	di1 shou1 ru4	0.0		
 低成本	di1 cheng2 ben3	0.0		
-低开高走	di1 kai1-gao1 zou3	0.0		
+低开高走	di1 kai1 gao1 zou3	0.0		
 低开	di1 kai1	0.0		
 低年级	di1 nian2 ji2	0.0		
 低帮	di1 bang1	0.0		
@@ -127542,7 +127542,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 价值工程	jia4 zhi2 gong1 cheng2	0.0		
 价值增殖	jia4 zhi2 zeng1 zhi2	0.0		
 件工		0.0		
-件件桩桩	jian4 jian4-zhuang1 zhuang1	0.0		
+件件桩桩	jian4 jian4 zhuang1 zhuang1	0.0		
 仲虺		0.0		
 仲秋	zhong4 qiu1	0.0		
 仲由		0.0		
@@ -127563,15 +127563,15 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 以致于	yi3 zhi4 yu2	0.0		
 以脱		0.0		
 以老大自居	yi3 lao3 da4 zi4 ju1	0.0		
-以老卖老	yi3 lao3-mai4 lao3	0.0		
+以老卖老	yi3 lao3 mai4 lao3	0.0		
 以眦睚杀人	yi3 zi4 ya2 sha1 ren2	0.0		
-以沫相濡	yi3 mo4-xiang1 ru2	0.0		
+以沫相濡	yi3 mo4 xiang1 ru2	0.0		
 以死明志	yi3 si3 ming2 zhi4	0.0		
 以此为	yi3 ci3 wei2	0.0		
 以权压法	yi3 quan2 ya1 fa3	0.0		
 以本人名	yi3 ben3 ren2 ming2	0.0		
 以暴制暴	yi3 bao4 zhi4 bao4	0.0		
-以微知著	yi3 wei1-zhi1 zhu4	0.0		
+以微知著	yi3 wei1 zhi1 zhu4	0.0		
 以备不测	yi3 bei4 bu4 ce4	0.0		
 以亿计	yi3 yi4 ji4	0.0		
 以人名命名	yi3 ren2 ming2 ming4 ming2	0.0		
@@ -127749,7 +127749,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 人车混行	ren2 che1 hun2 xing2	0.0		
 人身安全	ren2 shen1 an1 quan2	0.0		
 人资	ren2 zi1	0.0		
-人财两得	ren2 cai2-liang3 de2	0.0		
+人财两得	ren2 cai2 liang3 de2	0.0		
 人证物证	ren2 zheng4 wu4 zheng4	0.0		
 人行横道线	ren2 xing2 heng2 dao4 xian4	0.0		
 人行区	ren2 xing2 qu1	0.0		
@@ -127781,7 +127781,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 人文地理学	ren2 wen2 di4 li3 xue2	0.0		
 人效	ren2 xiao4	0.0		
 人才代训所		0.0		
-人憎狗嫌	ren2 zeng1-gou3 xian2	0.0		
+人憎狗嫌	ren2 zeng1 gou3 xian2	0.0		
 人情货		0.0		
 人情薄似纸		0.0		
 人情一把锯		0.0		
@@ -128109,7 +128109,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 二路儿		0.0		
 二赖子		0.0		
 二谢		0.0		
-二话没说	er4 hua4-mei2 shuo1	0.0		
+二话没说	er4 hua4 mei2 shuo1	0.0		
 二话	er4 hua4	0.0		
 二茬罪	er4 cha2 zui4	0.0		
 二苯氯胂	er4 ben3 lu:4 shen4	0.0		
@@ -128429,7 +128429,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 乐池		0.0		
 乐毅论		0.0		
 乐歪	le4 wai1	0.0		
-乐此不倦	le4 ci3-bu4 juan4	0.0		
+乐此不倦	le4 ci3 bu4 juan4	0.0		
 乐式		0.0		
 乐开花	le4 kai1 hua1	0.0		
 乐子馆		0.0		
@@ -128546,7 +128546,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 主销	zhu3 xiao1	0.0		
 主轴承	zhu3 zhou2 cheng2	0.0		
 主车群	zhu3 che1 qun2	0.0		
-主谓结构	zhu3-wei4 jie2 gou4	0.0		
+主谓结构	zhu3 wei4 jie2 gou4	0.0		
 主谓宾	zhu3 wei4 bin1	0.0		
 主谓句	zhu3 wei4 ju4	0.0		
 主调音		0.0		
@@ -128598,7 +128598,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 为己任	wei2 ji3 ren4	0.0		
 为公		0.0		
 为人民服务	wei4 ren2 min2 fu2 wu4	0.0		
-为之一振	wei4 zhi1-yi1 zhen4	0.0		
+为之一振	wei4 zhi1 yi1 zhen4	0.0		
 丹麦式体操		0.0		
 丹鸟		0.0		
 丹衷	dan1 zhong1	0.0		
@@ -128825,7 +128825,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 两边倒		0.0		
 两路人		0.0		
 两越		0.0		
-两虎相斗	liang3 hu3-xiang1 dou4	0.0		
+两虎相斗	liang3 hu3 xiang1 dou4	0.0		
 两节棍	liang3 jie2 gun4	0.0		
 两脚规		0.0		
 两脚架	liang3 jiao3 jia4	0.0		
@@ -129109,7 +129109,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 不见了	bu4 jian4 le5	0.0		
 不要忙		0.0		
 不行了	bu4 xing2 le5	0.0		
-不虞匮乏	bu4 yu2-kui4 fa2	0.0		
+不虞匮乏	bu4 yu2 kui4 fa2	0.0		
 不著调		0.0		
 不著急		0.0		
 不著头顶儿		0.0		
@@ -129703,8 +129703,8 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 万里迢迢	wan4 li3 tiao2 tiao2	0.0		
 万般无奈	wan4 ban1 wu2 nai4	0.0		
 万能曲尺	wan4 neng2 qu1 chi3	0.0		
-万籁无声	wan4 lai4-wu2 sheng1	0.0		
-万目睽睽	wan4 mu4-kui2 kui2	0.0		
+万籁无声	wan4 lai4 wu2 sheng1	0.0		
+万目睽睽	wan4 mu4 kui2 kui2	0.0		
 万步表		0.0		
 万杞良		0.0		
 万智牌	wan4 zhi4 pai2	0.0		
@@ -129714,18 +129714,18 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 万应灵丹	wan4 ying4 ling2 dan1	0.0		
 万宝常		0.0		
 万宝囊		0.0		
-万头钻动	wan4 tou2-zuan1 dong4	0.0		
+万头钻动	wan4 tou2 zuan1 dong4	0.0		
 万国码	wan4 guo2 ma3	0.0		
 万国博览会	wan4 guo2 bo2 lan3 hui4	0.0		
 万名	wan4 ming2	0.0		
-万古长春	wan4 gu3-chang2 chun1	0.0		
+万古长春	wan4 gu3 chang2 chun1	0.0		
 万分痛苦	wan4 fen1 tong4 ku3	0.0		
 万元户	wan4 yuan2 hu4	0.0		
 万儿		0.0		
 万位	wan4 wei4	0.0		
 万人敌	wan4 ren2 di2	0.0		
 万人之敌	wan4 ren2 zhi1 di2	0.0		
-万丈光芒	wan4 zhang4-guang1 mang2	0.0		
+万丈光芒	wan4 zhang4 guang1 mang2	0.0		
 七魄	qi1 po4	0.0		
 七香		0.0		
 七零八碎	qi1 ling2 ba1 sui4	0.0		
@@ -129734,7 +129734,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 七级浮屠	qi1 ji2 fu2 tu2	0.0		
 七碳糖	qi1 tan4 tang2	0.0		
 七煞		0.0		
-七湾八拐	qi1 wan1-ba1 guai3	0.0		
+七湾八拐	qi1 wan1 ba1 guai3	0.0		
 七星山		0.0		
 七旬老人	qi1 xun2 lao3 ren2	0.0		
 七日热	qi1 ri4 re4	0.0		
@@ -129753,7 +129753,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 七上八落	qi1 shang4 ba1 luo4	0.0		
 丁鲷	ding1 diao1	0.0		
 丁鱥	ding1 gui4	0.0		
-丁零当啷	ding1 ling5-dang1 lang1	0.0		
+丁零当啷	ding1 ling5 dang1 lang1	0.0		
 丁赋		0.0		
 丁腈橡胶	ding1 jing1 xiang4 jiao1	0.0		
 丁腈手套	ding1 jing1 shou3 tao4	0.0		
@@ -129833,7 +129833,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 一笔勾销	yi1 bi3 gou1 xiao1	0.0		
 一笑了之	yi1 xiao4 liao3 zhi1	0.0		
 一竿子		0.0		
-一窥端倪	yi1 kui1-duan1 ni2	0.0		
+一窥端倪	yi1 kui1 duan1 ni2	0.0		
 一秘	yi1 mi4	0.0		
 一磔手		0.0		
 一码子		0.0		
@@ -129863,7 +129863,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 一次总付	yi1 ci4 zong3 fu4	0.0		
 一槌定音	yi1 chui2 ding4 yin1	0.0		
 一棍打一船		0.0		
-一枪命中	yi1 qiang1-ming4 zhong4	0.0		
+一枪命中	yi1 qiang1 ming4 zhong4	0.0		
 一枝花		0.0		
 一杯羹	yi1 bei1 geng1	0.0		
 一条龙服务	yi1 tiao2 long2 fu2 wu4	0.0		
@@ -129879,7 +129879,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 一日三餐	yi1 ri4 san1 can1	0.0		
 一无所闻	yi1 wu2 suo3 wen2	0.0		
 一无所动	yi1 wu2 suo3 dong4	0.0		
-一改再改	yi1 gai3-zai4 gai3	0.0		
+一改再改	yi1 gai3 zai4 gai3	0.0		
 一捻红		0.0		
 一捧雪		0.0		
 一拨儿	yi1 bo1 r5	0.0		
@@ -129928,11 +129928,11 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 一大早儿	yi1 da4 zao3 r5	0.0		
 一夜露水	yi1 ye4 lu4 shui5	0.0		
 一夜爆红	yi1 ye4 bao4 hong2	0.0		
-一夜无眠	yi1 ye4-wu2 mian2	0.0		
+一夜无眠	yi1 ye4 wu2 mian2	0.0		
 一多对应	yi1 duo1 dui4 ying4	0.0		
 一壁厢	yi1 bi4 xiang1	0.0		
 一壁	yi1 bi4	0.0		
-一地鸡毛	yi1 di4-ji1 mao2	0.0		
+一地鸡毛	yi1 di4 ji1 mao2	0.0		
 一团乱糟	yi1 tuan2 luan4 zao1	0.0		
 一嘟噜		0.0		
 一品锅	yi1 pin3 guo1	0.0		
@@ -129944,7 +129944,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 一叶兰		0.0		
 一句话	yi1 ju4 hua4	0.0		
 一口饭		0.0		
-一反往常	yi1 fan3-wang3 chang2	0.0		
+一反往常	yi1 fan3 wang3 chang2	0.0		
 一去无影踪	yi1 qu4 wu2 ying3 zong1	0.0		
 一匙	yi1 chi2	0.0		
 一力降十会	yi1 li4 xiang2 shi2 hui4	0.0		
@@ -129971,7 +129971,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 一东一西	yi1 dong1 yi1 xi1	0.0		
 一不溜		0.0		
 一下儿	yi1 xia4 r5	0.0		
-一一映射	yi1-yi1 ying4 she4	0.0		
+一一映射	yi1 yi1 ying4 she4	0.0		
 一一九		0.0		
 䴙	pi4	0.0		
 䴔䴖		0.0		

@@ -16,7 +16,7 @@ import json
 import re
 import pandas as pd
 from opencc import OpenCC
-from tone_converter import format_syllable_spacing, validate_pinyin_capitalization
+from tone_converter import format_syllable_spacing, validate_pinyin_capitalization, clean_pinyin_formatting
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -253,8 +253,8 @@ def run_llm_fallback(
             f.write(json.dumps(rec, ensure_ascii=False) + '\n')
     print(f"Saved {len(prompt_records)} LLM prompt payloads to: {prompts_output_path}")
 
-    # Update dataset
-    df['pronunc'] = updated_pronunc
+    # Update dataset and clean formatting across all entries
+    df['pronunc'] = [clean_pinyin_formatting(p, hw) for p, hw in zip(updated_pronunc, df['headword'])]
 
     os.makedirs(os.path.dirname(output_dataset_path), exist_ok=True)
     print(f"Saving final completed dataset to: {output_dataset_path}")

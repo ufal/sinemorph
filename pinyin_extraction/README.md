@@ -9,23 +9,28 @@ This directory contains the automated pipeline for extracting, standardizing, an
 The goal of this pipeline is to replace legacy Pinyin readings in Sinemorph with comprehensive multi-reading Pinyin adhering to standard CEDICT conventions.
 
 ### Core Data Sources
-1. **CEDICT** (`data/interim/cedict.tsv`): Primary source. Provides multi-reading Pinyin and preserves proper noun capitalization (e.g. `He2` vs `he2`).
-2. **Moedict** (`data/interim/moedict.tsv`): Secondary source. Diacritic tone marks are converted to numbered tones with neutral tone `5` and `u:` for `ü` (matching CEDICT).
+1. **CEDICT** (`data/raw/cedict/cedict_ts.u8`): Primary source. Provides multi-reading Pinyin and preserves proper noun capitalization (e.g. `He2` vs `he2`).
+2. **Moedict** (`data/interim/moedict.tsv`): Secondary dictionary source. Diacritic tone marks are converted to numbered tones with neutral tone `5` and `u:` for `ü` (matching CEDICT). Headword readings from MOEDICT are **unioned/merged** with CEDICT readings for overlapping headwords.
 3. **Context-Aware LLM Generation**: Fallback source. Generates CEDICT-formatted Pinyin for residual headwords not found in CEDICT or Moedict.
 
 ---
 
-## 2. Pinyin Formatting Rules & Bracket Artifact Cleaning
+## 2. Pinyin Formatting & Data Sanitation Rules
 
 ### Formatting Specifications
 * **Delimiter**: Multiple Pinyin readings for a headword are joined using a slash surrounded by spaces: ` / ` (e.g., `liao3 / le5`).
 * **Neutral Tone**: Represented with number `5` (e.g., `de5`, `zi5`, `le5`).
 * **Ü Vowel Convention**: Standardized to `u:` for `l` and `n` consonants (e.g., `lu:4`, `nu:3`), matching CEDICT.
 * **Capitalization**: Retained for proper names and loanwords (e.g., `He2`, `A ka1`).
+* **Hyphen Cleaning**: Hyphens (`-`) are automatically removed across all Pinyin strings (e.g., `yuan2 zhi1-yuan2 wei4` $\rightarrow$ `yuan2 zhi1 yuan2 wei4`).
+
+### Erizeration (`儿`) Standardization (`r5`)
+* **Standalone Syllable**: All erized finals containing `儿` are formatted with standalone `r5` (e.g. `zhe4 r5`).
+* **Merged Syllables Cleanup**: Merged erization syllables (e.g. `zhur3`, `manr4`, `pir1`) are split into base syllable tones + `r5` (e.g., `zhu3 r5`, `man4 r5`, `pi1 r5`).
+* **Lost Tone Restoration (`r5`)**: Headwords with neutral tone lost during dictionary erization (e.g., `筋节儿 jin1 jier5`) are restored using root character citation tones (e.g. `jin1 jie2 r5`).
 
 ### Handling Raw Bracket Artifacts (`[pinyin]`)
-* **Why `[liao3] / le5 / liao3` occurred previously**: In raw CEDICT (`cedict_ts.u8`), cross-reference and variant dictionary lines enclose Pinyin in double brackets `[[liao3]]`. When parsed, this resulted in redundant entries such as `[liao3]` alongside plain `liao3`.
-* **Cleaning & Deduplication**: The pipeline automatically strips outer bracket artifacts from pure Chinese Pinyin readings so that `[liao3]` and `liao3` resolve to a single deduplicated `liao3` entry (producing `liao3 / le5`).
+* **Cleaning & Deduplication**: Outer bracket artifacts from pure Chinese Pinyin readings in raw CEDICT (`[[liao3]]`) are automatically stripped.
 * **Non-Chinese Bracketed Conventions**: Genuine bracketed entries containing non-Chinese letters or numbers (e.g., `[san1-C]`, `[3C]`) are preserved in full.
 
 ---
@@ -42,28 +47,26 @@ flowchart TD
     F --> G[sinemorph_0.5_moedict.tsv]
     G --> H[Phase 4: sample_eval.py]
     H --> I[moedict_eval_samples.tsv]
-    G --> J[Phase 5: llm_fallback.py]
-    J --> K[llm_prompts.jsonl]
-    J --> L[sinemorph_0.6_final.tsv]
-    L --> M[Phase 6: sample_eval.py]
-    M --> N[llm_eval_samples.tsv]
+    G --> J[Phase 4b: sample_eval.py]
+    J --> K[both_dicts_eval_samples.tsv]
+    G --> L[Phase 5: llm_fallback.py]
+    L --> M[llm_prompts.jsonl]
+    L --> N[sinemorph_0.6_final.tsv]
+    N --> O[Phase 6: sample_eval.py]
+    O --> P[llm_eval_samples.tsv]
 ```
 
 ### Scripts Description
 1. `scripts/tone_converter.py`
-   - Converts Moedict tone diacritics (`āáǎà`, `ēéěè`, `īíǐì`, `ōóǒò`, `ūúǔù`, `ǖǘǚǜ`, `˙`) to CEDICT-style numbered Pinyin (`1-5`).
+   - Converts Moedict tone diacritics to CEDICT numbered tones.
+   - Cleans hyphens and standardizes erization to `r5`.
 2. `scripts/extract_cedict.py`
-   - Strips existing legacy column 2.
-   - Extracts all CEDICT readings, cleans raw bracket artifacts, and joins multi-readings with ` / `.
+   - Extracts all CEDICT readings, cleans bracket artifacts, cleans hyphens and erization, and joins multi-readings.
 3. `scripts/extract_moedict.py`
-   - Populates headwords still missing Pinyin after CEDICT.
-   - Converts Moedict Pinyin to CEDICT format and merges deduplicated readings.
+   - Extracts MOEDICT readings and **unions/merges** them with existing CEDICT readings into a combined multi-pinyin list.
 4. `scripts/sample_eval.py`
-   - Generates 200 random sample headwords per word length group (1-char, 2-char, 3-char, 4+ chars; total 800 items per evaluation set).
-   - Priority stratification:
-     - **Cat A**: Single POS with multiple Pinyin readings.
-     - **Cat B**: Multiple POS (single or multiple Pinyin readings).
-     - **Cat C**: Filler populated entries.
+   - Generates 200 random sample headwords per word length group (1-char, 2-char, 3-char, 4+ chars).
+   - Resource-exclusive sampling modes: `CEDICT` (CEDICT only), `Moedict` (MOEDICT only), `Both` (overlapping headwords in both dictionaries), `LLM` (residual LLM fallback).
 5. `scripts/llm_fallback.py`
    - Packages residual uncovered words into structured LLM context prompts (`output/llm_prompts.jsonl`).
    - Generates character-aware CEDICT-formatted Pinyin for 100% dataset completion (`output/sinemorph_0.6_final.tsv`).
@@ -72,16 +75,17 @@ flowchart TD
 
 ## 4. Output Datasets & Metrics
 
-| Output File | Stage | Coverage Count | Coverage % |
-| :--- | :--- | :---: | :---: |
-| `output/sinemorph_0.5_cedict.tsv` | Phase 1 (CEDICT) | 89,794 | 69.07% |
-| `output/sinemorph_0.5_moedict.tsv` | Phase 3 (Moedict) | 123,376 | 94.90% |
-| `output/sinemorph_0.6_final.tsv` | Phase 5 (LLM Fallback) | **130,000** | **100.00%** |
+| Output File | Stage | Coverage Count | Coverage % | Description |
+| :--- | :--- | :---: | :---: | :--- |
+| `output/sinemorph_0.5_cedict.tsv` | Phase 1 (CEDICT) | 89,802 | 69.08% | CEDICT extractions |
+| `output/sinemorph_0.5_moedict.tsv` | Phase 3 (Moedict Union) | 110,771 | 85.21% | CEDICT (61,165) + MOEDICT (20,969) + Both (28,637) |
+| `output/sinemorph_0.6_final.tsv` | Phase 5 (LLM Fallback) | **130,000** | **100.00%** | Deliverable dataset |
 
-Evaluation samples for manual checking (800 headwords each):
-- `output/cedict_eval_samples.tsv`
-- `output/moedict_eval_samples.tsv`
-- `output/llm_eval_samples.tsv`
+### Evaluation Sample Sets
+- `output/cedict_eval_samples.tsv` (800 items, headwords present ONLY in CEDICT)
+- `output/moedict_eval_samples.tsv` (600 items, headwords present ONLY in MOEDICT)
+- `output/both_dicts_eval_samples.tsv` (800 items, headwords present in BOTH dictionaries)
+- `output/llm_eval_samples.tsv` (741 items, headwords generated by LLM fallback)
 
 ---
 
@@ -92,37 +96,15 @@ From the project root:
 make pinyin
 ```
 
-Or within this directory:
+Or within `pinyin_extraction/`:
 ```bash
 make all           # Execute end-to-end pipeline
 make clean         # Wipe output directory
-make cedict        # Step 1 only
-make sample-cedict # Step 2 only
-make moedict       # Step 3 only
-make sample-moedict# Step 4 only
-make llm           # Step 5 only
-make sample-llm    # Step 6 only
+make cedict        # Phase 1: CEDICT extraction
+make sample-cedict # Phase 2: CEDICT sampling
+make moedict       # Phase 3: MOEDICT extraction & union
+make sample-moedict# Phase 4: MOEDICT sampling
+make sample-both   # Phase 4b: Overlap sampling
+make llm           # Phase 5: LLM fallback & final dataset
+make sample-llm    # Phase 6: LLM sampling
 ```
-
----
-
-## 6. Using an LLM API for Fallback Inference
-
-For the residual 6,624 headwords not found in CEDICT or Moedict, Phase 5 exports structured prompt payloads to `output/llm_prompts.jsonl`. 
-
-A sample script is provided in `scripts/run_llm_api_sample.py` to demonstrate how to send these payloads to an LLM API (e.g. OpenAI GPT-4o, Anthropic, Gemini, or a local Ollama / vLLM model) and update the dataset.
-
-### Test Dry Run
-```bash
-python pinyin_extraction/scripts/run_llm_api_sample.py --dry-run --max-samples 5
-```
-
-### Live Run (OpenAI / Ollama)
-```bash
-# OpenAI GPT-4o-mini
-python pinyin_extraction/scripts/run_llm_api_sample.py --provider openai --api-key YOUR_API_KEY
-
-# Local Ollama / vLLM
-python pinyin_extraction/scripts/run_llm_api_sample.py --provider ollama
-```
-

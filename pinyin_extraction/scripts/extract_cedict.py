@@ -16,7 +16,7 @@ import csv
 import re
 import pandas as pd
 from opencc import OpenCC
-from tone_converter import format_syllable_spacing, validate_pinyin_capitalization
+from tone_converter import format_syllable_spacing, validate_pinyin_capitalization, clean_pinyin_formatting
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -30,13 +30,13 @@ while True:
     except OverflowError:
         maxInt = int(maxInt / 10)
 
-def clean_pinyin_reading(pinyin: str) -> str:
-    """Strip stray raw CEDICT bracket artifacts around standard Pinyin and format syllable spacing."""
+def clean_pinyin_reading(pinyin: str, hw: str = "") -> str:
+    """Strip stray raw CEDICT bracket artifacts around standard Pinyin and clean formatting."""
     pinyin = pinyin.strip()
     match = re.match(r'^\[+(?P<inner>[a-zA-Z1-5\s:\':-]+)\]+$', pinyin)
     if match:
         pinyin = match.group('inner')
-    return format_syllable_spacing(pinyin)
+    return clean_pinyin_formatting(pinyin, hw)
 
 def run_cedict_extraction(
     sinemorph_path: str = "sinemorph-0.5.tsv",

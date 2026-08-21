@@ -13,18 +13,78 @@ Output sample columns:
 
 import sys
 import os
+import csv
+import re
 import pandas as pd
 import numpy as np
+from opencc import OpenCC
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
+
+# Increase CSV limits
+maxInt = sys.maxsize
+while True:
+    try:
+        csv.field_size_limit(maxInt)
+        break
+    except OverflowError:
+        maxInt = int(maxInt / 10)
+
+def load_resource_keys(cedict_path: str = "data/raw/cedict/cedict_ts.u8", moedict_path: str = "data/interim/moedict.tsv"):
+    t2s = OpenCC('t2s')
+    ced_keys = set()
+    moe_keys = set()
+
+    if os.path.exists(cedict_path):
+        if cedict_path.endswith('.u8'):
+            with open(cedict_path, 'r', encoding='utf-8') as f:
+                for line in f:
+                    if line.startswith('#'):
+                        continue
+                    m = re.match(r"^(\S+)\s+(\S+)\s+\[(.*?)\]\s+/(.*)/", line)
+                    if m:
+                        trad, simp, _, _ = m.groups()
+                        ced_keys.add(simp)
+                        ced_keys.add(t2s.convert(simp))
+                        ced_keys.add(trad)
+                        ced_keys.add(t2s.convert(trad))
+        else:
+            with open(cedict_path, 'r', encoding='utf-8') as f:
+                reader = csv.DictReader(f, delimiter='\t')
+                for row in reader:
+                    simp = row.get('simplified', '').strip()
+                    trad = row.get('traditional', '').strip()
+                    if simp:
+                        ced_keys.add(simp)
+                        ced_keys.add(t2s.convert(simp))
+                    if trad:
+                        ced_keys.add(trad)
+                        ced_keys.add(t2s.convert(trad))
+
+    if os.path.exists(moedict_path):
+        with open(moedict_path, 'r', encoding='utf-8') as f:
+            reader = csv.DictReader(f, delimiter='\t')
+            for row in reader:
+                simp = row.get('simplified', '').strip()
+                trad = row.get('traditional', '').strip()
+                if simp:
+                    moe_keys.add(simp)
+                    moe_keys.add(t2s.convert(simp))
+                if trad:
+                    moe_keys.add(trad)
+                    moe_keys.add(t2s.convert(trad))
+
+    return ced_keys, moe_keys
 
 def sample_dataset(
     input_tsv: str,
     output_tsv: str,
     stage_name: str = "CEDICT",
     target_per_length: int = 200,
-    seed: int = 42
+    seed: int = 42,
+    cedict_path: str = "data/raw/cedict/cedict_ts.u8",
+    moedict_path: str = "data/interim/moedict.tsv"
 ):
     print(f"=== Sampling Evaluation Set ({stage_name}) ===")
     print(f"Reading dataset: {input_tsv}")
@@ -32,7 +92,24 @@ def sample_dataset(
 
     # Filter to only headwords that have Pinyin populated
     df_pop = df[df['pronunc'].str.strip() != ""].copy()
-    print(f"Populated headwords available for sampling: {len(df_pop)}")
+    print(f"Total populated headwords in dataset: {len(df_pop)}")
+
+    # Load dictionary keys to enforce resource-exclusive sampling
+    ced_keys, moe_keys = load_resource_keys(cedict_path, moedict_path)
+    stage_upper = stage_name.strip().upper()
+
+    if "BOTH" in stage_upper:
+        df_pop = df_pop[df_pop['headword'].apply(lambda h: h in ced_keys and h in moe_keys)].copy()
+        print(f"Filtered to headwords originating in BOTH dictionaries: {len(df_pop)}")
+    elif "MOE" in stage_upper:
+        df_pop = df_pop[df_pop['headword'].apply(lambda h: h in moe_keys and h not in ced_keys)].copy()
+        print(f"Filtered to headwords originating ONLY in MOEDICT: {len(df_pop)}")
+    elif "CEDICT" in stage_upper:
+        df_pop = df_pop[df_pop['headword'].apply(lambda h: h in ced_keys and h not in moe_keys)].copy()
+        print(f"Filtered to headwords originating ONLY in CEDICT: {len(df_pop)}")
+    elif "LLM" in stage_upper:
+        df_pop = df_pop[df_pop['headword'].apply(lambda h: h not in ced_keys and h not in moe_keys)].copy()
+        print(f"Filtered to headwords originating ONLY in LLM Fallback: {len(df_pop)}")
 
     # Add helper columns for length and categorization
     df_pop['char_len'] = df_pop['headword'].apply(len)
@@ -74,7 +151,7 @@ def sample_dataset(
     for lg in len_groups:
         sub_df = df_pop[df_pop['len_group'] == lg]
         if len(sub_df) == 0:
-            print(f"Group {lg}: 0 total items available.")
+            print(f"Group {lg:10s} -> 0 total items available.")
             continue
 
         cat_a = sub_df[sub_df['sample_category'] == "Cat_A_SinglePOS_MultiPinyin"]
@@ -111,7 +188,10 @@ def sample_dataset(
         print(f"Group {lg:10s} -> Total Sampled: {len(sampled_group)} (Cat A: {a_take}, Cat B: {b_take}, Cat C: {c_take}) [Available: Cat A={len(cat_a)}, Cat B={len(cat_b)}, Cat C={len(cat_c)}]")
         sampled_dfs.append(sampled_group)
 
-    final_sample = pd.concat(sampled_dfs, ignore_index=True)
+    if sampled_dfs:
+        final_sample = pd.concat(sampled_dfs, ignore_index=True)
+    else:
+        final_sample = pd.DataFrame()
 
     # Select clean export columns for inspection
     export_cols = ['headword', 'char_len', 'len_group', 'pronunc', 'main_pos', 'pos_distrib', 'sample_category']
@@ -128,9 +208,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate evaluation samples for Pinyin extraction.")
     parser.add_argument("--input", required=True, help="Input TSV dataset")
     parser.add_argument("--output", required=True, help="Output evaluation TSV")
-    parser.add_argument("--stage", default="CEDICT", help="Stage name (e.g. CEDICT, Moedict)")
+    parser.add_argument("--stage", default="CEDICT", help="Stage name (e.g. CEDICT, Moedict, Both, LLM)")
     parser.add_argument("--target", type=int, default=200, help="Samples per length category")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
+    parser.add_argument("--cedict", default="data/raw/cedict/cedict_ts.u8", help="CEDICT path")
+    parser.add_argument("--moedict", default="data/interim/moedict.tsv", help="Moedict path")
     args = parser.parse_args()
 
-    sample_dataset(args.input, args.output, args.stage, args.target, args.seed)
+    sample_dataset(args.input, args.output, args.stage, args.target, args.seed, args.cedict, args.moedict)
