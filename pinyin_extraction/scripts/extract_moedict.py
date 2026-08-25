@@ -58,8 +58,11 @@ def run_moedict_extraction(
             if not raw_pinyin:
                 continue
 
+            simp = row.get("simplified", "").strip()
             trad = row.get("traditional", "").strip()
             keys = set()
+            if simp:
+                keys.add(simp)
             if trad:
                 keys.add(trad)
                 keys.add(t2s.convert(trad))

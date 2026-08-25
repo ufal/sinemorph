@@ -78,8 +78,8 @@ flowchart TD
 | Output File | Stage | Coverage Count | Coverage % | Description |
 | :--- | :--- | :---: | :---: | :--- |
 | `output/sinemorph_0.5_cedict.tsv` | Phase 1 (CEDICT) | 89,802 | 69.08% | CEDICT extractions |
-| `output/sinemorph_0.5_moedict.tsv` | Phase 3 (Moedict Union) | 110,771 | 85.21% | CEDICT (61,165) + MOEDICT (20,969) + Both (28,637) |
-| `output/sinemorph_0.6_final.tsv` | Phase 5 (LLM Fallback) | **130,000** | **100.00%** | Deliverable dataset |
+| `output/sinemorph_0.5_moedict.tsv` | Phase 3 (Moedict Union) | 123,384 | 94.91% | CEDICT (39,990) + MOEDICT (33,582) + Both (49,812) |
+| `output/sinemorph_0.6_final.tsv` | Phase 5 (LLM Fallback) | **130,000** | **100.00%** | Deliverable dataset (6,616 residual LLM fallback) |
 
 ### Evaluation Sample Sets
 - `output/cedict_eval_samples.tsv` (800 items, headwords present ONLY in CEDICT)

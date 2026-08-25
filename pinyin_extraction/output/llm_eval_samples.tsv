@@ -1,171 +1,169 @@
 headword	char_len	len_group	pronunc	main_pos	pos_distrib	sample_category
-籇	1	1_char	hao2	NOUN	NOUN:0.4|PROPN:0.23|PUNCT:0.23|PART:0.14	Cat_B_MultiPOS
-腞	1	1_char	zhuan4	PUNCT	PUNCT:0.37|PROPN:0.33|VERB:0.16|NOUN:0.15	Cat_B_MultiPOS
+籇	1	1_char	籇	NOUN	NOUN:0.4|PROPN:0.23|PUNCT:0.23|PART:0.14	Cat_B_MultiPOS
+腞	1	1_char	腞	PUNCT	PUNCT:0.37|PROPN:0.33|VERB:0.16|NOUN:0.15	Cat_B_MultiPOS
 稦	1	1_char	稦	PUNCT	PUNCT:0.28|PROPN:0.27|NOUN:0.23|NUM:0.15|PART:0.06	Cat_B_MultiPOS
-繺	1	1_char	sha4	PART	PART:0.51|NOUN:0.22|PUNCT:0.18|PROPN:0.09	Cat_B_MultiPOS
-奻	1	1_char	nuan2	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
-碿	1	1_char	suo4	PUNCT	PUNCT:0.3|PROPN:0.25|NOUN:0.24|PART:0.21	Cat_B_MultiPOS
-竲	1	1_char	ceng2	PUNCT	PUNCT:0.33|NOUN:0.29|PART:0.2|PROPN:0.18	Cat_B_MultiPOS
-猽	1	1_char	yin1	PROPN	PROPN:0.95|NOUN:0.05	Cat_B_MultiPOS
-璓	1	1_char	xiu1	NOUN	NOUN:0.39|PUNCT:0.34|PROPN:0.26	Cat_B_MultiPOS
-絬	1	1_char	xie4	PART	PART:0.39|PUNCT:0.25|PROPN:0.2|NOUN:0.1|VERB:0.07	Cat_B_MultiPOS
-瞡	1	1_char	gui4	PUNCT	PUNCT:0.59|PART:0.38	Cat_B_MultiPOS
-盢	1	1_char	xu4	NOUN	NOUN:0.34|PROPN:0.29|PUNCT:0.21|PART:0.1|VERB:0.06	Cat_B_MultiPOS
-甶	1	1_char	fu2	PART	PART:0.32|PUNCT:0.26|PROPN:0.23|NOUN:0.19	Cat_B_MultiPOS
-翴	1	1_char	lian2	PUNCT	PUNCT:0.37|PART:0.23|NOUN:0.16|PROPN:0.15|VERB:0.06	Cat_B_MultiPOS
-𫄱	1	1_char	𫄱: [𫄱]	PROPN	PROPN:0.54|NOUN:0.46	Cat_B_MultiPOS
-珸	1	1_char	wu2	PUNCT	PUNCT:0.54|PROPN:0.42	Cat_B_MultiPOS
-禲	1	1_char	li4	PUNCT	PUNCT:0.42|PART:0.23|NOUN:0.17|PROPN:0.17	Cat_B_MultiPOS
-珿	1	1_char	cu4	NOUN	NOUN:0.69|PROPN:0.31	Cat_B_MultiPOS
+繺	1	1_char	繺	PART	PART:0.51|NOUN:0.22|PUNCT:0.18|PROPN:0.09	Cat_B_MultiPOS
+奻	1	1_char	奻	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
+碿	1	1_char	碿	PUNCT	PUNCT:0.3|PROPN:0.25|NOUN:0.24|PART:0.21	Cat_B_MultiPOS
+竲	1	1_char	竲	PUNCT	PUNCT:0.33|NOUN:0.29|PART:0.2|PROPN:0.18	Cat_B_MultiPOS
+猽	1	1_char	猽	PROPN	PROPN:0.95|NOUN:0.05	Cat_B_MultiPOS
+璓	1	1_char	璓	NOUN	NOUN:0.39|PUNCT:0.34|PROPN:0.26	Cat_B_MultiPOS
+絬	1	1_char	絬	PART	PART:0.39|PUNCT:0.25|PROPN:0.2|NOUN:0.1|VERB:0.07	Cat_B_MultiPOS
+瞡	1	1_char	瞡	PUNCT	PUNCT:0.59|PART:0.38	Cat_B_MultiPOS
+盢	1	1_char	盢	NOUN	NOUN:0.34|PROPN:0.29|PUNCT:0.21|PART:0.1|VERB:0.06	Cat_B_MultiPOS
+甶	1	1_char	甶	PART	PART:0.32|PUNCT:0.26|PROPN:0.23|NOUN:0.19	Cat_B_MultiPOS
+翴	1	1_char	翴	PUNCT	PUNCT:0.37|PART:0.23|NOUN:0.16|PROPN:0.15|VERB:0.06	Cat_B_MultiPOS
+𫄱	1	1_char	𫄱	PROPN	PROPN:0.54|NOUN:0.46	Cat_B_MultiPOS
+珸	1	1_char	珸	PUNCT	PUNCT:0.54|PROPN:0.42	Cat_B_MultiPOS
+禲	1	1_char	禲	PUNCT	PUNCT:0.42|PART:0.23|NOUN:0.17|PROPN:0.17	Cat_B_MultiPOS
+珿	1	1_char	珿	NOUN	NOUN:0.69|PROPN:0.31	Cat_B_MultiPOS
 甉	1	1_char	甉	PUNCT	PUNCT:0.55|PART:0.42	Cat_B_MultiPOS
-笹	1	1_char	ti4	PROPN	PROPN:0.7|NOUN:0.3	Cat_B_MultiPOS
-硄	1	1_char	kuang1	NOUN	NOUN:0.29|PROPN:0.21|PART:0.21|PUNCT:0.19|VERB:0.1	Cat_B_MultiPOS
-矹	1	1_char	wu4	PUNCT	PUNCT:0.5|PART:0.21|NOUN:0.12|PROPN:0.11|VERB:0.06	Cat_B_MultiPOS
-硓	1	1_char	lao3	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
-禗	1	1_char	si1	NOUN	NOUN:0.5|PART:0.18|PROPN:0.16|PUNCT:0.12	Cat_B_MultiPOS
-羬	1	1_char	xian2	PUNCT	PUNCT:0.91|NOUN:0.09	Cat_B_MultiPOS
-竧	1	1_char	jing4	NOUN	NOUN:0.32|PROPN:0.31|PART:0.2|PUNCT:0.18	Cat_B_MultiPOS
-盠	1	1_char	li2	PART	PART:0.4|PUNCT:0.36|NOUN:0.24	Cat_B_MultiPOS
-礶	1	1_char	guan4	PUNCT	PUNCT:0.44|NOUN:0.32|PART:0.24	Cat_B_MultiPOS
+笹	1	1_char	笹	PROPN	PROPN:0.7|NOUN:0.3	Cat_B_MultiPOS
+硄	1	1_char	硄	NOUN	NOUN:0.29|PROPN:0.21|PART:0.21|PUNCT:0.19|VERB:0.1	Cat_B_MultiPOS
+矹	1	1_char	矹	PUNCT	PUNCT:0.5|PART:0.21|NOUN:0.12|PROPN:0.11|VERB:0.06	Cat_B_MultiPOS
+硓	1	1_char	硓	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
+禗	1	1_char	禗	NOUN	NOUN:0.5|PART:0.18|PROPN:0.16|PUNCT:0.12	Cat_B_MultiPOS
+羬	1	1_char	羬	PUNCT	PUNCT:0.91|NOUN:0.09	Cat_B_MultiPOS
+竧	1	1_char	竧	NOUN	NOUN:0.32|PROPN:0.31|PART:0.2|PUNCT:0.18	Cat_B_MultiPOS
+盠	1	1_char	盠	PART	PART:0.4|PUNCT:0.36|NOUN:0.24	Cat_B_MultiPOS
+礶	1	1_char	礶	PUNCT	PUNCT:0.44|NOUN:0.32|PART:0.24	Cat_B_MultiPOS
 𪺽	1	1_char	𪺽	PROPN	PROPN:0.64|NOUN:0.21|PUNCT:0.15	Cat_B_MultiPOS
 穦	1	1_char	穦	NOUN	NOUN:0.27|PUNCT:0.26|PROPN:0.23|PART:0.16	Cat_B_MultiPOS
-皊	1	1_char	ling2	PART	PART:0.39|PUNCT:0.34|PROPN:0.16|NOUN:0.07	Cat_B_MultiPOS
-眏	1	1_char	yang1	PUNCT	PUNCT:0.38|PART:0.29|PROPN:0.17|NOUN:0.15	Cat_B_MultiPOS
+皊	1	1_char	皊	PART	PART:0.39|PUNCT:0.34|PROPN:0.16|NOUN:0.07	Cat_B_MultiPOS
+眏	1	1_char	眏	PUNCT	PUNCT:0.38|PART:0.29|PROPN:0.17|NOUN:0.15	Cat_B_MultiPOS
 臩	1	1_char	臩	PUNCT	PUNCT:0.23|PROPN:0.2|PART:0.2|NOUN:0.19|SYM:0.17	Cat_B_MultiPOS
-矪	1	1_char	zhou1	PUNCT	PUNCT:0.32|NOUN:0.21|PROPN:0.21|PART:0.2	Cat_B_MultiPOS
-甧	1	1_char	shen1	PROPN	PROPN:0.27|PART:0.27|NOUN:0.25|PUNCT:0.21	Cat_B_MultiPOS
-磘	1	1_char	yao2	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
-瞦	1	1_char	xi1	PUNCT	PUNCT:0.35|NOUN:0.32|PROPN:0.32	Cat_B_MultiPOS
-膥	1	1_char	cun1	NOUN	NOUN:0.26|PUNCT:0.22|PROPN:0.19|NUM:0.17|VERB:0.09	Cat_B_MultiPOS
-祑	1	1_char	zhi4	NOUN	NOUN:0.28|PROPN:0.26|VERB:0.23|PUNCT:0.23	Cat_B_MultiPOS
-笷	1	1_char	mao3	PART	PART:0.25|PROPN:0.24|PUNCT:0.24|NOUN:0.22|VERB:0.06	Cat_B_MultiPOS
-臮	1	1_char	ji4	NOUN	NOUN:0.32|PUNCT:0.27|PROPN:0.22|PART:0.19	Cat_B_MultiPOS
-臸	1	1_char	zhi1	PUNCT	PUNCT:0.38|PROPN:0.32|NOUN:0.3	Cat_B_MultiPOS
-䂵	1	1_char	gong1	PUNCT	PUNCT:0.52|PART:0.45	Cat_B_MultiPOS
-瓆	1	1_char	zhi4	PUNCT	PUNCT:0.34|NOUN:0.29|PROPN:0.19|PART:0.18	Cat_B_MultiPOS
-睼	1	1_char	ti4	NOUN	NOUN:0.26|PROPN:0.26|PUNCT:0.26|PART:0.22	Cat_B_MultiPOS
-痥	1	1_char	duo2	PUNCT	PUNCT:0.92|NOUN:0.08	Cat_B_MultiPOS
+矪	1	1_char	矪	PUNCT	PUNCT:0.32|NOUN:0.21|PROPN:0.21|PART:0.2	Cat_B_MultiPOS
+甧	1	1_char	甧	PROPN	PROPN:0.27|PART:0.27|NOUN:0.25|PUNCT:0.21	Cat_B_MultiPOS
+磘	1	1_char	磘	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
+瞦	1	1_char	瞦	PUNCT	PUNCT:0.35|NOUN:0.32|PROPN:0.32	Cat_B_MultiPOS
+膥	1	1_char	膥	NOUN	NOUN:0.26|PUNCT:0.22|PROPN:0.19|NUM:0.17|VERB:0.09	Cat_B_MultiPOS
+祑	1	1_char	祑	NOUN	NOUN:0.28|PROPN:0.26|VERB:0.23|PUNCT:0.23	Cat_B_MultiPOS
+笷	1	1_char	笷	PART	PART:0.25|PROPN:0.24|PUNCT:0.24|NOUN:0.22|VERB:0.06	Cat_B_MultiPOS
+臮	1	1_char	臮	NOUN	NOUN:0.32|PUNCT:0.27|PROPN:0.22|PART:0.19	Cat_B_MultiPOS
+臸	1	1_char	臸	PUNCT	PUNCT:0.38|PROPN:0.32|NOUN:0.3	Cat_B_MultiPOS
+䂵	1	1_char	䂵	PUNCT	PUNCT:0.52|PART:0.45	Cat_B_MultiPOS
+瓆	1	1_char	瓆	PUNCT	PUNCT:0.34|NOUN:0.29|PROPN:0.19|PART:0.18	Cat_B_MultiPOS
+睼	1	1_char	睼	NOUN	NOUN:0.26|PROPN:0.26|PUNCT:0.26|PART:0.22	Cat_B_MultiPOS
+痥	1	1_char	痥	PUNCT	PUNCT:0.92|NOUN:0.08	Cat_B_MultiPOS
 𫄣	1	1_char	𫄣	PUNCT	PUNCT:0.33|PART:0.24|PROPN:0.18|NOUN:0.16|VERB:0.06	Cat_B_MultiPOS
-砏	1	1_char	bin1	PROPN	PROPN:0.56|PART:0.29|NOUN:0.15	Cat_B_MultiPOS
-膒	1	1_char	ou1	PART	PART:0.36|PROPN:0.23|PUNCT:0.21|NOUN:0.2	Cat_B_MultiPOS
-箉	1	1_char	guai4	PUNCT	PUNCT:0.29|PART:0.28|NOUN:0.15|PROPN:0.15|VERB:0.13	Cat_B_MultiPOS
-糃	1	1_char	ci2	PUNCT	PUNCT:0.92|NOUN:0.08	Cat_B_MultiPOS
-盽	1	1_char	wang4	NOUN	NOUN:0.34|PROPN:0.29|PUNCT:0.22|PART:0.15	Cat_B_MultiPOS
-皗	1	1_char	chou2	PROPN	PROPN:0.61|PUNCT:0.36	Cat_B_MultiPOS
-穓	1	1_char	穓4	PROPN	PROPN:0.91|NOUN:0.09	Cat_B_MultiPOS
-瑍	1	1_char	huan4	PROPN	PROPN:0.47|PART:0.23|PUNCT:0.16|NUM:0.12	Cat_B_MultiPOS
-秨	1	1_char	zuo2	PART	PART:0.31|PROPN:0.22|PUNCT:0.16|NOUN:0.15|VERB:0.09	Cat_B_MultiPOS
-琘	1	1_char	min2	NOUN	NOUN:0.66|PROPN:0.34	Cat_B_MultiPOS
-縀	1	1_char	xia2	PROPN	PROPN:0.36|PUNCT:0.34|NOUN:0.3	Cat_B_MultiPOS
-硈	1	1_char	qia4	PROPN	PROPN:0.39|NOUN:0.26|PUNCT:0.25|PART:0.1	Cat_B_MultiPOS
-瑈	1	1_char	rou2	PROPN	PROPN:0.34|PART:0.26|PUNCT:0.24|NOUN:0.16	Cat_B_MultiPOS
-睲	1	1_char	xing3	NOUN	NOUN:0.34|PROPN:0.3|PUNCT:0.19|PART:0.17	Cat_B_MultiPOS
-琩	1	1_char	chang1	PUNCT	PUNCT:0.43|PART:0.25|NOUN:0.18|PROPN:0.15	Cat_B_MultiPOS
-垀	1	1_char	hu1	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
-砛	1	1_char	[砛]	NOUN	NOUN:0.36|PROPN:0.3|PUNCT:0.18|PART:0.16	Cat_B_MultiPOS
-狾	1	1_char	zhi4	PART	PART:0.36|PROPN:0.31|PUNCT:0.31	Cat_B_MultiPOS
-瓳	1	1_char	hu2	PUNCT	PUNCT:0.3|NOUN:0.27|X:0.11|PRON:0.09|PROPN:0.08|SYM:0.05	Cat_B_MultiPOS
-甊	1	1_char	lou3	PUNCT	PUNCT:0.38|PROPN:0.27|NOUN:0.18|PART:0.17	Cat_B_MultiPOS
-畕	1	1_char	jiang1	PUNCT	PUNCT:0.65|PART:0.33	Cat_B_MultiPOS
-窱	1	1_char	tiao3	NOUN	NOUN:0.55|PROPN:0.45	Cat_B_MultiPOS
+砏	1	1_char	砏	PROPN	PROPN:0.56|PART:0.29|NOUN:0.15	Cat_B_MultiPOS
+膒	1	1_char	膒	PART	PART:0.36|PROPN:0.23|PUNCT:0.21|NOUN:0.2	Cat_B_MultiPOS
+箉	1	1_char	箉	PUNCT	PUNCT:0.29|PART:0.28|NOUN:0.15|PROPN:0.15|VERB:0.13	Cat_B_MultiPOS
+糃	1	1_char	糃	PUNCT	PUNCT:0.92|NOUN:0.08	Cat_B_MultiPOS
+盽	1	1_char	盽	NOUN	NOUN:0.34|PROPN:0.29|PUNCT:0.22|PART:0.15	Cat_B_MultiPOS
+皗	1	1_char	皗	PROPN	PROPN:0.61|PUNCT:0.36	Cat_B_MultiPOS
+穓	1	1_char	穓	PROPN	PROPN:0.91|NOUN:0.09	Cat_B_MultiPOS
+瑍	1	1_char	瑍	PROPN	PROPN:0.47|PART:0.23|PUNCT:0.16|NUM:0.12	Cat_B_MultiPOS
+秨	1	1_char	秨	PART	PART:0.31|PROPN:0.22|PUNCT:0.16|NOUN:0.15|VERB:0.09	Cat_B_MultiPOS
+琘	1	1_char	琘	NOUN	NOUN:0.66|PROPN:0.34	Cat_B_MultiPOS
+縀	1	1_char	縀	PROPN	PROPN:0.36|PUNCT:0.34|NOUN:0.3	Cat_B_MultiPOS
+硈	1	1_char	硈	PROPN	PROPN:0.39|NOUN:0.26|PUNCT:0.25|PART:0.1	Cat_B_MultiPOS
+瑈	1	1_char	瑈	PROPN	PROPN:0.34|PART:0.26|PUNCT:0.24|NOUN:0.16	Cat_B_MultiPOS
+睲	1	1_char	睲	NOUN	NOUN:0.34|PROPN:0.3|PUNCT:0.19|PART:0.17	Cat_B_MultiPOS
+琩	1	1_char	琩	PUNCT	PUNCT:0.43|PART:0.25|NOUN:0.18|PROPN:0.15	Cat_B_MultiPOS
+垀	1	1_char	垀	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
+砛	1	1_char	砛	NOUN	NOUN:0.36|PROPN:0.3|PUNCT:0.18|PART:0.16	Cat_B_MultiPOS
+狾	1	1_char	狾	PART	PART:0.36|PROPN:0.31|PUNCT:0.31	Cat_B_MultiPOS
+瓳	1	1_char	瓳	PUNCT	PUNCT:0.3|NOUN:0.27|X:0.11|PRON:0.09|PROPN:0.08|SYM:0.05	Cat_B_MultiPOS
+甊	1	1_char	甊	PUNCT	PUNCT:0.38|PROPN:0.27|NOUN:0.18|PART:0.17	Cat_B_MultiPOS
+畕	1	1_char	畕	PUNCT	PUNCT:0.65|PART:0.33	Cat_B_MultiPOS
+窱	1	1_char	窱	NOUN	NOUN:0.55|PROPN:0.45	Cat_B_MultiPOS
 𫞥	1	1_char	𫞥	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
-痷	1	1_char	an1	PROPN	PROPN:0.29|NOUN:0.26|PUNCT:0.24|NUM:0.09|VERB:0.06	Cat_B_MultiPOS
-盿	1	1_char	min2	PROPN	PROPN:0.48|NOUN:0.23|PUNCT:0.12|PART:0.12	Cat_B_MultiPOS
-耚	1	1_char	pi1	NOUN	NOUN:0.66|PROPN:0.34	Cat_B_MultiPOS
-眔	1	1_char	da4	PROPN	PROPN:0.25|PART:0.23|NOUN:0.18|PUNCT:0.18|VERB:0.11	Cat_B_MultiPOS
-瞴	1	1_char	瞴5	PUNCT	PUNCT:0.31|PART:0.28|PROPN:0.24|NOUN:0.17	Cat_B_MultiPOS
-粆	1	1_char	sha1	PART	PART:0.65|PROPN:0.17|PUNCT:0.17	Cat_B_MultiPOS
-砞	1	1_char	mo4	NOUN	NOUN:0.27|PUNCT:0.27|PROPN:0.23|PART:0.23	Cat_B_MultiPOS
-笿	1	1_char	luo4	NOUN	NOUN:0.56|PUNCT:0.44	Cat_B_MultiPOS
-糑	1	1_char	nuo4	PUNCT	PUNCT:0.35|PRON:0.2|X:0.16|NOUN:0.15|PROPN:0.08	Cat_B_MultiPOS
-篊	1	1_char	hong2	PROPN	PROPN:0.38|PUNCT:0.32|NOUN:0.3	Cat_B_MultiPOS
-穘	1	1_char	xiao1	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
-眒	1	1_char	shen1	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
-禣	1	1_char	fu2	NOUN	NOUN:0.28|PROPN:0.24|PART:0.24|PUNCT:0.24	Cat_B_MultiPOS
-芠	1	1_char	wen2	PROPN	PROPN:0.64|PUNCT:0.18|NOUN:0.17	Cat_B_MultiPOS
-赽	1	1_char	jue2	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
-獽	1	1_char	rang2	PUNCT	PUNCT:0.38|PART:0.27|PROPN:0.22|NOUN:0.14	Cat_B_MultiPOS
-瞺	1	1_char	hui4	PUNCT	PUNCT:0.94|NOUN:0.06	Cat_B_MultiPOS
-畉	1	1_char	fu1	PART	PART:0.29|NOUN:0.24|PROPN:0.24|PUNCT:0.24	Cat_B_MultiPOS
-紁	1	1_char	cha4	PUNCT	PUNCT:0.91|NOUN:0.09	Cat_B_MultiPOS
-甐	1	1_char	lin2	PUNCT	PUNCT:0.6|PROPN:0.38	Cat_B_MultiPOS
-痽	1	1_char	dui1	PUNCT	PUNCT:0.92|NOUN:0.08	Cat_B_MultiPOS
-瑌	1	1_char	ruan3	PUNCT	PUNCT:0.62|PART:0.34	Cat_B_MultiPOS
-羛	1	1_char	羛: yi4	PROPN	PROPN:0.38|NOUN:0.31|PUNCT:0.16|PART:0.16	Cat_B_MultiPOS
-岆	1	1_char	yao3	PROPN	PROPN:0.77|NOUN:0.23	Cat_B_MultiPOS
-耴	1	1_char	zhe2	NOUN	NOUN:0.38|PROPN:0.31|PUNCT:0.31	Cat_B_MultiPOS
-篈	1	1_char	feng1	PART	PART:0.62|PUNCT:0.37	Cat_B_MultiPOS
-𫄲	1	1_char	𫄲: [𫄲]	PART	PART:0.62|PUNCT:0.35	Cat_B_MultiPOS
-絩	1	1_char	jiao4	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
-珨	1	1_char	xia2	PROPN	PROPN:0.51|NOUN:0.32|PUNCT:0.16	Cat_B_MultiPOS
-眃	1	1_char	hun2	PART	PART:0.39|PUNCT:0.35|NOUN:0.26	Cat_B_MultiPOS
-獹	1	1_char	lu2	PUNCT	PUNCT:0.63|PART:0.14|NOUN:0.12|PROPN:0.12	Cat_B_MultiPOS
-痸	1	1_char	shi4	PART	PART:0.92|NOUN:0.08	Cat_B_MultiPOS
-癵	1	1_char	luan2	PUNCT	PUNCT:0.44|PROPN:0.31|NOUN:0.26	Cat_B_MultiPOS
-癚	1	1_char	dan4	PROPN	PROPN:0.56|NOUN:0.44	Cat_B_MultiPOS
-磝	1	1_char	ao2	PROPN	PROPN:0.88|NOUN:0.12	Cat_B_MultiPOS
-猔	1	1_char	zong4	NOUN	NOUN:0.33|NUM:0.18|PROPN:0.17|PART:0.11|VERB:0.1|PUNCT:0.1	Cat_B_MultiPOS
-羘	1	1_char	zang1	PUNCT	PUNCT:0.32|PROPN:0.28|PART:0.22|NOUN:0.18	Cat_B_MultiPOS
-竮	1	1_char	ping2	PART	PART:0.94|NOUN:0.06	Cat_B_MultiPOS
-紌	1	1_char	qiu2	PUNCT	PUNCT:0.92|NOUN:0.08	Cat_B_MultiPOS
-璶	1	1_char	jin4	PROPN	PROPN:0.31|NOUN:0.28|PUNCT:0.15|PART:0.14|VERB:0.05	Cat_B_MultiPOS
-礹	1	1_char	yan2	PART	PART:0.34|PUNCT:0.33|PROPN:0.17|NOUN:0.16	Cat_B_MultiPOS
-竜	1	1_char	long2	NOUN	NOUN:0.44|PROPN:0.38|PART:0.18	Cat_B_MultiPOS
-筁	1	1_char	qu1	PART	PART:0.31|NOUN:0.24|PUNCT:0.18|PROPN:0.16|VERB:0.07	Cat_B_MultiPOS
-穝	1	1_char	穝1	PROPN	PROPN:0.37|NOUN:0.35|PUNCT:0.12|PART:0.08|VERB:0.08	Cat_B_MultiPOS
-畐	1	1_char	fu2	NOUN	NOUN:0.57|PUNCT:0.43	Cat_B_MultiPOS
-穖	1	1_char	ji1	NOUN	NOUN:0.54|PROPN:0.46	Cat_B_MultiPOS
-肂	1	1_char	si4	PUNCT	PUNCT:0.92|NOUN:0.08	Cat_B_MultiPOS
-奀	1	1_char	en1	NOUN	NOUN:0.37|PROPN:0.31|ADJ:0.31	Cat_B_MultiPOS
-毞	1	1_char	bi1	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
-舦	1	1_char	tai3	PART	PART:0.5|PUNCT:0.48	Cat_B_MultiPOS
-猟	1	1_char	lie4	VERB	VERB:0.69|NOUN:0.31	Cat_B_MultiPOS
+痷	1	1_char	痷	PROPN	PROPN:0.29|NOUN:0.26|PUNCT:0.24|NUM:0.09|VERB:0.06	Cat_B_MultiPOS
+盿	1	1_char	盿	PROPN	PROPN:0.48|NOUN:0.23|PUNCT:0.12|PART:0.12	Cat_B_MultiPOS
+耚	1	1_char	耚	NOUN	NOUN:0.66|PROPN:0.34	Cat_B_MultiPOS
+眔	1	1_char	眔	PROPN	PROPN:0.25|PART:0.23|NOUN:0.18|PUNCT:0.18|VERB:0.11	Cat_B_MultiPOS
+瞴	1	1_char	瞴	PUNCT	PUNCT:0.31|PART:0.28|PROPN:0.24|NOUN:0.17	Cat_B_MultiPOS
+粆	1	1_char	粆	PART	PART:0.65|PROPN:0.17|PUNCT:0.17	Cat_B_MultiPOS
+砞	1	1_char	砞	NOUN	NOUN:0.27|PUNCT:0.27|PROPN:0.23|PART:0.23	Cat_B_MultiPOS
+笿	1	1_char	笿	NOUN	NOUN:0.56|PUNCT:0.44	Cat_B_MultiPOS
+糑	1	1_char	糑	PUNCT	PUNCT:0.35|PRON:0.2|X:0.16|NOUN:0.15|PROPN:0.08	Cat_B_MultiPOS
+篊	1	1_char	篊	PROPN	PROPN:0.38|PUNCT:0.32|NOUN:0.3	Cat_B_MultiPOS
+穘	1	1_char	穘	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
+眒	1	1_char	眒	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
+禣	1	1_char	禣	NOUN	NOUN:0.28|PROPN:0.24|PART:0.24|PUNCT:0.24	Cat_B_MultiPOS
+芠	1	1_char	芠	PROPN	PROPN:0.64|PUNCT:0.18|NOUN:0.17	Cat_B_MultiPOS
+赽	1	1_char	赽	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
+獽	1	1_char	獽	PUNCT	PUNCT:0.38|PART:0.27|PROPN:0.22|NOUN:0.14	Cat_B_MultiPOS
+瞺	1	1_char	瞺	PUNCT	PUNCT:0.94|NOUN:0.06	Cat_B_MultiPOS
+畉	1	1_char	畉	PART	PART:0.29|NOUN:0.24|PROPN:0.24|PUNCT:0.24	Cat_B_MultiPOS
+紁	1	1_char	紁	PUNCT	PUNCT:0.91|NOUN:0.09	Cat_B_MultiPOS
+甐	1	1_char	甐	PUNCT	PUNCT:0.6|PROPN:0.38	Cat_B_MultiPOS
+痽	1	1_char	痽	PUNCT	PUNCT:0.92|NOUN:0.08	Cat_B_MultiPOS
+瑌	1	1_char	瑌	PUNCT	PUNCT:0.62|PART:0.34	Cat_B_MultiPOS
+羛	1	1_char	羛	PROPN	PROPN:0.38|NOUN:0.31|PUNCT:0.16|PART:0.16	Cat_B_MultiPOS
+岆	1	1_char	岆	PROPN	PROPN:0.77|NOUN:0.23	Cat_B_MultiPOS
+耴	1	1_char	耴	NOUN	NOUN:0.38|PROPN:0.31|PUNCT:0.31	Cat_B_MultiPOS
+篈	1	1_char	篈	PART	PART:0.62|PUNCT:0.37	Cat_B_MultiPOS
+𫄲	1	1_char	𫄲	PART	PART:0.62|PUNCT:0.35	Cat_B_MultiPOS
+絩	1	1_char	絩	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
+珨	1	1_char	珨	PROPN	PROPN:0.51|NOUN:0.32|PUNCT:0.16	Cat_B_MultiPOS
+眃	1	1_char	眃	PART	PART:0.39|PUNCT:0.35|NOUN:0.26	Cat_B_MultiPOS
+獹	1	1_char	獹	PUNCT	PUNCT:0.63|PART:0.14|NOUN:0.12|PROPN:0.12	Cat_B_MultiPOS
+痸	1	1_char	痸	PART	PART:0.92|NOUN:0.08	Cat_B_MultiPOS
+癵	1	1_char	癵	PUNCT	PUNCT:0.44|PROPN:0.31|NOUN:0.26	Cat_B_MultiPOS
+癚	1	1_char	癚	PROPN	PROPN:0.56|NOUN:0.44	Cat_B_MultiPOS
+磝	1	1_char	磝	PROPN	PROPN:0.88|NOUN:0.12	Cat_B_MultiPOS
+猔	1	1_char	猔	NOUN	NOUN:0.33|NUM:0.18|PROPN:0.17|PART:0.11|VERB:0.1|PUNCT:0.1	Cat_B_MultiPOS
+羘	1	1_char	羘	PUNCT	PUNCT:0.32|PROPN:0.28|PART:0.22|NOUN:0.18	Cat_B_MultiPOS
+竮	1	1_char	竮	PART	PART:0.94|NOUN:0.06	Cat_B_MultiPOS
+紌	1	1_char	紌	PUNCT	PUNCT:0.92|NOUN:0.08	Cat_B_MultiPOS
+璶	1	1_char	璶	PROPN	PROPN:0.31|NOUN:0.28|PUNCT:0.15|PART:0.14|VERB:0.05	Cat_B_MultiPOS
+礹	1	1_char	礹	PART	PART:0.34|PUNCT:0.33|PROPN:0.17|NOUN:0.16	Cat_B_MultiPOS
+竜	1	1_char	竜	NOUN	NOUN:0.44|PROPN:0.38|PART:0.18	Cat_B_MultiPOS
+筁	1	1_char	筁	PART	PART:0.31|NOUN:0.24|PUNCT:0.18|PROPN:0.16|VERB:0.07	Cat_B_MultiPOS
+穝	1	1_char	穝	PROPN	PROPN:0.37|NOUN:0.35|PUNCT:0.12|PART:0.08|VERB:0.08	Cat_B_MultiPOS
+畐	1	1_char	畐	NOUN	NOUN:0.57|PUNCT:0.43	Cat_B_MultiPOS
+穖	1	1_char	穖	NOUN	NOUN:0.54|PROPN:0.46	Cat_B_MultiPOS
+肂	1	1_char	肂	PUNCT	PUNCT:0.92|NOUN:0.08	Cat_B_MultiPOS
+奀	1	1_char	奀	NOUN	NOUN:0.37|PROPN:0.31|ADJ:0.31	Cat_B_MultiPOS
+毞	1	1_char	毞	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
+舦	1	1_char	舦	PART	PART:0.5|PUNCT:0.48	Cat_B_MultiPOS
+猟	1	1_char	猟	VERB	VERB:0.69|NOUN:0.31	Cat_B_MultiPOS
 珆	1	1_char	珆	PUNCT	PUNCT:0.58|PART:0.39	Cat_B_MultiPOS
-綤	1	1_char	shao4	PUNCT	PUNCT:0.92|NOUN:0.08	Cat_B_MultiPOS
-禭	1	1_char	sui4	PROPN	PROPN:0.91|NOUN:0.09	Cat_B_MultiPOS
-眤	1	1_char	ni4	PUNCT	PUNCT:0.31|PROPN:0.27|NOUN:0.21|PART:0.17	Cat_B_MultiPOS
-縒	1	1_char	cuo3	NOUN	NOUN:0.37|PROPN:0.25|PUNCT:0.22|PART:0.17	Cat_B_MultiPOS
-琜	1	1_char	lai2	PUNCT	PUNCT:0.33|NOUN:0.27|PROPN:0.22|PART:0.18	Cat_B_MultiPOS
-稯	1	1_char	zong1	PUNCT	PUNCT:0.94|NOUN:0.06	Cat_B_MultiPOS
-眖	1	1_char	kuang4	NOUN	NOUN:0.35|PROPN:0.33|PART:0.14|PUNCT:0.13	Cat_B_MultiPOS
-窽	1	1_char	kuan3	PROPN	PROPN:0.65|PUNCT:0.32	Cat_B_MultiPOS
-竕	1	1_char	fen1	NOUN	NOUN:0.52|PROPN:0.48	Cat_B_MultiPOS
-磀	1	1_char	e2	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+綤	1	1_char	綤	PUNCT	PUNCT:0.92|NOUN:0.08	Cat_B_MultiPOS
+禭	1	1_char	禭	PROPN	PROPN:0.91|NOUN:0.09	Cat_B_MultiPOS
+眤	1	1_char	眤	PUNCT	PUNCT:0.31|PROPN:0.27|NOUN:0.21|PART:0.17	Cat_B_MultiPOS
+縒	1	1_char	縒	NOUN	NOUN:0.37|PROPN:0.25|PUNCT:0.22|PART:0.17	Cat_B_MultiPOS
+琜	1	1_char	琜	PUNCT	PUNCT:0.33|NOUN:0.27|PROPN:0.22|PART:0.18	Cat_B_MultiPOS
+稯	1	1_char	稯	PUNCT	PUNCT:0.94|NOUN:0.06	Cat_B_MultiPOS
+眖	1	1_char	眖	NOUN	NOUN:0.35|PROPN:0.33|PART:0.14|PUNCT:0.13	Cat_B_MultiPOS
+窽	1	1_char	窽	PROPN	PROPN:0.65|PUNCT:0.32	Cat_B_MultiPOS
+竕	1	1_char	竕	NOUN	NOUN:0.52|PROPN:0.48	Cat_B_MultiPOS
+磀	1	1_char	磀	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
 畓	1	1_char	畓	PUNCT	PUNCT:0.96	Cat_C_SinglePOS_SinglePinyin
-糷	1	1_char	lan2	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-榊	1	1_char	shen2	PROPN	PROPN:0.97	Cat_C_SinglePOS_SinglePinyin
-玐	1	1_char	ba1	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-禯	1	1_char	nong2	PROPN	PROPN:0.96	Cat_C_SinglePOS_SinglePinyin
-妦	1	1_char	feng1	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-𦈚	1	1_char	𦈚: [𦈚]	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-篅	1	1_char	chuan2	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-瑅	1	1_char	ti2	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-你长	2	2_char	ni3 zhang3 / ni3 chang2	PRON	PRON:1.0	Cat_A_SinglePOS_MultiPinyin
-谁那	2	2_char	shei2 na4 / shei2 na5	PRON	PRON:1.0	Cat_A_SinglePOS_MultiPinyin
-西行	2	2_char	xi1 xing2	VERB	VERB:0.55|NOUN:0.45	Cat_B_MultiPOS
+糷	1	1_char	糷	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+榊	1	1_char	榊	PROPN	PROPN:0.97	Cat_C_SinglePOS_SinglePinyin
+玐	1	1_char	玐	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+禯	1	1_char	禯	PROPN	PROPN:0.96	Cat_C_SinglePOS_SinglePinyin
+妦	1	1_char	妦	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+𦈚	1	1_char	𦈚	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+篅	1	1_char	篅	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+瑅	1	1_char	瑅	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+西行	2	2_char	xi1 hang2	VERB	VERB:0.55|NOUN:0.45	Cat_B_MultiPOS
 感测	2	2_char	gan3 ce4	VERB	VERB:0.85|NOUN:0.15	Cat_B_MultiPOS
 中一	2	2_char	zhong1 yi1	PROPN	PROPN:0.71|NOUN:0.29	Cat_B_MultiPOS
-噢是	2	2_char	ao1 shi5	AUX	AUX:0.52|VERB:0.38|ADV:0.1	Cat_B_MultiPOS
-学些	2	2_char	xue2 xie5	VERB	VERB:0.53|ADJ:0.47	Cat_B_MultiPOS
+噢是	2	2_char	o1 shi4	AUX	AUX:0.52|VERB:0.38|ADV:0.1	Cat_B_MultiPOS
+学些	2	2_char	xue2 xie1	VERB	VERB:0.53|ADJ:0.47	Cat_B_MultiPOS
 没想	2	2_char	mei2 xiang3	AUX	AUX:0.74|VERB:0.22	Cat_B_MultiPOS
-是同	2	2_char	shi4 tong2	AUX	AUX:0.51|DET:0.49	Cat_B_MultiPOS
+是同	2	2_char	shi4 tong4	AUX	AUX:0.51|DET:0.49	Cat_B_MultiPOS
 老想	2	2_char	lao3 xiang3	VERB	VERB:0.63|AUX:0.37	Cat_B_MultiPOS
-我倒	2	2_char	wo3 dao4	ADV	ADV:0.89|INTJ:0.06|NOUN:0.06	Cat_B_MultiPOS
-说得	2	2_char	shuo1 de5	AUX	AUX:0.75|VERB:0.2	Cat_B_MultiPOS
-该会	2	2_char	gai1 hui4	NOUN	NOUN:0.81|AUX:0.19	Cat_B_MultiPOS
+我倒	2	2_char	wo3 dao3	ADV	ADV:0.89|INTJ:0.06|NOUN:0.06	Cat_B_MultiPOS
+说得	2	2_char	shui4 de4	AUX	AUX:0.75|VERB:0.2	Cat_B_MultiPOS
+该会	2	2_char	gai1 kuai4	NOUN	NOUN:0.81|AUX:0.19	Cat_B_MultiPOS
 电臀	2	2_char	dian4 tun2	NOUN	NOUN:0.92|VERB:0.08	Cat_B_MultiPOS
-么来	2	2_char	me2 lai2	VERB	VERB:0.71|ADV:0.29	Cat_B_MultiPOS
+么来	2	2_char	yao1 lai2	VERB	VERB:0.71|ADV:0.29	Cat_B_MultiPOS
 辩诉	2	2_char	bian4 su4	NOUN	NOUN:0.69|VERB:0.31	Cat_B_MultiPOS
 质保	2	2_char	zhi4 bao3	NOUN	NOUN:0.94|VERB:0.06	Cat_B_MultiPOS
-无所	2	2_char	wu2 suo3	VERB	VERB:0.63|ADV:0.22|ADJ:0.15	Cat_B_MultiPOS
-呆会	2	2_char	dai1 hui5	VERB	VERB:0.42|AUX:0.31|NOUN:0.25	Cat_B_MultiPOS
-叫得	2	2_char	jiao4 de5	AUX	AUX:0.72|VERB:0.28	Cat_B_MultiPOS
+无所	2	2_char	mo2 suo3	VERB	VERB:0.63|ADV:0.22|ADJ:0.15	Cat_B_MultiPOS
+呆会	2	2_char	dai1 kuai4	VERB	VERB:0.42|AUX:0.31|NOUN:0.25	Cat_B_MultiPOS
+叫得	2	2_char	jiao4 de4	AUX	AUX:0.72|VERB:0.28	Cat_B_MultiPOS
 亦是	2	2_char	yi4 shi4	AUX	AUX:0.81|VERB:0.11|ADV:0.09	Cat_B_MultiPOS
 搜他	2	2_char	sou1 ta1	VERB	VERB:0.57|PRON:0.43	Cat_B_MultiPOS
 不生	2	2_char	bu4 sheng1	VERB	VERB:0.71|ADJ:0.29	Cat_B_MultiPOS
-知数	2	2_char	zhi1 shu5	NOUN	NOUN:0.69|VERB:0.31	Cat_B_MultiPOS
+知数	2	2_char	zhi1 shu3	NOUN	NOUN:0.69|VERB:0.31	Cat_B_MultiPOS
 浸信	2	2_char	jin4 xin4	VERB	VERB:0.55|PROPN:0.32|NOUN:0.12	Cat_B_MultiPOS
-活得	2	2_char	huo2 de5	AUX	AUX:0.88|VERB:0.07	Cat_B_MultiPOS
+活得	2	2_char	huo2 de4	AUX	AUX:0.88|VERB:0.07	Cat_B_MultiPOS
 在往	2	2_char	zai4 wang3	VERB	VERB:0.62|ADP:0.38	Cat_B_MultiPOS
 如新	2	2_char	ru2 xin1	ADJ	ADJ:0.59|VERB:0.41	Cat_B_MultiPOS
 包上	2	2_char	bao1 shang4	VERB	VERB:0.58|NOUN:0.42	Cat_B_MultiPOS
@@ -174,31 +172,31 @@ headword	char_len	len_group	pronunc	main_pos	pos_distrib	sample_category
 竟能	2	2_char	jing4 neng2	AUX	AUX:0.75|ADV:0.25	Cat_B_MultiPOS
 最南	2	2_char	zui4 nan2	ADJ	ADJ:0.83|NOUN:0.17	Cat_B_MultiPOS
 一到	2	2_char	yi1 dao4	VERB	VERB:0.72|CCONJ:0.1|ADV:0.08|NUM:0.08	Cat_B_MultiPOS
-还在	2	2_char	hai2 zai4	VERB	VERB:0.87|ADV:0.1	Cat_B_MultiPOS
+还在	2	2_char	huan2 zai4	VERB	VERB:0.87|ADV:0.1	Cat_B_MultiPOS
 场上	2	2_char	chang2 shang4	NOUN	NOUN:0.9|PART:0.1	Cat_B_MultiPOS
 从旁	2	2_char	cong2 pang2	ADP	ADP:0.54|ADV:0.46	Cat_B_MultiPOS
-推得	2	2_char	tui1 de5	AUX	AUX:0.56|VERB:0.44	Cat_B_MultiPOS
-只剩	2	2_char	zhi3 sheng4	ADV	ADV:0.95|VERB:0.05	Cat_B_MultiPOS
+推得	2	2_char	tui1 de4	AUX	AUX:0.56|VERB:0.44	Cat_B_MultiPOS
+只剩	2	2_char	zhi1 sheng4	ADV	ADV:0.95|VERB:0.05	Cat_B_MultiPOS
 荐薄	2	2_char	jian4 bo2	VERB	VERB:0.39|ADJ:0.32|NOUN:0.29	Cat_B_MultiPOS
 你能	2	2_char	ni3 neng2	AUX	AUX:0.81|PRON:0.19	Cat_B_MultiPOS
 乱交	2	2_char	luan4 jiao1	NOUN	NOUN:0.51|VERB:0.49	Cat_B_MultiPOS
-朝那	2	2_char	chao2 na3	DET	DET:0.52|ADP:0.48	Cat_B_MultiPOS
+朝那	2	2_char	chao2 na1	DET	DET:0.52|ADP:0.48	Cat_B_MultiPOS
 十里	2	2_char	shi2 li3	NUM	NUM:0.69|PROPN:0.31	Cat_B_MultiPOS
 全乱	2	2_char	quan2 luan4	ADJ	ADJ:0.52|ADV:0.48	Cat_B_MultiPOS
-也得	2	2_char	ye3 dei3	AUX	AUX:0.8|ADV:0.2	Cat_B_MultiPOS
+也得	2	2_char	ye3 de4	AUX	AUX:0.8|ADV:0.2	Cat_B_MultiPOS
 义和	2	2_char	yi4 he2	PROPN	PROPN:0.66|NOUN:0.34	Cat_B_MultiPOS
 常平	2	2_char	chang2 ping2	PROPN	PROPN:0.56|NOUN:0.44	Cat_B_MultiPOS
 点现	2	2_char	dian3 xian4	VERB	VERB:0.61|NOUN:0.39	Cat_B_MultiPOS
 就该	2	2_char	jiu4 gai1	ADV	ADV:0.67|AUX:0.32	Cat_B_MultiPOS
-真得	2	2_char	zhen1 de5	AUX	AUX:0.53|ADV:0.47	Cat_B_MultiPOS
-当得	2	2_char	dang1 de2	VERB	VERB:0.57|AUX:0.43	Cat_B_MultiPOS
+真得	2	2_char	zhen1 de4	AUX	AUX:0.53|ADV:0.47	Cat_B_MultiPOS
+当得	2	2_char	dang1 de4	VERB	VERB:0.57|AUX:0.43	Cat_B_MultiPOS
 伴游	2	2_char	ban4 you2	NOUN	NOUN:0.54|VERB:0.46	Cat_B_MultiPOS
-病区	2	2_char	bing4 qu1	NOUN	NOUN:0.57|PART:0.43	Cat_B_MultiPOS
+病区	2	2_char	bing4 ou1	NOUN	NOUN:0.57|PART:0.43	Cat_B_MultiPOS
 点声	2	2_char	dian3 sheng1	VERB	VERB:0.54|NOUN:0.46	Cat_B_MultiPOS
 住人	2	2_char	zhu4 ren2	VERB	VERB:0.72|NOUN:0.28	Cat_B_MultiPOS
 沙中	2	2_char	sha1 zhong1	PROPN	PROPN:0.65|NOUN:0.35	Cat_B_MultiPOS
-冷得	2	2_char	leng3 de5	AUX	AUX:0.52|PART:0.48	Cat_B_MultiPOS
-同处	2	2_char	tong2 chu4	NOUN	NOUN:0.53|VERB:0.47	Cat_B_MultiPOS
+冷得	2	2_char	leng3 de4	AUX	AUX:0.52|PART:0.48	Cat_B_MultiPOS
+同处	2	2_char	tong4 chu4	NOUN	NOUN:0.53|VERB:0.47	Cat_B_MultiPOS
 较快	2	2_char	jiao4 kuai4	ADJ	ADJ:0.94|ADV:0.06	Cat_B_MultiPOS
 房里	2	2_char	fang2 li3	NOUN	NOUN:0.92|PART:0.08	Cat_B_MultiPOS
 不醉	2	2_char	bu4 zui4	VERB	VERB:0.68|ADV:0.32	Cat_B_MultiPOS
@@ -209,239 +207,240 @@ headword	char_len	len_group	pronunc	main_pos	pos_distrib	sample_category
 冷热	2	2_char	leng3 re4	NOUN	NOUN:0.69|ADJ:0.31	Cat_B_MultiPOS
 新宫	2	2_char	xin1 gong1	NOUN	NOUN:0.92|PROPN:0.08	Cat_B_MultiPOS
 阿狗	2	2_char	a1 gou3	NOUN	NOUN:0.69|PROPN:0.29	Cat_B_MultiPOS
-盘数	2	2_char	pan2 shu4	NOUN	NOUN:0.92|VERB:0.08	Cat_B_MultiPOS
-撑得	2	2_char	cheng1 de5	AUX	AUX:0.38|PART:0.33|VERB:0.29	Cat_B_MultiPOS
-人哋	2	2_char	yan4 dei6	NOUN	NOUN:0.94|PRON:0.06	Cat_B_MultiPOS
-椎间	2	2_char	zhui1 jian1	NOUN	NOUN:0.94|ADJ:0.06	Cat_B_MultiPOS
+盘数	2	2_char	pan2 shu3	NOUN	NOUN:0.92|VERB:0.08	Cat_B_MultiPOS
+撑得	2	2_char	cheng1 de4	AUX	AUX:0.38|PART:0.33|VERB:0.29	Cat_B_MultiPOS
+人哋	2	2_char	ren2 di4	NOUN	NOUN:0.94|PRON:0.06	Cat_B_MultiPOS
+椎间	2	2_char	chui2 jian1	NOUN	NOUN:0.94|ADJ:0.06	Cat_B_MultiPOS
 真想	2	2_char	zhen1 xiang3	AUX	AUX:0.81|ADV:0.19	Cat_B_MultiPOS
 有下	2	2_char	you3 xia4	DET	DET:0.64|VERB:0.36	Cat_B_MultiPOS
-情圣	2	2_char	qing2 sheng1	ADJ	ADJ:0.58|NOUN:0.42	Cat_B_MultiPOS
+情圣	2	2_char	qing2 ku1	ADJ	ADJ:0.58|NOUN:0.42	Cat_B_MultiPOS
 画上	2	2_char	hua4 shang4	VERB	VERB:0.73|NOUN:0.27	Cat_B_MultiPOS
 东林	2	2_char	dong1 lin2	PROPN	PROPN:0.88|NOUN:0.12	Cat_B_MultiPOS
 多加	2	2_char	duo1 jia1	ADV	ADV:0.52|VERB:0.48	Cat_B_MultiPOS
-为食	2	2_char	wei4 shi2	NOUN	NOUN:0.93|ADJ:0.07	Cat_B_MultiPOS
-办得	2	2_char	ban4 de5	AUX	AUX:0.9|VERB:0.1	Cat_B_MultiPOS
-护城	2	2_char	hu2 cheng2	VERB	VERB:0.7|PROPN:0.3	Cat_B_MultiPOS
-收得	2	2_char	shou1 de5	AUX	AUX:0.67|VERB:0.33	Cat_B_MultiPOS
+为食	2	2_char	wei2 shi2	NOUN	NOUN:0.93|ADJ:0.07	Cat_B_MultiPOS
+办得	2	2_char	ban4 de4	AUX	AUX:0.9|VERB:0.1	Cat_B_MultiPOS
+护城	2	2_char	hu4 cheng2	VERB	VERB:0.7|PROPN:0.3	Cat_B_MultiPOS
+收得	2	2_char	shou1 de4	AUX	AUX:0.67|VERB:0.33	Cat_B_MultiPOS
 廉租	2	2_char	lian2 zu1	NOUN	NOUN:0.92|VERB:0.08	Cat_B_MultiPOS
-约拿	2	2_char	yue1 na2	PROPN	PROPN:0.6|VERB:0.4	Cat_B_MultiPOS
+约拿	2	2_char	yao1 na2	PROPN	PROPN:0.6|VERB:0.4	Cat_B_MultiPOS
 厚皮	2	2_char	hou4 pi2	NOUN	NOUN:0.92|ADJ:0.08	Cat_B_MultiPOS
 脱碳	2	2_char	tuo1 tan4	NOUN	NOUN:0.92|VERB:0.08	Cat_B_MultiPOS
 长草	2	2_char	chang2 cao3	NOUN	NOUN:0.92|VERB:0.08	Cat_B_MultiPOS
 全因	2	2_char	quan2 yin1	NOUN	NOUN:0.94|ADP:0.06	Cat_B_MultiPOS
-你要	2	2_char	ni3 yao4	AUX	AUX:0.46|PRON:0.33|VERB:0.21	Cat_B_MultiPOS
-得多	2	2_char	de2 duo1	ADJ	ADJ:0.86|PART:0.12	Cat_B_MultiPOS
-要来	2	2_char	yao4 lai2	AUX	AUX:0.92|VERB:0.08	Cat_B_MultiPOS
+你要	2	2_char	ni3 yao1	AUX	AUX:0.46|PRON:0.33|VERB:0.21	Cat_B_MultiPOS
+得多	2	2_char	de4 duo1	ADJ	ADJ:0.86|PART:0.12	Cat_B_MultiPOS
+要来	2	2_char	yao1 lai2	AUX	AUX:0.92|VERB:0.08	Cat_B_MultiPOS
 映画	2	2_char	ying4 hua4	NOUN	NOUN:0.52|VERB:0.48	Cat_B_MultiPOS
 炊焊	2	2_char	chui1 han4	NOUN	NOUN:0.53|VERB:0.47	Cat_B_MultiPOS
 也非	2	2_char	ye3 fei1	AUX	AUX:0.76|ADV:0.24	Cat_B_MultiPOS
 它是	2	2_char	ta1 shi4	AUX	AUX:0.56|VERB:0.38|PRON:0.06	Cat_B_MultiPOS
-住得	2	2_char	zhu4 de5	AUX	AUX:0.86|VERB:0.14	Cat_B_MultiPOS
+住得	2	2_char	zhu4 de4	AUX	AUX:0.86|VERB:0.14	Cat_B_MultiPOS
 可和	2	2_char	ke3 he2	NOUN	NOUN:0.71|AUX:0.29	Cat_B_MultiPOS
-学得	2	2_char	xue2 de5	AUX	AUX:0.79|VERB:0.21	Cat_B_MultiPOS
+学得	2	2_char	xue2 de4	AUX	AUX:0.79|VERB:0.21	Cat_B_MultiPOS
 小宝	2	2_char	xiao3 bao3	PROPN	PROPN:0.9|NOUN:0.1	Cat_B_MultiPOS
-躲得	2	2_char	duo3 de5	AUX	AUX:0.67|VERB:0.33	Cat_B_MultiPOS
+躲得	2	2_char	duo3 de4	AUX	AUX:0.67|VERB:0.33	Cat_B_MultiPOS
 变小	2	2_char	bian4 xiao3	VERB	VERB:0.66|ADJ:0.34	Cat_B_MultiPOS
 酒来	2	2_char	jiu3 lai2	VERB	VERB:0.66|NOUN:0.34	Cat_B_MultiPOS
 奏鸣	2	2_char	zou4 ming2	VERB	VERB:0.9|NOUN:0.1	Cat_B_MultiPOS
 现已	2	2_char	xian4 yi3	ADV	ADV:0.72|NOUN:0.28	Cat_B_MultiPOS
 虎豹	2	2_char	hu3 bao4	PROPN	PROPN:0.7|NOUN:0.3	Cat_B_MultiPOS
-过面	2	2_char	guo4 mian4	NOUN	NOUN:0.49|PART:0.37|VERB:0.14	Cat_B_MultiPOS
-更难	2	2_char	geng4 nan2	ADJ	ADJ:0.51|ADV:0.49	Cat_B_MultiPOS
+过面	2	2_char	guo1 mian4	NOUN	NOUN:0.49|PART:0.37|VERB:0.14	Cat_B_MultiPOS
+更难	2	2_char	geng1 nan2	ADJ	ADJ:0.51|ADV:0.49	Cat_B_MultiPOS
 小皮	2	2_char	xiao3 pi2	PROPN	PROPN:0.58|NOUN:0.39	Cat_B_MultiPOS
 卡巴	2	2_char	ka3 ba1	PROPN	PROPN:0.91|NOUN:0.09	Cat_B_MultiPOS
 还算	2	2_char	huan2 suan4	AUX	AUX:0.63|ADV:0.23|VERB:0.14	Cat_B_MultiPOS
-开得	2	2_char	kai1 de5	AUX	AUX:0.9|VERB:0.1	Cat_B_MultiPOS
+开得	2	2_char	kai1 de4	AUX	AUX:0.9|VERB:0.1	Cat_B_MultiPOS
 皆有	2	2_char	jie1 you3	VERB	VERB:0.92|ADV:0.08	Cat_B_MultiPOS
-过的	2	2_char	guo4 de5	AUX	AUX:0.83|VERB:0.11|ADJ:0.06	Cat_B_MultiPOS
+过的	2	2_char	guo1 de5	AUX	AUX:0.83|VERB:0.11|ADJ:0.06	Cat_B_MultiPOS
 之而	2	2_char	zhi1 er2	ADV	ADV:0.83|PRON:0.17	Cat_B_MultiPOS
-似道	2	2_char	si4 dao4	VERB	VERB:0.62|PROPN:0.38	Cat_B_MultiPOS
-赤化	2	2_char	chi4 hua4	NOUN	NOUN:0.91|VERB:0.09	Cat_B_MultiPOS
-喂是	2	2_char	wei4 shi5	AUX	AUX:0.77|VERB:0.23	Cat_B_MultiPOS
+似道	2	2_char	shi4 dao4	VERB	VERB:0.62|PROPN:0.38	Cat_B_MultiPOS
+赤化	2	2_char	chi4 hua1	NOUN	NOUN:0.91|VERB:0.09	Cat_B_MultiPOS
+喂是	2	2_char	wei2 shi4	AUX	AUX:0.77|VERB:0.23	Cat_B_MultiPOS
 就想	2	2_char	jiu4 xiang3	AUX	AUX:0.52|ADV:0.48	Cat_B_MultiPOS
 填字	2	2_char	tian2 zi4	NOUN	NOUN:0.77|VERB:0.23	Cat_B_MultiPOS
 西下	2	2_char	xi1 xia4	VERB	VERB:0.65|NOUN:0.35	Cat_B_MultiPOS
 导火	2	2_char	dao3 huo3	VERB	VERB:0.74|NOUN:0.26	Cat_B_MultiPOS
-大不	2	2_char	da4 bu5	ADJ	ADJ:0.58|ADV:0.42	Cat_B_MultiPOS
+大不	2	2_char	da4 bu4	ADJ	ADJ:0.58|ADV:0.42	Cat_B_MultiPOS
 四哥	2	2_char	si4 ge1	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
 延时	2	2_char	yan2 shi2	VERB	VERB:0.57|NOUN:0.43	Cat_B_MultiPOS
-抢匪	2	2_char	qiang3 fei3	NOUN	NOUN:0.83|VERB:0.17	Cat_B_MultiPOS
+抢匪	2	2_char	qiang1 fei3	NOUN	NOUN:0.83|VERB:0.17	Cat_B_MultiPOS
 大流	2	2_char	da4 liu2	NOUN	NOUN:0.63|PROPN:0.37	Cat_B_MultiPOS
 野望	2	2_char	ye3 wang4	NOUN	NOUN:0.92|VERB:0.08	Cat_B_MultiPOS
 鱼人	2	2_char	yu2 ren2	NOUN	NOUN:0.66|PROPN:0.34	Cat_B_MultiPOS
-衰仔	2	2_char	shuai1 zai5	VERB	VERB:0.65|NOUN:0.33	Cat_B_MultiPOS
-全要	2	2_char	quan2 yao4	VERB	VERB:0.53|AUX:0.47	Cat_B_MultiPOS
-变了	2	2_char	bian4 le5	VERB	VERB:0.53|PART:0.47	Cat_B_MultiPOS
+衰仔	2	2_char	shuai1 zai3	VERB	VERB:0.65|NOUN:0.33	Cat_B_MultiPOS
+全要	2	2_char	quan2 yao1	VERB	VERB:0.53|AUX:0.47	Cat_B_MultiPOS
+变了	2	2_char	bian4 liao3	VERB	VERB:0.53|PART:0.47	Cat_B_MultiPOS
 必先	2	2_char	bi4 xian1	ADV	ADV:0.67|AUX:0.33	Cat_B_MultiPOS
 大佐	2	2_char	da4 zuo3	PROPN	PROPN:0.78|NOUN:0.22	Cat_B_MultiPOS
 信长	2	2_char	xin4 chang2	PROPN	PROPN:0.59|NOUN:0.39	Cat_B_MultiPOS
 中小	2	2_char	zhong1 xiao3	ADJ	ADJ:0.62|NOUN:0.29|PART:0.09	Cat_B_MultiPOS
 一杯	2	2_char	yi1 bei1	NOUN	NOUN:0.56|ADJ:0.44	Cat_B_MultiPOS
-当人	2	2_char	dang4 ren2	NOUN	NOUN:0.75|VERB:0.25	Cat_B_MultiPOS
-管得	2	2_char	guan3 de5	AUX	AUX:0.59|VERB:0.41	Cat_B_MultiPOS
-洗把	2	2_char	xi3 ba5	VERB	VERB:0.94|NOUN:0.06	Cat_B_MultiPOS
+当人	2	2_char	dang1 ren2	NOUN	NOUN:0.75|VERB:0.25	Cat_B_MultiPOS
+管得	2	2_char	guan3 de4	AUX	AUX:0.59|VERB:0.41	Cat_B_MultiPOS
+洗把	2	2_char	xi3 ba3	VERB	VERB:0.94|NOUN:0.06	Cat_B_MultiPOS
 射枪	2	2_char	she4 qiang1	VERB	VERB:0.59|NOUN:0.41	Cat_B_MultiPOS
 带下	2	2_char	dai4 xia4	VERB	VERB:0.95|NOUN:0.05	Cat_B_MultiPOS
 哪位	2	2_char	na3 wei4	NOUN	NOUN:0.77|PRON:0.17|DET:0.06	Cat_B_MultiPOS
 窦性	2	2_char	dou4 xing4	NOUN	NOUN:0.92|ADJ:0.08	Cat_B_MultiPOS
 傻屌	2	2_char	sha3 diao3	ADJ	ADJ:0.92|NOUN:0.08	Cat_B_MultiPOS
 我前	2	2_char	wo3 qian2	NOUN	NOUN:0.69|PRON:0.31	Cat_B_MultiPOS
-那谁	2	2_char	na4 shei2	PRON	PRON:0.93|NOUN:0.07	Cat_B_MultiPOS
-行得	2	2_char	xing2 de5	AUX	AUX:0.7|VERB:0.3	Cat_B_MultiPOS
+那谁	2	2_char	na1 shei2	PRON	PRON:0.93|NOUN:0.07	Cat_B_MultiPOS
+行得	2	2_char	hang2 de4	AUX	AUX:0.7|VERB:0.3	Cat_B_MultiPOS
 空优	2	2_char	kong1 you1	NOUN	NOUN:0.92|VERB:0.08	Cat_B_MultiPOS
-得远	2	2_char	de2 yuan3	PART	PART:0.61|ADJ:0.39	Cat_B_MultiPOS
-听过	2	2_char	ting1 guo4	VERB	VERB:0.58|PART:0.34|AUX:0.08	Cat_B_MultiPOS
+得远	2	2_char	de4 yuan3	PART	PART:0.61|ADJ:0.39	Cat_B_MultiPOS
+听过	2	2_char	yin3 guo1	VERB	VERB:0.58|PART:0.34|AUX:0.08	Cat_B_MultiPOS
 烤好	2	2_char	kao3 hao3	ADJ	ADJ:0.53|VERB:0.47	Cat_B_MultiPOS
 哪出	2	2_char	na3 chu1	PRON	PRON:0.54|ADJ:0.46	Cat_B_MultiPOS
-不哦	2	2_char	bu4 o5	ADV	ADV:0.63|PRON:0.37	Cat_B_MultiPOS
-笑笑	2	2_char	xiao4 xiao5	VERB	VERB:0.88|PROPN:0.11	Cat_B_MultiPOS
+不哦	2	2_char	bu4 e2	ADV	ADV:0.63|PRON:0.37	Cat_B_MultiPOS
+笑笑	2	2_char	xiao4 xiao4	VERB	VERB:0.88|PROPN:0.11	Cat_B_MultiPOS
 外展	2	2_char	wai4 zhan3	NOUN	NOUN:0.91|VERB:0.09	Cat_B_MultiPOS
-无子	2	2_char	wu2 zi5	VERB	VERB:0.81|NOUN:0.19	Cat_B_MultiPOS
+无子	2	2_char	mo2 zi3	VERB	VERB:0.81|NOUN:0.19	Cat_B_MultiPOS
 供氧	2	2_char	gong1 yang3	NOUN	NOUN:0.94|VERB:0.06	Cat_B_MultiPOS
 除此	2	2_char	chu2 ci3	VERB	VERB:0.93|ADP:0.07	Cat_B_MultiPOS
 能有	2	2_char	neng2 you3	AUX	AUX:0.56|VERB:0.44	Cat_B_MultiPOS
-派位	2	2_char	pai4 wei4	NOUN	NOUN:0.92|VERB:0.08	Cat_B_MultiPOS
+派位	2	2_char	pa1 wei4	NOUN	NOUN:0.92|VERB:0.08	Cat_B_MultiPOS
 摇铃	2	2_char	yao2 ling2	VERB	VERB:0.59|NOUN:0.4	Cat_B_MultiPOS
 云何	2	2_char	yun2 he2	PROPN	PROPN:0.67|NOUN:0.28	Cat_B_MultiPOS
-检体	2	2_char	jian3 ti3	NOUN	NOUN:0.92|VERB:0.08	Cat_B_MultiPOS
+检体	2	2_char	jian3 ti1	NOUN	NOUN:0.92|VERB:0.08	Cat_B_MultiPOS
 大忙	2	2_char	da4 mang2	NOUN	NOUN:0.65|ADJ:0.3	Cat_B_MultiPOS
 又一	2	2_char	you4 yi1	CCONJ	CCONJ:0.59|NUM:0.41	Cat_B_MultiPOS
 怎可	2	2_char	zen3 ke3	AUX	AUX:0.61|ADV:0.39	Cat_B_MultiPOS
 如先	2	2_char	ru2 xian1	VERB	VERB:0.57|ADV:0.43	Cat_B_MultiPOS
 可有	2	2_char	ke3 you3	VERB	VERB:0.5|AUX:0.48	Cat_B_MultiPOS
 一跃	2	2_char	yi1 yue4	VERB	VERB:0.74|ADV:0.26	Cat_B_MultiPOS
-候机	2	2_char	hou2 ji1	VERB	VERB:0.73|NOUN:0.27	Cat_B_MultiPOS
+候机	2	2_char	hou4 ji1	VERB	VERB:0.73|NOUN:0.27	Cat_B_MultiPOS
 继夜	2	2_char	ji4 ye4	VERB	VERB:0.7|NOUN:0.3	Cat_B_MultiPOS
 俱乐	2	2_char	ju4 le4	NOUN	NOUN:0.78|PROPN:0.22	Cat_B_MultiPOS
 换档	2	2_char	huan4 dang3	VERB	VERB:0.78|NOUN:0.22	Cat_B_MultiPOS
-适者	2	2_char	shi4 zhe3	NOUN	NOUN:0.83|ADJ:0.17	Cat_B_MultiPOS
+适者	2	2_char	kuo4 zhe3	NOUN	NOUN:0.83|ADJ:0.17	Cat_B_MultiPOS
 想当	2	2_char	xiang3 dang1	AUX	AUX:0.63|VERB:0.37	Cat_B_MultiPOS
-很快	2	2_char	hen2 kuai4	ADV	ADV:0.8|ADJ:0.2	Cat_B_MultiPOS
-是么	2	2_char	shi4 me5	PRON	PRON:0.87|AUX:0.05	Cat_B_MultiPOS
+很快	2	2_char	hen3 kuai4	ADV	ADV:0.8|ADJ:0.2	Cat_B_MultiPOS
+是么	2	2_char	shi4 yao1	PRON	PRON:0.87|AUX:0.05	Cat_B_MultiPOS
 现为	2	2_char	xian4 wei2	AUX	AUX:0.82|NOUN:0.18	Cat_B_MultiPOS
 下刀	2	2_char	xia4 dao1	VERB	VERB:0.5|NOUN:0.5	Cat_B_MultiPOS
 安份	2	2_char	an1 fen4	VERB	VERB:0.56|ADJ:0.44	Cat_B_MultiPOS
 能用	2	2_char	neng2 yong4	AUX	AUX:0.85|VERB:0.15	Cat_B_MultiPOS
 不瞭	2	2_char	bu4 liao3	AUX	AUX:0.52|ADV:0.35|VERB:0.06|PART:0.05	Cat_B_MultiPOS
 记音	2	2_char	ji4 yin1	NOUN	NOUN:0.91|VERB:0.09	Cat_B_MultiPOS
-怕得	2	2_char	pa4 de5	AUX	AUX:0.58|VERB:0.42	Cat_B_MultiPOS
-曾在	2	2_char	ceng2 zai4	VERB	VERB:0.64|ADP:0.36	Cat_B_MultiPOS
+怕得	2	2_char	pa4 de4	AUX	AUX:0.58|VERB:0.42	Cat_B_MultiPOS
+曾在	2	2_char	zeng1 zai4	VERB	VERB:0.64|ADP:0.36	Cat_B_MultiPOS
 御所	2	2_char	yu4 suo3	NOUN	NOUN:0.92|PROPN:0.08	Cat_B_MultiPOS
-正等	2	2_char	zheng4 deng3	VERB	VERB:0.79|ADJ:0.21	Cat_B_MultiPOS
+正等	2	2_char	zheng1 deng3	VERB	VERB:0.79|ADJ:0.21	Cat_B_MultiPOS
 天好	2	2_char	tian1 hao3	ADJ	ADJ:0.94|NOUN:0.06	Cat_B_MultiPOS
 真有	2	2_char	zhen1 you3	VERB	VERB:0.68|ADV:0.32	Cat_B_MultiPOS
 保龄	2	2_char	bao3 ling2	VERB	VERB:0.62|NOUN:0.38	Cat_B_MultiPOS
 很有	2	2_char	hen3 you3	VERB	VERB:0.84|ADV:0.12	Cat_B_MultiPOS
-笑得	2	2_char	xiao4 de5	AUX	AUX:0.72|VERB:0.17|PART:0.11	Cat_B_MultiPOS
+笑得	2	2_char	xiao4 de4	AUX	AUX:0.72|VERB:0.17|PART:0.11	Cat_B_MultiPOS
 昭君	2	2_char	zhao1 jun1	PROPN	PROPN:0.7|NOUN:0.3	Cat_B_MultiPOS
 来盾	2	2_char	lai2 dun4	VERB	VERB:0.55|NOUN:0.45	Cat_B_MultiPOS
-挤得	2	2_char	ji3 de5	VERB	VERB:0.52|AUX:0.48	Cat_B_MultiPOS
-都了	2	2_char	dou1 liao3 / dou1 le5	AUX	AUX:0.47|ADV:0.35|PART:0.18	Cat_B_MultiPOS
-更早	2	2_char	geng4 zao3	ADJ	ADJ:0.71|ADV:0.29	Cat_B_MultiPOS
+挤得	2	2_char	ji3 de4	VERB	VERB:0.52|AUX:0.48	Cat_B_MultiPOS
+都了	2	2_char	du1 liao3	AUX	AUX:0.47|ADV:0.35|PART:0.18	Cat_B_MultiPOS
+更早	2	2_char	geng1 zao3	ADJ	ADJ:0.71|ADV:0.29	Cat_B_MultiPOS
 空服	2	2_char	kong1 fu2	VERB	VERB:0.51|NOUN:0.49	Cat_B_MultiPOS
 好死	2	2_char	hao3 si3	ADJ	ADJ:0.62|VERB:0.37	Cat_B_MultiPOS
-可真了	3	3_char	ke3 zhen1 liao3 / ke3 zhen1 le5	AUX	AUX:1.0	Cat_A_SinglePOS_MultiPinyin
-有必要	3	3_char	you3 bi4 yao4	AUX	AUX:0.84|VERB:0.16	Cat_B_MultiPOS
-也不是	3	3_char	ye3 bu2 shi4	VERB	VERB:0.68|AUX:0.32	Cat_B_MultiPOS
-可都是	3	3_char	ke3 dou1 shi4	AUX	AUX:0.85|ADV:0.15	Cat_B_MultiPOS
-真不是	3	3_char	zhen1 bu2 shi4	AUX	AUX:0.67|VERB:0.2|ADV:0.13	Cat_B_MultiPOS
+还得	2	2_char	huan2 de4	AUX	AUX:0.82|ADV:0.12|VERB:0.06	Cat_B_MultiPOS
+别去	2	2_char	bie2 qu4	VERB	VERB:0.8|ADV:0.18	Cat_B_MultiPOS
+有必要	3	3_char	you3 bi4 yao1	AUX	AUX:0.84|VERB:0.16	Cat_B_MultiPOS
+也不是	3	3_char	ye3 bu4 shi4	VERB	VERB:0.68|AUX:0.32	Cat_B_MultiPOS
+可都是	3	3_char	ke3 du1 shi4	AUX	AUX:0.85|ADV:0.15	Cat_B_MultiPOS
+真不是	3	3_char	zhen1 bu4 shi4	AUX	AUX:0.67|VERB:0.2|ADV:0.13	Cat_B_MultiPOS
 植入物	3	3_char	zhi2 ru4 wu4	VERB	VERB:0.94|NOUN:0.06	Cat_B_MultiPOS
 可以到	3	3_char	ke3 yi3 dao4	AUX	AUX:0.71|VERB:0.29	Cat_B_MultiPOS
 柴可夫	3	3_char	chai2 ke3 fu1	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
-所以要	3	3_char	suo3 yi3 yao4	AUX	AUX:0.71|ADV:0.29	Cat_B_MultiPOS
-到处是	3	3_char	dao4 chu5 shi4	AUX	AUX:0.73|VERB:0.27	Cat_B_MultiPOS
+所以要	3	3_char	suo3 yi3 yao1	AUX	AUX:0.71|ADV:0.29	Cat_B_MultiPOS
+到处是	3	3_char	dao4 chu4 shi4	AUX	AUX:0.73|VERB:0.27	Cat_B_MultiPOS
 不就是	3	3_char	bu4 jiu4 shi4	AUX	AUX:0.59|ADV:0.41	Cat_B_MultiPOS
-弄不好	3	3_char	nong4 bu4 hao3	VERB	VERB:0.55|ADJ:0.45	Cat_B_MultiPOS
-无能为	3	3_char	wu2 neng2 wei2	AUX	AUX:0.76|VERB:0.24	Cat_B_MultiPOS
-晚上去	3	3_char	wan3 shang4 qu5	VERB	VERB:0.52|NOUN:0.48	Cat_B_MultiPOS
+弄不好	3	3_char	long4 bu4 hao3	VERB	VERB:0.55|ADJ:0.45	Cat_B_MultiPOS
+无能为	3	3_char	mo2 neng2 wei2	AUX	AUX:0.76|VERB:0.24	Cat_B_MultiPOS
+晚上去	3	3_char	wan3 shang4 qu4	VERB	VERB:0.52|NOUN:0.48	Cat_B_MultiPOS
 应该早	3	3_char	ying1 gai1 zao3	AUX	AUX:0.57|ADV:0.43	Cat_B_MultiPOS
-出任何	3	3_char	chu1 ren4 he2	VERB	VERB:0.65|DET:0.35	Cat_B_MultiPOS
+出任何	3	3_char	chu1 ren2 he2	VERB	VERB:0.65|DET:0.35	Cat_B_MultiPOS
 担心钱	3	3_char	dan1 xin1 qian2	NOUN	NOUN:0.66|VERB:0.34	Cat_B_MultiPOS
-不只是	3	3_char	bu2 zhi3 shi5	AUX	AUX:0.44|VERB:0.29|ADP:0.23	Cat_B_MultiPOS
-可以啊	3	3_char	ke3 yi3 a5	AUX	AUX:0.89|PART:0.11	Cat_B_MultiPOS
+不只是	3	3_char	bu4 zhi1 shi4	AUX	AUX:0.44|VERB:0.29|ADP:0.23	Cat_B_MultiPOS
+可以啊	3	3_char	ke3 yi3 a1	AUX	AUX:0.89|PART:0.11	Cat_B_MultiPOS
 所以是	3	3_char	suo3 yi3 shi4	AUX	AUX:0.38|VERB:0.36|ADV:0.26	Cat_B_MultiPOS
 玛琪琳	3	3_char	ma3 qi2 lin2	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
 绝对是	3	3_char	jue2 dui4 shi4	AUX	AUX:0.85|VERB:0.15	Cat_B_MultiPOS
-该怎么	3	3_char	gai1 zen3 me5	AUX	AUX:0.51|ADV:0.49	Cat_B_MultiPOS
+该怎么	3	3_char	gai1 zen3 yao1	AUX	AUX:0.51|ADV:0.49	Cat_B_MultiPOS
 可以来	3	3_char	ke3 yi3 lai2	AUX	AUX:0.9|VERB:0.1	Cat_B_MultiPOS
-全都是	3	3_char	quan2 dou1 shi4	AUX	AUX:0.54|DET:0.17|ADV:0.15|VERB:0.13	Cat_B_MultiPOS
-还没好	3	3_char	hai2 mei2 hao3	VERB	VERB:0.63|ADJ:0.37	Cat_B_MultiPOS
-也算是	3	3_char	ye3 suan4 shi5	AUX	AUX:0.62|ADV:0.38	Cat_B_MultiPOS
+全都是	3	3_char	quan2 du1 shi4	AUX	AUX:0.54|DET:0.17|ADV:0.15|VERB:0.13	Cat_B_MultiPOS
+还没好	3	3_char	huan2 mei2 hao3	VERB	VERB:0.63|ADJ:0.37	Cat_B_MultiPOS
+也算是	3	3_char	ye3 suan4 shi4	AUX	AUX:0.62|ADV:0.38	Cat_B_MultiPOS
 我们是	3	3_char	wo3 men5 shi4	AUX	AUX:0.75|PRON:0.18|VERB:0.07	Cat_B_MultiPOS
-新鲜感	3	3_char	xin1 xian2 gan3	PART	PART:0.93|NOUN:0.07	Cat_B_MultiPOS
-尽皆知	3	3_char	jin4 jie1 zhi1	VERB	VERB:0.58|ADJ:0.42	Cat_B_MultiPOS
-上过去	3	3_char	shang4 guo4 qu5	VERB	VERB:0.65|NOUN:0.35	Cat_B_MultiPOS
+新鲜感	3	3_char	xin1 xian3 gan3	PART	PART:0.93|NOUN:0.07	Cat_B_MultiPOS
+尽皆知	3	3_char	jin3 jie1 zhi1	VERB	VERB:0.58|ADJ:0.42	Cat_B_MultiPOS
+上过去	3	3_char	shang4 guo1 qu4	VERB	VERB:0.65|NOUN:0.35	Cat_B_MultiPOS
 有点像	3	3_char	you3 dian3 xiang4	VERB	VERB:0.58|ADJ:0.42	Cat_B_MultiPOS
-尽可以	3	3_char	jin4 ke3 yi3	AUX	AUX:0.62|ADV:0.38	Cat_B_MultiPOS
-也许是	3	3_char	ye3 xu3 shi5	AUX	AUX:0.59|VERB:0.34|ADV:0.07	Cat_B_MultiPOS
-什么是	3	3_char	shen2 me5 shi4	AUX	AUX:0.58|PRON:0.42	Cat_B_MultiPOS
-呱呱呱	3	3_char	gua1 gua1 gua1	ADJ	ADJ:0.56|VERB:0.44	Cat_B_MultiPOS
+尽可以	3	3_char	jin3 ke3 yi3	AUX	AUX:0.62|ADV:0.38	Cat_B_MultiPOS
+也许是	3	3_char	ye3 xu3 shi4	AUX	AUX:0.59|VERB:0.34|ADV:0.07	Cat_B_MultiPOS
+什么是	3	3_char	shen2 yao1 shi4	AUX	AUX:0.58|PRON:0.42	Cat_B_MultiPOS
+呱呱呱	3	3_char	gu1 gu1 gu1	ADJ	ADJ:0.56|VERB:0.44	Cat_B_MultiPOS
 阿弥陀	3	3_char	a1 mi2 tuo2	PROPN	PROPN:0.95|VERB:0.05	Cat_B_MultiPOS
-设拉子	3	3_char	she4 la1 zi5	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
-吉哈德	3	3_char	ji1 ha2 de2	PROPN	PROPN:0.95|NOUN:0.05	Cat_B_MultiPOS
+设拉子	3	3_char	she4 la2 zi3	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
+吉哈德	3	3_char	ji2 ha1 de2	PROPN	PROPN:0.95|NOUN:0.05	Cat_B_MultiPOS
 私下里	3	3_char	si1 xia4 li3	NOUN	NOUN:0.77|ADV:0.23	Cat_B_MultiPOS
 可没有	3	3_char	ke3 mei2 you3	AUX	AUX:0.5|VERB:0.47	Cat_B_MultiPOS
-决不是	3	3_char	jue2 bu2 shi4	AUX	AUX:0.57|VERB:0.43	Cat_B_MultiPOS
+决不是	3	3_char	jue2 bu4 shi4	AUX	AUX:0.57|VERB:0.43	Cat_B_MultiPOS
 别妄想	3	3_char	bie2 wang4 xiang3	VERB	VERB:0.77|ADV:0.23	Cat_B_MultiPOS
-可以吧	3	3_char	ke3 yi3 ba5	AUX	AUX:0.76|PART:0.24	Cat_B_MultiPOS
-我们要	3	3_char	wo3 men5 yao4	AUX	AUX:0.6|PRON:0.4	Cat_B_MultiPOS
+可以吧	3	3_char	ke3 yi3 ba1	AUX	AUX:0.76|PART:0.24	Cat_B_MultiPOS
+我们要	3	3_char	wo3 men5 yao1	AUX	AUX:0.6|PRON:0.4	Cat_B_MultiPOS
 你们是	3	3_char	ni3 men5 shi4	AUX	AUX:0.7|PRON:0.3	Cat_B_MultiPOS
 很有钱	3	3_char	hen3 you3 qian2	VERB	VERB:0.66|ADJ:0.34	Cat_B_MultiPOS
 可能有	3	3_char	ke3 neng2 you3	AUX	AUX:0.54|VERB:0.46	Cat_B_MultiPOS
 不准走	3	3_char	bu4 zhun3 zou3	AUX	AUX:0.72|VERB:0.28	Cat_B_MultiPOS
 半途而	3	3_char	ban4 tu2 er2	VERB	VERB:0.57|ADV:0.43	Cat_B_MultiPOS
-不会是	3	3_char	bu4 hui4 shi4	AUX	AUX:0.88|VERB:0.12	Cat_B_MultiPOS
+不会是	3	3_char	bu4 kuai4 shi4	AUX	AUX:0.88|VERB:0.12	Cat_B_MultiPOS
 大家好	3	3_char	da4 jia1 hao3	NOUN	NOUN:0.77|ADJ:0.23	Cat_B_MultiPOS
-太太是	3	3_char	tai4 tai4 shi5	AUX	AUX:0.62|NOUN:0.38	Cat_B_MultiPOS
-都是些	3	3_char	dou1 shi4 xie5	AUX	AUX:0.77|ADJ:0.23	Cat_B_MultiPOS
+太太是	3	3_char	tai4 tai4 shi4	AUX	AUX:0.62|NOUN:0.38	Cat_B_MultiPOS
+都是些	3	3_char	du1 shi4 xie1	AUX	AUX:0.77|ADJ:0.23	Cat_B_MultiPOS
 是是的	3	3_char	shi4 shi4 de5	VERB	VERB:0.68|NOUN:0.32	Cat_B_MultiPOS
-许可以	3	3_char	xu3 ke5 yi3	AUX	AUX:0.7|VERB:0.3	Cat_B_MultiPOS
+许可以	3	3_char	xu3 ke3 yi3	AUX	AUX:0.7|VERB:0.3	Cat_B_MultiPOS
 上次来	3	3_char	shang4 ci4 lai2	VERB	VERB:0.57|NOUN:0.43	Cat_B_MultiPOS
-奇美拉	3	3_char	qi2 mei3 la1	PROPN	PROPN:0.94|NOUN:0.06	Cat_B_MultiPOS
+奇美拉	3	3_char	ji1 mei3 la2	PROPN	PROPN:0.94|NOUN:0.06	Cat_B_MultiPOS
 不代表	3	3_char	bu4 dai4 biao3	VERB	VERB:0.5|ADV:0.5	Cat_B_MultiPOS
 不对是	3	3_char	bu4 dui4 shi4	AUX	AUX:0.65|VERB:0.35	Cat_B_MultiPOS
-甚至是	3	3_char	shen4 zhi4 shi4	CCONJ	CCONJ:0.4|ADV:0.32|AUX:0.28	Cat_B_MultiPOS
+甚至是	3	3_char	shen2 zhi4 shi4	CCONJ	CCONJ:0.4|ADV:0.32|AUX:0.28	Cat_B_MultiPOS
 分之一	3	3_char	fen1 zhi1 yi1	NOUN	NOUN:0.62|NUM:0.38	Cat_B_MultiPOS
-并非是	3	3_char	fei1 dan4 shi4	AUX	AUX:0.57|VERB:0.43	Cat_B_MultiPOS
+并非是	3	3_char	bing4 fei1 shi4	AUX	AUX:0.57|VERB:0.43	Cat_B_MultiPOS
 大可以	3	3_char	da4 ke3 yi3	AUX	AUX:0.87|ADV:0.13	Cat_B_MultiPOS
 我才是	3	3_char	wo3 cai2 shi4	AUX	AUX:0.52|PRON:0.48	Cat_B_MultiPOS
-是否为	3	3_char	shi3 fou3 wei2	AUX	AUX:0.92|VERB:0.08	Cat_B_MultiPOS
-五十六	3	3_char	wu3 shi2 liu4	NUM	NUM:0.74|PROPN:0.26	Cat_B_MultiPOS
-该不是	3	3_char	gai1 bu2 shi4	VERB	VERB:0.57|AUX:0.43	Cat_B_MultiPOS
-的确是	3	3_char	di2 que2 shi4	AUX	AUX:0.48|ADV:0.37|VERB:0.15	Cat_B_MultiPOS
+是否为	3	3_char	shi4 fou3 wei2	AUX	AUX:0.92|VERB:0.08	Cat_B_MultiPOS
+五十六	3	3_char	wu3 shi2 lu4	NUM	NUM:0.74|PROPN:0.26	Cat_B_MultiPOS
+该不是	3	3_char	gai1 bu4 shi4	VERB	VERB:0.57|AUX:0.43	Cat_B_MultiPOS
+的确是	3	3_char	de5 que4 shi4	AUX	AUX:0.48|ADV:0.37|VERB:0.15	Cat_B_MultiPOS
 没可能	3	3_char	mei2 ke3 neng2	AUX	AUX:0.87|VERB:0.13	Cat_B_MultiPOS
-比塞塔	3	3_char	bi3 sai4 ta3	PROPN	PROPN:0.94|NOUN:0.06	Cat_B_MultiPOS
+比塞塔	3	3_char	bi3 sai1 ta3	PROPN	PROPN:0.94|NOUN:0.06	Cat_B_MultiPOS
 点点点	3	3_char	dian3 dian3 dian3	VERB	VERB:0.92|NOUN:0.08	Cat_B_MultiPOS
-弹吉他	3	3_char	tan2 ji2 ta5	VERB	VERB:0.55|NOUN:0.45	Cat_B_MultiPOS
+弹吉他	3	3_char	dan4 ji2 ta1	VERB	VERB:0.55|NOUN:0.45	Cat_B_MultiPOS
 不再是	3	3_char	bu4 zai4 shi4	AUX	AUX:0.89|VERB:0.11	Cat_B_MultiPOS
-自以为	3	3_char	zi4 yi4 wei2	VERB	VERB:0.89|ADV:0.06	Cat_B_MultiPOS
-国安会	3	3_char	guo2 an1 hui4	NOUN	NOUN:0.91|PROPN:0.09	Cat_B_MultiPOS
-还真是	3	3_char	hai2 zhen1 shi4	AUX	AUX:0.55|ADV:0.45	Cat_B_MultiPOS
+自以为	3	3_char	zi4 yi3 wei2	VERB	VERB:0.89|ADV:0.06	Cat_B_MultiPOS
+国安会	3	3_char	guo2 an1 kuai4	NOUN	NOUN:0.91|PROPN:0.09	Cat_B_MultiPOS
+还真是	3	3_char	huan2 zhen1 shi4	AUX	AUX:0.55|ADV:0.45	Cat_B_MultiPOS
 是否是	3	3_char	shi4 fou3 shi4	AUX	AUX:0.77|VERB:0.23	Cat_B_MultiPOS
 好像是	3	3_char	hao3 xiang4 shi4	AUX	AUX:0.65|VERB:0.27|ADV:0.08	Cat_B_MultiPOS
-别小看	3	3_char	bie2 xiao3 kan4	VERB	VERB:0.5|ADV:0.5	Cat_B_MultiPOS
+别小看	3	3_char	bie2 xiao3 kan1	VERB	VERB:0.5|ADV:0.5	Cat_B_MultiPOS
 上礼拜	3	3_char	shang4 li3 bai4	NOUN	NOUN:0.94|ADV:0.06	Cat_B_MultiPOS
-可真是	3	3_char	ke3 zhen1 shi5	AUX	AUX:0.88|ADV:0.12	Cat_B_MultiPOS
-呃好吧	3	3_char	e4 he5 ba5	ADJ	ADJ:0.59|ADV:0.41	Cat_B_MultiPOS
-吐口水	3	3_char	tu4 kou3 shui3	NOUN	NOUN:0.95|VERB:0.05	Cat_B_MultiPOS
-就都是	3	3_char	jiu4 dou1 shi4	AUX	AUX:0.52|ADV:0.48	Cat_B_MultiPOS
+可真是	3	3_char	ke3 zhen1 shi4	AUX	AUX:0.88|ADV:0.12	Cat_B_MultiPOS
+呃好吧	3	3_char	e4 hao3 ba1	ADJ	ADJ:0.59|ADV:0.41	Cat_B_MultiPOS
+吐口水	3	3_char	tu3 kou3 shui3	NOUN	NOUN:0.95|VERB:0.05	Cat_B_MultiPOS
+就都是	3	3_char	jiu4 du1 shi4	AUX	AUX:0.52|ADV:0.48	Cat_B_MultiPOS
 可就是	3	3_char	ke3 jiu4 shi4	AUX	AUX:0.74|ADV:0.26	Cat_B_MultiPOS
-可以么	3	3_char	ke3 yi3 me5	AUX	AUX:0.83|PART:0.17	Cat_B_MultiPOS
-也别说	3	3_char	ye3 bie2 shuo1	VERB	VERB:0.55|ADV:0.45	Cat_B_MultiPOS
+可以么	3	3_char	ke3 yi3 yao1	AUX	AUX:0.83|PART:0.17	Cat_B_MultiPOS
+也别说	3	3_char	ye3 bie2 shui4	VERB	VERB:0.55|ADV:0.45	Cat_B_MultiPOS
 现在该	3	3_char	xian4 zai4 gai1	AUX	AUX:0.67|NOUN:0.33	Cat_B_MultiPOS
 然后去	3	3_char	ran2 hou4 qu4	ADV	ADV:0.52|VERB:0.48	Cat_B_MultiPOS
 完全疯	3	3_char	wan2 quan2 feng1	VERB	VERB:0.74|ADJ:0.26	Cat_B_MultiPOS
-大头虾	3	3_char	da4 tou2 xia1	NOUN	NOUN:0.92|ADJ:0.08	Cat_B_MultiPOS
+大头虾	3	3_char	da4 tou2 ha2	NOUN	NOUN:0.92|ADJ:0.08	Cat_B_MultiPOS
 没有是	3	3_char	mei2 you3 shi4	VERB	VERB:0.55|AUX:0.45	Cat_B_MultiPOS
-数三下	3	3_char	shu4 san1 xia4	NUM	NUM:0.63|NOUN:0.37	Cat_B_MultiPOS
-即便是	3	3_char	ji2 bian3 shi4	ADP	ADP:0.58|AUX:0.42	Cat_B_MultiPOS
+数三下	3	3_char	shu3 san1 xia4	NUM	NUM:0.63|NOUN:0.37	Cat_B_MultiPOS
+即便是	3	3_char	ji2 pian2 shi4	ADP	ADP:0.58|AUX:0.42	Cat_B_MultiPOS
 不止是	3	3_char	bu4 zhi3 shi4	AUX	AUX:0.64|VERB:0.25|ADV:0.11	Cat_B_MultiPOS
 又或是	3	3_char	you4 huo4 shi4	CCONJ	CCONJ:0.53|ADV:0.47	Cat_B_MultiPOS
-更方便	3	3_char	geng4 fang1 bian5	ADJ	ADJ:0.61|ADV:0.39	Cat_B_MultiPOS
+更方便	3	3_char	geng1 fang1 pian2	ADJ	ADJ:0.61|ADV:0.39	Cat_B_MultiPOS
 不算是	3	3_char	bu4 suan4 shi4	AUX	AUX:0.73|ADV:0.27	Cat_B_MultiPOS
 不宝贝	3	3_char	bu4 bao3 bei4	ADJ	ADJ:0.53|ADV:0.47	Cat_B_MultiPOS
-干嘛去	3	3_char	gan4 ma5 qu4	VERB	VERB:0.52|PRON:0.48	Cat_B_MultiPOS
-可以啦	3	3_char	ke3 yi3 la5	AUX	AUX:0.77|PART:0.23	Cat_B_MultiPOS
+干嘛去	3	3_char	qian2 ma2 qu4	VERB	VERB:0.52|PRON:0.48	Cat_B_MultiPOS
+可以啦	3	3_char	ke3 yi3 la1	AUX	AUX:0.77|PART:0.23	Cat_B_MultiPOS
 没准是	3	3_char	mei2 zhun3 shi4	AUX	AUX:0.65|VERB:0.35	Cat_B_MultiPOS
 可真够	3	3_char	ke3 zhen1 gou4	AUX	AUX:0.55|ADV:0.45	Cat_B_MultiPOS
 夏敦埃	3	3_char	xia4 dun1 ai1	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
@@ -450,111 +449,112 @@ headword	char_len	len_group	pronunc	main_pos	pos_distrib	sample_category
 接踵而	3	3_char	jie1 zhong3 er2	VERB	VERB:0.55|ADV:0.45	Cat_B_MultiPOS
 不能有	3	3_char	bu4 neng2 you3	AUX	AUX:0.89|VERB:0.11	Cat_B_MultiPOS
 而且是	3	3_char	er2 qie3 shi4	AUX	AUX:0.51|VERB:0.35|ADV:0.14	Cat_B_MultiPOS
-东西放	3	3_char	dong1 xi5 fang4	VERB	VERB:0.58|NOUN:0.42	Cat_B_MultiPOS
+东西放	3	3_char	dong1 xi1 fang4	VERB	VERB:0.58|NOUN:0.42	Cat_B_MultiPOS
 英国佬	3	3_char	ying1 guo2 lao3	PROPN	PROPN:0.94|NOUN:0.06	Cat_B_MultiPOS
-可以吗	3	3_char	ke3 yi3 ma5	AUX	AUX:0.73|PART:0.27	Cat_B_MultiPOS
+可以吗	3	3_char	ke3 yi3 ma2	AUX	AUX:0.73|PART:0.27	Cat_B_MultiPOS
 就可以	3	3_char	jiu4 ke3 yi3	AUX	AUX:0.6|ADV:0.4	Cat_B_MultiPOS
 有关于	3	3_char	you3 guan1 yu2	VERB	VERB:0.89|ADP:0.11	Cat_B_MultiPOS
 可以的	3	3_char	ke3 yi3 de5	AUX	AUX:0.62|PART:0.38	Cat_B_MultiPOS
 他们是	3	3_char	ta1 men5 shi4	AUX	AUX:0.58|PRON:0.42	Cat_B_MultiPOS
-们下去	3	3_char	men2 xia5 qu5	VERB	VERB:0.57|NOUN:0.43	Cat_B_MultiPOS
+们下去	3	3_char	men5 xia4 qu4	VERB	VERB:0.57|NOUN:0.43	Cat_B_MultiPOS
 一当然	3	3_char	yi1 dang1 ran2	ADV	ADV:0.66|ADJ:0.34	Cat_B_MultiPOS
-荷伯特	3	3_char	he2 bo2 te4	PROPN	PROPN:0.95|NOUN:0.05	Cat_B_MultiPOS
+荷伯特	3	3_char	he2 ba4 te4	PROPN	PROPN:0.95|NOUN:0.05	Cat_B_MultiPOS
 不必非	3	3_char	bu4 bi4 fei1	AUX	AUX:0.5|VERB:0.5	Cat_B_MultiPOS
-里亚尔	3	3_char	li3 ya3 er3	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
+里亚尔	3	3_char	li3 ya4 er3	PROPN	PROPN:0.93|NOUN:0.07	Cat_B_MultiPOS
 没有好	3	3_char	mei2 you3 hao3	VERB	VERB:0.65|ADJ:0.35	Cat_B_MultiPOS
-只能是	3	3_char	zhi3 neng2 shi4	AUX	AUX:0.66|VERB:0.34	Cat_B_MultiPOS
+只能是	3	3_char	zhi1 neng2 shi4	AUX	AUX:0.66|VERB:0.34	Cat_B_MultiPOS
 等于是	3	3_char	deng3 yu2 shi4	VERB	VERB:0.5|ADV:0.5	Cat_B_MultiPOS
-松口气	3	3_char	song4 kou3 qi5	NOUN	NOUN:0.94|VERB:0.06	Cat_B_MultiPOS
+松口气	3	3_char	song1 kou3 qi4	NOUN	NOUN:0.94|VERB:0.06	Cat_B_MultiPOS
 卡西诺	3	3_char	ka3 xi1 nuo4	PROPN	PROPN:0.91|NOUN:0.09	Cat_B_MultiPOS
 究竟是	3	3_char	jiu1 jing4 shi4	AUX	AUX:0.73|VERB:0.27	Cat_B_MultiPOS
 不愧是	3	3_char	bu4 kui4 shi4	VERB	VERB:0.57|AUX:0.43	Cat_B_MultiPOS
-容乐观	3	3_char	rong2 guan1 le5	VERB	VERB:0.53|ADJ:0.47	Cat_B_MultiPOS
-盖百列	3	3_char	gai4 bai3 lie5	VERB	VERB:0.54|NOUN:0.46	Cat_B_MultiPOS
-不不是	3	3_char	bu4 bu5 shi4	AUX	AUX:0.45|ADV:0.3|VERB:0.26	Cat_B_MultiPOS
-最开始	3	3_char	zui4 chu1 shi5	ADV	ADV:0.67|ADJ:0.33	Cat_B_MultiPOS
-太太要	3	3_char	tai4 tai5 yao4	AUX	AUX:0.54|NOUN:0.46	Cat_B_MultiPOS
-别转移	3	3_char	bie2 zhuan3 yi2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-五十两	3	3_char	wu3 shi2 liang3	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
-别无他	3	3_char	bie2 wu2 ta1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-管齐下	3	3_char	guan3 qi2 xia4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-住下来	3	3_char	zhu4 xia5 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-扯进去	3	3_char	che1 jin4 qu5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+容乐观	3	3_char	rong2 le4 guan4	VERB	VERB:0.53|ADJ:0.47	Cat_B_MultiPOS
+盖百列	3	3_char	ge3 bai3 lie4	VERB	VERB:0.54|NOUN:0.46	Cat_B_MultiPOS
+不不是	3	3_char	bu4 bu4 shi4	AUX	AUX:0.45|ADV:0.3|VERB:0.26	Cat_B_MultiPOS
+最开始	3	3_char	zui4 kai1 shi3	ADV	ADV:0.67|ADJ:0.33	Cat_B_MultiPOS
+太太要	3	3_char	tai4 tai4 yao1	AUX	AUX:0.54|NOUN:0.46	Cat_B_MultiPOS
+出多少	3	3_char	chu1 duo1 shao3	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
+还不到	3	3_char	huan2 bu4 dao4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+弄回去	3	3_char	long4 hui2 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+太感谢	3	3_char	tai4 gan3 xie4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+擦身而	3	3_char	ca1 shen1 er2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+扔进去	3	3_char	reng1 jin4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 可不敢	3	3_char	ke3 bu4 gan3	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
-呃没有	3	3_char	e4 mei2 you3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-卷进来	3	3_char	juan3 jin4 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+凉快去	3	3_char	liang2 kuai4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+勇敢点	3	3_char	yong3 gan3 dian3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 米克斯	3	3_char	mi3 ke4 si1	PROPN	PROPN:0.98	Cat_C_SinglePOS_SinglePinyin
-举起来	3	3_char	ju3 qi3 lai5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-钻进去	3	3_char	zuan1 jin4 qu5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-放头上	3	3_char	fang4 tou2 shang4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-醉方休	3	3_char	zui4 fang1 xiu1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-倒回去	3	3_char	dao4 hui2 qu5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-不释手	3	3_char	bu4 shi4 shou3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-待下去	3	3_char	dai4 xia5 qu5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-坐坐坐	3	3_char	zuo4 zuo4 zuo4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-抛诸脑	3	3_char	pao1 zhu1 nao3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-太幸运	3	3_char	tai4 xing4 yun4	ADJ	ADJ:1.0	Cat_C_SinglePOS_SinglePinyin
-传回来	3	3_char	chuan2 hui2 lai5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-嫁过来	3	3_char	jia4 guo4 lai5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-地灵灵	3	3_char	di4 ling2 ling2	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-硬起来	3	3_char	ying4 qi4 lai5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-弄上去	3	3_char	nong4 shang4 qu5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-付现金	3	3_char	fu4 xian1 jin1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-流出去	3	3_char	liu2 chu1 qu5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-下车吧	3	3_char	xia4 che1 ba5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+倒回去	3	3_char	dao3 hui2 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 退出来	3	3_char	tui4 chu1 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-不止于	3	3_char	bu4 zhi3 yu2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-腾出来	3	3_char	teng2 chu1 lai5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-喜欢听	3	3_char	xi3 huan1 ting1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-赌服输	3	3_char	du3 fu2 shu1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-转回去	3	3_char	zhuan3 hui2 qu5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-放回到	3	3_char	fang4 hui4 dao4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-周一见	3	3_char	zhou1 yi1 jian4	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
-排出来	3	3_char	pai2 chu1 lai5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-不老泉	3	3_char	bu4 lao3 quan2	ADJ	ADJ:1.0	Cat_C_SinglePOS_SinglePinyin
-别胡来	3	3_char	bie2 hu2 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-不能怪	3	3_char	bu4 neng2 guai4	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
-还以为	3	3_char	hai2 yi3 wei2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+忍下去	3	3_char	ren3 xia4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+看开点	3	3_char	kan1 kai1 dian3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+你来是	3	3_char	ni3 lai2 shi4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+不该怪	3	3_char	bu4 gai1 guai4	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
+待下去	3	3_char	dai1 xia4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+跌下去	3	3_char	die1 xia4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+耗下去	3	3_char	hao4 xia4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+太幸运	3	3_char	tai4 xing4 yun4	ADJ	ADJ:1.0	Cat_C_SinglePOS_SinglePinyin
+长头发	3	3_char	chang2 tou2 fa1	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+日复一	3	3_char	ri4 fu4 yi1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+地灵灵	3	3_char	de5 ling2 ling2	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+看清楚	3	3_char	kan1 qing1 chu3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+弄上去	3	3_char	long4 shang4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+点过头	3	3_char	dian3 guo1 tou2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 拜托别	3	3_char	bai4 tuo1 bie2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-跳过去	3	3_char	tiao4 guo4 qu5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-幕僚长	3	3_char	mu4 liao2 zhang3	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-关进来	3	3_char	guan1 jin1 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-否觉得	3	3_char	否3 jiao3 de5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-知道去	3	3_char	zhi1 dao4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-跌下去	3	3_char	die1 xia4 qu5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-坐下吧	3	3_char	zuo4 xia4 ba5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-还不够	3	3_char	hai2 bu2 gou4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+躲下去	3	3_char	duo3 xia4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+过周末	3	3_char	guo1 zhou1 me5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+不止于	3	3_char	bu4 zhi3 yu2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+滚远点	3	3_char	gun3 yuan3 dian3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+窜出来	3	3_char	cuan4 chu1 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+别废话	3	3_char	bie2 fei4 hua4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+转回去	3	3_char	zhuai3 hui2 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+擒故纵	3	3_char	qin2 gu4 zong4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+打下去	3	3_char	da2 xia4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+抬上来	3	3_char	tai2 shang4 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+不老泉	3	3_char	bu4 lao3 quan2	ADJ	ADJ:1.0	Cat_C_SinglePOS_SinglePinyin
+以待毙	3	3_char	yi3 dai1 bi4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+上楼吧	3	3_char	shang4 lou2 ba1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+追回来	3	3_char	dui1 hui2 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+嫁过来	3	3_char	jia4 guo1 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+退回到	3	3_char	tui4 hui2 dao4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+幕僚长	3	3_char	mu4 liao2 chang2	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+现在够	3	3_char	xian4 zai4 gou4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+否觉得	3	3_char	fou3 jiao4 de4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+真有心	3	3_char	zhen1 you3 xin1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+学不会	3	3_char	xue2 bu4 kuai4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+提起来	3	3_char	di1 qi3 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+还不够	3	3_char	huan2 bu4 gou4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 不能够	3	3_char	bu4 neng2 gou4	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
-传过去	3	3_char	chuan2 guo4 qu5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+以致信	3	3_char	yi3 zhi4 xin4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 教科文	3	3_char	jiao4 ke1 wen2	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-多少钱	3	3_char	duo1 shao3 qian2	NOUN	NOUN:0.95	Cat_C_SinglePOS_SinglePinyin
+别下去	3	3_char	bie2 xia4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 轻松多	3	3_char	qing1 song1 duo1	ADJ	ADJ:1.0	Cat_C_SinglePOS_SinglePinyin
 有鉴于	3	3_char	you3 jian4 yu2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-处理掉	3	3_char	chu3 li3 diao4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-雌二醇	3	3_char	ci2 er2 chun2	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-先别管	3	3_char	xian1 bie2 guan3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-想不会	3	3_char	xiang3 bu5 hui4	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
-加上去	3	3_char	jia1 shang4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-忍一忍	3	3_char	ren3 yi3 ren5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-可能没	3	3_char	ke3 neng2 mei2	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
-总觉得	3	3_char	zong3 jue2 de5	ADV	ADV:1.0	Cat_C_SinglePOS_SinglePinyin
+处理掉	3	3_char	chu4 li3 diao4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+大海牛	3	3_char	da4 hai3 niu2	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+再没有	3	3_char	zai4 mei2 you3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+抬回去	3	3_char	tai2 hui2 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+别转移	3	3_char	bie2 zhuai3 yi2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+别动他	3	3_char	bie2 dong4 ta1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+住下来	3	3_char	zhu4 xia4 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+总觉得	3	3_char	zong3 jiao4 de4	ADV	ADV:1.0	Cat_C_SinglePOS_SinglePinyin
 其实我	3	3_char	qi2 shi2 wo3	PRON	PRON:1.0	Cat_C_SinglePOS_SinglePinyin
-聊一聊	3	3_char	liao4 yi1 liao4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+猝不及	3	3_char	cu4 bu4 ji2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+喜欢听	3	3_char	xi3 huan1 yin3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 不太可能	4	4plus_char	bu4 tai4 ke3 neng2	AUX	AUX:0.52|ADJ:0.48	Cat_B_MultiPOS
 快去快回	4	4plus_char	kuai4 qu4 kuai4 hui2	VERB	VERB:0.93|PHRASE:0.07	Cat_B_MultiPOS
 法兰克人	4	4plus_char	fa3 lan2 ke4 ren2	PROPN	PROPN:0.95|NOUN:0.05	Cat_B_MultiPOS
 闪闪发亮	4	4plus_char	shan3 shan3 fa1 liang4	VERB	VERB:0.51|ADJ:0.49	Cat_B_MultiPOS
-呼吸困难	4	4plus_char	hu1 xi1 kun1 nan2	NOUN	NOUN:0.92|VERB:0.08	Cat_B_MultiPOS
+呼吸困难	4	4plus_char	hu1 xi1 kun4 nan2	NOUN	NOUN:0.92|VERB:0.08	Cat_B_MultiPOS
 别别别别	4	4plus_char	bie2 bie2 bie2 bie2	VERB	VERB:0.5|ADV:0.5	Cat_B_MultiPOS
-匈牙利人	4	4plus_char	Xiong1 ya2 li4 ren2	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
-毫无顾忌	4	4plus_char	hao2 wu2 gu4 ji4	VERB	VERB:0.94|PHRASE:0.06	Cat_B_MultiPOS
-竭尽所能	4	4plus_char	jie2 jin4 suo3 neng2	VERB	VERB:0.66|ADJ:0.34	Cat_B_MultiPOS
+匈牙利人	4	4plus_char	xiong1 ya2 li4 ren2	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
+毫无顾忌	4	4plus_char	hao2 mo2 gu4 ji4	VERB	VERB:0.94|PHRASE:0.06	Cat_B_MultiPOS
+竭尽所能	4	4plus_char	jie2 jin3 suo3 neng2	VERB	VERB:0.66|ADJ:0.34	Cat_B_MultiPOS
 完全相反	4	4plus_char	wan2 quan2 xiang1 fan3	ADJ	ADJ:0.66|ADV:0.34	Cat_B_MultiPOS
 痛彻心扉	4	4plus_char	tong4 che4 xin1 fei1	VERB	VERB:0.92|PHRASE:0.08	Cat_B_MultiPOS
-无冤无仇	4	4plus_char	wu2 yuan1 wu2 chou2	VERB	VERB:0.94|PHRASE:0.06	Cat_B_MultiPOS
+无冤无仇	4	4plus_char	mo2 yuan1 mo2 qiu2	VERB	VERB:0.94|PHRASE:0.06	Cat_B_MultiPOS
 平民百姓	4	4plus_char	ping2 min2 bai3 xing4	NOUN	NOUN:0.92|PHRASE:0.08	Cat_B_MultiPOS
-阿富汗人	4	4plus_char	a1 fu4 han4 ren2	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
-你究竟是	4	4plus_char	ni3 jiu4 jing1 shi4	AUX	AUX:0.69|PRON:0.31	Cat_B_MultiPOS
+阿富汗人	4	4plus_char	a1 fu4 han2 ren2	PROPN	PROPN:0.92|NOUN:0.08	Cat_B_MultiPOS
+你究竟是	4	4plus_char	ni3 jiu1 jing4 shi4	AUX	AUX:0.69|PRON:0.31	Cat_B_MultiPOS
 加拿大人	4	4plus_char	jia1 na2 da4 ren2	PROPN	PROPN:0.94|NOUN:0.06	Cat_B_MultiPOS
 矢志不渝	4	4plus_char	shi3 zhi4 bu4 yu2	VERB	VERB:0.91|PHRASE:0.09	Cat_B_MultiPOS
 知根知底	4	4plus_char	zhi1 gen1 zhi1 di3	VERB	VERB:0.95|PHRASE:0.05	Cat_B_MultiPOS
@@ -562,181 +562,181 @@ headword	char_len	len_group	pronunc	main_pos	pos_distrib	sample_category
 重归于好	4	4plus_char	chong2 gui1 yu2 hao3	VERB	VERB:0.92|PHRASE:0.08	Cat_B_MultiPOS
 口吐白沫	4	4plus_char	kou3 tu3 bai2 mo4	VERB	VERB:0.92|PHRASE:0.08	Cat_B_MultiPOS
 放聪明点	4	4plus_char	fang4 cong1 ming2 dian3	VERB	VERB:0.54|ADJ:0.46	Cat_B_MultiPOS
-没意识到	4	4plus_char	mei2 yi2 shi4 dao4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+没意识到	4	4plus_char	mei2 yi4 shi2 dao4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 跳来跳去	4	4plus_char	tiao4 lai2 tiao4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-可以那么	4	4plus_char	ke3 yi3 na4 me5	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
+可以那么	4	4plus_char	ke3 yi3 na1 yao1	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 取而代之的	5	4plus_char	qu3 er2 dai4 zhi1 de5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-谢谢光临	4	4plus_char	xie4 xie5 guang1 lin2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+谢谢光临	4	4plus_char	xie4 xie4 guang1 lin2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 吵来吵去	4	4plus_char	chao3 lai2 chao3 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-鸟不拉屎	4	4plus_char	niao3 bu4 la1 shi3	VERB	VERB:0.96	Cat_C_SinglePOS_SinglePinyin
-出来出来	4	4plus_char	chu1 lai2 chu1 lai5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-还有没有	4	4plus_char	hai2 you3 mei2 you3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-一万七千	4	4plus_char	yi1 wan4 qi1 qian1	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
+鸟不拉屎	4	4plus_char	diao3 bu4 la2 shi3	VERB	VERB:0.96	Cat_C_SinglePOS_SinglePinyin
+出来出来	4	4plus_char	chu1 lai2 chu1 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+还有没有	4	4plus_char	huan2 you3 mei2 you3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+一万七千	4	4plus_char	yi1 mo4 qi1 qian1	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
 硫喷妥钠	4	4plus_char	liu2 pen1 tuo3 na4	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
 一闪一闪	4	4plus_char	yi1 shan3 yi1 shan3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 别急别急	4	4plus_char	bie2 ji2 bie2 ji2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-林德伯格	4	4plus_char	lin2 de2 bo2 ge2	PROPN	PROPN:1.0	Cat_C_SinglePOS_SinglePinyin
+林德伯格	4	4plus_char	lin2 de2 ba4 ge1	PROPN	PROPN:1.0	Cat_C_SinglePOS_SinglePinyin
 赐予我们	4	4plus_char	ci4 yu3 wo3 men5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-谢谢款待	4	4plus_char	xie4 xie5 kuan4 dai4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+谢谢款待	4	4plus_char	xie4 xie4 kuan3 dai1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 愿不愿意	4	4plus_char	yuan4 bu4 yuan4 yi4	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
-觉不觉得	4	4plus_char	jue2 bu5 jue2 de5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+觉不觉得	4	4plus_char	jiao4 bu4 jiao4 de4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 天然良港	4	4plus_char	tian1 ran2 liang2 gang3	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
 谢谢上帝	4	4plus_char	xie4 xie4 shang4 di4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 多谢多谢	4	4plus_char	duo1 xie4 duo1 xie4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-喜欢巧克力	5	4plus_char	xi3 huan1 qiao4 ke4 li4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-无以伦比	4	4plus_char	wu2 yi3 lun2 bi3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+喜欢巧克力	5	4plus_char	xi3 huan1 qiao3 ke4 li4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+无以伦比	4	4plus_char	mo2 yi3 lun2 bi3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 冷静下来	4	4plus_char	leng3 jing4 xia4 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 之所以来	4	4plus_char	zhi1 suo3 yi3 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 出手相助	4	4plus_char	chu1 shou3 xiang1 zhu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-还可以吧	4	4plus_char	hai2 ke2 yi3 ba5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+还可以吧	4	4plus_char	huan2 ke3 yi3 ba1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 没有没有	4	4plus_char	mei2 you3 mei2 you3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-任何东西	4	4plus_char	ren4 he2 dong1 xi1	DET	DET:1.0	Cat_C_SinglePOS_SinglePinyin
-明白明白	4	4plus_char	ming2 bai2 ming2 bai5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-谢谢关心	4	4plus_char	xie4 xie5 guan1 xin1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-受苦受难	4	4plus_char	shou4 ku3 shou4 nan4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-一起回来	4	4plus_char	yi1 qi3 hui2 lai5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-打来打去	4	4plus_char	da3 lai2 da3 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+任何东西	4	4plus_char	ren2 he2 dong1 xi1	DET	DET:1.0	Cat_C_SinglePOS_SinglePinyin
+明白明白	4	4plus_char	ming2 bai2 ming2 bai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+谢谢关心	4	4plus_char	xie4 xie4 guan1 xin1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+受苦受难	4	4plus_char	shou4 ku3 shou4 nan2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+一起回来	4	4plus_char	yi1 qi3 hui2 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+打来打去	4	4plus_char	da2 lai2 da2 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 拜拜拜拜	4	4plus_char	bai4 bai4 bai4 bai4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-无法忘怀	4	4plus_char	wu2 fa3 wang4 huai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-路易斯维尔	5	4plus_char	Lu4 yi4 si1 wei2 er3	PROPN	PROPN:1.0	Cat_C_SinglePOS_SinglePinyin
+无法忘怀	4	4plus_char	mo2 fa3 wang4 huai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+路易斯维尔	5	4plus_char	lu4 yi4 si1 wei2 er3	PROPN	PROPN:1.0	Cat_C_SinglePOS_SinglePinyin
 翘首以盼	4	4plus_char	qiao2 shou3 yi3 pan4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 快去快去	4	4plus_char	kuai4 qu4 kuai4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-万古霉素	4	4plus_char	wan4 gu3 mei2 su4	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+万古霉素	4	4plus_char	mo4 gu3 mei2 su4	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
 下来下来	4	4plus_char	xia4 lai2 xia4 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 当心当心	4	4plus_char	dang1 xin1 dang1 xin1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-茍延残喘	4	4plus_char	gou3 yan2 can2 chuan2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+茍延残喘	4	4plus_char	ji2 yan2 can2 chuan3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 搬来搬去	4	4plus_char	ban1 lai2 ban1 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-转过身来	4	4plus_char	zhuan3 guo4 shen1 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-四万五千	4	4plus_char	si4 wan1 wu4 qian1	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
-百万分之一	5	4plus_char	bai3 wan4 fen4 zhi1 yi1	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
-谢谢真是	4	4plus_char	xie4 xie5 zhen1 shi5	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
-开膛破肚	4	4plus_char	kai1 tang2 po4 du4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-谢谢夸奖	4	4plus_char	xie4 xie5 kua1 jiang2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+转过身来	4	4plus_char	zhuai3 guo1 shen1 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+四万五千	4	4plus_char	si4 mo4 wu3 qian1	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
+百万分之一	5	4plus_char	bai3 mo4 fen1 zhi1 yi1	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
+谢谢真是	4	4plus_char	xie4 xie4 zhen1 shi4	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
+开膛破肚	4	4plus_char	kai1 tang2 po4 du3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+谢谢夸奖	4	4plus_char	xie4 xie4 kua1 jiang3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 开始计时	4	4plus_char	kai1 shi3 ji4 shi2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-不计一切	4	4plus_char	bu4 ji4 yi1 qie4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+不计一切	4	4plus_char	bu4 ji4 yi1 qie1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 爬来爬去	4	4plus_char	pa2 lai2 pa2 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 再见宝贝	4	4plus_char	zai4 jian4 bao3 bei4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-伊卡洛斯	4	4plus_char	Yi1 ka3 luo4 si1	PROPN	PROPN:1.0	Cat_C_SinglePOS_SinglePinyin
-能怎么样	4	4plus_char	neng2 zen3 me5 yang4	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
-难忘奇遇	4	4plus_char	nan2 wang4 qi2 yu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+伊卡洛斯	4	4plus_char	yi1 ka3 luo4 si1	PROPN	PROPN:1.0	Cat_C_SinglePOS_SinglePinyin
+能怎么样	4	4plus_char	neng2 zen3 yao1 yang4	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
+难忘奇遇	4	4plus_char	nan2 wang4 ji1 yu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 巴塔哥尼亚	5	4plus_char	ba1 ta3 ge1 ni2 ya4	PROPN	PROPN:1.0	Cat_C_SinglePOS_SinglePinyin
-说明白点	4	4plus_char	shuo1 ming2 bai2 dian3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+说明白点	4	4plus_char	shui4 ming2 bai2 dian3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 不用不用	4	4plus_char	bu4 yong4 bu4 yong4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-一切一切	4	4plus_char	yi1 qie4 yi1 qie4	DET	DET:1.0	Cat_C_SinglePOS_SinglePinyin
+一切一切	4	4plus_char	yi1 qie1 yi1 qie1	DET	DET:1.0	Cat_C_SinglePOS_SinglePinyin
 恶言相向	4	4plus_char	e4 yan2 xiang1 xiang4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-转过身去	4	4plus_char	zhuan3 guo4 shen1 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+转过身去	4	4plus_char	zhuai3 guo1 shen1 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 入此门者	4	4plus_char	ru4 ci3 men2 zhe3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 意大利文	4	4plus_char	yi4 da4 li4 wen2	PROPN	PROPN:0.97	Cat_C_SinglePOS_SinglePinyin
 之所以是	4	4plus_char	zhi1 suo3 yi3 shi4	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 百分之三	4	4plus_char	bai3 fen1 zhi1 san1	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
-见识见识	4	4plus_char	jian4 shi4 jian4 shi5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+见识见识	4	4plus_char	jian4 shi2 jian4 shi2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 抱歉久等	4	4plus_char	bao4 qian4 jiu3 deng3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-可以可以	4	4plus_char	ke3 yi5 ke3 yi5	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
+可以可以	4	4plus_char	ke3 yi3 ke3 yi3	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 一千三百	4	4plus_char	yi1 qian1 san1 bai3	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
-可不可以	4	4plus_char	ke3 bu5 ke3 yi3	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
+可不可以	4	4plus_char	ke3 bu4 ke3 yi3	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 五四三二一	5	4plus_char	wu3 si4 san1 er4 yi1	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
-没还没有	4	4plus_char	mei2 hai2 mei2 you3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+没还没有	4	4plus_char	mei2 huan2 mei2 you3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 一千两百	4	4plus_char	yi1 qian1 liang3 bai3	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
-到处都是	4	4plus_char	dao4 chu4 dou1 shi4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+到处都是	4	4plus_char	dao4 chu4 du1 shi4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 完全相信	4	4plus_char	wan2 quan2 xiang1 xin4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 氟哌啶醇	4	4plus_char	fu2 pai4 ding4 chun2	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-消失无踪	4	4plus_char	xiao1 shi1 wu2 zong1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-无处可逃	4	4plus_char	wu2 chu4 ke3 tao3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-重见光明	4	4plus_char	zhong4 jian4 guang1 ming2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+消失无踪	4	4plus_char	xiao1 shi1 mo2 zong1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+无处可逃	4	4plus_char	mo2 chu4 ke3 tao2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+重见光明	4	4plus_char	chong2 jian4 guang1 ming2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 一九四一	4	4plus_char	yi1 jiu3 si4 yi1	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
 回办公室	4	4plus_char	hui2 ban4 gong1 shi4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-动也不动	4	4plus_char	dong4 ye5 bu5 dong4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+动也不动	4	4plus_char	dong4 ye3 bu4 dong4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 可能可以	4	4plus_char	ke3 neng2 ke3 yi3	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 第二十三	4	4plus_char	di4 er4 shi2 san1	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
-没那么多	4	4plus_char	mei2 na4 me5 duo1	ADJ	ADJ:1.0	Cat_C_SinglePOS_SinglePinyin
-马上下去	4	4plus_char	ma3 shang4 xia4 qu5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+没那么多	4	4plus_char	mei2 na1 yao1 duo1	ADJ	ADJ:1.0	Cat_C_SinglePOS_SinglePinyin
+马上下去	4	4plus_char	ma3 shang4 xia4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 第二十二	4	4plus_char	di4 er4 shi2 er4	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
 一分一秒	4	4plus_char	yi1 fen1 yi1 miao3	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-回过神来	4	4plus_char	hui2 guo4 shen2 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-拉布拉多犬	5	4plus_char	la1 bu4 la1 duo1 quan3	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+回过神来	4	4plus_char	hui2 guo1 shen2 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+拉布拉多犬	5	4plus_char	la2 bu4 la2 duo1 quan3	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
 不费吹灰	4	4plus_char	bu4 fei4 chui1 hui1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-氯硝西泮	4	4plus_char	lv4 xiao1 xi1 pan4	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-未完待续	4	4plus_char	wei2 wan1 dai4 xu4	VERB	VERB:0.98	Cat_C_SinglePOS_SinglePinyin
-芭比娃娃	4	4plus_char	ba1 bi3 wa2 wa5	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+氯硝西泮	4	4plus_char	lu:4 xiao1 xi1 pan4	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+未完待续	4	4plus_char	wei4 wan2 dai1 xu4	VERB	VERB:0.98	Cat_C_SinglePOS_SinglePinyin
+芭比娃娃	4	4plus_char	ba1 bi3 wa2 wa2	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
 谷氨酸盐	4	4plus_char	gu3 an1 suan1 yan2	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-感谢谢谢	4	4plus_char	gan3 xie4 xie4 xie5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-知不知道	4	4plus_char	zhi1 dao4 bu4 zhi1 dao4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+感谢谢谢	4	4plus_char	gan3 xie4 xie4 xie4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+知不知道	4	4plus_char	zhi1 bu4 zhi1 dao4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 安静下来	4	4plus_char	an1 jing4 xia4 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-消失殆尽	4	4plus_char	xiao1 shi1 dai1 jin4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+消失殆尽	4	4plus_char	xiao1 shi1 dai4 jin3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 也许没有	4	4plus_char	ye3 xu3 mei2 you3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 如果真是	4	4plus_char	ru2 guo3 zhen1 shi4	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
-分分合合	4	4plus_char	fen1 fen1 he2 he2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+分分合合	4	4plus_char	fen1 fen1 ge3 ge3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 喜欢惊喜	4	4plus_char	xi3 huan1 jing1 xi3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-明不明白	4	4plus_char	ming2 bu4 ming2 bai5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-很了不起	4	4plus_char	hen3 liao3 bu5 qi3	ADJ	ADJ:1.0	Cat_C_SinglePOS_SinglePinyin
-爸爸妈妈	4	4plus_char	ba4 ba5 ma1 ma5	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+明不明白	4	4plus_char	ming2 bu4 ming2 bai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+很了不起	4	4plus_char	hen3 liao3 bu4 qi3	ADJ	ADJ:1.0	Cat_C_SinglePOS_SinglePinyin
+爸爸妈妈	4	4plus_char	ba4 ba4 ma1 ma1	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
 螺旋杆菌	4	4plus_char	luo2 xuan2 gan1 jun1	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
 快来不及	4	4plus_char	kuai4 lai2 bu4 ji2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 四面环山	4	4plus_char	si4 mian4 huan2 shan1	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
 完全恢复	4	4plus_char	wan2 quan2 hui1 fu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-安达卢西亚	5	4plus_char	An2 da2 lu2 xi1 ya4	PROPN	PROPN:1.0	Cat_C_SinglePOS_SinglePinyin
+安达卢西亚	5	4plus_char	an1 da2 lu2 xi1 ya4	PROPN	PROPN:1.0	Cat_C_SinglePOS_SinglePinyin
 上来上来	4	4plus_char	shang4 lai2 shang4 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 巧克力棒	4	4plus_char	qiao3 ke4 li4 bang4	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
 动来动去	4	4plus_char	dong4 lai2 dong4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-别胡说八道	5	4plus_char	bie2 hu2 shuo1 ba1 dao4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+别胡说八道	5	4plus_char	bie2 hu2 shui4 ba1 dao4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 焉知非福	4	4plus_char	yan1 zhi1 fei1 fu2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 有没有用	4	4plus_char	you3 mei2 you3 yong4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 赞美上帝	4	4plus_char	zan4 mei3 shang4 di4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-谢谢合作	4	4plus_char	xie4 xie5 he2 zuo4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+谢谢合作	4	4plus_char	xie4 xie4 ge3 zuo1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 真心相爱	4	4plus_char	zhen1 xin1 xiang1 ai4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-完全理解	4	4plus_char	wan2 quan2 li3 jie3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-似有似无	4	4plus_char	si4 you3 si4 wu2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+完全理解	4	4plus_char	wan2 quan2 li3 xie4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+似有似无	4	4plus_char	shi4 you3 shi4 mo2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 不不不能	4	4plus_char	bu4 bu4 bu4 neng2	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
-转过头来	4	4plus_char	zhuan3 guo4 tou2 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-不没关系	4	4plus_char	bu4 mei2 guan1 xi5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-放尊重点	4	4plus_char	fang4 zun1 zhong5 dian3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-再无其他	4	4plus_char	zai4 wu2 qi2 ta1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+转过头来	4	4plus_char	zhuai3 guo1 tou2 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+不没关系	4	4plus_char	bu4 mei2 guan1 xi4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+放尊重点	4	4plus_char	fang4 zun1 chong2 dian3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+再无其他	4	4plus_char	zai4 mo2 qi2 ta1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 大家安静	4	4plus_char	da4 jia1 an1 jing4	ADJ	ADJ:1.0	Cat_C_SinglePOS_SinglePinyin
 可以而且	4	4plus_char	ke3 yi3 er2 qie3	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 越来越多	4	4plus_char	yue4 lai2 yue4 duo1	ADJ	ADJ:1.0	Cat_C_SinglePOS_SinglePinyin
-完全同意	4	4plus_char	wan2 quan2 tong2 yi4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+完全同意	4	4plus_char	wan2 quan2 tong4 yi4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 不不不这	4	4plus_char	bu4 bu4 bu4 zhe4	ADV	ADV:1.0	Cat_C_SinglePOS_SinglePinyin
 举起手来	4	4plus_char	ju3 qi3 shou3 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 可能真的	4	4plus_char	ke3 neng2 zhen1 de5	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 呼呼呼呼	4	4plus_char	hu1 hu1 hu1 hu1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-三氧化二砷	5	4plus_char	san1 yang3 hua4 er4 shen1	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
-混帐东西	4	4plus_char	hun4 zhang4 dong1 xi5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+三氧化二砷	5	4plus_char	san1 yang3 hua1 er4 shen1	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+混帐东西	4	4plus_char	hun2 zhang4 dong1 xi1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 游来游去	4	4plus_char	you2 lai2 you2 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-谢谢观看	4	4plus_char	xie4 xie4 guan1 kan4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+谢谢观看	4	4plus_char	xie4 xie4 guan4 kan1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 梅赛德斯	4	4plus_char	mei2 sai4 de2 si1	PROPN	PROPN:1.0	Cat_C_SinglePOS_SinglePinyin
-不不可能	4	4plus_char	bu4 ke3 neng2	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
-还能不能	4	4plus_char	hai2 neng2 bu5 neng2	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
+不不可能	4	4plus_char	bu4 bu4 ke3 neng2	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
+还能不能	4	4plus_char	huan2 neng2 bu4 neng2	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 满怀希望	4	4plus_char	man3 huai2 xi1 wang4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-无处可去	4	4plus_char	wu2 chu4 ke3 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-别无其他	4	4plus_char	bie2 wu2 qi2 ta1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-不可以吗	4	4plus_char	bu4 ke3 yi3 ma5	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
+无处可去	4	4plus_char	mo2 chu4 ke3 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+别无其他	4	4plus_char	bie2 mo2 qi2 ta1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+不可以吗	4	4plus_char	bu4 ke3 yi3 ma2	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 能不能别	4	4plus_char	neng2 bu4 neng2 bie2	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 可以但是	4	4plus_char	ke3 yi3 dan4 shi4	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 别动别动	4	4plus_char	bie2 dong4 bie2 dong4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-该不会是	4	4plus_char	gai1 bu2 hui4 shi4	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
+该不会是	4	4plus_char	gai1 bu4 kuai4 shi4	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 变来变去	4	4plus_char	bian4 lai2 bian4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 有权有势	4	4plus_char	you3 quan2 you3 shi4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 欢迎回家	4	4plus_char	huan1 ying2 hui2 jia1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-无怨无仇	4	4plus_char	wu2 yuan4 wu2 chou2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+无怨无仇	4	4plus_char	mo2 yuan4 mo2 qiu2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 不胜感激	4	4plus_char	bu4 sheng4 gan3 ji1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 醒醒醒醒	4	4plus_char	xing3 xing3 xing3 xing3	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 不可妄言	4	4plus_char	bu4 ke3 wang4 yan2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 救命救命	4	4plus_char	jiu4 ming4 jiu4 ming4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 一二一二	4	4plus_char	yi1 er4 yi1 er4	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
-呆不下去	4	4plus_char	dai1 bu5 xia4 qu5	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-死而无憾	4	4plus_char	si3 er2 wu2 han4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-是否可以	4	4plus_char	shi3 fou3 ke2 yi3	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
+呆不下去	4	4plus_char	dai1 bu4 xia4 qu4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+死而无憾	4	4plus_char	si3 er2 mo2 han4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
+是否可以	4	4plus_char	shi4 fou3 ke3 yi3	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 吃巧克力	4	4plus_char	chi1 qiao3 ke4 li4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 一九四三	4	4plus_char	yi1 jiu3 si4 san1	NUM	NUM:1.0	Cat_C_SinglePOS_SinglePinyin
 不可以的	4	4plus_char	bu4 ke3 yi3 de5	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 热巧克力	4	4plus_char	re4 qiao3 ke4 li4	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
 回来回来	4	4plus_char	hui2 lai2 hui2 lai2	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 不能不能	4	4plus_char	bu4 neng2 bu4 neng2	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
-单核苷酸	4	4plus_char	dan1 he2 gan1 suan1	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+单核苷酸	4	4plus_char	shan4 he2 gan1 suan1	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
 呼吸呼吸	4	4plus_char	hu1 xi1 hu1 xi1	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
 不能没有	4	4plus_char	bu4 neng2 mei2 you3	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
 也没有用	4	4plus_char	ye3 mei2 you3 yong4	VERB	VERB:1.0	Cat_C_SinglePOS_SinglePinyin
-苯巴比妥	4	4plus_char	ben3 ben3 ba1 bi3 tuo3	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
+苯巴比妥	4	4plus_char	ben3 ba1 bi3 tuo3	NOUN	NOUN:1.0	Cat_C_SinglePOS_SinglePinyin
 斯巴达克斯	5	4plus_char	si1 ba1 da2 ke4 si1	PROPN	PROPN:1.0	Cat_C_SinglePOS_SinglePinyin
-埃克塞特	4	4plus_char	埃克塞特: Ai1 ke4 sai4 te4	PROPN	PROPN:1.0	Cat_C_SinglePOS_SinglePinyin
-是否准备好	5	4plus_char	shi3 fou3 zhun3 bei4 hao3	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
+埃克塞特	4	4plus_char	ai1 ke4 sai1 te4	PROPN	PROPN:1.0	Cat_C_SinglePOS_SinglePinyin
+是否准备好	5	4plus_char	shi4 fou3 zhun3 bei4 hao3	AUX	AUX:1.0	Cat_C_SinglePOS_SinglePinyin
