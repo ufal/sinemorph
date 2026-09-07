@@ -70,6 +70,17 @@ flowchart TD
 5. `scripts/llm_fallback.py`
    - Packages residual uncovered words into structured LLM context prompts (`output/llm_prompts.jsonl`).
    - Generates character-aware CEDICT-formatted Pinyin for 100% dataset completion (`output/sinemorph_0.6_final.tsv`).
+6. `scripts/benchmark_llm_models.py`
+   - Dual-benchmark runner comparing candidate LLM models from the e-infra API on predicting CEDICT-formatted Pinyin (with and without sentence context).
+7. `scripts/benchmark_categories.py`
+   - Evaluates LLM accuracy across stratified samples from the 7 acceptable morphological categories (`ChatGPT Acceptable Categories ABCDEFH.txt`).
+
+### LLM Model Selection
+Following rigorous multi-family benchmarking across 6 model families (see [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md)), **`glm-5.3`** was selected as the primary model:
+- **Dictionary Ground Truth Accuracy**: **90.00%** (highest across all tested models, tied with `glm-5.2`).
+- **Category Accuracy on Curated Residuals**: **95.71%** (100% on Categories A, B, C, D, E, F; only minor spoken tone sandhi divergence on numerals).
+- **Latency**: Sub-second (**0.82s** average).
+- **Formatting**: Fully format-compliant with numbered tones (1-5), neutral tone `5`, and proper noun capitalization.
 
 ---
 

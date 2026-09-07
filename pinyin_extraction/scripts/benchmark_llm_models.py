@@ -25,8 +25,17 @@ from pinyin_extraction.scripts.extract_sentence_context import batch_extract_sen
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
+# Load .env if present
+for env_candidate in ['.env', 'pinyin_extraction/.env', '../.env']:
+    if os.path.exists(env_candidate):
+        with open(env_candidate, 'r', encoding='utf-8') as f:
+            for line in f:
+                if '=' in line and not line.startswith('#'):
+                    k, v = line.strip().split('=', 1)
+                    os.environ[k] = v
+
 DEFAULT_ENDPOINT = "https://llm.ai.e-infra.cz/v1/chat/completions"
-DEFAULT_API_KEY = ""
+DEFAULT_API_KEY = os.environ.get("E_INFRA_API_TOKEN", "")
 README_OUTPUT = "pinyin_extraction/BENCHMARK_RESULTS.md"
 
 FEW_SHOT_GUIDE = (
@@ -43,7 +52,9 @@ FEW_SHOT_GUIDE = (
     "- DO NOT omit neutral tone number like 'wo3 men' or use 0 like 'wo3 men0' (use 5 for neutral tone)."
 )
 
-def call_llm_api(prompt_text: str, model: str, endpoint: str = DEFAULT_ENDPOINT, api_key: str = DEFAULT_API_KEY) -> tuple[str, float]:
+def call_llm_api(prompt_text: str, model: str, endpoint: str = DEFAULT_ENDPOINT, api_key: str = None) -> tuple[str, float]:
+    if api_key is None:
+        api_key = DEFAULT_API_KEY or os.environ.get("E_INFRA_API_TOKEN", "")
     headers = {
         "Content-Type": "application/json",
         "Authorization": f"Bearer {api_key}"
@@ -58,19 +69,18 @@ def call_llm_api(prompt_text: str, model: str, endpoint: str = DEFAULT_ENDPOINT,
             {"role": "user", "content": prompt_text}
         ],
         "temperature": 0.0,
-        "max_tokens": 600
+        "max_tokens": 1000
     }
     t0 = time.time()
     max_retries = 3
     for attempt in range(max_retries):
         req = urllib.request.Request(endpoint, data=json.dumps(payload).encode('utf-8'), headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=8) as resp:
+            with urllib.request.urlopen(req, timeout=20) as resp:
                 result = json.loads(resp.read().decode('utf-8'))
                 t1 = time.time()
                 msg = result['choices'][0]['message']
-                content = msg.get('content', '')
-                # If content is empty, check if response was routed into reasoning_content
+                content = msg.get('content') or ''
                 if not content and 'reasoning_content' in msg:
                     content = "" # Keep standard behavior for thinking models
                 return (content.strip() if content else "", t1 - t0)
@@ -152,16 +162,20 @@ def generate_markdown_report(sample_df: pd.DataFrame, no_ctx_results: dict, with
         diff_str = f"+{diff:.2f}%" if diff >= 0 else f"{diff:.2f}%"
         lat = f"{with_ctx.get('avg_latency', 0.0):.3f}s"
         
-        if model == 'deepseek-v4-flash':
-            eval_str = "**Recommended**: High accuracy & fast (Direct output)"
-        elif model == 'glm-5.2':
-            eval_str = "High accuracy, but slow thinking model"
-        elif model == 'kimi-k3':
+        acc_val = with_ctx.get('accuracy', 0.0)
+        lat_val = with_ctx.get('avg_latency', 0.0)
+        if acc_val >= 80.0 and lat_val < 1.0:
+            eval_str = "**Top Performer**: High accuracy & sub-second latency"
+        elif acc_val >= 80.0:
+            eval_str = "High accuracy, moderate reasoning latency"
+        elif acc_val >= 65.0 and lat_val < 1.0:
+            eval_str = "Fast direct completion, moderate accuracy"
+        elif acc_val >= 65.0:
+            eval_str = "Moderate accuracy"
+        elif lat_val > 5.0:
             eval_str = "High latency reasoning model"
-        elif model == 'qwen3.5-122b':
-            eval_str = "Fast, lower accuracy"
         else:
-            eval_str = "Low accuracy / Reasoning token limits"
+            eval_str = "Lower accuracy on numbered tones"
             
         table_rows.append(f"| **`{model}`** | **{acc_no}** | **{acc_with}** | {diff_str} | {lat} | {eval_str} |")
 

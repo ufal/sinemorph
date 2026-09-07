@@ -39,7 +39,7 @@ if os.path.exists(env_path):
                 os.environ[k] = v
 
 DEFAULT_ENDPOINT = "https://llm.ai.e-infra.cz/v1/chat/completions"
-DEFAULT_MODEL = "deepseek-v4-flash"
+DEFAULT_MODEL = "glm-5.3"
 DEFAULT_API_KEY = os.environ.get("E_INFRA_API_TOKEN", "")
 CACHE_FILE = "output/llm_predictions_cache.json" if os.path.exists("output") else "pinyin_extraction/output/llm_predictions_cache.json"
 
@@ -107,38 +107,39 @@ def process_llm_prompts(
     endpoint: str = DEFAULT_ENDPOINT,
     model: str = DEFAULT_MODEL,
     api_key: str = DEFAULT_API_KEY,
-    workers: int = 20,
+    workers: int = 8,
     dry_run: bool = False,
-    max_samples: int = 5,
-    force_recompute: bool = False
+    max_samples: int = None,
+    force_recompute: bool = False,
+    filter_file: str = None
 ):
-    print(f"=== LLM Batch Processor ({'DRY RUN' if dry_run else 'LIVE RUN'}) ===")
-    print(f"Target Model:  {model}")
-    print(f"API Endpoint:  {endpoint}")
-    print(f"Prompt Source: {prompts_file}")
-    
     if not os.path.exists(prompts_file):
-        print(f"Error: {prompts_file} not found. Please run 'make llm' first.")
+        print(f"Error: {prompts_file} not found. Please run 'make llm' first.", flush=True)
         return
 
     with open(prompts_file, 'r', encoding='utf-8') as f:
         prompts = [json.loads(line) for line in f if line.strip()]
 
-    print(f"Loaded {len(prompts)} total prompt payloads.")
+    print(f"Loaded {len(prompts)} total prompt payloads.", flush=True)
     
+    if filter_file and os.path.exists(filter_file):
+        with open(filter_file, 'r', encoding='utf-8') as f:
+            allowed_words = set(line.strip() for line in f if line.strip())
+        prompts = [p for p in prompts if p['headword'] in allowed_words]
+        print(f"Filtered to {len(prompts)} prompts matching {filter_file}", flush=True)
+
     if force_recompute:
-        print("[FORCE RECOMPUTE] Clearing existing cache to re-predict all headwords from scratch.")
+        print("[FORCE RECOMPUTE] Clearing existing cache to re-predict all headwords from scratch.", flush=True)
         predictions = {}
     else:
         predictions = load_cache()
-        print(f"Loaded {len(predictions)} cached predictions from {CACHE_FILE}")
+        print(f"Loaded {len(predictions)} cached predictions from {CACHE_FILE}", flush=True)
 
-    limit = max_samples if dry_run else len(prompts)
-    target_prompts = prompts[:limit]
+    target_prompts = prompts[:max_samples] if max_samples else prompts
 
     # Filter prompts that are not yet in predictions cache
     unprocessed = [p for p in target_prompts if p['headword'] not in predictions]
-    print(f"Remaining entries to process: {len(unprocessed)}")
+    print(f"Remaining entries to process: {len(unprocessed)}", flush=True)
 
     if dry_run:
         print(f"\n[DRY RUN MODE] Simulating first {min(max_samples, len(target_prompts))} entries:\n")
@@ -209,10 +210,11 @@ if __name__ == "__main__":
     parser.add_argument("--endpoint", default=DEFAULT_ENDPOINT, help="OpenAI-compatible API endpoint URL")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Model ID")
     parser.add_argument("--api-key", default=DEFAULT_API_KEY, help="API Key")
-    parser.add_argument("--workers", type=int, default=4, help="Number of parallel worker threads")
+    parser.add_argument("--workers", type=int, default=8, help="Number of parallel worker threads")
     parser.add_argument("--dry-run", action="store_true", default=False, help="Run dry run sample mode")
-    parser.add_argument("--max-samples", type=int, default=5, help="Number of samples in dry run mode")
-    parser.add_argument("--force-recompute", action="store_true", default=False, help="Clear cache and recompute all 6616 prompts")
+    parser.add_argument("--max-samples", type=int, default=None, help="Number of samples to process (default: all)")
+    parser.add_argument("--force-recompute", action="store_true", default=False, help="Clear cache and recompute prompts")
+    parser.add_argument("--filter-file", default=None, help="Path to plain text file containing allowed headwords")
     args = parser.parse_args()
 
     process_llm_prompts(
@@ -225,5 +227,6 @@ if __name__ == "__main__":
         workers=args.workers,
         dry_run=args.dry_run,
         max_samples=args.max_samples,
-        force_recompute=args.force_recompute
+        force_recompute=args.force_recompute,
+        filter_file=args.filter_file
     )

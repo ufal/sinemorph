@@ -1,5 +1,5 @@
 """
-Splits the massive _TEDTALKS.zh-00.xml file into smaller well-formed XML chunks.
+Splits the massive _SUBTITLES.zh-00.xml file into smaller well-formed XML chunks.
 Splits are made strictly at <text> tag boundaries to preserve source metadata and sentence contexts.
 """
 
@@ -7,7 +7,7 @@ import os
 import re
 
 def main():
-    input_file = r"e:\sinemorph\data\raw\intercorp\corpus\_TEDTALKS.zh-00.xml"
+    input_file = r"e:\sinemorph\data\raw\intercorp\corpus\_SUBTITLES.zh-00.xml"
     output_dir = r"e:\sinemorph\data\raw\intercorp\corpus\chunks"
     target_sentences = 500000
 
@@ -26,12 +26,12 @@ def main():
     total_sentences = 0
     total_texts = 0
 
-    def write_chunk(texts, index):
-        out_path = os.path.join(output_dir, f"_TEDTALKS_part_{index:02d}.xml")
-        print(f"Writing chunk {index} to {out_path} ({len(texts)} texts, {chunk_sentences:,} sentences)...")
+    def write_chunk(texts, index, sentences_in_chunk):
+        out_path = os.path.join(output_dir, f"_SUBTITLES_part_{index:02d}.xml")
+        print(f"Writing chunk {index} to {out_path} ({len(texts)} texts, {sentences_in_chunk:,} sentences)...")
         with open(out_path, "w", encoding="utf-8") as f:
             f.write('<?xml version="1.0" encoding="utf-8"?>\n')
-            f.write(f'<doc id="_TEDTALKS_part_{index:02d}">\n')
+            f.write(f'<doc id="_SUBTITLES_part_{index:02d}">\n')
             for text_str in texts:
                 f.write(text_str)
                 if not text_str.endswith("\n"):
@@ -65,7 +65,7 @@ def main():
 
                     # If adding this would exceed target, write current chunk first (if not empty)
                     if chunk_sentences + text_s_count > target_sentences and chunk_texts:
-                        write_chunk(chunk_texts, chunk_index)
+                        write_chunk(chunk_texts, chunk_index, chunk_sentences)
                         chunk_index += 1
                         chunk_texts = []
                         chunk_sentences = 0
@@ -78,7 +78,7 @@ def main():
 
     # Write final chunk if there are any remaining texts
     if chunk_texts:
-        write_chunk(chunk_texts, chunk_index)
+        write_chunk(chunk_texts, chunk_index, chunk_sentences)
         chunk_index += 1
 
     print("-" * 50)
