@@ -180,6 +180,7 @@ R5_TONE_MAP = {
     "出溜儿": {"liur5": "liu1 r5"},
     "信行儿": {"xingr5": "xing2 r5"},
     "哥们儿": {"menr5": "men5 r5"},
+    "娘们儿": {"menr5": "men5 r5"},
     "趿拉儿": {"lar5": "la1 r5"},
     "蝈蝈儿": {"guor5": "guo1 r5"},
     "蛐蛐儿": {"qur5": "qu1 r5"},
