@@ -213,19 +213,19 @@ def run_pipeline(
     with open(cache_path, 'r', encoding='utf-8') as f:
         cache = json.load(f)
 
-    # Identify residual headwords
+    # Identify residual headwords in Moedict dataset
     is_residual = df_moe['pronunc'].str.strip() == ''
     
     # Keep dictionary headwords + accepted residual headwords
     to_keep_mask = (~is_residual) | (df_moe['headword'].isin(acceptable_words))
     
     dropped_count = (~to_keep_mask).sum()
-    print(f"\nTotal headwords before filtering: {len(df_final)}")
+    print(f"\nTotal headwords before filtering: {len(df_moe)}")
     print(f"Dictionary-covered headwords:     {(~is_residual).sum()}")
     print(f"Accepted residual headwords:       {(is_residual & df_moe['headword'].isin(acceptable_words)).sum()}")
     print(f"Rejected residual headwords:       {dropped_count} (DROPPING FROM DATASET)")
     
-    df_kept = df_final[to_keep_mask].copy()
+    df_kept = df_moe[to_keep_mask].copy()
     print(f"Target headwords after filtering:  {len(df_kept)}")
 
     # Process and sanitize rows
@@ -245,8 +245,8 @@ def run_pipeline(
         if hw == '硂琌倒':
             hw = '这是给'
             pron = 'zhe4 shi4 gei3'
-        elif is_residual.loc[idx] and hw in cache:
-            pron = cache[hw]
+        elif is_residual.loc[idx]:
+            pron = cache.get(hw, pron)
 
         clean_p = clean_pinyin_entry(hw, pron, pos)
         
@@ -323,7 +323,9 @@ if __name__ == '__main__':
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     default_final = os.path.join(base_dir, 'output', 'sinemorph_0.6_final.tsv')
     default_moe = os.path.join(base_dir, 'output', 'sinemorph_0.5_moedict.tsv')
-    default_cat = os.path.join(base_dir, 'ChatGPT Acceptable Categories ABCDEFH.txt')
+    default_cat_mod = os.path.join(base_dir, 'ChatGPT Acceptable Categories ABCDEF H(modified).txt')
+    default_cat_orig = os.path.join(base_dir, 'ChatGPT Acceptable Categories ABCDEFH.txt')
+    default_cat = default_cat_mod if os.path.exists(default_cat_mod) else default_cat_orig
     default_cache = os.path.join(base_dir, 'output', 'llm_predictions_cache.json')
 
     parser = argparse.ArgumentParser(description="Clean, filter, and normalize Sinemorph dataset.")
