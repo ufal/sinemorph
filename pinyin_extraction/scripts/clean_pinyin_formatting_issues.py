@@ -199,8 +199,9 @@ def run_pipeline(
     print("=============================================================")
     print("Sinemorph Pinyin Sanitization & Normalization Pipeline")
     print("=============================================================")
-    print(f"Loading input dataset: {final_tsv_path}")
-    df_final = pd.read_csv(final_tsv_path, sep='\t', dtype=str, keep_default_na=False)
+    if os.path.exists(final_tsv_path):
+        print(f"Loading input dataset: {final_tsv_path}")
+        df_final = pd.read_csv(final_tsv_path, sep='\t', dtype=str, keep_default_na=False)
     
     print(f"Loading phase 3 Moedict dataset: {moedict_tsv_path}")
     df_moe = pd.read_csv(moedict_tsv_path, sep='\t', dtype=str, keep_default_na=False)
@@ -323,9 +324,15 @@ if __name__ == '__main__':
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     default_final = os.path.join(base_dir, 'output', 'sinemorph_0.6_final.tsv')
     default_moe = os.path.join(base_dir, 'output', 'sinemorph_0.5_moedict.tsv')
+    default_cat_abcdef = os.path.join(base_dir, 'ChatGPT Acceptable Categories ABCDEF.txt')
     default_cat_mod = os.path.join(base_dir, 'ChatGPT Acceptable Categories ABCDEF H(modified).txt')
     default_cat_orig = os.path.join(base_dir, 'ChatGPT Acceptable Categories ABCDEFH.txt')
-    default_cat = default_cat_mod if os.path.exists(default_cat_mod) else default_cat_orig
+    if os.path.exists(default_cat_abcdef):
+        default_cat = default_cat_abcdef
+    elif os.path.exists(default_cat_mod):
+        default_cat = default_cat_mod
+    else:
+        default_cat = default_cat_orig
     default_cache = os.path.join(base_dir, 'output', 'llm_predictions_cache.json')
 
     parser = argparse.ArgumentParser(description="Clean, filter, and normalize Sinemorph dataset.")

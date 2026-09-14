@@ -24,8 +24,10 @@ BOTH_SAMPLES := $(OUTPUT_DIR)/both_dicts_eval_samples.tsv
 LLM_DATASET := $(OUTPUT_DIR)/sinemorph_0.6_final.tsv
 LLM_PROMPTS := $(OUTPUT_DIR)/llm_prompts.jsonl
 LLM_SAMPLES := $(OUTPUT_DIR)/llm_eval_samples.tsv
+CATEGORIES_FILE := ChatGPT\ Acceptable\ Categories\ ABCDEF.txt
+LLM_CACHE := $(OUTPUT_DIR)/llm_predictions_cache.json
 
-.PHONY: all cedict sample-cedict moedict sample-moedict sample-both llm sample-llm clean
+.PHONY: all cedict sample-cedict moedict sample-moedict sample-both llm prompts sample-llm clean
 
 # Run entire end-to-end pipeline
 all: cedict sample-cedict moedict sample-moedict sample-both llm sample-llm
@@ -76,16 +78,27 @@ $(BOTH_SAMPLES): $(MOEDICT_DATASET)
 		--output $(BOTH_SAMPLES) \
 		--stage Both
 
-# Step 5: Context-Aware LLM Fallback Generation
+# Step 5: Residual Headword Filtering, Sanitization & LLM Population
 llm: $(LLM_DATASET)
 
-$(LLM_DATASET): $(MOEDICT_DATASET)
+$(LLM_DATASET): $(MOEDICT_DATASET) $(CATEGORIES_FILE) $(LLM_CACHE)
+	$(PYTHON) $(SCRIPTS_DIR)/clean_pinyin_formatting_issues.py \
+		--moedict $(MOEDICT_DATASET) \
+		--categories "$(CATEGORIES_FILE)" \
+		--cache $(LLM_CACHE) \
+		--output $(LLM_DATASET)
+
+# Optional: Generate LLM Prompts jsonl
+prompts: $(LLM_PROMPTS)
+
+$(LLM_PROMPTS): $(MOEDICT_DATASET) $(DATA_CEDICT) $(DATA_MOEDICT)
 	$(PYTHON) $(SCRIPTS_DIR)/llm_fallback.py \
 		--input $(MOEDICT_DATASET) \
 		--cedict $(DATA_CEDICT) \
 		--moedict $(DATA_MOEDICT) \
-		--output $(LLM_DATASET) \
+		--output $(LLM_DATASET).tmp \
 		--prompts $(LLM_PROMPTS)
+	$(PYTHON) -c "import os; os.remove('$(LLM_DATASET).tmp') if os.path.exists('$(LLM_DATASET).tmp') else None"
 
 # Step 6: LLM Evaluation Sampling
 sample-llm: $(LLM_SAMPLES)
