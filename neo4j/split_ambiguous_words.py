@@ -423,7 +423,7 @@ def execute_word_splits(
         p.is_ambiguous = true
     """
 
-    # Step 2: Create child nodes & reversed [:word_ambiguity] relationships: (child)-[:word_ambiguity]->(parent)
+    # Step 2: Create child nodes & [:word_ambiguity] relationships: (parent)-[:word_ambiguity]->(child)
     cypher_children = """
     UNWIND $batch AS item
     MATCH (parent:word {word_id: item.parent_word_id})
@@ -435,7 +435,7 @@ def execute_word_splits(
                   child.main_pos = child_data.resolved_pos,
                   child.freq_ppm = item.freq_ppm,
                   child.is_ambiguous = false
-    MERGE (child)-[:word_ambiguity]->(parent)
+    MERGE (parent)-[:word_ambiguity]->(child)
     """
 
     start_time = time.time()
@@ -451,10 +451,50 @@ def execute_word_splits(
     print(f"\nAmbiguous word splitting completed in {dt:.2f} seconds.")
 
 
+def get_base_syllable(syl: str) -> str:
+    """Extracts base letter syllable(s) by removing tone digits 1-5."""
+    words = syl.split()
+    return ' '.join(re.sub(r'[1-5]', '', w).lower() for w in words)
+
+
+def build_morpheme_lookup(tsv_path: str) -> Dict[Tuple[str, str], str]:
+    """Maps each (character, raw_syllable) to its base-grouped morpheme_id."""
+    char_base_groups = defaultdict(lambda: defaultdict(set))
+    with open(tsv_path, 'r', encoding='utf-8') as f:
+        reader = csv.DictReader(f, delimiter='\t')
+        p_col = 'pinyin' if 'pinyin' in reader.fieldnames else ('pronunc' if 'pronunc' in reader.fieldnames else None)
+        for row in reader:
+            hw = row['headword'].strip()
+            pron = row[p_col].strip()
+            if not hw or not pron:
+                continue
+            L = len(hw)
+            for rd in pron.split(' / '):
+                syls = rd.strip().split()
+                if len(syls) == L:
+                    for c, s in zip(hw, syls):
+                        base = get_base_syllable(s)
+                        char_base_groups[c][base].add(s)
+                elif L == 1:
+                    s = rd.strip()
+                    base = get_base_syllable(s)
+                    char_base_groups[hw][base].add(s)
+
+    lookup = {}
+    for c, base_dict in char_base_groups.items():
+        for base, s_set in base_dict.items():
+            sorted_s = sorted(s_set, key=lambda x: (x.lower(), x))
+            mid = f"{c}_{' / '.join(sorted_s)}"
+            for s in s_set:
+                lookup[(c, s)] = mid
+    return lookup
+
+
 def connect_ambiguous_and_child_words_to_morphemes(
     driver: Driver,
     database: str,
-    split_words: List[Dict[str, Any]]
+    split_words: List[Dict[str, Any]],
+    tsv_path: str
 ):
     """
     Connects morphemes according to morphological commonality:
@@ -467,9 +507,12 @@ def connect_ambiguous_and_child_words_to_morphemes(
     with driver.session(database=database) as session:
         r1 = session.run("MATCH (p:word {is_ambiguous: true})-[r:contains_morph]->() DELETE r")
         d1 = r1.consume().counters.relationships_deleted
-        r2 = session.run("MATCH (c:word)-[:word_ambiguity]->(:word {is_ambiguous: true}) MATCH (c)-[r:contains_morph]->() DELETE r")
+        r2 = session.run("MATCH (:word {is_ambiguous: true})-[:word_ambiguity]->(c:word) MATCH (c)-[r:contains_morph]->() DELETE r")
         d2 = r2.consume().counters.relationships_deleted
         print(f"Cleared {d1:,} parent morpheme edges and {d2:,} child morpheme edges for clean ingestion.")
+
+    print("\nBuilding morpheme lookup table...")
+    morpheme_lookup = build_morpheme_lookup(tsv_path)
 
     print("\nPartitioning common vs. differentiating morphemes...")
     parent_edges = set()
@@ -495,10 +538,11 @@ def connect_ambiguous_and_child_words_to_morphemes(
                 elif L == 1:
                     syls_at_pos.add(rd.strip())
 
-            if len(syls_at_pos) == 1:
+            m_ids_at_pos = {morpheme_lookup.get((char, s), f"{char}_{s}") for s in syls_at_pos}
+            if len(m_ids_at_pos) == 1:
                 # Common to ALL readings of the word -> attach ONLY to ambiguous parent
-                common_syl = next(iter(syls_at_pos))
-                parent_edges.add((pid, f"{char}_{common_syl}", pos, types[pos]))
+                common_mid = next(iter(m_ids_at_pos))
+                parent_edges.add((pid, common_mid, pos, types[pos]))
             else:
                 # Differentiating syllable -> attach ONLY to corresponding child nodes
                 for ch in w['children']:
@@ -506,9 +550,13 @@ def connect_ambiguous_and_child_words_to_morphemes(
                     for rd in ch['grouped_readings']:
                         syls = rd.strip().split()
                         if len(syls) == L:
-                            child_edges.add((cid, f"{char}_{syls[pos]}", pos, types[pos]))
+                            s = syls[pos]
+                            mid = morpheme_lookup.get((char, s), f"{char}_{s}")
+                            child_edges.add((cid, mid, pos, types[pos]))
                         elif L == 1:
-                            child_edges.add((cid, f"{hw}_{rd.strip()}", 0, "root"))
+                            s = rd.strip()
+                            mid = morpheme_lookup.get((hw, s), f"{hw}_{s}")
+                            child_edges.add((cid, mid, 0, "root"))
 
     print(f"Common morpheme edges (to ambiguous parents):    {len(parent_edges):,}")
     print(f"Differentiating morpheme edges (to child words): {len(child_edges):,}")
@@ -563,9 +611,9 @@ def verify_graph_state(driver: Driver, database: str):
         r = session.run("MATCH (w:word {is_ambiguous: true}) RETURN count(w) AS total").single()
         print(f"Ambiguous parent (:word) nodes:                {r['total']:7,d}")
 
-        # Word ambiguity edges (child -> parent)
-        r = session.run("MATCH (c:word)-[r:word_ambiguity]->(p:word) RETURN count(r) AS total").single()
-        print(f"[:word_ambiguity] relationships (child->parent): {r['total']:7,d}")
+        # Word ambiguity edges (parent -> child)
+        r = session.run("MATCH (p:word)-[r:word_ambiguity]->(c:word) RETURN count(r) AS total").single()
+        print(f"[:word_ambiguity] relationships (parent->child): {r['total']:7,d}")
 
         # Check contains_morph on ambiguous parents (common morphemes)
         r = session.run("MATCH (p:word {is_ambiguous: true})-[r:contains_morph]->() RETURN count(r) AS total").single()
@@ -573,7 +621,7 @@ def verify_graph_state(driver: Driver, database: str):
 
         # Check contains_morph on child words (differentiating morphemes)
         r = session.run("""
-        MATCH (c:word)-[:word_ambiguity]->(p:word {is_ambiguous: true})
+        MATCH (:word {is_ambiguous: true})-[:word_ambiguity]->(c:word)
         MATCH (c)-[r:contains_morph]->(m:morpheme)
         RETURN count(r) AS total
         """).single()
@@ -585,28 +633,28 @@ def verify_graph_state(driver: Driver, database: str):
         for hw in sample_words:
             records = session.run("""
             MATCH (w:word {headword: $hw})
-            OPTIONAL MATCH (w)-[out_amb:word_ambiguity]->(parent_target:word)
-            OPTIONAL MATCH (incoming_child:word)-[in_amb:word_ambiguity]->(w)
+            OPTIONAL MATCH (w)-[out_amb:word_ambiguity]->(child_target:word)
+            OPTIONAL MATCH (parent_src:word)-[in_amb:word_ambiguity]->(w)
             OPTIONAL MATCH (w)-[cm:contains_morph]->(m:morpheme)
             RETURN w.headword AS headword, w.pinyin AS pinyin, w.word_id AS word_id,
                    w.is_ambiguous AS is_ambiguous, w.main_pos AS main_pos,
-                   parent_target.word_id AS parent_target,
-                   collect(DISTINCT incoming_child.word_id) AS incoming_children,
+                   parent_src.word_id AS parent_src,
+                   collect(DISTINCT child_target.word_id) AS child_targets,
                    collect(DISTINCT m.morpheme_id + ' (pos:' + toString(cm.position) + ', ' + cm.morpheme_type + ')') AS morphs
             ORDER BY w.is_ambiguous DESC, w.word_id ASC
             """, hw=hw).data()
 
             for rec in records:
                 if rec['is_ambiguous']:
-                    children_str = ', '.join(rec['incoming_children']) if rec['incoming_children'] else 'None'
+                    children_str = ', '.join(rec['child_targets']) if rec['child_targets'] else 'None'
                     morphs_str = ', '.join(rec['morphs']) if rec['morphs'] else 'None (all positions differ)'
                     print(f"  Parent 【{rec['headword']}】 ({rec['word_id']}):")
-                    print(f"    <- Incoming [:word_ambiguity] Children: {children_str}")
+                    print(f"    -> Outgoing [:word_ambiguity] Children: {children_str}")
                     print(f"    - Common Morphemes: {morphs_str}")
                 else:
-                    if rec['parent_target']:
+                    if rec['parent_src']:
                         print(f"  Child Node 【{rec['word_id']}】:")
-                        print(f"    -> Points to Parent: {rec['parent_target']}")
+                        print(f"    <- Child of Parent: {rec['parent_src']}")
                         print(f"    -> Differentiating Morphemes: {', '.join(rec['morphs'])}")
                     else:
                         print(f"  Unsplit Word 【{rec['headword']}】: pinyin='{rec['pinyin']}', POS='{rec['main_pos']}' (Tone-only preserved)")
@@ -645,7 +693,7 @@ def main():
         migrate_constraints(driver, args.database)
         update_standard_and_tone_words(driver, args.database, single_reading_words + tone_only_words)
         execute_word_splits(driver, args.database, split_words)
-        connect_ambiguous_and_child_words_to_morphemes(driver, args.database, split_words)
+        connect_ambiguous_and_child_words_to_morphemes(driver, args.database, split_words, args.tsv)
         verify_graph_state(driver, args.database)
     finally:
         driver.close()

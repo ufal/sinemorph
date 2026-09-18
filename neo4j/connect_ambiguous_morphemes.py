@@ -14,7 +14,6 @@ Umbrella Node properties:
   - morph: Character string (e.g. '行')
   - pinyin: '#AMBIGUOUS'
   - is_ambiguous: True
-  - is_proper_name: False
 
 Usage:
   # Dry run (inspect polyphonic characters without modifying Neo4j):
@@ -138,8 +137,7 @@ def create_umbrella_morphemes(
         MERGE (parent:morpheme {morpheme_id: item.morph + '_#AMBIGUOUS'})
         ON CREATE SET parent.morph = item.morph,
                       parent.pinyin = '#AMBIGUOUS',
-                      parent.is_ambiguous = true,
-                      parent.is_proper_name = false
+                      parent.is_ambiguous = true
         WITH parent, item
         UNWIND item.morpheme_ids AS child_id
         MATCH (child:morpheme {morpheme_id: child_id})
@@ -151,8 +149,7 @@ def create_umbrella_morphemes(
         MERGE (parent:morpheme {morpheme_id: item.morph + '_#AMBIGUOUS'})
         ON CREATE SET parent.morph = item.morph,
                       parent.pinyin = '#AMBIGUOUS',
-                      parent.is_ambiguous = true,
-                      parent.is_proper_name = false
+                      parent.is_ambiguous = true
         WITH parent, item
         UNWIND item.morpheme_ids AS child_id
         MATCH (child:morpheme {morpheme_id: child_id})

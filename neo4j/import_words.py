@@ -164,16 +164,10 @@ def load_dataset(tsv_path: str) -> List[Dict[str, Any]]:
 
 
 def setup_schema(driver: Driver, database: str, label: str):
-    """Ensures unique constraint on headword property for fast lookups and indexing."""
-    constraint_name = f"constraint_{label.lower()}_headword"
-    cypher_constraint = f"""
-    CREATE CONSTRAINT {constraint_name} IF NOT EXISTS
-    FOR (n:{label})
-    REQUIRE n.headword IS UNIQUE
-    """
-    print(f"Ensuring unique constraint on (:{label} {{headword}})...")
+    """Ensures index on headword property for fast lookups and indexing."""
+    print(f"Ensuring index on (:{label} {{headword}})...")
     with driver.session(database=database) as session:
-        session.run(cypher_constraint)
+        session.run("CREATE INDEX index_word_headword IF NOT EXISTS FOR (n:word) ON (n.headword)")
 
 
 def clear_existing_nodes(driver: Driver, database: str, label: str):

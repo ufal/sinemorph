@@ -6,10 +6,9 @@ Extracts unique character-syllable morphemes from sinemorph-0.6.tsv and imports
 them as :morpheme nodes in Neo4j.
 
 Node properties:
-  - morpheme_id: string (unique identifier, e.g. '中_Zhong1', '行_hang2')
+  - morpheme_id: string (unique identifier, e.g. '中_Zhong1 / zhong1 / zhong4', '行_hang2 / hang4 / hang5')
   - morph: string (single Chinese character, e.g. '中', '行')
-  - pinyin: string (associated Pinyin syllable, capitalization preserved)
-  - is_proper_name: boolean (True if syllable/word is capitalized or PROPN)
+  - pinyin: string (associated Pinyin syllable(s))
 
 Usage:
   # Dry run (test extraction without Neo4j connection):
@@ -21,8 +20,10 @@ Usage:
 
 import os
 import sys
+import re
 import time
 import argparse
+from collections import defaultdict
 import pandas as pd
 from typing import List, Dict, Any, Tuple, Set
 
@@ -112,8 +113,18 @@ def parse_arguments() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def get_base_syllable(syl: str) -> str:
+    """Extracts base letter syllable(s) by removing tone digits 1-5."""
+    words = syl.split()
+    return ' '.join(re.sub(r'[1-5]', '', w).lower() for w in words)
+
+
 def extract_morphemes(tsv_path: str) -> List[Dict[str, Any]]:
-    """Extracts unique (morph, pinyin) pairs from the dataset."""
+    """
+    Extracts unique morphemes from the dataset.
+    Pinyins that differ ONLY in tone for the same character are combined into a single node
+    (e.g. 'ge3' and 'ge4' -> 'ge3 / ge4').
+    """
     if not os.path.exists(tsv_path):
         raise FileNotFoundError(f"Dataset not found at: {tsv_path}")
 
@@ -124,12 +135,12 @@ def extract_morphemes(tsv_path: str) -> List[Dict[str, Any]]:
     if not pinyin_col:
         raise ValueError("TSV is missing required 'pinyin' or 'pronunc' column.")
 
-    morpheme_dict: Dict[str, Dict[str, Any]] = {}
+    # Structure: char_base_groups[char][base_syllable] = set of raw syllables
+    char_base_groups: Dict[str, Dict[str, Set[str]]] = defaultdict(lambda: defaultdict(set))
 
     for _, row in df.iterrows():
         hw = row["headword"].strip()
         pron = row[pinyin_col].strip()
-        is_propn = row.get("main_pos", "").strip() == "PROPN"
         if not hw or not pron:
             continue
 
@@ -138,33 +149,28 @@ def extract_morphemes(tsv_path: str) -> List[Dict[str, Any]]:
             syls = rd.strip().split()
             if len(syls) == L:
                 for c, s in zip(hw, syls):
-                    m_id = f"{c}_{s}"
-                    is_proper = s[0].isupper() or is_propn
-                    if m_id not in morpheme_dict:
-                        morpheme_dict[m_id] = {
-                            "morpheme_id": m_id,
-                            "morph": c,
-                            "pinyin": s,
-                            "is_proper_name": is_proper
-                        }
-                    elif is_proper and not morpheme_dict[m_id]["is_proper_name"]:
-                        morpheme_dict[m_id]["is_proper_name"] = True
+                    base = get_base_syllable(s)
+                    char_base_groups[c][base].add(s)
             elif L == 1:
                 # Metric character ligature or multi-syllable single character
                 s = rd.strip()
-                m_id = f"{hw}_{s}"
-                is_proper = s[0].isupper() or is_propn
-                if m_id not in morpheme_dict:
-                    morpheme_dict[m_id] = {
-                        "morpheme_id": m_id,
-                        "morph": hw,
-                        "pinyin": s,
-                        "is_proper_name": is_proper
-                    }
+                base = get_base_syllable(s)
+                char_base_groups[hw][base].add(s)
 
-    records = list(morpheme_dict.values())
+    records = []
+    for c, base_dict in char_base_groups.items():
+        for base, s_set in base_dict.items():
+            sorted_syls = sorted(s_set, key=lambda x: (x.lower(), x))
+            combined_pinyin = " / ".join(sorted_syls)
+            m_id = f"{c}_{combined_pinyin}"
+            records.append({
+                "morpheme_id": m_id,
+                "morph": c,
+                "pinyin": combined_pinyin
+            })
+
     unique_morphs = len(set(r["morph"] for r in records))
-    print(f"Extracted {len(records):,} unique :morpheme pairs across {unique_morphs:,} distinct characters.")
+    print(f"Extracted {len(records):,} combined :morpheme nodes across {unique_morphs:,} distinct characters.")
     return records
 
 
@@ -212,8 +218,7 @@ def batch_import_morphemes(
     UNWIND $batch AS item
     MERGE (m:morpheme {morpheme_id: item.morpheme_id})
     SET m.morph = item.morph,
-        m.pinyin = item.pinyin,
-        m.is_proper_name = item.is_proper_name
+        m.pinyin = item.pinyin
     """
 
     total = len(records)
@@ -257,21 +262,16 @@ def verify_morphemes(driver: Driver, database: str, expected_count: int):
         total = result.single()["total"]
         print(f"Total :morpheme nodes: {total:,} (Expected: {expected_count:,})")
 
-        # Proper names count
-        result = session.run("MATCH (m:morpheme) WHERE m.is_proper_name = true RETURN count(m) AS prop_count")
-        prop_count = result.single()["prop_count"]
-        print(f"Proper Name :morpheme nodes: {prop_count:,}")
-
         # Samples
         result = session.run("""
         MATCH (m:morpheme)
         WHERE m.morph IN ['中', '行', '国']
-        RETURN m.morpheme_id AS id, m.morph AS morph, m.pinyin AS pinyin, m.is_proper_name AS prop
+        RETURN m.morpheme_id AS id, m.morph AS morph, m.pinyin AS pinyin
         ORDER BY m.morph, m.pinyin
         """)
         print("\nSample morpheme nodes:")
         for rec in result:
-            print(f"  - id: {rec['id']:<14} | morph: {rec['morph']} | pinyin: {rec['pinyin']:<8} | is_proper_name: {rec['prop']}")
+            print(f"  - id: {rec['id']:<14} | morph: {rec['morph']} | pinyin: {rec['pinyin']:<8}")
 
 
 def main():
@@ -283,8 +283,6 @@ def main():
         print("\n[DRY RUN MODE]")
         print(f"Source TSV: {args.tsv}")
         print(f"Total :morpheme nodes to create: {len(records):,}")
-        proper_count = sum(1 for r in records if r["is_proper_name"])
-        print(f"Proper Name morphemes: {proper_count:,}")
         print("\nSample Morpheme Records (first 5):")
         for r in records[:5]:
             print(" ", r)

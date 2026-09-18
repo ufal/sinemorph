@@ -25,10 +25,11 @@ Usage:
 
 import os
 import sys
+import re
 import time
 import argparse
+from collections import Counter, defaultdict
 import pandas as pd
-from collections import Counter
 from typing import List, Dict, Any, Tuple, Set
 
 # Attempt to load .env from neo4j/ directory or repo root
@@ -172,6 +173,42 @@ def classify_morpheme_positions(headword: str) -> List[str]:
     return types
 
 
+def get_base_syllable(syl: str) -> str:
+    """Extracts base letter syllable(s) by removing tone digits 1-5."""
+    words = syl.split()
+    return ' '.join(re.sub(r'[1-5]', '', w).lower() for w in words)
+
+
+def build_morpheme_lookup(df: pd.DataFrame, pinyin_col: str) -> Dict[Tuple[str, str], str]:
+    """Maps each (character, raw_syllable) to its base-grouped morpheme_id."""
+    char_base_groups = defaultdict(lambda: defaultdict(set))
+    for _, row in df.iterrows():
+        hw = row["headword"].strip()
+        pron = row[pinyin_col].strip()
+        if not hw or not pron:
+            continue
+        L = len(hw)
+        for rd in pron.split(" / "):
+            syls = rd.strip().split()
+            if len(syls) == L:
+                for c, s in zip(hw, syls):
+                    base = get_base_syllable(s)
+                    char_base_groups[c][base].add(s)
+            elif L == 1:
+                s = rd.strip()
+                base = get_base_syllable(s)
+                char_base_groups[hw][base].add(s)
+
+    lookup = {}
+    for c, base_dict in char_base_groups.items():
+        for base, s_set in base_dict.items():
+            sorted_s = sorted(s_set, key=lambda x: (x.lower(), x))
+            mid = f"{c}_{' / '.join(sorted_s)}"
+            for s in s_set:
+                lookup[(c, s)] = mid
+    return lookup
+
+
 def extract_relationships(tsv_path: str) -> List[Dict[str, Any]]:
     """Extracts all unique (word, morpheme_id, position, morpheme_type) edges."""
     if not os.path.exists(tsv_path):
@@ -183,6 +220,9 @@ def extract_relationships(tsv_path: str) -> List[Dict[str, Any]]:
     pinyin_col = "pinyin" if "pinyin" in df.columns else ("pronunc" if "pronunc" in df.columns else None)
     if not pinyin_col:
         raise ValueError("TSV is missing required 'pinyin' or 'pronunc' column.")
+
+    print("Building morpheme lookup table...")
+    morpheme_lookup = build_morpheme_lookup(df, pinyin_col)
 
     edge_set: Set[Tuple[str, str, int, str]] = set()
 
@@ -201,13 +241,13 @@ def extract_relationships(tsv_path: str) -> List[Dict[str, Any]]:
                 for pos in range(L):
                     c = hw[pos]
                     s = syls[pos]
-                    m_id = f"{c}_{s}"
+                    m_id = morpheme_lookup[(c, s)]
                     m_type = types[pos]
                     edge_set.add((hw, m_id, pos, m_type))
             elif L == 1:
                 # Multi-syllable single character / metric ligature
                 s = rd.strip()
-                m_id = f"{hw}_{s}"
+                m_id = morpheme_lookup[(hw, s)]
                 edge_set.add((hw, m_id, 0, "root"))
 
     records = [
