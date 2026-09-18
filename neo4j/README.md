@@ -8,7 +8,7 @@ The graph models words, their constituent morphemes (character + Pinyin syllable
 
 ## 1. Architecture & Pipeline Overview
 
-The pipeline runs in four ordered stages:
+The pipeline runs in five ordered stages:
 
 ```mermaid
 flowchart TD
@@ -21,9 +21,14 @@ flowchart TD
     W --- E1
     E1 --- M
     M --> S4[4. connect_ambiguous_morphemes.py]
-    S4 --> U[(:morpheme {pinyin: '#AMBIGUOUS'})]
-    U --> E2[-(:morph_ambiguity)->]
+    S4 --> U1[(:morpheme {pinyin: '#AMBIGUOUS'})]
+    U1 --> E2[-(:morph_ambiguity)->]
     E2 --> M
+    W --> S5[5. split_ambiguous_words.py]
+    S5 --> U2[(:word {pinyin: '#AMBIGUOUS'})]
+    S5 --> W_CHILD[(:word {pinyin: <reading>})]
+    W_CHILD --> E3[-(:word_ambiguity)->]
+    E3 --> U2
 ```
 
 | Step | Script | Target | Count | Description |
@@ -32,20 +37,25 @@ flowchart TD
 | **2** | `neo4j/import_morphemes.py` | Nodes: `:morpheme` | **12,244** | Distinct character-syllable pairings |
 | **3** | `neo4j/connect_words_to_morphemes.py` | Edges: `[:contains_morph]` | **304,257** | Word-to-morpheme relations with position & affix type |
 | **4** | `neo4j/connect_ambiguous_morphemes.py` | Nodes & Edges | **2,097** umbrella nodes<br>**4,787** `[:morph_ambiguity]` | Connects polyphonic morphemes under umbrella parent nodes |
+| **5** | `neo4j/split_ambiguous_words.py` | Nodes & Edges | **1,632** ambiguous parents<br>**3,383** child `:word` nodes<br>**3,383** `[:word_ambiguity]` | Splits letter-differing words by pronunciation; resolves POS via Moedict |
 
 ---
 
 ## 2. Graph Schema & Attributes
 
 ### A. Node Label `:word`
-* **Uniqueness Constraint**: `(:word {headword})` is unique.
+* **Uniqueness Constraint**: `(:word {word_id})` is unique.
+* **Search Index**: Indexed on `w.headword` for fast lookup.
+* **Word Ambiguity**: Headwords with pronunciations differing in letters are transformed into ambiguous umbrella parents (`pinyin = '#AMBIGUOUS'`), with separate child `:word` nodes for each pronunciation variant. Tone-only differences (e.g. `ma4` vs `ma5`, `kan1` vs `kan4`) are preserved combined without splitting.
 
 | Property | Type | Example | Description |
 | :--- | :---: | :---: | :--- |
-| `headword` | `String` | `"中国"` | Unique headword string |
-| `pinyin` | `String` | `"Zhong1 guo2"` | CEDICT/Moedict multi-reading Pinyin |
+| `word_id` | `String` | `"中国_Zhong1 guo2"`, `"行_#AMBIGUOUS"`, `"行_hang2"` | Unique identifier (`{headword}_{pinyin}`) |
+| `headword` | `String` | `"中国"`, `"行"` | Headword character string |
+| `pinyin` | `String` | `"Zhong1 guo2"`, `"#AMBIGUOUS"`, `"hang2"` | Specific Pinyin reading or `'#AMBIGUOUS'` |
+| `is_ambiguous` | `Boolean` | `false`, `true` | `true` only for parent umbrella word nodes |
 | `freq_ppm` | `Float` | `1563.42` | Corpus frequency in Parts Per Million |
-| `main_pos` | `String` | `"NOUN"` | Dominant Part-of-Speech tag |
+| `main_pos` | `String` | `"NOUN"`, `"VERB"` | Part-of-Speech tag (resolved via Moedict for child nodes) |
 | `pos_distrib`| `String` | `"NOUN:0.98 | PROPN:0.02"` | Corpus POS distribution breakdown |
 
 ### B. Node Label `:morpheme`
@@ -63,6 +73,9 @@ flowchart TD
 
 ### C. Relationship `[:contains_morph]`
 * Direction: `(:word)-[:contains_morph]->(:morpheme)`
+* **Factorization on Split Words**:
+  - **Common Morphemes**: If a character position has the exact same pronunciation across all readings of a headword (e.g. `创_chuang1` in `重创`), it connects directly to the ambiguous parent node `(:word {pinyin: '#AMBIGUOUS'})`.
+  - **Differentiating Morphemes**: If a character position varies across readings (e.g. `重_chong2` vs `重_zhong4` in `重创`), each variant connects strictly to its corresponding child word node.
 
 | Property | Type | Example | Description |
 | :--- | :---: | :---: | :--- |
@@ -72,6 +85,11 @@ flowchart TD
 ### D. Relationship `[:morph_ambiguity]`
 * Direction: `(:morpheme {pinyin: '#AMBIGUOUS'})-[:morph_ambiguity]->(:morpheme {pinyin: <reading>})`
 * Connects the general character umbrella node to all its concrete pronunciation variants.
+
+### E. Relationship `[:word_ambiguity]`
+* Direction: `(:word {pinyin: <reading>})-[:word_ambiguity]->(:word {pinyin: '#AMBIGUOUS'})`
+* Connects a pronunciation-specific child lexical entry back to its ambiguous headword umbrella node.
+
 
 ---
 
@@ -131,10 +149,13 @@ python neo4j/connect_words_to_morphemes.py --dry-run
 
 # 4. Test ambiguous umbrella morphemes
 python neo4j/connect_ambiguous_morphemes.py --dry-run
+
+# 5. Test ambiguous word splitting & review files generation
+python neo4j/split_ambiguous_words.py --dry-run
 ```
 
 ### Ingestion into Neo4j
-Execute the four scripts in sequence:
+Execute the five scripts in sequence:
 ```bash
 # Step 1: Import 124,028 :word nodes
 python neo4j/import_words.py
@@ -147,6 +168,9 @@ python neo4j/connect_words_to_morphemes.py
 
 # Step 4: Connect polyphonic morphemes to umbrella parents (2,097 umbrella nodes, 4,787 edges)
 python neo4j/connect_ambiguous_morphemes.py
+
+# Step 5: Split ambiguous words into parent + child nodes (1,632 parents, 3,383 children, 3,383 edges)
+python neo4j/split_ambiguous_words.py
 ```
 
 ---
@@ -176,14 +200,55 @@ LIMIT 15;
 MATCH (u:morpheme {morph: '行', pinyin: '#AMBIGUOUS'})-[r:morph_ambiguity]->(variant:morpheme)
 RETURN u.morph, variant.pinyin, variant.morpheme_id;
 
-// 5. Query words connected across any pronunciation of a polyphonic character
-MATCH (u:morpheme {morph: '行', pinyin: '#AMBIGUOUS'})-[:morph_ambiguity]->(m:morpheme)<-[:contains_morph]-(w:word)
-RETURN m.pinyin, count(w) AS word_count, collect(w.headword)[..5] AS sample_words
-ORDER BY word_count DESC;
+// 5. Explore an ambiguous word and its specific pronunciation child nodes with resolved POS
+MATCH (child:word)-[r:word_ambiguity]->(parent:word {headword: '重创', pinyin: '#AMBIGUOUS'})
+RETURN parent.headword, child.pinyin, child.main_pos, child.word_id;
 
-// 6. Find the top 10 most polyphonic characters in the dictionary
-MATCH (u:morpheme {pinyin: '#AMBIGUOUS'})-[r:morph_ambiguity]->(m:morpheme)
-RETURN u.morph AS character, count(m) AS readings, collect(m.pinyin) AS pinyins
-ORDER BY readings DESC
+// 6. Traverse from a specific child word directly to its constituent morpheme readings
+MATCH (child:word {headword: '重创'})-[r:contains_morph]->(m:morpheme)
+RETURN child.word_id, child.pinyin, child.main_pos, r.position, r.morpheme_type, m.morpheme_id;
+
+// 7. Find top polyphonic words split in the dictionary
+MATCH (child:word)-[r:word_ambiguity]->(parent:word {pinyin: '#AMBIGUOUS'})
+RETURN parent.headword AS headword, count(child) AS num_readings, collect(child.pinyin + ' [' + child.main_pos + ']') AS readings
+ORDER BY num_readings DESC
 LIMIT 10;
 ```
+
+---
+
+## 6. Moedict Reference Extraction Pipelines
+
+### A. Morpheme (Character + Pinyin) to POS Mapping
+Extracts all free/syntactic single-character morpheme pronunciations along with their Chinese and Universal Dependencies (UPOS) parts of speech (bound morphemes without POS are filtered out):
+
+```bash
+# Generate filtered JSON and TSV reference mappings in neo4j/output/
+python neo4j/extract_pinyin_pos.py
+
+# Or run with --dry-run to inspect polyphone stats without writing files:
+python neo4j/extract_pinyin_pos.py --dry-run
+```
+
+* **`neo4j/output/morpheme_pinyin_pos.json`**: Hierarchical map of `character -> pinyin -> { bopomofo, zh_pos, upos }` across 11,161 characters.
+* **`neo4j/output/morpheme_pinyin_pos.tsv`**: Flat table with columns `character`, `pinyin`, `bopomofo`, `zh_pos`, `upos`, `is_polyphonic` across 12,610 entries.
+
+### B. Bound Morphemes to Compound Words Mapping
+Identifies all bound morphemes (黏著語素 / 連綿詞) that cannot stand alone as words and instead redirect to their host compound word (e.g. `㑩` $\rightarrow$ `儸儸`, `蝴` $\rightarrow$ `蝴蝶`, `葡` $\rightarrow$ `葡萄`):
+
+```bash
+# Generate bound morphemes TSV and JSON datasets
+python neo4j/extract_bound_morphemes.py
+```
+
+* **`neo4j/output/bound_morphemes.tsv`**: 1,605 bound morpheme references with columns:
+  `character_simp`, `character_trad`, `pinyin`, `bopomofo`, `associated_word_simp`, `associated_word_trad`, `associated_word_pinyin`, `associated_word_zh_pos`, `associated_word_upos`, `reference_text`
+* **`neo4j/output/bound_morphemes.json`**: Structured JSON dataset of bound morpheme references.
+
+### C. Word Ambiguity Review Datasets
+Generated by `neo4j/split_ambiguous_words.py` for manual verification and linguistic audit:
+* **`neo4j/output/split_ambiguous_words_review.tsv`**: All 1,632 words split into 3,383 pronunciation-specific nodes with their resolved POS and resolution method.
+* **`neo4j/output/tone_only_words_review.tsv`**: All 2,983 multi-pinyin words whose readings differ only in tone (e.g. `ma4` vs `ma5`, `kan1` vs `kan4`) and remain preserved as single un-split words.
+
+
+
