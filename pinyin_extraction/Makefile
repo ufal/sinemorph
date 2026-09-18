@@ -22,6 +22,7 @@ MOEDICT_SAMPLES := $(OUTPUT_DIR)/moedict_eval_samples.tsv
 BOTH_SAMPLES := $(OUTPUT_DIR)/both_dicts_eval_samples.tsv
 
 LLM_DATASET := $(OUTPUT_DIR)/sinemorph_0.6_final.tsv
+FINAL_ROOT_DATASET := ../sinemorph-0.6.tsv
 LLM_PROMPTS := $(OUTPUT_DIR)/llm_prompts.jsonl
 LLM_SAMPLES := $(OUTPUT_DIR)/llm_eval_samples.tsv
 CATEGORIES_FILE := ChatGPT\ Acceptable\ Categories\ ABCDEF.txt
@@ -87,6 +88,7 @@ $(LLM_DATASET): $(MOEDICT_DATASET) $(CATEGORIES_FILE) $(LLM_CACHE)
 		--categories "$(CATEGORIES_FILE)" \
 		--cache $(LLM_CACHE) \
 		--output $(LLM_DATASET)
+	$(PYTHON) -c "import shutil; shutil.copy2(r'$(LLM_DATASET)', r'$(FINAL_ROOT_DATASET)')"
 
 # Optional: Generate LLM Prompts jsonl
 prompts: $(LLM_PROMPTS)
