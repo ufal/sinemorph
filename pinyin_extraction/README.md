@@ -100,22 +100,128 @@ Following rigorous multi-family benchmarking across 6 model families (see [BENCH
 
 ---
 
-## 5. Running the Pipeline
+## 6. Universal Dependencies (UD v2) Part-of-Speech Enrichment & Phrase Elimination
 
-From the project root:
-```bash
-make pinyin
+Starting in Sinemorph 0.6, the pipeline incorporates an automated, multi-source **Universal Dependencies (UD v2) Part-of-Speech (POS) enrichment and phrase sanitation engine**.
+
+### 1. The Root Cause of Missing POS
+In earlier releases of Sinemorph (such as 0.5), Part-of-Speech tags and token distributions (`main_pos`, `pos_distrib`) were calculated exclusively from empirical corpus frequencies across the Intercorp and Leipzig corpora. 
+Consequently, **42,344 headwords had zero corpus occurrences (`freq_ppm = 0.0`)**, leaving both `main_pos` and `pos_distrib` completely unpopulated.
+
+### 2. Lexical Provenance Discovery
+Cross-referencing all 42,344 unannotated headwords against the raw and interim lexical resources revealed that **100.0% of these words originated from CEDICT or MOEDICT**:
+* **Present in CEDICT** (`data/interim/cedict.tsv`): **25,635** (60.5%)
+* **Present in MOEDICT** (`data/interim/moedict.tsv`): **22,845** (54.0%)
+* **Present in Both Dictionaries**: **6,136** (14.5%)
+* **Union (Present in at least one dictionary)**: **42,344 (100.0%)**
+
+### 3. Strict Universal Dependencies (UPOS) Compliance
+
+#### Elimination of Non-Standard Tags (`PHRASE`, `PROVERB`)
+`PHRASE` and `PROVERB` are not recognized in Universal Dependencies (UPOS has exactly 17 defined tags: `ADJ`, `ADV`, `INTJ`, `NOUN`, `PROPN`, `VERB`, `ADP`, `AUX`, `CCONJ`, `DET`, `NUM`, `PART`, `PRON`, `SCONJ`, `PUNCT`, `SYM`, `X`). Multi-word expressions, idioms (成語), proverbs (諺語), and allegorical sayings (歇後語) are not atomic words and should not be nodes in the Chinese morphological graph.
+
+All phrases are extracted into a persistent filter blocklist:
+* **`data/interim/phrases_and_idioms_to_filter.txt`** (and mirrored in `pinyin_extraction/output/`)
+* **618 multi-word phrases and idioms filtered out**, including:
+  * All 413 legacy `PHRASE` entries (e.g. `娘希匹`, `细思极恐`, `海底捞月`, `黑不溜秋`, `饱餐一顿`).
+  * All 10 legacy `PROVERB` entries (e.g. `酒后吐真言`, `血浓于水`, `虎父无犬子`, `成王败寇`).
+  * 73 CEDICT explicit idioms and sayings (e.g. `风韵犹存`, `颗粒无收`, `非黑即白`, `非诚勿扰`).
+  * 63 MOEDICT `歇後語` and `諺語` (e.g. `买咸鱼放生`, `人勤地不懒`, `关公卖豆腐`, `出手见高低`).
+  * 59 length $\ge 5$ colloquial sayings (e.g. `虎嘴上拔毛`, `不算一件事`, `颇不以为然`, `甘瓜抱苦蒂`, `粉团儿似的`).
+
+#### Onomatopoeia Standardized to `ADV`
+In Universal Dependencies:
+* While sound words in pure isolation or exclamations can be categorized as `INTJ`, Chinese ideophones and onomatopoeia (擬聲詞 / 象聲詞) overwhelmingly function syntactically as **adverbials (状语) modifying predicates** (e.g. 雨*淅淅瀝瀝*地下, 水*嘩啦啦*地流, *撲通*跳下水, *刺溜*滑過去).
+* Following UD Chinese-GSD treebank conventions, all onomatopoeias from MOEDICT (`擬聲詞`) and CEDICT (`(onom.)`) are strictly mapped to **`ADV`**.
+
+---
+
+### 4. Bound Morpheme Extraction (`bound_morphs_moedict.tsv`)
+
+Single-character entries in MOEDICT that lack independent syntactic Part of Speech and redirect to multi-character compounds (e.g., `參見「...」條`) are extracted as **bound morphemes (黏著語素 / 連綿詞)**.
+* **Extraction Script**: `neo4j/extract_bound_morphemes.py`
+* **Output Deliverable**: `data/interim/bound_morphs_moedict.tsv` (and `neo4j/output/bound_morphs_moedict.tsv`).
+* Contains **1,605 bound morpheme references** mapping single characters to their parent compounds (e.g., `玻` $\rightarrow$ `玻璃`, `蛛` $\rightarrow$ `蜘蛛`, `菠` $\rightarrow$ `菠菜`, `鵡` $\rightarrow$ `鸚鵡`).
+
+---
+
+### 5. Multi-Stage POS Enrichment Architecture
+
+The enrichment script `pinyin_extraction/scripts/enrich_headword_pos.py` executes 5 deterministic resolution stages:
+
+```
+[Missing Headwords (42,219)]
+        │
+        ├─► Stage 1: MOEDICT Single Characters (100% of length 1 resolved)
+        │      • Variant characters (「X」的異體字) ──► UPOS from canonical character X in morpheme_pinyin_pos.tsv
+        │      • Bound morphemes (參見「X」條) ──────► UPOS from compound word X in bound_morphs_moedict.tsv
+        │      • Explicit variant mapping ──────────► 18 archaic/variant characters resolved
+        │
+        ├─► Stage 2: MOEDICT Taxonomic Category Prefixes
+        │      • PROPN: 人名, 地名, 國名, 城市名, 縣名, 河川名, 山名, 湖泊名, 島名, 朝代名, 帝號 (1,262 words)
+        │      • NOUN:  植物名, 動物名, 病名, 書名, 職官名, 樂器名, 武器名, 星座名, 戲曲劇目, 量詞, 器具 (2,468 words)
+        │      • ADV:   擬聲詞 (Onomatopoeia) ──► 57 words
+        │
+        ├─► Stage 3: CEDICT Syntax, Classifiers, & English Head Parsing (25,227 words)
+        │      • VERB:  Infinitive syntax ('to <verb>') ──► 5,302 verbs
+        │      • NOUN:  Classifier tags ('CL:...'), domain tags ('(math.)', '(medicine)'), taxa ('(... species)')
+        │      • NLTK:  Lexical head POS parsing on English gloss phrases (noun/adj/adv heads)
+        │
+        ├─► Stage 4: MOEDICT Cross-Reference & Variant Propagation (1,085 words)
+        │      • 「X」的異體字, 參見「X」條, 同「X」, 也作「X」, 也稱為「X」 ──► Inherit UPOS of target X
+        │
+        └─► Stage 5: Expanded Definitional Formulas & Nominal Heads (5,889 words)
+               • Entity Definition Patterns: '一種...', '...的人', '...的器物', '...制度', '...時期' ──► NOUN
+               • Genre / Domain Entity Markers: 曲牌名, 詞牌名, 樂器名, 礦物名, 食物, 疾病, 官名 ──► NOUN
+               • Action Predicates: '親自...', '當面...', '招來...', '發生...', '釀造...' ──► VERB
+               • State Formulas: '形容...', '比喻心中...' ──► ADJ
+               • Nominal Head Suffixes: High-confidence compound heads (子, 机, 器, 学, 员, 师, 症, 剂) ──► NOUN
 ```
 
-Or within `pinyin_extraction/`:
-```bash
-make all           # Execute end-to-end pipeline
-make clean         # Wipe output directory
-make cedict        # Phase 1: CEDICT extraction
-make sample-cedict # Phase 2: CEDICT sampling
-make moedict       # Phase 3: MOEDICT extraction & union
-make sample-moedict# Phase 4: MOEDICT sampling
-make sample-both   # Phase 4b: Overlap sampling
-make llm           # Phase 5: LLM fallback & final dataset
-make sample-llm    # Phase 6: LLM sampling
+---
+
+### 6. Dataset Transformation & Final Audit
+
+#### Quantitative Comparison
+
+| Metric | Before POS Pipeline | After POS Pipeline | Net Impact |
+| :--- | :--- | :--- | :--- |
+| **Total Headwords** | 124,028 | **123,410** | **-618** (phrases/sayings removed) |
+| **Tagged Headwords** | 81,684 (65.86%) | **116,211 (94.17%)** | **+34,527** (+28.31% absolute increase) |
+| **Untagged Headwords** | 42,344 (34.14%) | **7,199 (5.83%)** | **-35,145** (-83.00% reduction) |
+| **Legacy `PHRASE` Tags** | 413 | **0** | **100% eliminated** |
+| **Legacy `PROVERB` Tags** | 10 | **0** | **100% eliminated** |
+
+#### Complete Universal Dependencies (UPOS) Distribution
+
 ```
+NOUN      : 73,889  (59.87%)
+VERB      : 28,139  (22.80%)
+ADJ       :  7,379   (5.98%)
+PROPN     :  3,723   (3.02%)
+ADV       :  1,618   (1.31%)  <-- Contains all onomatopoeias (擬聲詞)
+PART      :    502   (0.41%)
+NUM       :    200   (0.16%)
+PRON      :    187   (0.15%)
+AUX       :    186   (0.15%)
+ADP       :    146   (0.12%)
+DET       :     89   (0.07%)
+CCONJ     :     61   (0.05%)
+PUNCT     :     43   (0.03%)
+INTJ      :     42   (0.03%)
+X         :      6   (0.00%)
+SUFFIX    :      1   (0.00%)
+--------------------------------
+Untagged  :  7,199   (5.83%)
+```
+
+---
+
+### 7. File Deliverables & Pipeline Commands
+
+* **`pinyin_extraction/scripts/extract_phrases_and_idioms.py`**: Extracts multi-word phrases, chengyu, proverbs, and colloquial sayings across Sinemorph, CEDICT, and MOEDICT into `data/interim/phrases_and_idioms_to_filter.txt`.
+* **`pinyin_extraction/scripts/enrich_headword_pos.py`**: Runs the complete POS enrichment and phrase filtering pipeline.
+* **`data/interim/bound_morphs_moedict.tsv`**: Full mapping of MOEDICT single-character bound morphemes to parent compound words.
+* **`pinyin_extraction/output/sinemorph_0.6_final.tsv`**: Final deliverable dataset with standardized Pinyin, filtered phrases, and enriched UPOS tags.
+* **`sinemorph-0.6.tsv`**: Root-synchronized deliverable dataset.
+
