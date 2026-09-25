@@ -209,20 +209,32 @@ def parse_cedict_entry(meaning: str, known_pos: Dict[str, str]) -> Optional[Tupl
     if any(re.search(r'\((?:bird|fish|plant|tree|insect|mammal|animal)\s+species', s.lower()) for s in senses):
         return 'NOUN', "cedict_taxa_species"
 
-    # Verb infinitive: 'to <verb>'
-    first_clean = re.sub(r'^\([^\)]+\)\s*', '', senses[0]).strip()
+    # Clean leading and trailing parentheticals, punctuation, and classifier tags
+    first_clean = re.sub(r'^\([^\)]+\)\s*', '', senses[0])
+    first_clean = re.sub(r'\s*\([^\)]+\)\s*$', '', first_clean).strip()
+    first_clean = re.sub(r'[\.,;:\?!]\s*$', '', first_clean).strip()
     first_clean = re.sub(r'CL:.*$', '', first_clean).strip()
+
+    # Modal auxiliaries
+    if first_clean.lower() in ('must', 'should', 'ought to', 'can', 'could', 'may', 'might', 'would'):
+        return 'AUX', "cedict_modal_aux"
+
+    # Verb infinitive: 'to <verb>'
     if re.match(r'^to\s+[a-z]', first_clean.lower()):
         return 'VERB', "cedict_infinitive_to"
     if any(re.match(r'^to\s+[a-z]', re.sub(r'^\([^\)]+\)\s*', '', s).strip().lower()) for s in senses):
         return 'VERB', "cedict_any_sense_to"
 
+    # English nominal phrasal idioms (e.g. living will, goose down, hairdresser's)
+    if first_clean.lower().endswith((' down', "'s", ' will', ' memento', ' niacinamide', ' souvenir')):
+        return 'NOUN', "cedict_en_head_noun"
+
     # English head POS parsing via NLTK
-    if word_tokenize and pos_tag:
+    if word_tokenize and pos_tag and first_clean:
         tokens = word_tokenize(first_clean)
         if tokens:
             tags = pos_tag(tokens)
-            meaningful = [t for t in tags if t[1] not in ('.', 'IN', 'TO', 'DT', 'PRP$', 'CC')]
+            meaningful = [t for t in tags if t[1] not in ('.', 'IN', 'TO', 'DT', 'PRP$', 'CC', ':', '(', ')', "''", '``')]
             if not meaningful:
                 meaningful = tags
             last_word, last_tag = meaningful[-1]
@@ -236,8 +248,11 @@ def parse_cedict_entry(meaning: str, known_pos: Dict[str, str]) -> Optional[Tupl
                 return 'ADV', "cedict_en_head_adv"
             elif last_tag.startswith('VB'):
                 return 'VERB', "cedict_en_head_verb"
+            elif last_tag == 'CD':
+                return 'NUM', "cedict_en_head_num"
 
-    return 'NOUN', "cedict_fallback_noun"
+    # Unparsed fallbacks are not blindly defaulted to NOUN; they are left for subsequent stages or the LLM
+    return None
 
 
 def main():
@@ -251,6 +266,7 @@ def main():
     parser.add_argument("--root-output", default=DEFAULT_ROOT_SINEMORPH, help="Path to sync sinemorph-0.6.tsv")
     parser.add_argument("--dry-run", action="store_true", help="Audit without writing to file")
     parser.add_argument("--apply", action="store_true", help="Execute and save changes")
+    parser.add_argument("--recompute-zero-freq", action="store_true", default=True, help="Re-evaluate all zero-frequency dictionary headwords from scratch")
     args = parser.parse_args()
 
     print("=============================================================")
@@ -283,8 +299,13 @@ def main():
             dropped_count += 1
             continue
         filtered_dataset.append(row)
+        freq = float(row.get('freq_ppm', '0') or 0.0)
         pos = row.get('main_pos', '').strip()
-        if pos and pos in VALID_UPOS:
+        if args.recompute_zero_freq and freq == 0.0:
+            row['main_pos'] = ''
+            row['pos_distrib'] = ''
+            missing_headwords.add(hw)
+        elif pos and pos in VALID_UPOS:
             known_pos[hw] = pos
         elif not pos or pos in ('PHRASE', 'PROVERB'):
             # Reset any residual invalid tags to empty for resolution

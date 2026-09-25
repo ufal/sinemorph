@@ -95,11 +95,16 @@ def extract_phrases() -> Dict[str, str]:
                 simp = row.get('simplified', '').strip()
                 trad = row.get('traditional', '').strip()
                 meaning = row.get('meaning_en', '').lower()
-                if any(tag in meaning for tag in ['(idiom)', '(proverb)', '(saying)', '(set phrase)', 'idiom;', 'proverb;']):
+                if any(tag in meaning for tag in ['(idiom)', '(proverb)', '(saying)', '(set phrase)', 'idiom;', 'proverb;', 'slogan from', 'revolutionary slogan']):
                     for cand in (simp, trad):
                         if cand in all_headwords and len(cand) >= 4 and cand not in EXCLUDE_WORDS:
                             if cand not in phrases:
                                 phrases[cand] = "cedict_gloss_idiom"
+                elif meaning.endswith('!') and len(simp) >= 4 and any(w in meaning for w in ['shut up', 'who would believe', 'please do not']):
+                    for cand in (simp, trad):
+                        if cand in all_headwords and cand not in EXCLUDE_WORDS:
+                            if cand not in phrases:
+                                phrases[cand] = "cedict_sentential_phrase"
 
     # 3. MOEDICT Explicit Phrase / Saying Markers
     phrase_pattern = re.compile(r'^[（\(](成語|俗語|諺語|歇後語|慣用語)[）\)]|^(成語|俗語|諺語|歇後語|慣用語)[。：，]')
