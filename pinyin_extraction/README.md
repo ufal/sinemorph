@@ -184,35 +184,36 @@ The enrichment script `pinyin_extraction/scripts/enrich_headword_pos.py` execute
 
 #### Quantitative Comparison
 
-| Metric | Before POS Pipeline | After POS Pipeline | Net Impact |
-| :--- | :--- | :--- | :--- |
-| **Total Headwords** | 124,028 | **123,407** | **-621** (phrases/sayings/slogans removed) |
-| **Tagged Headwords** | 81,684 (65.86%) | **116,025 (94.02%)** | **+34,341** (+28.16% absolute increase) |
-| **Untagged Headwords (Left for LLM)** | 42,344 (34.14%) | **7,382 (5.98%)** | **-34,962** (-82.57% reduction) |
-| **Legacy `PHRASE` Tags** | 413 | **0** | **100% eliminated** |
-| **Legacy `PROVERB` Tags** | 10 | **0** | **100% eliminated** |
+| Metric | Before POS Pipeline | Rule-Based Stages 1–5 | Final Deliverable (with GLM-5.3) | Net Impact |
+| :--- | :--- | :--- | :--- | :--- |
+| **Total Headwords** | 124,028 | 123,407 | **123,407** | **-621** (phrases/sayings/slogans removed) |
+| **Tagged Headwords** | 81,684 (65.86%) | 116,025 (94.02%) | **123,407 (100.00%)** | **+41,723** (+34.14% absolute increase) |
+| **Untagged Headwords** | 42,344 (34.14%) | 7,382 (5.98%) | **0 (0.00%)** | **-42,344** (100% resolved) |
+| **Legacy `PHRASE` Tags** | 413 | 0 | **0** | **100% eliminated** |
+| **Legacy `PROVERB` Tags** | 10 | 0 | **0** | **100% eliminated** |
 
-#### Complete Universal Dependencies (UPOS) Distribution
+#### Complete Universal Dependencies (UPOS) Distribution (100.0% Tagged)
 
 ```
-NOUN      : 74,303  (60.21%)
-VERB      : 28,252  (22.89%)
-ADJ       :  6,589   (5.34%)
-PROPN     :  3,729   (3.02%)
-ADV       :  1,646   (1.33%)  <-- Contains all onomatopoeias (擬聲詞)
-PART      :    502   (0.41%)
-NUM       :    241   (0.20%)
-AUX       :    188   (0.15%)
-PRON      :    187   (0.15%)
-ADP       :    146   (0.12%)
-DET       :     89   (0.07%)
-CCONJ     :     61   (0.05%)
-PUNCT     :     43   (0.03%)
-INTJ      :     42   (0.03%)
-X         :      6   (0.00%)
-SUFFIX    :      1   (0.00%)
+NOUN      : 78,393  (63.52%)
+VERB      : 30,290  (24.54%)
+ADJ       :  7,091   (5.75%)
+PROPN     :  4,320   (3.50%)
+ADV       :  1,746   (1.41%)  <-- Contains all onomatopoeias (擬聲詞)
+PART      :    505   (0.41%)
+NUM       :    249   (0.20%)
+PRON      :    197   (0.16%)
+AUX       :    192   (0.16%)
+ADP       :    150   (0.12%)
+DET       :     90   (0.07%)
+INTJ      :     64   (0.05%)
+CCONJ     :     62   (0.05%)
+PUNCT     :     44   (0.04%)
+X         :     10   (0.01%)
+SCONJ     :      4   (0.00%)
 --------------------------------
-Untagged (for LLM): 7,382 (5.98%)
+Total     : 123,407 (100.00%)
+Untagged  : 0 (0.00%)
 ```
 
 ---
@@ -220,12 +221,15 @@ Untagged (for LLM): 7,382 (5.98%)
 ### 7. File Deliverables & Pipeline Commands
 
 * **`pinyin_extraction/scripts/extract_phrases_and_idioms.py`**: Extracts multi-word phrases, chengyu, proverbs, and colloquial sayings across Sinemorph, CEDICT, and MOEDICT into `data/interim/phrases_and_idioms_to_filter.txt`.
-* **`pinyin_extraction/scripts/enrich_headword_pos.py`**: Runs the complete POS enrichment and phrase filtering pipeline.
+* **`pinyin_extraction/scripts/enrich_headword_pos.py`**: Runs deterministic Stages 1–5 POS enrichment and phrase filtering pipeline.
+* **`pinyin_extraction/scripts/batch_tag_glm.py`**: Production batch tagging pipeline using GLM-5.3 (temperature=0.0) with thread-safe JSONL caching and automatic TSV application.
+* **`pinyin_extraction/output/glm53_pos_cache.jsonl`**: Complete persistent cache containing 7,382 GLM-5.3 predictions with definitions, English meanings, and latencies.
+* **`pinyin_extraction/output/model_comparison_results.md`**: Full benchmark report comparing `mini`, `glm-5.3`, and `deepseek-v4-flash`.
 * **`data/interim/bound_morphs_moedict.tsv`**: Full mapping of MOEDICT single-character bound morphemes to parent compound words.
-* **`pinyin_extraction/output/sinemorph_0.6_final.tsv`**: Final deliverable dataset with standardized Pinyin, filtered phrases, and enriched UPOS tags.
+* **`pinyin_extraction/output/sinemorph_0.6_final.tsv`**: Final deliverable dataset with standardized Pinyin, filtered phrases, and 100% enriched UPOS tags.
 * **`sinemorph-0.6.tsv`**: Root-synchronized deliverable dataset.
-* **`pinyin_extraction/output/gold_pos_eval_samples.tsv`**: 100-sample balanced gold evaluation benchmark dataset with authentic sentences and dual definitions.
-* **`pinyin_extraction/scripts/test_pos_taggers.py`**: Comparative benchmark script evaluating local NLP taggers vs. context-aware LLMs.
+* **`pinyin_extraction/output/gold_pos_eval_samples.tsv`**: 152-sample balanced gold evaluation benchmark covering all 17 UPOS categories.
+* **`pinyin_extraction/scripts/compare_llm_models.py`**: Three-way evaluation script benchmarking `mini`, `glm-5.3`, and `deepseek-v4-flash`.
 
 ---
 
@@ -282,6 +286,24 @@ Initial baseline runs (which achieved 56.0% for spaCy and 68.0% for a raw zero-s
 | **VERB** | Verb | 32 | 93.8% (30/32) | **93.8% (30/32)** |
 | **X** | Other / Foreign / Code-Switching | 3 | 66.7% ( 2/ 3) | **100.0% ( 3/ 3)** |
 | **TOTAL** | **All 17 Categories** | **152** | **71.05% (108/152)** | **92.11% (140/152)** |
+
+#### D. Three-Way Model Head-to-Head Benchmark & Production Batch Inference
+
+To select the final production model for tagging the 7,382 remaining headwords, we evaluated **`mini`**, **`glm-5.3`**, and **`deepseek-v4-flash`** across the 152-sample gold benchmark:
+
+| Model | Accuracy (%) | Correct / Total | Avg Latency | Connection Stability |
+| :--- | :---: | :---: | :---: | :--- |
+| **`mini`** | **94.74%** | **144 / 152** | **1.50 s** | 100% stable (0 timeouts) |
+| **`glm-5.3`** | **94.08%** | **143 / 152** | **2.57 s** | 100% stable (0 timeouts) |
+| **`deepseek-v4-flash`** | 91.45% | 139 / 152 | 4.25 s | High cluster socket latency / timeouts |
+
+##### Production Batch Run (`GLM-5.3`, Temperature = 0.0)
+The complete set of **7,382 untagged headwords** was processed using `pinyin_extraction/scripts/batch_tag_glm.py` with:
+- **Model**: `glm-5.3`
+- **Temperature**: `0.0` (strictly deterministic)
+- **Concurrency**: 3 worker threads
+- **Intermediate Caching**: All intermediate results continuously written and synced to `pinyin_extraction/output/glm53_pos_cache.jsonl`.
+- **Final Result**: **100.0% of Sinemorph headwords (123,407 / 123,407)** are now fully tagged with Universal Dependencies UPOS categories, with zero untagged words and zero non-UD tags.
 
 
 
