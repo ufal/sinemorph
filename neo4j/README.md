@@ -37,6 +37,8 @@ flowchart TD
 | **3** | `neo4j/connect_words_to_morphemes.py` | Edges: `[:contains_morph]` | **300,949** | Word-to-morpheme relations with position & affix type |
 | **4** | `neo4j/connect_ambiguous_morphemes.py` | Nodes & Edges | **1,050** umbrella nodes<br>**2,229** `[:morph_ambiguity]` | Connects polyphonic morphemes (letter differences) under umbrella parent nodes |
 | **5** | `neo4j/split_ambiguous_words.py` | Nodes & Edges | **1,632** ambiguous parents<br>**3,383** child `:word` nodes<br>**3,383** `[:word_ambiguity]` | Splits letter-differing words by pronunciation; resolves POS via Moedict |
+| **6** | `neo4j/connect_bound_morphemes.py` | Properties & Edges | **2,482** bound morphemes<br>**1,092** `[:cranberry_pair_with]`<br>**39** `[:abbreviation_of]` | Connects cranberry pairs (连绵词) and word abbreviations |
+| **7** | `neo4j/connect_word_derivations.py` | Edges: `:word` $\rightarrow$ `:word` | **3,374** `[:derived_from]`<br>**14,569** `[:compound_of]` | Links complex words to constituent base words (Signal 1 WFS) |
 
 ---
 
@@ -88,6 +90,24 @@ flowchart TD
 ### E. Relationship `[:word_ambiguity]`
 * Direction: `(:word {pinyin: '#AMBIGUOUS'})-[:word_ambiguity]->(:word {pinyin: <reading>})`
 * Connects an ambiguous headword umbrella node to its pronunciation-specific child lexical entries.
+
+### F. Relationship `[:cranberry_pair_with]`
+* Direction: `(:morpheme)-[:cranberry_pair_with {word: <host_word>}]->(:morpheme)`
+* Connects mutually bound paired morphemes in non-decomposable disyllabic words (連綿詞, e.g. `玻` $\longleftrightarrow$ `璃`, `蝴` $\longleftrightarrow$ `蝶`, `琵` $\longleftrightarrow$ `琶`).
+
+### G. Relationship `[:abbreviation_of]`
+* Direction: `(:word)-[:abbreviation_of {components: <segmented_string>}]->(:word)`
+* Connects abbreviated compound headwords directly to their expanded full-form word entries (e.g. `中科院` $\longrightarrow$ `中國社會科學院`, `世博會` $\longrightarrow$ `世界博覽會`).
+
+### H. Relationship `[:derived_from]`
+* Direction: `(:word {headword: compound})-[:derived_from {affix: <char>, affix_type: <prefix|suffix>, branching: <left|right>}]->(:word {headword: base})`
+* Connects complex words formed via affixation to their free base words (e.g. `(:word {headword: '人性化'})-[:derived_from {affix: '化', affix_type: 'suffix', branching: 'left'}]->(:word {headword: '人性'})`).
+* Targets the umbrella parent node (`{base}_#AMBIGUOUS`) if the base word has multiple base-letter pronunciations or multiple POS tags.
+
+### I. Relationship `[:compound_of]`
+* Direction: `(:word {headword: compound})-[:compound_of {attached_morpheme: <char>, branching: <left|right>, rule_reason: <reason>}]->(:word {headword: base})`
+* Connects complex words formed by root combining, bound morphemes, or cranberry units to their base words (e.g. `(:word {headword: '碎玻璃'})-[:compound_of {attached_morpheme: '碎', branching: 'right'}]->(:word {headword: '玻璃'})`).
+* Targets the umbrella parent node (`{base}_#AMBIGUOUS`) if the base word has multiple base-letter pronunciations or multiple POS tags.
 
 
 ---
@@ -151,10 +171,13 @@ python neo4j/connect_ambiguous_morphemes.py --dry-run
 
 # 5. Test ambiguous word splitting & review files generation
 python neo4j/split_ambiguous_words.py --dry-run
+
+# 6. Test bound morphemes, cranberry pairs, and abbreviation ingestion
+python neo4j/connect_bound_morphemes.py --dry-run
 ```
 
 ### Ingestion into Neo4j
-Execute the five scripts in sequence:
+Execute the six scripts in sequence:
 ```bash
 # Step 1: Import 124,028 :word nodes
 python neo4j/import_words.py
@@ -170,6 +193,9 @@ python neo4j/connect_ambiguous_morphemes.py
 
 # Step 5: Split ambiguous words into parent + child nodes (1,632 parents, 3,383 children, 3,383 edges)
 python neo4j/split_ambiguous_words.py
+
+# Step 6: Connect bound morphemes, cranberry pairs, and abbreviations
+python neo4j/connect_bound_morphemes.py
 ```
 
 ---
@@ -211,12 +237,40 @@ RETURN child.word_id, child.pinyin, child.main_pos, r.position, r.morpheme_type,
 MATCH (parent:word {pinyin: '#AMBIGUOUS'})-[r:word_ambiguity]->(child:word)
 RETURN parent.headword AS headword, count(child) AS num_readings, collect(child.pinyin + ' [' + child.main_pos + ']') AS readings
 ORDER BY num_readings DESC
-LIMIT 10;
+// 8. Query mutually bound Cranberry pairs (連綿詞)
+MATCH (m1:morpheme)-[r:cranberry_pair_with]->(m2:morpheme)
+RETURN m1.morph AS char1, m2.morph AS char2, r.word AS host_word
+LIMIT 15;
+
+// 9. Query compound word abbreviations and their expanded forms
+MATCH (w_abbr:word)-[r:abbreviation_of]->(w_full:word)
+RETURN w_abbr.headword AS abbreviation, w_full.headword AS full_form, r.components AS components
+ORDER BY abbreviation;
+
+// 10. Query word derivations with their affix and base word
+MATCH (c:word)-[r:derived_from]->(b:word)
+RETURN c.headword AS compound, r.affix AS affix, r.affix_type AS type, r.branching AS branching, b.headword AS base
+LIMIT 15;
+
+// 11. Query compounds formed from bound roots or cranberry pairs
+MATCH (c:word)-[r:compound_of]->(b:word)
+RETURN c.headword AS compound, r.attached_morpheme AS morph, r.morpheme_type AS type, r.rule_reason AS reason, b.headword AS base
+LIMIT 15;
+
+// 12. Find complex words that connect to an ambiguous umbrella parent (#AMBIGUOUS)
+MATCH (c:word)-[r]->(b:word)
+WHERE type(r) IN ['derived_from', 'compound_of'] AND b.is_ambiguous = true
+RETURN c.headword AS compound, type(r) AS rel, b.headword AS base, b.word_id AS umbrella_id
+LIMIT 15;
+
+// 13. Trace a derivational chain from 3-char word to base word to character morphemes
+MATCH (c:word {headword: '人性化'})-[:derived_from]->(base:word)-[r:contains_morph]->(m:morpheme)
+RETURN c.headword, base.headword, r.position, m.morph, m.pinyin;
 ```
 
 ---
 
-## 6. Moedict Reference Extraction Pipelines
+## 6. Moedict & Multi-Source Reference Extraction Pipelines
 
 ### A. Morpheme (Character + Pinyin) to POS Mapping
 Extracts all free/syntactic single-character morpheme pronunciations along with their Chinese and Universal Dependencies (UPOS) parts of speech (bound morphemes without POS are filtered out):
@@ -248,6 +302,41 @@ python neo4j/extract_bound_morphemes.py
 Generated by `neo4j/split_ambiguous_words.py` for manual verification and linguistic audit:
 * **`neo4j/output/split_ambiguous_words_review.tsv`**: All 1,632 words split into 3,383 pronunciation-specific nodes with their resolved POS and resolution method.
 * **`neo4j/output/tone_only_words_review.tsv`**: All 2,983 multi-pinyin words whose readings differ only in tone (e.g. `ma4` vs `ma5`, `kan1` vs `kan4`) and remain preserved as single un-split words.
+
+### D. Unified Bound Morphemes, Cranberry Pairs, & Abbreviations
+Consolidates MOEDICT references, Viki's 3-character manual annotations, and CC-CEDICT glosses into graph-ready datasets:
+
+```bash
+# Unify all sources into final TSV/JSON catalogs
+python neo4j/unify_bound_morphemes.py
+
+# Ingest into Neo4j
+python neo4j/connect_bound_morphemes.py
+```
+
+* **`neo4j/output/unified_bound_morphemes.tsv` & `.json`**: 2,482 cataloged bound morphemes (2,460 strictly bound, 22 contextual `bf`, 568 cranberry morphemes).
+* **`neo4j/output/cranberry_pairs.tsv` & `.json`**: 299 validated disyllabic cranberry pairs (连绵词).
+* **`neo4j/output/abbreviation_pairs.tsv` & `.json`**: 39 curated abbreviation-to-expansion pairs with component word segmentations.
+
+### E. Word-to-Word Derivations & Compounds (Signal 1 WFS)
+Implements Signal 1 of Word Formation Structure parsing, resolving base words for 3-character and 4-character compounds using affix peeling, strictly bound morphemes, and cranberry protections:
+
+```bash
+# 1. Extract base derivation and compounding pairs
+python neo4j/extract_word_derivation_pairs.py
+
+# 2. Ingest into Neo4j
+python neo4j/connect_word_derivations.py
+```
+
+* **`neo4j/output/word_base_derivations.tsv` & `.json`**: **17,943** extracted word-to-word relationships:
+  - **3,374** `[:derived_from]` edges (affix-attached derivations)
+  - **14,569** `[:compound_of]` edges (root / bound root / cranberry compounds)
+  - **242** direct connections to umbrella parent nodes (`#AMBIGUOUS`)
+  - **17,701** connections to specific reading nodes
+* **`neo4j/output/held_off_ambiguous_compounds.tsv`**: **2,839** structurally tied compounds (where both `[AB]` and `[BC]` are words and neither is a bound affix), held off for Signal 2 (corpus PMI & syntactic head skew).
+* **Evaluation Accuracy**: Validated on Viki's 5,999 gold-annotated compound tree structures, achieving **97.96% accuracy** (2,545 matches out of 2,598 testable trees, with only 53 mismatches).
+
 
 
 

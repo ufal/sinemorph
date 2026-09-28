@@ -1,0 +1,758 @@
+[
+  {
+    "abbr_trad": "世博會",
+    "abbr_simp": "世博会",
+    "full_trad": "世界博覽會",
+    "full_simp": "世界博览会",
+    "components_trad": [
+      "世界",
+      "博覽",
+      "會"
+    ],
+    "components_simp": [
+      "世界",
+      "博览",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "世/界+博/覽+會"
+  },
+  {
+    "abbr_trad": "世錦賽",
+    "abbr_simp": "世锦赛",
+    "full_trad": "世界錦標賽",
+    "full_simp": "世界锦标赛",
+    "components_trad": [
+      "世界",
+      "錦標",
+      "賽"
+    ],
+    "components_simp": [
+      "世界",
+      "锦标",
+      "赛"
+    ],
+    "structure": "a+b+c",
+    "source_raw": "世/界+錦/標+賽"
+  },
+  {
+    "abbr_trad": "中紀委",
+    "abbr_simp": "中纪委",
+    "full_trad": "中共中央紀律檢查委員會",
+    "full_simp": "中共中央纪律检查委员会",
+    "components_trad": [
+      "中共",
+      "中央",
+      "紀律",
+      "檢查",
+      "委員",
+      "會"
+    ],
+    "components_simp": [
+      "中共",
+      "中央",
+      "纪律",
+      "检查",
+      "委员",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "中/共+中/央+紀/律+檢/查+委/員+會"
+  },
+  {
+    "abbr_trad": "共青團",
+    "abbr_simp": "共青团",
+    "full_trad": "中國共產主義青年團",
+    "full_simp": "中国共产主义青年团",
+    "components_trad": [
+      "中國",
+      "共產主義",
+      "青年",
+      "團"
+    ],
+    "components_simp": [
+      "中国",
+      "共产主义",
+      "青年",
+      "团"
+    ],
+    "structure": "",
+    "source_raw": "中/國+共/產/主義+青/年+團"
+  },
+  {
+    "abbr_trad": "中宣部",
+    "abbr_simp": "中宣部",
+    "full_trad": "中國共產黨中央委員會宣傳部",
+    "full_simp": "中国共产党中央委员会宣传部",
+    "components_trad": [
+      "中國",
+      "共產黨",
+      "中央",
+      "委員",
+      "會",
+      "宣傳部"
+    ],
+    "components_simp": [
+      "中国",
+      "共产党",
+      "中央",
+      "委员",
+      "会",
+      "宣传部"
+    ],
+    "structure": "",
+    "source_raw": "中/國+共/產/黨+中/央+委/員+會+宣/傳/部"
+  },
+  {
+    "abbr_trad": "黨代會",
+    "abbr_simp": "党代会",
+    "full_trad": "中國共產黨全國代表大會",
+    "full_simp": "中国共产党全国代表大会",
+    "components_trad": [
+      "中國",
+      "共產黨",
+      "全國",
+      "代表",
+      "大會"
+    ],
+    "components_simp": [
+      "中国",
+      "共产党",
+      "全国",
+      "代表",
+      "大会"
+    ],
+    "structure": "",
+    "source_raw": "中/國+共/產/黨+全/國+代/表+大會"
+  },
+  {
+    "abbr_trad": "中科院",
+    "abbr_simp": "中科院",
+    "full_trad": "中國社會科學院",
+    "full_simp": "中国社会科学院",
+    "components_trad": [
+      "中國",
+      "社會",
+      "科學院"
+    ],
+    "components_simp": [
+      "中国",
+      "社会",
+      "科学院"
+    ],
+    "structure": "",
+    "source_raw": "中/國+社/會+科/學/院"
+  },
+  {
+    "abbr_trad": "證監會",
+    "abbr_simp": "证监会",
+    "full_trad": "中國證券監督管理委員會",
+    "full_simp": "中国证券监督管理委员会",
+    "components_trad": [
+      "中國",
+      "證券",
+      "監督",
+      "管理",
+      "委員",
+      "會"
+    ],
+    "components_simp": [
+      "中国",
+      "证券",
+      "监督",
+      "管理",
+      "委员",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "中/國+證/券+監/督+管/理+委/員+會"
+  },
+  {
+    "abbr_trad": "中情局",
+    "abbr_simp": "中情局",
+    "full_trad": "中央情報局",
+    "full_simp": "中央情报局",
+    "components_trad": [
+      "中央",
+      "情報局"
+    ],
+    "components_simp": [
+      "中央",
+      "情报局"
+    ],
+    "structure": "",
+    "source_raw": "中/央+情/報/局"
+  },
+  {
+    "abbr_trad": "中研院",
+    "abbr_simp": "中研院",
+    "full_trad": "中央研究院",
+    "full_simp": "中央研究院",
+    "components_trad": [
+      "中央",
+      "研究院"
+    ],
+    "components_simp": [
+      "中央",
+      "研究院"
+    ],
+    "structure": "",
+    "source_raw": "中/央+研/究/院"
+  },
+  {
+    "abbr_trad": "奧委會",
+    "abbr_simp": "奥委会",
+    "full_trad": "中華奧林匹克委員會",
+    "full_simp": "中华奥林匹克委员会",
+    "components_trad": [
+      "中華",
+      "奧林匹克",
+      "委員",
+      "會"
+    ],
+    "components_simp": [
+      "中华",
+      "奥林匹克",
+      "委员",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "中/華+奧林匹克+委/員+會"
+  },
+  {
+    "abbr_trad": "國安局",
+    "abbr_simp": "国安局",
+    "full_trad": "中華民國國家安全局",
+    "full_simp": "中华民国国家安全局",
+    "components_trad": [
+      "中華",
+      "民國",
+      "國家",
+      "安全局"
+    ],
+    "components_simp": [
+      "中华",
+      "民国",
+      "国家",
+      "安全局"
+    ],
+    "structure": "",
+    "source_raw": "中/華+民/國+國/家+安/全/局"
+  },
+  {
+    "abbr_trad": "亞足聯",
+    "abbr_simp": "亚足联",
+    "full_trad": "亞洲足球聯合會",
+    "full_simp": "亚洲足球联合会",
+    "components_trad": [
+      "亞洲",
+      "足球",
+      "聯合",
+      "會"
+    ],
+    "components_simp": [
+      "亚洲",
+      "足球",
+      "联合",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "亞/洲+足/球+聯/合+會"
+  },
+  {
+    "abbr_trad": "亞運會",
+    "abbr_simp": "亚运会",
+    "full_trad": "亞洲運動會",
+    "full_simp": "亚洲运动会",
+    "components_trad": [
+      "亞洲",
+      "運動",
+      "會"
+    ],
+    "components_simp": [
+      "亚洲",
+      "运动",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "亞/洲+運/動+會"
+  },
+  {
+    "abbr_trad": "常委會",
+    "abbr_simp": "常委会",
+    "full_trad": "全國人民代表大會常務委員會",
+    "full_simp": "全国人民代表大会常务委员会",
+    "components_trad": [
+      "全國",
+      "人民",
+      "代表",
+      "大會",
+      "常務",
+      "委員",
+      "會"
+    ],
+    "components_simp": [
+      "全国",
+      "人民",
+      "代表",
+      "大会",
+      "常务",
+      "委员",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "全/國+人/民+代/表+大/會+常/務+委/員+會"
+  },
+  {
+    "abbr_trad": "全運會",
+    "abbr_simp": "全运会",
+    "full_trad": "全國運動會",
+    "full_simp": "全国运动会",
+    "components_trad": [
+      "全國",
+      "運動",
+      "會"
+    ],
+    "components_simp": [
+      "全国",
+      "运动",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "全/國+運/動+會"
+  },
+  {
+    "abbr_trad": "冬奧會",
+    "abbr_simp": "冬奥会",
+    "full_trad": "冬季奧林匹克運動會",
+    "full_simp": "冬季奥林匹克运动会",
+    "components_trad": [
+      "冬季",
+      "奧林匹克",
+      "運動",
+      "會"
+    ],
+    "components_simp": [
+      "冬季",
+      "奥林匹克",
+      "运动",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "冬/季+奧林匹克+運/動+會"
+  },
+  {
+    "abbr_trad": "初中生",
+    "abbr_simp": "初中生",
+    "full_trad": "初級中學生",
+    "full_simp": "初级中学生",
+    "components_trad": [
+      "初級",
+      "中學",
+      "生"
+    ],
+    "components_simp": [
+      "初级",
+      "中学",
+      "生"
+    ],
+    "structure": "",
+    "source_raw": "初/級+中/學+生"
+  },
+  {
+    "abbr_trad": "北師大",
+    "abbr_simp": "北师大",
+    "full_trad": "北京師範大學",
+    "full_simp": "北京师范大学",
+    "components_trad": [
+      "北京",
+      "師範",
+      "大學"
+    ],
+    "components_simp": [
+      "北京",
+      "师范",
+      "大学"
+    ],
+    "structure": "",
+    "source_raw": "北京+師/範+大/學"
+  },
+  {
+    "abbr_trad": "發改委",
+    "abbr_simp": "发改委",
+    "full_trad": "國家發展和改革委員會",
+    "full_simp": "国家发展和改革委员会",
+    "components_trad": [
+      "國家",
+      "發展",
+      "和",
+      "改革",
+      "委員",
+      "會"
+    ],
+    "components_simp": [
+      "国家",
+      "发展",
+      "和",
+      "改革",
+      "委员",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "國/家+發/展+和+改/革+委/員+會"
+  },
+  {
+    "abbr_trad": "國科會",
+    "abbr_simp": "国科会",
+    "full_trad": "國家科學及技術委員會",
+    "full_simp": "国家科学及技术委员会",
+    "components_trad": [
+      "國家",
+      "科學",
+      "及",
+      "技術",
+      "委員",
+      "會"
+    ],
+    "components_simp": [
+      "国家",
+      "科学",
+      "及",
+      "技术",
+      "委员",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "國/家+科/學+及+技/術+委/員+會"
+  },
+  {
+    "abbr_trad": "奧運會",
+    "abbr_simp": "奥运会",
+    "full_trad": "奧林匹克運動會",
+    "full_simp": "奥林匹克运动会",
+    "components_trad": [
+      "奧林匹克",
+      "運動",
+      "會"
+    ],
+    "components_simp": [
+      "奥林匹克",
+      "运动",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "奧林匹克+運/動+會"
+  },
+  {
+    "abbr_trad": "奧組委",
+    "abbr_simp": "奥组委",
+    "full_trad": "奧林匹克運動會組織委員會",
+    "full_simp": "奥林匹克运动会组织委员会",
+    "components_trad": [
+      "奧林匹克",
+      "運動",
+      "會",
+      "組織",
+      "委員",
+      "會"
+    ],
+    "components_simp": [
+      "奥林匹克",
+      "运动",
+      "会",
+      "组织",
+      "委员",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "奧林匹克+運/動+會+組/織+委/員+會"
+  },
+  {
+    "abbr_trad": "少先隊",
+    "abbr_simp": "少先队",
+    "full_trad": "少年先鋒隊",
+    "full_simp": "少年先锋队",
+    "components_trad": [
+      "少年",
+      "先鋒",
+      "隊"
+    ],
+    "components_simp": [
+      "少年",
+      "先锋",
+      "队"
+    ],
+    "structure": "",
+    "source_raw": "少/年+先/鋒+隊"
+  },
+  {
+    "abbr_trad": "居委會",
+    "abbr_simp": "居委会",
+    "full_trad": "居民委員會",
+    "full_simp": "居民委员会",
+    "components_trad": [
+      "居民",
+      "委員",
+      "會"
+    ],
+    "components_simp": [
+      "居民",
+      "委员",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "居/民+委/員+會"
+  },
+  {
+    "abbr_trad": "殘奧會",
+    "abbr_simp": "残奥会",
+    "full_trad": "帕拉林匹克運動會",
+    "full_simp": "帕拉林匹克运动会",
+    "components_trad": [
+      "帕拉林匹克",
+      "運動",
+      "會"
+    ],
+    "components_simp": [
+      "帕拉林匹克",
+      "运动",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "帕拉林匹克+運/動+會"
+  },
+  {
+    "abbr_trad": "村委會",
+    "abbr_simp": "村委会",
+    "full_trad": "村民委員會",
+    "full_simp": "村民委员会",
+    "components_trad": [
+      "村民",
+      "委員",
+      "會"
+    ],
+    "components_simp": [
+      "村民",
+      "委员",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "村/民+委/員+會"
+  },
+  {
+    "abbr_trad": "歐共體",
+    "abbr_simp": "欧共体",
+    "full_trad": "歐洲共同體",
+    "full_simp": "欧洲共同体",
+    "components_trad": [
+      "歐洲",
+      "共同體"
+    ],
+    "components_simp": [
+      "欧洲",
+      "共同体"
+    ],
+    "structure": "",
+    "source_raw": "歐/洲+共/同/體"
+  },
+  {
+    "abbr_trad": "執委會",
+    "abbr_simp": "执委会",
+    "full_trad": "歐洲聯盟執行委員會",
+    "full_simp": "欧洲联盟执行委员会",
+    "components_trad": [
+      "歐洲",
+      "聯盟",
+      "執行",
+      "委員",
+      "會"
+    ],
+    "components_simp": [
+      "欧洲",
+      "联盟",
+      "执行",
+      "委员",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "歐/洲+聯/盟+執/行+委/員+會"
+  },
+  {
+    "abbr_trad": "民建聯",
+    "abbr_simp": "民建联",
+    "full_trad": "民主建港協進聯盟",
+    "full_simp": "民主建港协进联盟",
+    "components_trad": [
+      "民主",
+      "建",
+      "港",
+      "協",
+      "進",
+      "聯盟"
+    ],
+    "components_simp": [
+      "民主",
+      "建",
+      "港",
+      "协",
+      "进",
+      "联盟"
+    ],
+    "structure": "",
+    "source_raw": "民/主+建+港+協+進+聯/盟"
+  },
+  {
+    "abbr_trad": "海基會",
+    "abbr_simp": "海基会",
+    "full_trad": "海峽交流基金會",
+    "full_simp": "海峡交流基金会",
+    "components_trad": [
+      "海峽",
+      "交流",
+      "基金",
+      "會"
+    ],
+    "components_simp": [
+      "海峡",
+      "交流",
+      "基金",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "海/峽+交/流+基/金+會"
+  },
+  {
+    "abbr_trad": "立交橋",
+    "abbr_simp": "立交桥",
+    "full_trad": "立體交叉",
+    "full_simp": "立体交叉",
+    "components_trad": [
+      "立體",
+      "交叉"
+    ],
+    "components_simp": [
+      "立体",
+      "交叉"
+    ],
+    "structure": "",
+    "source_raw": "立/體+交/叉"
+  },
+  {
+    "abbr_trad": "管委會",
+    "abbr_simp": "管委会",
+    "full_trad": "管理委員會",
+    "full_simp": "管理委员会",
+    "components_trad": [
+      "管理",
+      "委員",
+      "會"
+    ],
+    "components_simp": [
+      "管理",
+      "委员",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "管/理+委/員+會"
+  },
+  {
+    "abbr_trad": "籌委會",
+    "abbr_simp": "筹委会",
+    "full_trad": "籌備委員會",
+    "full_simp": "筹备委员会",
+    "components_trad": [
+      "籌備",
+      "委員",
+      "會"
+    ],
+    "components_simp": [
+      "筹备",
+      "委员",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "籌/備+委/員+會"
+  },
+  {
+    "abbr_trad": "組委會",
+    "abbr_simp": "组委会",
+    "full_trad": "組織委員會",
+    "full_simp": "组织委员会",
+    "components_trad": [
+      "組織",
+      "委員",
+      "會"
+    ],
+    "components_simp": [
+      "组织",
+      "委员",
+      "会"
+    ],
+    "structure": "",
+    "source_raw": "組/織+委/員+會"
+  },
+  {
+    "abbr_trad": "美聯社",
+    "abbr_simp": "美联社",
+    "full_trad": "美國聯合通訊社",
+    "full_simp": "美国联合通讯社",
+    "components_trad": [
+      "美國",
+      "聯合",
+      "通訊社"
+    ],
+    "components_simp": [
+      "美国",
+      "联合",
+      "通讯社"
+    ],
+    "structure": "",
+    "source_raw": "美/國+聯/合+通/訊/社"
+  },
+  {
+    "abbr_trad": "長三角",
+    "abbr_simp": "长三角",
+    "full_trad": "長江三角洲",
+    "full_simp": "长江三角洲",
+    "components_trad": [
+      "長江",
+      "三角",
+      "洲"
+    ],
+    "components_simp": [
+      "长江",
+      "三角",
+      "洲"
+    ],
+    "structure": "",
+    "source_raw": "長江+三/角+洲"
+  },
+  {
+    "abbr_trad": "陝甘寧",
+    "abbr_simp": "陕甘宁",
+    "full_trad": "陕西，甘肃，寧夏",
+    "full_simp": "陕西，甘肃，宁夏",
+    "components_trad": [
+      "陕西，甘肃，寧夏"
+    ],
+    "components_simp": [
+      "陕西，甘肃，宁夏"
+    ],
+    "structure": "",
+    "source_raw": "陕西，甘肃，寧夏"
+  },
+  {
+    "abbr_trad": "港澳臺",
+    "abbr_simp": "港澳台",
+    "full_trad": "香港，澳门，臺湾",
+    "full_simp": "香港，澳门，台湾",
+    "components_trad": [
+      "香港，澳门，臺湾"
+    ],
+    "components_simp": [
+      "香港，澳门，台湾"
+    ],
+    "structure": "",
+    "source_raw": "香港，澳门，臺湾"
+  }
+]

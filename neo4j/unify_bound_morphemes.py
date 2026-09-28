@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+"""
+Unify Bound Morphemes, Cranberry Pairs, and Abbreviations for Neo4j
+-------------------------------------------------------------------
+Integrates three distinct sources across Sinemorph:
+1. MOEDICT Reference Pointers (neo4j/output/bound_morphs_moedict.tsv)
+2. Viki's Manual Annotations (data/raw/error_morph_removal/Tříznaková slova...csv)
+3. CC-CEDICT Gloss Annotations (data/morphemes/used_in_morphs.tsv)
+
+Outputs:
+- neo4j/output/unified_bound_morphemes.tsv & .json
+- neo4j/output/cranberry_pairs.tsv & .json
+- neo4j/output/abbreviation_pairs.tsv & .json
+
+Usage:
+  python neo4j/unify_bound_morphemes.py
+"""
+
+import os
+import sys
+import csv
+import json
+import re
+from collections import defaultdict, Counter
+from typing import Dict, List, Set, Tuple, Any, Optional
+
+try:
+    import opencc
+    t2s = opencc.OpenCC('t2s')
+    s2t = opencc.OpenCC('s2t')
+except ImportError:
+    t2s = None
+    s2t = None
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(SCRIPT_DIR)
+
+MOEDICT_BOUND_PATH = os.path.join(SCRIPT_DIR, "output", "bound_morphs_moedict.tsv")
+VIKI_ANNOTATION_PATH = os.path.join(
+    REPO_ROOT, "data", "raw", "error_morph_removal",
+    "Tříznaková slova a existence jejich podřetězců jako samostatných slov - new ann. for B..csv"
+)
+CEDICT_BOUND_PATH = os.path.join(REPO_ROOT, "data", "morphemes", "used_in_morphs.tsv")
+
+OUTPUT_UNIFIED_TSV = os.path.join(SCRIPT_DIR, "output", "unified_bound_morphemes.tsv")
+OUTPUT_UNIFIED_JSON = os.path.join(SCRIPT_DIR, "output", "unified_bound_morphemes.json")
+OUTPUT_CRANBERRY_TSV = os.path.join(SCRIPT_DIR, "output", "cranberry_pairs.tsv")
+OUTPUT_CRANBERRY_JSON = os.path.join(SCRIPT_DIR, "output", "cranberry_pairs.json")
+OUTPUT_ABBREV_TSV = os.path.join(SCRIPT_DIR, "output", "abbreviation_pairs.tsv")
+OUTPUT_ABBREV_JSON = os.path.join(SCRIPT_DIR, "output", "abbreviation_pairs.json")
+
+
+def to_simp(text: str) -> str:
+    return t2s.convert(text) if t2s and text else text
+
+
+def to_trad(text: str) -> str:
+    return s2t.convert(text) if s2t and text else text
+
+
+def load_moedict_bound():
+    """Stream 1: MOEDICT reference pointer bound morphemes."""
+    entries = []
+    word_to_morphs = defaultdict(set)
+
+    if not os.path.exists(MOEDICT_BOUND_PATH):
+        print(f"Warning: {MOEDICT_BOUND_PATH} not found.")
+        return entries, word_to_morphs
+
+    with open(MOEDICT_BOUND_PATH, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        for row in reader:
+            ch_trad = row.get("character_trad", "").strip()
+            ch_simp = row.get("character_simp", "").strip() or to_simp(ch_trad)
+            pinyin = row.get("pinyin", "").strip()
+            assoc_trad = row.get("associated_word_trad", "").strip()
+            assoc_simp = row.get("associated_word_simp", "").strip() or to_simp(assoc_trad)
+
+            if not ch_trad:
+                continue
+
+            entries.append({
+                "char_trad": ch_trad,
+                "char_simp": ch_simp,
+                "pinyin": pinyin,
+                "host_word_trad": assoc_trad,
+                "host_word_simp": assoc_simp,
+                "source": "moedict",
+                "bound_type": "strictly_bound"
+            })
+
+            if len(assoc_trad) == 2 and ch_trad in assoc_trad:
+                word_to_morphs[assoc_trad].add(ch_trad)
+
+    print(f"Loaded {len(entries):,} MOEDICT bound morpheme references.")
+    return entries, word_to_morphs
+
+
+def load_cedict_bound():
+    """Stream 2: CC-CEDICT definitional 'used in...' bound morphemes."""
+    entries = []
+    word_to_morphs = defaultdict(set)
+
+    if not os.path.exists(CEDICT_BOUND_PATH):
+        print(f"Warning: {CEDICT_BOUND_PATH} not found.")
+        return entries, word_to_morphs
+
+    with open(CEDICT_BOUND_PATH, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        for row in reader:
+            morph = row.get("morph", "").strip()
+            wordforms = row.get("morpheme_wordforms", "").strip()
+            if not morph:
+                continue
+
+            morph_trad = to_trad(morph)
+            morph_simp = to_simp(morph)
+
+            wf_list = [w.strip() for w in wordforms.split("|") if w.strip()]
+            for wf in wf_list:
+                wf_trad = to_trad(wf)
+                wf_simp = to_simp(wf)
+
+                entries.append({
+                    "char_trad": morph_trad,
+                    "char_simp": morph_simp,
+                    "pinyin": "",
+                    "host_word_trad": wf_trad,
+                    "host_word_simp": wf_simp,
+                    "source": "cedict",
+                    "bound_type": "strictly_bound"
+                })
+
+                if len(wf_trad) == 2 and morph_trad in wf_trad:
+                    word_to_morphs[wf_trad].add(morph_trad)
+
+    print(f"Loaded {len(entries):,} CEDICT 'used in' bound morpheme references.")
+    return entries, word_to_morphs
+
+
+def load_viki_annotations():
+    """Stream 3: Viki's manual 3-character compound annotations."""
+    entries = []
+    abbrev_pairs = []
+
+    if not os.path.exists(VIKI_ANNOTATION_PATH):
+        print(f"Warning: {VIKI_ANNOTATION_PATH} not found.")
+        return entries, abbrev_pairs
+
+    with open(VIKI_ANNOTATION_PATH, "r", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        for row in reader:
+            if not row or len(row) < 10:
+                continue
+
+            compound = row[0].strip()
+            chars = [row[1].strip(), row[2].strip(), row[3].strip()]
+            anns = [row[7].strip().lower(), row[8].strip().lower(), row[9].strip().lower()]
+            structure = row[12].strip() if len(row) > 12 else ""
+            expansion_raw = row[13].strip() if len(row) > 13 else ""
+
+            # Check individual characters
+            for idx, (c, a) in enumerate(zip(chars, anns)):
+                if not c:
+                    continue
+                c_trad = to_trad(c)
+                c_simp = to_simp(c)
+
+                if a == "b":
+                    entries.append({
+                        "char_trad": c_trad,
+                        "char_simp": c_simp,
+                        "pinyin": "",
+                        "host_word_trad": to_trad(compound),
+                        "host_word_simp": to_simp(compound),
+                        "source": "viki",
+                        "bound_type": "strictly_bound",
+                        "structure": structure
+                    })
+                elif a == "bf":
+                    entries.append({
+                        "char_trad": c_trad,
+                        "char_simp": c_simp,
+                        "pinyin": "",
+                        "host_word_trad": to_trad(compound),
+                        "host_word_simp": to_simp(compound),
+                        "source": "viki",
+                        "bound_type": "contextual_bound",
+                        "structure": structure
+                    })
+
+            # Check abbreviations
+            if expansion_raw and expansion_raw != "more possibilities":
+                # Parse expansion syntax: e.g. 世/界+博/覽+會 -> full: 世界博覽會
+                parts = [p.replace("/", "").strip() for p in expansion_raw.split("+") if p.strip()]
+                full_trad = "".join(parts)
+                full_simp = to_simp(full_trad)
+                abbr_trad = to_trad(compound)
+                abbr_simp = to_simp(compound)
+
+                abbrev_pairs.append({
+                    "abbr_trad": abbr_trad,
+                    "abbr_simp": abbr_simp,
+                    "full_trad": full_trad,
+                    "full_simp": full_simp,
+                    "components_trad": parts,
+                    "components_simp": [to_simp(p) for p in parts],
+                    "structure": structure,
+                    "source_raw": expansion_raw
+                })
+
+    print(f"Loaded {len(entries):,} Viki bound character occurrences.")
+    print(f"Loaded {len(abbrev_pairs):,} abbreviation expansion pairs.")
+    return entries, abbrev_pairs
+
+
+def main():
+    print("=" * 80)
+    print("UNIFYING BOUND MORPHEMES, CRANBERRY PAIRS, AND ABBREVIATIONS FOR NEO4J")
+    print("=" * 80)
+
+    # 1. Load streams
+    moe_entries, moe_pairs = load_moedict_bound()
+    ced_entries, ced_pairs = load_cedict_bound()
+    viki_entries, abbrev_pairs = load_viki_annotations()
+
+    # 2. Extract Cranberry Pairs (Disyllabic monomorphemic 连绵词)
+    # A cranberry pair is a 2-character word where BOTH characters are bound
+    combined_pairs = defaultdict(set)
+    for w, chars in moe_pairs.items():
+        combined_pairs[w].update(chars)
+    for w, chars in ced_pairs.items():
+        combined_pairs[w].update(chars)
+
+    cranberry_records = []
+    cranberry_morph_partners = {} # char -> partner
+
+    for w_trad, chars in combined_pairs.items():
+        if len(w_trad) == 2 and len(chars) >= 2:
+            c1_trad = w_trad[0]
+            c2_trad = w_trad[1]
+            c1_simp = to_simp(c1_trad)
+            c2_simp = to_simp(c2_trad)
+            w_simp = to_simp(w_trad)
+
+            sources = []
+            if w_trad in moe_pairs and len(moe_pairs[w_trad]) >= 2:
+                sources.append("moedict")
+            if w_trad in ced_pairs and len(ced_pairs[w_trad]) >= 2:
+                sources.append("cedict")
+
+            cranberry_records.append({
+                "word_trad": w_trad,
+                "word_simp": w_simp,
+                "char1_trad": c1_trad,
+                "char1_simp": c1_simp,
+                "char2_trad": c2_trad,
+                "char2_simp": c2_simp,
+                "sources": "|".join(sources) or "moedict|cedict"
+            })
+
+            cranberry_morph_partners[c1_trad] = (c2_trad, w_trad)
+            cranberry_morph_partners[c2_trad] = (c1_trad, w_trad)
+
+    print(f"\nExtracted {len(cranberry_records):,} validated Cranberry pairs (连绵词).")
+
+    # 3. Consolidate Bound Morpheme Catalog
+    # Aggregate across all entries by character
+    morph_data = defaultdict(lambda: {
+        "char_trad": "",
+        "char_simp": "",
+        "pinyins": set(),
+        "bound_types": set(),
+        "sources": set(),
+        "host_words": set(),
+        "is_cranberry": False,
+        "cranberry_partner_trad": "",
+        "cranberry_word_trad": ""
+    })
+
+    all_raw_entries = moe_entries + ced_entries + viki_entries
+
+    for item in all_raw_entries:
+        ct = item["char_trad"]
+        cs = item["char_simp"]
+        if not ct:
+            continue
+
+        d = morph_data[ct]
+        d["char_trad"] = ct
+        d["char_simp"] = cs
+        if item.get("pinyin"):
+            d["pinyins"].add(item["pinyin"])
+        if item.get("bound_type"):
+            d["bound_types"].add(item["bound_type"])
+        if item.get("source"):
+            d["sources"].add(item["source"])
+        if item.get("host_word_trad"):
+            d["host_words"].add(item["host_word_trad"])
+
+        if ct in cranberry_morph_partners:
+            d["is_cranberry"] = True
+            partner, host_w = cranberry_morph_partners[ct]
+            d["cranberry_partner_trad"] = partner
+            d["cranberry_word_trad"] = host_w
+
+    # Determine consolidated bound_type:
+    # If strictly_bound in MOEDICT/CEDICT or Viki 'b' -> strictly_bound
+    # If only in Viki 'bf' and not in MOEDICT/CEDICT -> contextual_bound
+    unified_morph_rows = []
+    for ct, d in sorted(morph_data.items()):
+        # Classification
+        if "strictly_bound" in d["bound_types"]:
+            final_bound_type = "strictly_bound"
+        elif "contextual_bound" in d["bound_types"]:
+            final_bound_type = "contextual_bound"
+        else:
+            final_bound_type = "strictly_bound"
+
+        unified_morph_rows.append({
+            "character_trad": ct,
+            "character_simp": d["char_simp"],
+            "pinyin": " / ".join(sorted(d["pinyins"])) if d["pinyins"] else "",
+            "bound_type": final_bound_type,
+            "sources": "|".join(sorted(d["sources"])),
+            "is_cranberry": d["is_cranberry"],
+            "cranberry_partner": d["cranberry_partner_trad"],
+            "cranberry_host_word": d["cranberry_word_trad"],
+            "host_word_count": len(d["host_words"]),
+            "sample_host_words": " | ".join(sorted(list(d["host_words"]))[:5])
+        })
+
+    print(f"Total Unique Bound Morphemes cataloged: {len(unified_morph_rows):,}")
+    b_counts = Counter(r["bound_type"] for r in unified_morph_rows)
+    print(f"  - Strictly Bound (b):    {b_counts['strictly_bound']:,}")
+    print(f"  - Contextual Bound (bf):  {b_counts['contextual_bound']:,}")
+    print(f"  - Cranberry Morphemes:   {sum(1 for r in unified_morph_rows if r['is_cranberry']):,}")
+
+    # 4. Save Outputs
+    os.makedirs(os.path.dirname(OUTPUT_UNIFIED_TSV), exist_ok=True)
+
+    # 4A. Unified Bound Morphemes TSV & JSON
+    with open(OUTPUT_UNIFIED_TSV, "w", encoding="utf-8", newline="") as f:
+        fieldnames = [
+            "character_trad", "character_simp", "pinyin", "bound_type", "sources",
+            "is_cranberry", "cranberry_partner", "cranberry_host_word",
+            "host_word_count", "sample_host_words"
+        ]
+        writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter="\t")
+        writer.writeheader()
+        writer.writerows(unified_morph_rows)
+
+    with open(OUTPUT_UNIFIED_JSON, "w", encoding="utf-8") as f:
+        json.dump(unified_morph_rows, f, ensure_ascii=False, indent=2)
+
+    print(f"\nWrote Unified Bound Morphemes to:\n  - {OUTPUT_UNIFIED_TSV}\n  - {OUTPUT_UNIFIED_JSON}")
+
+    # 4B. Cranberry Pairs TSV & JSON
+    with open(OUTPUT_CRANBERRY_TSV, "w", encoding="utf-8", newline="") as f:
+        fieldnames = ["word_trad", "word_simp", "char1_trad", "char1_simp", "char2_trad", "char2_simp", "sources"]
+        writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter="\t")
+        writer.writeheader()
+        writer.writerows(cranberry_records)
+
+    with open(OUTPUT_CRANBERRY_JSON, "w", encoding="utf-8") as f:
+        json.dump(cranberry_records, f, ensure_ascii=False, indent=2)
+
+    print(f"\nWrote Cranberry Pairs to:\n  - {OUTPUT_CRANBERRY_TSV}\n  - {OUTPUT_CRANBERRY_JSON}")
+
+    # 4C. Abbreviation Pairs TSV & JSON
+    with open(OUTPUT_ABBREV_TSV, "w", encoding="utf-8", newline="") as f:
+        fieldnames = ["abbr_trad", "abbr_simp", "full_trad", "full_simp", "structure", "components", "source_raw"]
+        writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter="\t")
+        writer.writeheader()
+        for ab in abbrev_pairs:
+            writer.writerow({
+                "abbr_trad": ab["abbr_trad"],
+                "abbr_simp": ab["abbr_simp"],
+                "full_trad": ab["full_trad"],
+                "full_simp": ab["full_simp"],
+                "structure": ab["structure"],
+                "components": " + ".join(ab["components_trad"]),
+                "source_raw": ab["source_raw"]
+            })
+
+    with open(OUTPUT_ABBREV_JSON, "w", encoding="utf-8") as f:
+        json.dump(abbrev_pairs, f, ensure_ascii=False, indent=2)
+
+    print(f"\nWrote Abbreviation Pairs to:\n  - {OUTPUT_ABBREV_TSV}\n  - {OUTPUT_ABBREV_JSON}")
+
+    print("\n" + "=" * 80)
+    print("STEP 1 COMPLETE: All bound morphemes, cranberry pairs, and abbreviations ready for Neo4j!")
+    print("=" * 80)
+
+
+if __name__ == "__main__":
+    main()

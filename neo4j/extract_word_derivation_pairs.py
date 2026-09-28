@@ -1,0 +1,496 @@
+#!/usr/bin/env python3
+"""
+Extract Word-to-Word Base Derivation & Compounding Pairs (Signal 1)
+-------------------------------------------------------------------
+Implements Signal 1 of Word Formation Structure parsing:
+1. Decomposes multi-character words (3-char and 4-char) using:
+   - Affix peeling (prefixes and suffixes)
+   - Strictly bound morphemes catalog
+   - Cranberry pair integrity protection
+2. Categorizes the resulting morphological relationship:
+   - 'derived_from': when the attached morpheme is an affix (prefix or suffix)
+   - 'compound_of': when combining roots, bound roots, or cranberry units
+3. Validates that the remaining base substring is a valid, free word in Sinemorph.
+4. Performs exact Pinyin syllable slicing and alignment.
+5. Connects to the umbrella parent node ('#AMBIGUOUS') if the base word has
+   multiple base-letter pronunciations or multiple POS; otherwise connects
+   to the specific pronunciation reading node.
+6. Holds off on ambiguous ties (where both [AB] and [BC] are words and neither is bound).
+
+Outputs:
+- neo4j/output/word_base_derivations.tsv & .json
+- neo4j/output/held_off_ambiguous_compounds.tsv (for Signal 2)
+
+Usage:
+  python neo4j/extract_word_derivation_pairs.py
+"""
+
+import os
+import sys
+import csv
+import json
+import re
+from collections import defaultdict, Counter
+from typing import Dict, List, Set, Tuple, Any, Optional
+
+try:
+    import opencc
+    t2s = opencc.OpenCC('t2s')
+    s2t = opencc.OpenCC('s2t')
+except ImportError:
+    t2s = None
+    s2t = None
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(SCRIPT_DIR)
+
+SINEMORPH_PATH = os.path.join(REPO_ROOT, "sinemorph-0.6.tsv")
+UNIFIED_BOUND_PATH = os.path.join(SCRIPT_DIR, "output", "unified_bound_morphemes.tsv")
+CRANBERRY_PAIRS_PATH = os.path.join(SCRIPT_DIR, "output", "cranberry_pairs.tsv")
+SPLIT_REVIEW_PATH = os.path.join(SCRIPT_DIR, "output", "split_ambiguous_words_review.tsv")
+
+OUTPUT_DERIVATIONS_TSV = os.path.join(SCRIPT_DIR, "output", "word_base_derivations.tsv")
+OUTPUT_DERIVATIONS_JSON = os.path.join(SCRIPT_DIR, "output", "word_base_derivations.json")
+OUTPUT_HELD_OFF_TSV = os.path.join(SCRIPT_DIR, "output", "held_off_ambiguous_compounds.tsv")
+
+# Linguistic Affixes
+PREFIXES: Set[str] = {
+    '第', '啊', '反', '非', '超', '微', '半', '小', '老', '前', '后', '後'
+}
+DERIVATIONAL_SUFFIXES: Set[str] = {
+    '子', '儿', '兒', '头', '頭', '巴', '化', '性', '者', '员', '員',
+    '师', '師', '家', '器', '机', '機', '法', '感', '费', '費', '率',
+    '度', '学', '學'
+}
+GRAMMATICAL_SUFFIXES: Set[str] = {'了', '着', '著', '过', '過', '们', '們'}
+ALL_AFFIX_SUFFIXES: Set[str] = DERIVATIONAL_SUFFIXES | GRAMMATICAL_SUFFIXES
+
+
+def get_base_letters(pinyin_str: str) -> str:
+    """Extracts base letter syllables by removing tone digits 1-5."""
+    return ' '.join(re.sub(r'[1-5]', '', w).lower() for w in pinyin_str.split())
+
+
+def load_lexicon() -> Dict[str, Dict[str, Any]]:
+    """Loads Sinemorph 0.6 lexicon entries indexed by headword."""
+    print("Loading Sinemorph lexicon...")
+    lexicon = {}
+    with open(SINEMORPH_PATH, 'r', encoding='utf-8') as f:
+        reader = csv.DictReader(f, delimiter='\t')
+        for r in reader:
+            hw = r['headword']
+            pinyin = r['pronunc']
+            readings = [p.strip() for p in pinyin.split('/') if p.strip()]
+            lexicon[hw] = {
+                'headword': hw,
+                'pronunc': pinyin,
+                'readings': readings,
+                'primary_reading': readings[0] if readings else '',
+                'main_pos': r.get('main_pos', ''),
+                'pos_distrib': r.get('pos_distrib', '')
+            }
+    print(f"Loaded {len(lexicon):,} lexicon entries.")
+    return lexicon
+
+
+def load_reference_data():
+    """Loads umbrella parents, strictly bound morphemes, and cranberry pairs."""
+    umbrella_parents = set()
+    if os.path.exists(SPLIT_REVIEW_PATH):
+        with open(SPLIT_REVIEW_PATH, 'r', encoding='utf-8') as f:
+            for r in csv.DictReader(f, delimiter='\t'):
+                umbrella_parents.add(r['headword'])
+    print(f"Loaded {len(umbrella_parents):,} umbrella parent headwords.")
+
+    strictly_bound = set()
+    if os.path.exists(UNIFIED_BOUND_PATH):
+        with open(UNIFIED_BOUND_PATH, 'r', encoding='utf-8') as f:
+            for r in csv.DictReader(f, delimiter='\t'):
+                if r['bound_type'] == 'strictly_bound':
+                    strictly_bound.add(r['character_trad'])
+                    strictly_bound.add(r['character_simp'])
+    print(f"Loaded {len(strictly_bound):,} strictly bound morphemes.")
+
+    cranberry_words = set()
+    if os.path.exists(CRANBERRY_PAIRS_PATH):
+        with open(CRANBERRY_PAIRS_PATH, 'r', encoding='utf-8') as f:
+            for r in csv.DictReader(f, delimiter='\t'):
+                cranberry_words.add(r['word_trad'])
+                cranberry_words.add(r['word_simp'])
+
+    if os.path.exists(UNIFIED_BOUND_PATH):
+        with open(UNIFIED_BOUND_PATH, 'r', encoding='utf-8') as f:
+            for r in csv.DictReader(f, delimiter='\t'):
+                if r.get('is_cranberry') == 'True' or r.get('host_word_count') == '1':
+                    for w in r.get('sample_host_words', '').split('|'):
+                        w = w.strip()
+                        if len(w) == 2:
+                            cranberry_words.add(w)
+                            if t2s:
+                                cranberry_words.add(t2s.convert(w))
+    print(f"Loaded {len(cranberry_words):,} cranberry host words.")
+
+    return umbrella_parents, strictly_bound, cranberry_words
+
+
+def match_base_node(
+    base_hw: str,
+    expected_sub_pinyin: str,
+    lexicon: Dict[str, Dict[str, Any]],
+    umbrella_parents: Set[str]
+) -> Tuple[Optional[str], Optional[str], bool]:
+    """
+    Finds the target :word node in Neo4j matching the base word and pinyin.
+    Rule:
+      If base_hw is an umbrella parent word (#AMBIGUOUS or multi-POS split),
+      connect to the parent umbrella node: '{base_hw}_#AMBIGUOUS'.
+      Otherwise, match the specific :word node whose base-letter reading matches.
+    """
+    if base_hw not in lexicon:
+        return None, None, False
+
+    base_entry = lexicon[base_hw]
+
+    # Rule: Connect to parent if it is an umbrella word
+    if base_hw in umbrella_parents:
+        return f"{base_hw}_#AMBIGUOUS", "#AMBIGUOUS", True
+
+    # Otherwise match specific reading node in Neo4j
+    # For non-umbrella words (single-reading or tone-only), word_id is f"{base_hw}_{raw_pronunc}"
+    raw_pron = base_entry['pronunc']
+    target_word_id = f"{base_hw}_{raw_pron}"
+    return target_word_id, raw_pron, False
+
+
+def process_word(
+    hw: str,
+    entry: Dict[str, Any],
+    lexicon: Dict[str, Dict[str, Any]],
+    umbrella_parents: Set[str],
+    strictly_bound: Set[str],
+    cranberry_words: Set[str]
+) -> Tuple[List[Dict[str, Any]], Optional[Dict[str, Any]]]:
+    """Evaluates Signal 1 decomposition for a single multi-character word."""
+    L = len(hw)
+    if L < 3:
+        return [], None
+
+    primary_pinyin = entry['primary_reading']
+    sylls = primary_pinyin.split()
+    if len(sylls) != L:
+        return [], None
+
+    results = []
+    compound_word_id = f"{hw}_#AMBIGUOUS" if hw in umbrella_parents else f"{hw}_{entry['pronunc']}"
+
+    # =========================================================================
+    # A. 3-Character Words (Trigrams: ABC)
+    # =========================================================================
+    if L == 3:
+        c1, c2, c3 = hw[0], hw[1], hw[2]
+        ab, bc = hw[:2], hw[1:]
+        sub_pinyin_ab = ' '.join(sylls[:2])
+        sub_pinyin_bc = ' '.join(sylls[1:])
+
+        in_ab = ab in lexicon
+        in_bc = bc in lexicon
+
+        ab_is_cranberry = ab in cranberry_words
+        bc_is_cranberry = bc in cranberry_words
+
+        # Case 1A: Cranberry protection on [ab]
+        # (e.g. 蜘蛛网, 咖啡厅 -> 蜘蛛/咖啡 cannot be split, must be [AB] + C)
+        if in_ab and ab_is_cranberry and not (in_bc and bc_is_cranberry):
+            node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, umbrella_parents)
+            if node_id:
+                results.append({
+                    "compound_headword": hw,
+                    "compound_word_id": compound_word_id,
+                    "compound_pinyin": primary_pinyin,
+                    "relationship": "compound_of",
+                    "base_headword": ab,
+                    "target_base_word_id": node_id,
+                    "target_pinyin": pyn,
+                    "is_parent_umbrella": is_parent,
+                    "attached_morpheme": c3,
+                    "morpheme_type": "suffix" if c3 in ALL_AFFIX_SUFFIXES else ("bound_root" if c3 in strictly_bound else "root"),
+                    "branching": "left",
+                    "rule_reason": "cranberry_protection_left"
+                })
+                return results, None
+
+        # Case 1B: Cranberry protection on [bc]
+        # (e.g. 碎[玻璃] -> 玻璃 cannot be split, must be A + [BC])
+        if in_bc and bc_is_cranberry and not (in_ab and ab_is_cranberry):
+            node_id, pyn, is_parent = match_base_node(bc, sub_pinyin_bc, lexicon, umbrella_parents)
+            if node_id:
+                results.append({
+                    "compound_headword": hw,
+                    "compound_word_id": compound_word_id,
+                    "compound_pinyin": primary_pinyin,
+                    "relationship": "compound_of",
+                    "base_headword": bc,
+                    "target_base_word_id": node_id,
+                    "target_pinyin": pyn,
+                    "is_parent_umbrella": is_parent,
+                    "attached_morpheme": c1,
+                    "morpheme_type": "prefix" if c1 in PREFIXES else ("bound_root" if c1 in strictly_bound else "root"),
+                    "branching": "right",
+                    "rule_reason": "cranberry_protection_right"
+                })
+                return results, None
+
+        # Case 2: Suffix Affix on c3 (e.g. 人性化 -> [人性] + 化)
+        if in_ab and c3 in ALL_AFFIX_SUFFIXES and not in_bc:
+            node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, umbrella_parents)
+            if node_id:
+                results.append({
+                    "compound_headword": hw,
+                    "compound_word_id": compound_word_id,
+                    "compound_pinyin": primary_pinyin,
+                    "relationship": "derived_from",
+                    "base_headword": ab,
+                    "target_base_word_id": node_id,
+                    "target_pinyin": pyn,
+                    "is_parent_umbrella": is_parent,
+                    "attached_morpheme": c3,
+                    "morpheme_type": "suffix",
+                    "branching": "left",
+                    "rule_reason": "affix_suffix"
+                })
+                return results, None
+
+        # Case 3: Prefix Affix on c1 (e.g. 超声波 -> 超 + [声波])
+        if in_bc and c1 in PREFIXES and not in_ab:
+            node_id, pyn, is_parent = match_base_node(bc, sub_pinyin_bc, lexicon, umbrella_parents)
+            if node_id:
+                results.append({
+                    "compound_headword": hw,
+                    "compound_word_id": compound_word_id,
+                    "compound_pinyin": primary_pinyin,
+                    "relationship": "derived_from",
+                    "base_headword": bc,
+                    "target_base_word_id": node_id,
+                    "target_pinyin": pyn,
+                    "is_parent_umbrella": is_parent,
+                    "attached_morpheme": c1,
+                    "morpheme_type": "prefix",
+                    "branching": "right",
+                    "rule_reason": "affix_prefix"
+                })
+                return results, None
+
+        # Case 4: BOTH [ab] and [bc] are in lexicon! (Ambiguity)
+        if in_ab and in_bc:
+            c3_is_suffix = c3 in ALL_AFFIX_SUFFIXES
+            c1_is_prefix = c1 in PREFIXES
+
+            # Suffix priority vs Prefix
+            if c3_is_suffix and not c1_is_prefix:
+                node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, umbrella_parents)
+                if node_id:
+                    results.append({
+                        "compound_headword": hw,
+                        "compound_word_id": compound_word_id,
+                        "compound_pinyin": primary_pinyin,
+                        "relationship": "derived_from",
+                        "base_headword": ab,
+                        "target_base_word_id": node_id,
+                        "target_pinyin": pyn,
+                        "is_parent_umbrella": is_parent,
+                        "attached_morpheme": c3,
+                        "morpheme_type": "suffix",
+                        "branching": "left",
+                        "rule_reason": "affix_suffix_over_word"
+                    })
+                    return results, None
+
+            elif c1_is_prefix and not c3_is_suffix:
+                node_id, pyn, is_parent = match_base_node(bc, sub_pinyin_bc, lexicon, umbrella_parents)
+                if node_id:
+                    results.append({
+                        "compound_headword": hw,
+                        "compound_word_id": compound_word_id,
+                        "compound_pinyin": primary_pinyin,
+                        "relationship": "derived_from",
+                        "base_headword": bc,
+                        "target_base_word_id": node_id,
+                        "target_pinyin": pyn,
+                        "is_parent_umbrella": is_parent,
+                        "attached_morpheme": c1,
+                        "morpheme_type": "prefix",
+                        "branching": "right",
+                        "rule_reason": "affix_prefix_over_word"
+                    })
+                    return results, None
+
+            else:
+                # Ambiguous tie: Hold off for Signal 2!
+                return [], {
+                    "headword": hw,
+                    "pinyin": primary_pinyin,
+                    "ab_candidate": ab,
+                    "bc_candidate": bc,
+                    "reason": "both_valid_words_tied"
+                }
+
+        # Case 5: Only [ab] is in lexicon
+        if in_ab and not in_bc:
+            is_affix = c3 in ALL_AFFIX_SUFFIXES
+            node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, umbrella_parents)
+            if node_id:
+                results.append({
+                    "compound_headword": hw,
+                    "compound_word_id": compound_word_id,
+                    "compound_pinyin": primary_pinyin,
+                    "relationship": "derived_from" if is_affix else "compound_of",
+                    "base_headword": ab,
+                    "target_base_word_id": node_id,
+                    "target_pinyin": pyn,
+                    "is_parent_umbrella": is_parent,
+                    "attached_morpheme": c3,
+                    "morpheme_type": "suffix" if is_affix else ("bound_root" if c3 in strictly_bound else "root"),
+                    "branching": "left",
+                    "rule_reason": "only_ab_word"
+                })
+                return results, None
+
+        # Case 6: Only [bc] is in lexicon
+        if in_bc and not in_ab:
+            is_affix = c1 in PREFIXES
+            node_id, pyn, is_parent = match_base_node(bc, sub_pinyin_bc, lexicon, umbrella_parents)
+            if node_id:
+                results.append({
+                    "compound_headword": hw,
+                    "compound_word_id": compound_word_id,
+                    "compound_pinyin": primary_pinyin,
+                    "relationship": "derived_from" if is_affix else "compound_of",
+                    "base_headword": bc,
+                    "target_base_word_id": node_id,
+                    "target_pinyin": pyn,
+                    "is_parent_umbrella": is_parent,
+                    "attached_morpheme": c1,
+                    "morpheme_type": "prefix" if is_affix else ("bound_root" if c1 in strictly_bound else "root"),
+                    "branching": "right",
+                    "rule_reason": "only_bc_word"
+                })
+                return results, None
+
+    # =========================================================================
+    # B. 4-Character Words (Length 4 Affix Peeling)
+    # =========================================================================
+    elif L == 4:
+        c1, c4 = hw[0], hw[-1]
+        stem_left = hw[:-1]   # e.g. 半导体 in 半导体化
+        stem_right = hw[1:]   # e.g. 十三届 in 第十三届
+
+        # Suffix peeling on 4-char word
+        if c4 in ALL_AFFIX_SUFFIXES and stem_left in lexicon:
+            sub_p = ' '.join(sylls[:-1])
+            node_id, pyn, is_parent = match_base_node(stem_left, sub_p, lexicon, umbrella_parents)
+            if node_id:
+                results.append({
+                    "compound_headword": hw,
+                    "compound_word_id": compound_word_id,
+                    "compound_pinyin": primary_pinyin,
+                    "relationship": "derived_from",
+                    "base_headword": stem_left,
+                    "target_base_word_id": node_id,
+                    "target_pinyin": pyn,
+                    "is_parent_umbrella": is_parent,
+                    "attached_morpheme": c4,
+                    "morpheme_type": "suffix",
+                    "branching": "left",
+                    "rule_reason": "affix_suffix_len4"
+                })
+                return results, None
+
+        # Prefix peeling on 4-char word
+        if c1 in PREFIXES and stem_right in lexicon:
+            sub_p = ' '.join(sylls[1:])
+            node_id, pyn, is_parent = match_base_node(stem_right, sub_p, lexicon, umbrella_parents)
+            if node_id:
+                results.append({
+                    "compound_headword": hw,
+                    "compound_word_id": compound_word_id,
+                    "compound_pinyin": primary_pinyin,
+                    "relationship": "derived_from",
+                    "base_headword": stem_right,
+                    "target_base_word_id": node_id,
+                    "target_pinyin": pyn,
+                    "is_parent_umbrella": is_parent,
+                    "attached_morpheme": c1,
+                    "morpheme_type": "prefix",
+                    "branching": "right",
+                    "rule_reason": "affix_prefix_len4"
+                })
+                return results, None
+
+    return results, None
+
+
+def main():
+    print("=" * 80)
+    print("EXTRACTING WORD-TO-WORD BASE DERIVATION & COMPOUNDING PAIRS (SIGNAL 1)")
+    print("=" * 80)
+
+    lexicon = load_lexicon()
+    umbrella_parents, strictly_bound, cranberry_words = load_reference_data()
+
+    all_pairs = []
+    held_off_ties = []
+
+    for hw, entry in lexicon.items():
+        pairs, tie = process_word(
+            hw, entry, lexicon, umbrella_parents, strictly_bound, cranberry_words
+        )
+        if pairs:
+            all_pairs.extend(pairs)
+        if tie:
+            held_off_ties.append(tie)
+
+    print("\n" + "=" * 80)
+    print("EXTRACTION SUMMARY (SIGNAL 1)")
+    print("=" * 80)
+    print(f"Total Word-to-Word Relationships Extracted: {len(all_pairs):,}")
+
+    rel_counts = Counter(p['relationship'] for p in all_pairs)
+    print(f"  • Derivations ([:derived_from]): {rel_counts['derived_from']:,} (formed via affixes)")
+    print(f"  • Compounds   ([:compound_of]):  {rel_counts['compound_of']:,} (formed via root/bound morphemes)")
+
+    umbrella_connections = sum(1 for p in all_pairs if p['is_parent_umbrella'])
+    print(f"  • Connections to Umbrella Parents (#AMBIGUOUS): {umbrella_connections:,}")
+    print(f"  • Connections to Specific Reading Nodes:       {len(all_pairs) - umbrella_connections:,}")
+
+    print(f"\nHeld-off Ambiguous Ties (Preserved for Signal 2): {len(held_off_ties):,}")
+
+    # Save Output Datasets
+    os.makedirs(os.path.dirname(OUTPUT_DERIVATIONS_TSV), exist_ok=True)
+
+    # 1. Base Derivations TSV & JSON
+    fieldnames = [
+        "compound_headword", "compound_word_id", "compound_pinyin",
+        "relationship", "base_headword", "target_base_word_id", "target_pinyin",
+        "is_parent_umbrella", "attached_morpheme", "morpheme_type",
+        "branching", "rule_reason"
+    ]
+    with open(OUTPUT_DERIVATIONS_TSV, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter="\t")
+        writer.writeheader()
+        writer.writerows(all_pairs)
+
+    with open(OUTPUT_DERIVATIONS_JSON, "w", encoding="utf-8") as f:
+        json.dump(all_pairs, f, ensure_ascii=False, indent=2)
+
+    # 2. Held-off Ties TSV
+    with open(OUTPUT_HELD_OFF_TSV, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["headword", "pinyin", "ab_candidate", "bc_candidate", "reason"], delimiter="\t")
+        writer.writeheader()
+        writer.writerows(held_off_ties)
+
+    print(f"\nWrote Word Derivation Relationships to:\n  - {OUTPUT_DERIVATIONS_TSV}\n  - {OUTPUT_DERIVATIONS_JSON}")
+    print(f"Wrote Held-off Ambiguous Ties to:\n  - {OUTPUT_HELD_OFF_TSV}")
+
+
+if __name__ == "__main__":
+    main()

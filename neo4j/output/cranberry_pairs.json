@@ -1,0 +1,2693 @@
+[
+  {
+    "word_trad": "玻璃",
+    "word_simp": "玻璃",
+    "char1_trad": "玻",
+    "char1_simp": "玻",
+    "char2_trad": "璃",
+    "char2_simp": "璃",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "般若",
+    "word_simp": "般若",
+    "char1_trad": "般",
+    "char1_simp": "般",
+    "char2_trad": "若",
+    "char2_simp": "若",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "鵓鴣",
+    "word_simp": "鹁鸪",
+    "char1_trad": "鵓",
+    "char1_simp": "鹁",
+    "char2_trad": "鴣",
+    "char2_simp": "鸪",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "餺飥",
+    "word_simp": "馎饦",
+    "char1_trad": "餺",
+    "char1_simp": "馎",
+    "char2_trad": "飥",
+    "char2_simp": "饦",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "磅礴",
+    "word_simp": "磅礴",
+    "char1_trad": "磅",
+    "char1_simp": "磅",
+    "char2_trad": "礴",
+    "char2_simp": "礴",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "襏襫",
+    "word_simp": "袯襫",
+    "char1_trad": "襏",
+    "char1_simp": "袯",
+    "char2_trad": "襫",
+    "char2_simp": "襫",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "蘿蔔",
+    "word_simp": "萝卜",
+    "char1_trad": "蘿",
+    "char1_simp": "萝",
+    "char2_trad": "蔔",
+    "char2_simp": "卜",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "鵯鶋",
+    "word_simp": "鹎鶋",
+    "char1_trad": "鵯",
+    "char1_simp": "鹎",
+    "char2_trad": "鶋",
+    "char2_simp": "鶋",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蝜蝂",
+    "word_simp": "蝜蝂",
+    "char1_trad": "蝜",
+    "char1_simp": "蝜",
+    "char2_trad": "蝂",
+    "char2_simp": "蝂",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "荸薺",
+    "word_simp": "荸荠",
+    "char1_trad": "荸",
+    "char1_simp": "荸",
+    "char2_trad": "薺",
+    "char2_simp": "荠",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "狴犴",
+    "word_simp": "狴犴",
+    "char1_trad": "狴",
+    "char1_simp": "狴",
+    "char2_trad": "犴",
+    "char2_simp": "犴",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "梐枑",
+    "word_simp": "梐枑",
+    "char1_trad": "梐",
+    "char1_simp": "梐",
+    "char2_trad": "枑",
+    "char2_simp": "枑",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "饆饠",
+    "word_simp": "饆𫗩",
+    "char1_trad": "饆",
+    "char1_simp": "饆",
+    "char2_trad": "饠",
+    "char2_simp": "𫗩",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "贔屭",
+    "word_simp": "赑屭",
+    "char1_trad": "贔",
+    "char1_simp": "赑",
+    "char2_trad": "屭",
+    "char2_simp": "屭",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "蹩躠",
+    "word_simp": "蹩躠",
+    "char1_trad": "蹩",
+    "char1_simp": "蹩",
+    "char2_trad": "躠",
+    "char2_simp": "躠",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蝙蝠",
+    "word_simp": "蝙蝠",
+    "char1_trad": "蝙",
+    "char1_simp": "蝙",
+    "char2_trad": "蝠",
+    "char2_simp": "蝠",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "琵琶",
+    "word_simp": "琵琶",
+    "char1_trad": "琵",
+    "char1_simp": "琵",
+    "char2_trad": "琶",
+    "char2_simp": "琶",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "駊騀",
+    "word_simp": "𫘟騀",
+    "char1_trad": "駊",
+    "char1_simp": "𫘟",
+    "char2_trad": "騀",
+    "char2_simp": "騀",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "琥珀",
+    "word_simp": "琥珀",
+    "char1_trad": "琥",
+    "char1_simp": "琥",
+    "char2_trad": "珀",
+    "char2_simp": "珀",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "徘徊",
+    "word_simp": "徘徊",
+    "char1_trad": "徘",
+    "char1_simp": "徘",
+    "char2_trad": "徊",
+    "char2_simp": "徊",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "澎湃",
+    "word_simp": "澎湃",
+    "char1_trad": "澎",
+    "char1_simp": "澎",
+    "char2_trad": "湃",
+    "char2_simp": "湃",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "毰毸",
+    "word_simp": "毰毸",
+    "char1_trad": "毰",
+    "char1_simp": "毰",
+    "char2_trad": "毸",
+    "char2_simp": "毸",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蹣跚",
+    "word_simp": "蹒跚",
+    "char1_trad": "蹣",
+    "char1_simp": "蹒",
+    "char2_trad": "跚",
+    "char2_simp": "跚",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "彷徨",
+    "word_simp": "彷徨",
+    "char1_trad": "彷",
+    "char1_simp": "彷",
+    "char2_trad": "徨",
+    "char2_simp": "徨",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "膀胱",
+    "word_simp": "膀胱",
+    "char1_trad": "膀",
+    "char1_simp": "膀",
+    "char2_trad": "胱",
+    "char2_simp": "胱",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "蟛蜞",
+    "word_simp": "蟛蜞",
+    "char1_trad": "蟛",
+    "char1_simp": "蟛",
+    "char2_trad": "蜞",
+    "char2_simp": "蜞",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "枇杷",
+    "word_simp": "枇杷",
+    "char1_trad": "枇",
+    "char1_simp": "枇",
+    "char2_trad": "杷",
+    "char2_simp": "杷",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "蚍蜉",
+    "word_simp": "蚍蜉",
+    "char1_trad": "蚍",
+    "char1_simp": "蚍",
+    "char2_trad": "蜉",
+    "char2_simp": "蜉",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "埤堄",
+    "word_simp": "埤堄",
+    "char1_trad": "埤",
+    "char1_simp": "埤",
+    "char2_trad": "堄",
+    "char2_simp": "堄",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "螵蛸",
+    "word_simp": "螵蛸",
+    "char1_trad": "螵",
+    "char1_simp": "螵",
+    "char2_trad": "蛸",
+    "char2_simp": "蛸",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "褊褼",
+    "word_simp": "褊褼",
+    "char1_trad": "褊",
+    "char1_simp": "褊",
+    "char2_trad": "褼",
+    "char2_simp": "褼",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "噗哧",
+    "word_simp": "噗哧",
+    "char1_trad": "噗",
+    "char1_simp": "噗",
+    "char2_trad": "哧",
+    "char2_simp": "哧",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "匍匐",
+    "word_simp": "匍匐",
+    "char1_trad": "匍",
+    "char1_simp": "匍",
+    "char2_trad": "匐",
+    "char2_simp": "匐",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "葡萄",
+    "word_simp": "葡萄",
+    "char1_trad": "葡",
+    "char1_simp": "葡",
+    "char2_trad": "萄",
+    "char2_simp": "萄",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "螞螂",
+    "word_simp": "蚂螂",
+    "char1_trad": "螞",
+    "char1_simp": "蚂",
+    "char2_trad": "螂",
+    "char2_simp": "螂",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "摩挲",
+    "word_simp": "摩挲",
+    "char1_trad": "摩",
+    "char1_simp": "摩",
+    "char2_trad": "挲",
+    "char2_simp": "挲",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "嗎啡",
+    "word_simp": "吗啡",
+    "char1_trad": "嗎",
+    "char1_simp": "吗",
+    "char2_trad": "啡",
+    "char2_simp": "啡",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "瑪瑙",
+    "word_simp": "玛瑙",
+    "char1_trad": "瑪",
+    "char1_simp": "玛",
+    "char2_trad": "瑙",
+    "char2_simp": "瑙",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "南無",
+    "word_simp": "南无",
+    "char1_trad": "南",
+    "char1_simp": "南",
+    "char2_trad": "無",
+    "char2_simp": "无",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "万俟",
+    "word_simp": "万俟",
+    "char1_trad": "万",
+    "char1_simp": "万",
+    "char2_trad": "俟",
+    "char2_simp": "俟",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "茉莉",
+    "word_simp": "茉莉",
+    "char1_trad": "茉",
+    "char1_simp": "茉",
+    "char2_trad": "莉",
+    "char2_simp": "莉",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "冒頓",
+    "word_simp": "冒顿",
+    "char1_trad": "冒",
+    "char1_simp": "冒",
+    "char2_trad": "頓",
+    "char2_simp": "顿",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "霢霂",
+    "word_simp": "霡霂",
+    "char1_trad": "霢",
+    "char1_simp": "霡",
+    "char2_trad": "霂",
+    "char2_simp": "霂",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "鏌釾",
+    "word_simp": "镆䥺",
+    "char1_trad": "鏌",
+    "char1_simp": "镆",
+    "char2_trad": "釾",
+    "char2_simp": "䥺",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "玳瑁",
+    "word_simp": "玳瑁",
+    "char1_trad": "玳",
+    "char1_simp": "玳",
+    "char2_trad": "瑁",
+    "char2_simp": "瑁",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "毷氉",
+    "word_simp": "毷氉",
+    "char1_trad": "毷",
+    "char1_simp": "毷",
+    "char2_trad": "氉",
+    "char2_simp": "氉",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "顢頇",
+    "word_simp": "颟顸",
+    "char1_trad": "顢",
+    "char1_simp": "颟",
+    "char2_trad": "頇",
+    "char2_simp": "顸",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "漭沆",
+    "word_simp": "漭沆",
+    "char1_trad": "漭",
+    "char1_simp": "漭",
+    "char2_trad": "沆",
+    "char2_simp": "沆",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "氋氃",
+    "word_simp": "氋氃",
+    "char1_trad": "氋",
+    "char1_simp": "氋",
+    "char2_trad": "氃",
+    "char2_simp": "氃",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "曚曨",
+    "word_simp": "曚昽",
+    "char1_trad": "曚",
+    "char1_simp": "曚",
+    "char2_trad": "曨",
+    "char2_simp": "昽",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "朦朧",
+    "word_simp": "朦胧",
+    "char1_trad": "朦",
+    "char1_simp": "朦",
+    "char2_trad": "朧",
+    "char2_simp": "胧",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "艨艟",
+    "word_simp": "艨艟",
+    "char1_trad": "艨",
+    "char1_simp": "艨",
+    "char2_trad": "艟",
+    "char2_simp": "艟",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蚱蜢",
+    "word_simp": "蚱蜢",
+    "char1_trad": "蚱",
+    "char1_simp": "蚱",
+    "char2_trad": "蜢",
+    "char2_simp": "蜢",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "舴艋",
+    "word_simp": "舴艋",
+    "char1_trad": "舴",
+    "char1_simp": "舴",
+    "char2_trad": "艋",
+    "char2_simp": "艋",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "嘧啶",
+    "word_simp": "嘧啶",
+    "char1_trad": "嘧",
+    "char1_simp": "嘧",
+    "char2_trad": "啶",
+    "char2_simp": "啶",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "螟蛉",
+    "word_simp": "螟蛉",
+    "char1_trad": "螟",
+    "char1_simp": "螟",
+    "char2_trad": "蛉",
+    "char2_simp": "蛉",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "酩酊",
+    "word_simp": "酩酊",
+    "char1_trad": "酩",
+    "char1_simp": "酩",
+    "char2_trad": "酊",
+    "char2_simp": "酊",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "鈷鉧",
+    "word_simp": "钴𬭁",
+    "char1_trad": "鈷",
+    "char1_simp": "钴",
+    "char2_trad": "鉧",
+    "char2_simp": "𬭁",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "苜蓿",
+    "word_simp": "苜蓿",
+    "char1_trad": "苜",
+    "char1_simp": "苜",
+    "char2_trad": "蓿",
+    "char2_simp": "蓿",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "吩咐",
+    "word_simp": "吩咐",
+    "char1_trad": "吩",
+    "char1_simp": "吩",
+    "char2_trad": "咐",
+    "char2_simp": "咐",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "彷彿",
+    "word_simp": "仿佛",
+    "char1_trad": "彷",
+    "char1_simp": "彷",
+    "char2_trad": "彿",
+    "char2_simp": "佛",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "芙蕖",
+    "word_simp": "芙蕖",
+    "char1_trad": "芙",
+    "char1_simp": "芙",
+    "char2_trad": "蕖",
+    "char2_simp": "蕖",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "芙蓉",
+    "word_simp": "芙蓉",
+    "char1_trad": "芙",
+    "char1_simp": "芙",
+    "char2_trad": "蓉",
+    "char2_simp": "蓉",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "蜉蝣",
+    "word_simp": "蜉蝣",
+    "char1_trad": "蜉",
+    "char1_simp": "蜉",
+    "char2_trad": "蝣",
+    "char2_simp": "蝣",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "萐莆",
+    "word_simp": "萐莆",
+    "char1_trad": "萐",
+    "char1_simp": "萐",
+    "char2_trad": "莆",
+    "char2_simp": "莆",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蹓躂",
+    "word_simp": "蹓跶",
+    "char1_trad": "蹓",
+    "char1_simp": "蹓",
+    "char2_trad": "躂",
+    "char2_simp": "跶",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "疙瘩",
+    "word_simp": "疙瘩",
+    "char1_trad": "疙",
+    "char1_simp": "疙",
+    "char2_trad": "瘩",
+    "char2_simp": "瘩",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "紇繨",
+    "word_simp": "纥𫄤",
+    "char1_trad": "紇",
+    "char1_simp": "纥",
+    "char2_trad": "繨",
+    "char2_simp": "𫄤",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "靉靆",
+    "word_simp": "叆叇",
+    "char1_trad": "靉",
+    "char1_simp": "叆",
+    "char2_trad": "靆",
+    "char2_simp": "叇",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "褦襶",
+    "word_simp": "褦襶",
+    "char1_trad": "褦",
+    "char1_simp": "褦",
+    "char2_trad": "襶",
+    "char2_simp": "襶",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蝌蚪",
+    "word_simp": "蝌蚪",
+    "char1_trad": "蝌",
+    "char1_simp": "蝌",
+    "char2_trad": "蚪",
+    "char2_simp": "蚪",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "餖飣",
+    "word_simp": "饾饤",
+    "char1_trad": "餖",
+    "char1_simp": "饾",
+    "char2_trad": "飣",
+    "char2_simp": "饤",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "邯鄲",
+    "word_simp": "邯郸",
+    "char1_trad": "邯",
+    "char1_simp": "邯",
+    "char2_trad": "鄲",
+    "char2_simp": "郸",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "菡萏",
+    "word_simp": "菡萏",
+    "char1_trad": "菡",
+    "char1_simp": "菡",
+    "char2_trad": "萏",
+    "char2_simp": "萏",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "篔簹",
+    "word_simp": "筼筜",
+    "char1_trad": "篔",
+    "char1_simp": "筼",
+    "char2_trad": "簹",
+    "char2_simp": "筜",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "鋃鐺",
+    "word_simp": "锒铛",
+    "char1_trad": "鋃",
+    "char1_simp": "锒",
+    "char2_trad": "鐺",
+    "char2_simp": "铛",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "毾㲪",
+    "word_simp": "毾㲪",
+    "char1_trad": "毾",
+    "char1_simp": "毾",
+    "char2_trad": "㲪",
+    "char2_simp": "㲪",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "玓瓅",
+    "word_simp": "玓𬍛",
+    "char1_trad": "玓",
+    "char1_simp": "玓",
+    "char2_trad": "瓅",
+    "char2_simp": "𬍛",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蝃蝀",
+    "word_simp": "蝃𬟽",
+    "char1_trad": "蝃",
+    "char1_simp": "蝃",
+    "char2_trad": "蝀",
+    "char2_simp": "𬟽",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "嵽嵲",
+    "word_simp": "𫶇嵲",
+    "char1_trad": "嵽",
+    "char1_simp": "𫶇",
+    "char2_trad": "嵲",
+    "char2_simp": "嵲",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蔏藋",
+    "word_simp": "蔏藋",
+    "char1_trad": "蔏",
+    "char1_simp": "蔏",
+    "char2_trad": "藋",
+    "char2_simp": "藋",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "敁敪",
+    "word_simp": "敁敪",
+    "char1_trad": "敁",
+    "char1_simp": "敁",
+    "char2_trad": "敪",
+    "char2_simp": "敪",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "耵聹",
+    "word_simp": "耵聍",
+    "char1_trad": "耵",
+    "char1_simp": "耵",
+    "char2_trad": "聹",
+    "char2_simp": "聍",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "碌碡",
+    "word_simp": "碌碡",
+    "char1_trad": "碌",
+    "char1_simp": "碌",
+    "char2_trad": "碡",
+    "char2_simp": "碡",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "髑髏",
+    "word_simp": "髑髅",
+    "char1_trad": "髑",
+    "char1_simp": "髑",
+    "char2_trad": "髏",
+    "char2_simp": "髅",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "榾柮",
+    "word_simp": "榾柮",
+    "char1_trad": "榾",
+    "char1_simp": "榾",
+    "char2_trad": "柮",
+    "char2_simp": "柮",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "餶飿",
+    "word_simp": "馉饳",
+    "char1_trad": "餶",
+    "char1_simp": "馉",
+    "char2_trad": "飿",
+    "char2_simp": "饳",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "餛飩",
+    "word_simp": "馄饨",
+    "char1_trad": "餛",
+    "char1_simp": "馄",
+    "char2_trad": "飩",
+    "char2_simp": "饨",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "邋遢",
+    "word_simp": "邋遢",
+    "char1_trad": "邋",
+    "char1_simp": "邋",
+    "char2_trad": "遢",
+    "char2_simp": "遢",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "忐忑",
+    "word_simp": "忐忑",
+    "char1_trad": "忐",
+    "char1_simp": "忐",
+    "char2_trad": "忑",
+    "char2_simp": "忑",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "饕餮",
+    "word_simp": "饕餮",
+    "char1_trad": "饕",
+    "char1_simp": "饕",
+    "char2_trad": "餮",
+    "char2_simp": "餮",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "騊駼",
+    "word_simp": "𫘦𬳿",
+    "char1_trad": "騊",
+    "char1_simp": "𫘦",
+    "char2_trad": "駼",
+    "char2_simp": "𬳿",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "螳螂",
+    "word_simp": "螳螂",
+    "char1_trad": "螳",
+    "char1_simp": "螳",
+    "char2_trad": "螂",
+    "char2_simp": "螂",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "醍醐",
+    "word_simp": "醍醐",
+    "char1_trad": "醍",
+    "char1_simp": "醍",
+    "char2_trad": "醐",
+    "char2_simp": "醐",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "駃騠",
+    "word_simp": "𫘝𫘨",
+    "char1_trad": "駃",
+    "char1_simp": "𫘝",
+    "char2_trad": "騠",
+    "char2_simp": "𫘨",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "鵜鶘",
+    "word_simp": "鹈鹕",
+    "char1_trad": "鵜",
+    "char1_simp": "鹈",
+    "char2_trad": "鶘",
+    "char2_simp": "鹕",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "蜻蜓",
+    "word_simp": "蜻蜓",
+    "char1_trad": "蜻",
+    "char1_simp": "蜻",
+    "char2_trad": "蜓",
+    "char2_simp": "蜓",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "騉駼",
+    "word_simp": "𫘥𬳿",
+    "char1_trad": "騉",
+    "char1_simp": "𫘥",
+    "char2_trad": "駼",
+    "char2_simp": "𬳿",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "倥侗",
+    "word_simp": "倥侗",
+    "char1_trad": "倥",
+    "char1_simp": "倥",
+    "char2_trad": "侗",
+    "char2_simp": "侗",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "梧桐",
+    "word_simp": "梧桐",
+    "char1_trad": "梧",
+    "char1_simp": "梧",
+    "char2_trad": "桐",
+    "char2_simp": "桐",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "忸怩",
+    "word_simp": "忸怩",
+    "char1_trad": "忸",
+    "char1_simp": "忸",
+    "char2_trad": "怩",
+    "char2_simp": "怩",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "狻猊",
+    "word_simp": "狻猊",
+    "char1_trad": "狻",
+    "char1_simp": "狻",
+    "char2_trad": "猊",
+    "char2_simp": "猊",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "嫛婗",
+    "word_simp": "嫛婗",
+    "char1_trad": "嫛",
+    "char1_simp": "嫛",
+    "char2_trad": "婗",
+    "char2_simp": "婗",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "旖旎",
+    "word_simp": "旖旎",
+    "char1_trad": "旖",
+    "char1_simp": "旖",
+    "char2_trad": "旎",
+    "char2_simp": "旎",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "臲卼",
+    "word_simp": "臲卼",
+    "char1_trad": "臲",
+    "char1_simp": "臲",
+    "char2_trad": "卼",
+    "char2_simp": "卼",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "阢隉",
+    "word_simp": "阢陧",
+    "char1_trad": "阢",
+    "char1_simp": "阢",
+    "char2_trad": "隉",
+    "char2_simp": "陧",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "呫囁",
+    "word_simp": "呫嗫",
+    "char1_trad": "呫",
+    "char1_simp": "呫",
+    "char2_trad": "囁",
+    "char2_simp": "嗫",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "檸檬",
+    "word_simp": "柠檬",
+    "char1_trad": "檸",
+    "char1_simp": "柠",
+    "char2_trad": "檬",
+    "char2_simp": "檬",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鬇鬡",
+    "word_simp": "鬇鬡",
+    "char1_trad": "鬇",
+    "char1_simp": "鬇",
+    "char2_trad": "鬡",
+    "char2_simp": "鬡",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "婐㛂",
+    "word_simp": "婐㛂",
+    "char1_trad": "婐",
+    "char1_simp": "婐",
+    "char2_trad": "㛂",
+    "char2_simp": "㛂",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "粔籹",
+    "word_simp": "粔籹",
+    "char1_trad": "粔",
+    "char1_simp": "粔",
+    "char2_trad": "籹",
+    "char2_simp": "籹",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "旮旯",
+    "word_simp": "旮旯",
+    "char1_trad": "旮",
+    "char1_simp": "旮",
+    "char2_trad": "旯",
+    "char2_simp": "旯",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "蝲蛄",
+    "word_simp": "蝲蛄",
+    "char1_trad": "蝲",
+    "char1_simp": "蝲",
+    "char2_trad": "蛄",
+    "char2_simp": "蛄",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "垃圾",
+    "word_simp": "垃圾",
+    "char1_trad": "垃",
+    "char1_simp": "垃",
+    "char2_trad": "圾",
+    "char2_simp": "圾",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "螻蛄",
+    "word_simp": "蝼蛄",
+    "char1_trad": "螻",
+    "char1_simp": "蝼",
+    "char2_trad": "蛄",
+    "char2_simp": "蛄",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "螻蟈",
+    "word_simp": "蝼蝈",
+    "char1_trad": "螻",
+    "char1_simp": "蝼",
+    "char2_trad": "蟈",
+    "char2_simp": "蝈",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "橄欖",
+    "word_simp": "橄榄",
+    "char1_trad": "橄",
+    "char1_simp": "橄",
+    "char2_trad": "欖",
+    "char2_simp": "榄",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "嫏嬛",
+    "word_simp": "嫏嬛",
+    "char1_trad": "嫏",
+    "char1_simp": "嫏",
+    "char2_trad": "嬛",
+    "char2_simp": "嬛",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蟑螂",
+    "word_simp": "蟑螂",
+    "char1_trad": "蟑",
+    "char1_simp": "蟑",
+    "char2_trad": "螂",
+    "char2_simp": "螂",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蒗蕖",
+    "word_simp": "蒗蕖",
+    "char1_trad": "蒗",
+    "char1_simp": "蒗",
+    "char2_trad": "蕖",
+    "char2_simp": "蕖",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "哩嚕",
+    "word_simp": "哩噜",
+    "char1_trad": "哩",
+    "char1_simp": "哩",
+    "char2_trad": "嚕",
+    "char2_simp": "噜",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "琉璃",
+    "word_simp": "琉璃",
+    "char1_trad": "琉",
+    "char1_simp": "琉",
+    "char2_trad": "璃",
+    "char2_simp": "璃",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蛤蜊",
+    "word_simp": "蛤蜊",
+    "char1_trad": "蛤",
+    "char1_simp": "蛤",
+    "char2_trad": "蜊",
+    "char2_simp": "蜊",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "妯娌",
+    "word_simp": "妯娌",
+    "char1_trad": "妯",
+    "char1_simp": "妯",
+    "char2_trad": "娌",
+    "char2_simp": "娌",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "霹靂",
+    "word_simp": "霹雳",
+    "char1_trad": "霹",
+    "char1_simp": "霹",
+    "char2_trad": "靂",
+    "char2_simp": "雳",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鷦鷯",
+    "word_simp": "鹪鹩",
+    "char1_trad": "鷦",
+    "char1_simp": "鹪",
+    "char2_trad": "鷯",
+    "char2_simp": "鹩",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "驊騮",
+    "word_simp": "骅骝",
+    "char1_trad": "驊",
+    "char1_simp": "骅",
+    "char2_trad": "騮",
+    "char2_simp": "骝",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "鵂鶹",
+    "word_simp": "鸺鹠",
+    "char1_trad": "鵂",
+    "char1_simp": "鸺",
+    "char2_trad": "鶹",
+    "char2_simp": "鹠",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "嶙峋",
+    "word_simp": "嶙峋",
+    "char1_trad": "嶙",
+    "char1_simp": "嶙",
+    "char2_trad": "峋",
+    "char2_simp": "峋",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "轀輬",
+    "word_simp": "辒辌",
+    "char1_trad": "轀",
+    "char1_simp": "辒",
+    "char2_trad": "輬",
+    "char2_simp": "辌",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "魍魎",
+    "word_simp": "魍魉",
+    "char1_trad": "魍",
+    "char1_simp": "魍",
+    "char2_trad": "魎",
+    "char2_simp": "魉",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "踉蹌",
+    "word_simp": "踉跄",
+    "char1_trad": "踉",
+    "char1_simp": "踉",
+    "char2_trad": "蹌",
+    "char2_simp": "跄",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蜻蛉",
+    "word_simp": "蜻蛉",
+    "char1_trad": "蜻",
+    "char1_simp": "蜻",
+    "char2_trad": "蛉",
+    "char2_simp": "蛉",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "鶺鴒",
+    "word_simp": "鹡鸰",
+    "char1_trad": "鶺",
+    "char1_simp": "鹡",
+    "char2_trad": "鴒",
+    "char2_simp": "鸰",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "嚕囌",
+    "word_simp": "噜苏",
+    "char1_trad": "嚕",
+    "char1_simp": "噜",
+    "char2_trad": "囌",
+    "char2_simp": "苏",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "轆轤",
+    "word_simp": "辘轳",
+    "char1_trad": "轆",
+    "char1_simp": "辘",
+    "char2_trad": "轤",
+    "char2_simp": "轳",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "鸕鶿",
+    "word_simp": "鸬鹚",
+    "char1_trad": "鸕",
+    "char1_simp": "鸬",
+    "char2_trad": "鶿",
+    "char2_simp": "鹚",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "騄駬",
+    "word_simp": "𫘧駬",
+    "char1_trad": "騄",
+    "char1_simp": "𫘧",
+    "char2_trad": "駬",
+    "char2_simp": "駬",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "䍡𦌊",
+    "word_simp": "䍡𦌊",
+    "char1_trad": "䍡",
+    "char1_simp": "䍡",
+    "char2_trad": "𦌊",
+    "char2_simp": "𦌊",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "囉嗦",
+    "word_simp": "啰嗦",
+    "char1_trad": "囉",
+    "char1_simp": "啰",
+    "char2_trad": "嗦",
+    "char2_simp": "嗦",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "蜾蠃",
+    "word_simp": "蜾蠃",
+    "char1_trad": "蜾",
+    "char1_simp": "蜾",
+    "char2_trad": "蠃",
+    "char2_simp": "蠃",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "瓔珞",
+    "word_simp": "璎珞",
+    "char1_trad": "瓔",
+    "char1_simp": "璎",
+    "char2_trad": "珞",
+    "char2_simp": "珞",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "崑崙",
+    "word_simp": "昆仑",
+    "char1_trad": "崑",
+    "char1_simp": "昆",
+    "char2_trad": "崙",
+    "char2_simp": "仑",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "囫圇",
+    "word_simp": "囫囵",
+    "char1_trad": "囫",
+    "char1_simp": "囫",
+    "char2_trad": "圇",
+    "char2_simp": "囵",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "棕櫚",
+    "word_simp": "棕榈",
+    "char1_trad": "棕",
+    "char1_simp": "棕",
+    "char2_trad": "櫚",
+    "char2_simp": "榈",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "尷尬",
+    "word_simp": "尴尬",
+    "char1_trad": "尷",
+    "char1_simp": "尴",
+    "char2_trad": "尬",
+    "char2_simp": "尬",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "轇轕",
+    "word_simp": "𫐖轕",
+    "char1_trad": "轇",
+    "char1_simp": "𫐖",
+    "char2_trad": "轕",
+    "char2_simp": "轕",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "桔槔",
+    "word_simp": "桔槔",
+    "char1_trad": "桔",
+    "char1_simp": "桔",
+    "char2_trad": "槔",
+    "char2_simp": "槔",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "薢茩",
+    "word_simp": "薢茩",
+    "char1_trad": "薢",
+    "char1_simp": "薢",
+    "char2_trad": "茩",
+    "char2_simp": "茩",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "鶬鶊",
+    "word_simp": "鸧鹒",
+    "char1_trad": "鶬",
+    "char1_simp": "鸧",
+    "char2_trad": "鶊",
+    "char2_simp": "鹒",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "蟪蛄",
+    "word_simp": "蟪蛄",
+    "char1_trad": "蟪",
+    "char1_simp": "蟪",
+    "char2_trad": "蛄",
+    "char2_simp": "蛄",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "鷓鴣",
+    "word_simp": "鹧鸪",
+    "char1_trad": "鷓",
+    "char1_simp": "鹧",
+    "char2_trad": "鴣",
+    "char2_simp": "鸪",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "鶻鵃",
+    "word_simp": "鹘鸼",
+    "char1_trad": "鶻",
+    "char1_simp": "鹘",
+    "char2_trad": "鵃",
+    "char2_simp": "鸼",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "鶬鴰",
+    "word_simp": "鸧鸹",
+    "char1_trad": "鶬",
+    "char1_simp": "鸧",
+    "char2_trad": "鴰",
+    "char2_simp": "鸹",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蜈蚣",
+    "word_simp": "蜈蚣",
+    "char1_trad": "蜈",
+    "char1_simp": "蜈",
+    "char2_trad": "蚣",
+    "char2_simp": "蚣",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "可汗",
+    "word_simp": "可汗",
+    "char1_trad": "可",
+    "char1_simp": "可",
+    "char2_trad": "汗",
+    "char2_simp": "汗",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "轗軻",
+    "word_simp": "𫐘轲",
+    "char1_trad": "轗",
+    "char1_simp": "𫐘",
+    "char2_trad": "軻",
+    "char2_simp": "轲",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鮟鱇",
+    "word_simp": "𩽾𩾌",
+    "char1_trad": "鮟",
+    "char1_simp": "𩽾",
+    "char2_trad": "鱇",
+    "char2_simp": "𩾌",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "蛞蝓",
+    "word_simp": "蛞蝓",
+    "char1_trad": "蛞",
+    "char1_simp": "蛞",
+    "char2_trad": "蝓",
+    "char2_simp": "蝓",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "傀儡",
+    "word_simp": "傀儡",
+    "char1_trad": "傀",
+    "char1_simp": "傀",
+    "char2_trad": "儡",
+    "char2_simp": "儡",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "錕鋙",
+    "word_simp": "锟铻",
+    "char1_trad": "錕",
+    "char1_simp": "锟",
+    "char2_trad": "鋙",
+    "char2_simp": "铻",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "劻勷",
+    "word_simp": "劻勷",
+    "char1_trad": "劻",
+    "char1_simp": "劻",
+    "char2_trad": "勷",
+    "char2_simp": "勷",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "箜篌",
+    "word_simp": "箜篌",
+    "char1_trad": "箜",
+    "char1_simp": "箜",
+    "char2_trad": "篌",
+    "char2_simp": "篌",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "倥傯",
+    "word_simp": "倥偬",
+    "char1_trad": "倥",
+    "char1_simp": "倥",
+    "char2_trad": "傯",
+    "char2_simp": "偬",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "悾憁",
+    "word_simp": "悾憁",
+    "char1_trad": "悾",
+    "char1_simp": "悾",
+    "char2_trad": "憁",
+    "char2_simp": "憁",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "邂逅",
+    "word_simp": "邂逅",
+    "char1_trad": "邂",
+    "char1_simp": "邂",
+    "char2_trad": "逅",
+    "char2_simp": "逅",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "猢猻",
+    "word_simp": "猢狲",
+    "char1_trad": "猢",
+    "char1_simp": "猢",
+    "char2_trad": "猻",
+    "char2_simp": "狲",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "衚衕",
+    "word_simp": "胡同",
+    "char1_trad": "衚",
+    "char1_simp": "胡",
+    "char2_trad": "衕",
+    "char2_simp": "同",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "艅艎",
+    "word_simp": "艅艎",
+    "char1_trad": "艅",
+    "char1_simp": "艅",
+    "char2_trad": "艎",
+    "char2_simp": "艎",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "餦餭",
+    "word_simp": "𫗠𫗮",
+    "char1_trad": "餦",
+    "char1_simp": "𫗠",
+    "char2_trad": "餭",
+    "char2_simp": "𫗮",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "噌吰",
+    "word_simp": "噌吰",
+    "char1_trad": "噌",
+    "char1_simp": "噌",
+    "char2_trad": "吰",
+    "char2_simp": "吰",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "剞劂",
+    "word_simp": "剞劂",
+    "char1_trad": "剞",
+    "char1_simp": "剞",
+    "char2_trad": "劂",
+    "char2_simp": "劂",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "蝍蛆",
+    "word_simp": "蝍蛆",
+    "char1_trad": "蝍",
+    "char1_simp": "蝍",
+    "char2_trad": "蛆",
+    "char2_simp": "蛆",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "袈裟",
+    "word_simp": "袈裟",
+    "char1_trad": "袈",
+    "char1_simp": "袈",
+    "char2_trad": "裟",
+    "char2_simp": "裟",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "拮据",
+    "word_simp": "拮据",
+    "char1_trad": "拮",
+    "char1_simp": "拮",
+    "char2_trad": "据",
+    "char2_simp": "据",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "婕妤",
+    "word_simp": "婕妤",
+    "char1_trad": "婕",
+    "char1_simp": "婕",
+    "char2_trad": "妤",
+    "char2_simp": "妤",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "蛤蚧",
+    "word_simp": "蛤蚧",
+    "char1_trad": "蛤",
+    "char1_simp": "蛤",
+    "char2_trad": "蚧",
+    "char2_simp": "蚧",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "鵁鶄",
+    "word_simp": "䴔䴖",
+    "char1_trad": "鵁",
+    "char1_simp": "䴔",
+    "char2_trad": "鶄",
+    "char2_simp": "䴖",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "僬僥",
+    "word_simp": "僬侥",
+    "char1_trad": "僬",
+    "char1_simp": "僬",
+    "char2_trad": "僥",
+    "char2_simp": "侥",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "茳芏",
+    "word_simp": "茳芏",
+    "char1_trad": "茳",
+    "char1_simp": "茳",
+    "char2_trad": "芏",
+    "char2_simp": "芏",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鼩鼱",
+    "word_simp": "鼩鼱",
+    "char1_trad": "鼩",
+    "char1_simp": "鼩",
+    "char2_trad": "鼱",
+    "char2_simp": "鼱",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "趑趄",
+    "word_simp": "趑趄",
+    "char1_trad": "趑",
+    "char1_simp": "趑",
+    "char2_trad": "趄",
+    "char2_simp": "趄",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "鶢鶋",
+    "word_simp": "鶢鶋",
+    "char1_trad": "鶢",
+    "char1_simp": "鶢",
+    "char2_trad": "鶋",
+    "char2_simp": "鶋",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "齟齬",
+    "word_simp": "龃龉",
+    "char1_trad": "齟",
+    "char1_simp": "龃",
+    "char2_trad": "齬",
+    "char2_simp": "龉",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "枸櫞",
+    "word_simp": "枸橼",
+    "char1_trad": "枸",
+    "char1_simp": "枸",
+    "char2_trad": "櫞",
+    "char2_simp": "橼",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鵔鸃",
+    "word_simp": "鵔鸃",
+    "char1_trad": "鵔",
+    "char1_simp": "鵔",
+    "char2_trad": "鸃",
+    "char2_simp": "鸃",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "崎嶇",
+    "word_simp": "崎岖",
+    "char1_trad": "崎",
+    "char1_simp": "崎",
+    "char2_trad": "嶇",
+    "char2_simp": "岖",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蠐螬",
+    "word_simp": "蛴螬",
+    "char1_trad": "蠐",
+    "char1_simp": "蛴",
+    "char2_trad": "螬",
+    "char2_simp": "螬",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "瘈瘲",
+    "word_simp": "瘈疭",
+    "char1_trad": "瘈",
+    "char1_simp": "瘈",
+    "char2_trad": "瘲",
+    "char2_simp": "疭",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蚯蚓",
+    "word_simp": "蚯蚓",
+    "char1_trad": "蚯",
+    "char1_simp": "蚯",
+    "char2_trad": "蚓",
+    "char2_simp": "蚓",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "龜茲",
+    "word_simp": "龟兹",
+    "char1_trad": "龜",
+    "char1_simp": "龟",
+    "char2_trad": "茲",
+    "char2_simp": "兹",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "犰狳",
+    "word_simp": "犰狳",
+    "char1_trad": "犰",
+    "char1_simp": "犰",
+    "char2_trad": "狳",
+    "char2_simp": "狳",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "鞦韆",
+    "word_simp": "秋千",
+    "char1_trad": "鞦",
+    "char1_simp": "秋",
+    "char2_trad": "韆",
+    "char2_simp": "千",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "繾綣",
+    "word_simp": "缱绻",
+    "char1_trad": "繾",
+    "char1_simp": "缱",
+    "char2_trad": "綣",
+    "char2_simp": "绻",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "嶔崟",
+    "word_simp": "嵚崟",
+    "char1_trad": "嶔",
+    "char1_simp": "嵚",
+    "char2_trad": "崟",
+    "char2_simp": "崟",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "硨磲",
+    "word_simp": "砗磲",
+    "char1_trad": "硨",
+    "char1_simp": "砗",
+    "char2_trad": "磲",
+    "char2_simp": "磲",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "籧篨",
+    "word_simp": "籧篨",
+    "char1_trad": "籧",
+    "char1_simp": "籧",
+    "char2_trad": "篨",
+    "char2_simp": "篨",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "氍毹",
+    "word_simp": "氍毹",
+    "char1_trad": "氍",
+    "char1_simp": "氍",
+    "char2_trad": "毹",
+    "char2_simp": "毹",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "芎藭",
+    "word_simp": "芎䓖",
+    "char1_trad": "芎",
+    "char1_simp": "芎",
+    "char2_trad": "藭",
+    "char2_simp": "䓖",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "蜥蜴",
+    "word_simp": "蜥蜴",
+    "char1_trad": "蜥",
+    "char1_simp": "蜥",
+    "char2_trad": "蜴",
+    "char2_simp": "蜴",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "鸂鶒",
+    "word_simp": "㶉𫛶",
+    "char1_trad": "鸂",
+    "char1_simp": "㶉",
+    "char2_trad": "鶒",
+    "char2_simp": "𫛶",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "窸窣",
+    "word_simp": "窸窣",
+    "char1_trad": "窸",
+    "char1_simp": "窸",
+    "char2_trad": "窣",
+    "char2_simp": "窣",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "蟋蟀",
+    "word_simp": "蟋蟀",
+    "char1_trad": "蟋",
+    "char1_simp": "蟋",
+    "char2_trad": "蟀",
+    "char2_simp": "蟀",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "窀穸",
+    "word_simp": "窀穸",
+    "char1_trad": "窀",
+    "char1_simp": "窀",
+    "char2_trad": "穸",
+    "char2_simp": "穸",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "蠨蛸",
+    "word_simp": "蟏蛸",
+    "char1_trad": "蠨",
+    "char1_simp": "蟏",
+    "char2_trad": "蛸",
+    "char2_simp": "蛸",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "休屠",
+    "word_simp": "休屠",
+    "char1_trad": "休",
+    "char1_simp": "休",
+    "char2_trad": "屠",
+    "char2_simp": "屠",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "玁狁",
+    "word_simp": "𤞤狁",
+    "char1_trad": "玁",
+    "char1_simp": "𤞤",
+    "char2_trad": "狁",
+    "char2_simp": "狁",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "栙䉶",
+    "word_simp": "栙𫁷",
+    "char1_trad": "栙",
+    "char1_simp": "栙",
+    "char2_trad": "䉶",
+    "char2_simp": "𫁷",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "惺忪",
+    "word_simp": "惺忪",
+    "char1_trad": "惺",
+    "char1_simp": "惺",
+    "char2_trad": "忪",
+    "char2_simp": "忪",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "噢咻",
+    "word_simp": "噢咻",
+    "char1_trad": "噢",
+    "char1_simp": "噢",
+    "char2_trad": "咻",
+    "char2_simp": "咻",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "葷粥",
+    "word_simp": "荤粥",
+    "char1_trad": "葷",
+    "char1_simp": "荤",
+    "char2_trad": "粥",
+    "char2_simp": "粥",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "蜘蛛",
+    "word_simp": "蜘蛛",
+    "char1_trad": "蜘",
+    "char1_simp": "蜘",
+    "char2_trad": "蛛",
+    "char2_simp": "蛛",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "躑躅",
+    "word_simp": "踯躅",
+    "char1_trad": "躑",
+    "char1_simp": "踯",
+    "char2_trad": "躅",
+    "char2_simp": "躅",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "挓挲",
+    "word_simp": "挓挲",
+    "char1_trad": "挓",
+    "char1_simp": "挓",
+    "char2_trad": "挲",
+    "char2_simp": "挲",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "啁哳",
+    "word_simp": "啁哳",
+    "char1_trad": "啁",
+    "char1_simp": "啁",
+    "char2_trad": "哳",
+    "char2_simp": "哳",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "厏厊",
+    "word_simp": "厏厊",
+    "char1_trad": "厏",
+    "char1_simp": "厏",
+    "char2_trad": "厊",
+    "char2_simp": "厊",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "唓嗻",
+    "word_simp": "𪠳嗻",
+    "char1_trad": "唓",
+    "char1_simp": "𪠳",
+    "char2_trad": "嗻",
+    "char2_simp": "嗻",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "僝僽",
+    "word_simp": "僝僽",
+    "char1_trad": "僝",
+    "char1_simp": "僝",
+    "char2_trad": "僽",
+    "char2_simp": "僽",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "崢嶸",
+    "word_simp": "峥嵘",
+    "char1_trad": "崢",
+    "char1_simp": "峥",
+    "char2_trad": "嶸",
+    "char2_simp": "嵘",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "茱萸",
+    "word_simp": "茱萸",
+    "char1_trad": "茱",
+    "char1_simp": "茱",
+    "char2_trad": "萸",
+    "char2_simp": "萸",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "鸑鷟",
+    "word_simp": "𬸚𬸦",
+    "char1_trad": "鸑",
+    "char1_simp": "𬸚",
+    "char2_trad": "鷟",
+    "char2_simp": "𬸦",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "荎藸",
+    "word_simp": "荎藸",
+    "char1_trad": "荎",
+    "char1_simp": "荎",
+    "char2_trad": "藸",
+    "char2_simp": "藸",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "踟躕",
+    "word_simp": "踟蹰",
+    "char1_trad": "踟",
+    "char1_simp": "踟",
+    "char2_trad": "躕",
+    "char2_simp": "蹰",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "啀喍",
+    "word_simp": "啀喍",
+    "char1_trad": "啀",
+    "char1_simp": "啀",
+    "char2_trad": "喍",
+    "char2_simp": "喍",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "躊躇",
+    "word_simp": "踌躇",
+    "char1_trad": "躊",
+    "char1_simp": "踌",
+    "char2_trad": "躇",
+    "char2_simp": "躇",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "徜徉",
+    "word_simp": "徜徉",
+    "char1_trad": "徜",
+    "char1_simp": "徜",
+    "char2_trad": "徉",
+    "char2_simp": "徉",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "鵪鶉",
+    "word_simp": "鹌鹑",
+    "char1_trad": "鵪",
+    "char1_simp": "鹌",
+    "char2_trad": "鶉",
+    "char2_simp": "鹑",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "朱提",
+    "word_simp": "朱提",
+    "char1_trad": "朱",
+    "char1_simp": "朱",
+    "char2_trad": "提",
+    "char2_simp": "提",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "珊瑚",
+    "word_simp": "珊瑚",
+    "char1_trad": "珊",
+    "char1_simp": "珊",
+    "char2_trad": "瑚",
+    "char2_simp": "瑚",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "驌驦",
+    "word_simp": "骕骦",
+    "char1_trad": "驌",
+    "char1_simp": "骕",
+    "char2_trad": "驦",
+    "char2_simp": "骦",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "鷫鷞",
+    "word_simp": "鹔鷞",
+    "char1_trad": "鷫",
+    "char1_simp": "鹔",
+    "char2_trad": "鷞",
+    "char2_simp": "鷞",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "瑽瑢",
+    "word_simp": "𪻐瑢",
+    "char1_trad": "瑽",
+    "char1_simp": "𪻐",
+    "char2_trad": "瑢",
+    "char2_simp": "瑢",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "蠑螈",
+    "word_simp": "蝾螈",
+    "char1_trad": "蠑",
+    "char1_simp": "蝾",
+    "char2_trad": "螈",
+    "char2_simp": "螈",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "腌臢",
+    "word_simp": "腌臜",
+    "char1_trad": "腌",
+    "char1_simp": "腌",
+    "char2_trad": "臢",
+    "char2_simp": "臜",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "縱臾",
+    "word_simp": "纵臾",
+    "char1_trad": "縱",
+    "char1_simp": "纵",
+    "char2_trad": "臾",
+    "char2_simp": "臾",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "參差",
+    "word_simp": "参差",
+    "char1_trad": "參",
+    "char1_simp": "参",
+    "char2_trad": "差",
+    "char2_simp": "差",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "蠼螋",
+    "word_simp": "蠼螋",
+    "char1_trad": "蠼",
+    "char1_simp": "蠼",
+    "char2_trad": "螋",
+    "char2_simp": "螋",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鬖髿",
+    "word_simp": "𩭹髿",
+    "char1_trad": "鬖",
+    "char1_simp": "𩭹",
+    "char2_trad": "髿",
+    "char2_simp": "髿",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "芫荽",
+    "word_simp": "芫荽",
+    "char1_trad": "芫",
+    "char1_simp": "芫",
+    "char2_trad": "荽",
+    "char2_simp": "荽",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "砐硪",
+    "word_simp": "砐硪",
+    "char1_trad": "砐",
+    "char1_simp": "砐",
+    "char2_trad": "硪",
+    "char2_simp": "硪",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "逶迤",
+    "word_simp": "逶迤",
+    "char1_trad": "逶",
+    "char1_simp": "逶",
+    "char2_trad": "迤",
+    "char2_simp": "迤",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "扊扅",
+    "word_simp": "扊扅",
+    "char1_trad": "扊",
+    "char1_simp": "扊",
+    "char2_trad": "扅",
+    "char2_simp": "扅",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "委蛇",
+    "word_simp": "委蛇",
+    "char1_trad": "委",
+    "char1_simp": "委",
+    "char2_trad": "蛇",
+    "char2_simp": "蛇",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "芣苡",
+    "word_simp": "芣苡",
+    "char1_trad": "芣",
+    "char1_simp": "芣",
+    "char2_trad": "苡",
+    "char2_simp": "苡",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "猰貐",
+    "word_simp": "猰貐",
+    "char1_trad": "猰",
+    "char1_simp": "猰",
+    "char2_trad": "貐",
+    "char2_simp": "貐",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "瑯琊",
+    "word_simp": "瑯琊",
+    "char1_trad": "瑯",
+    "char1_simp": "瑯",
+    "char2_trad": "琊",
+    "char2_simp": "琊",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "氤氳",
+    "word_simp": "氤氲",
+    "char1_trad": "氤",
+    "char1_simp": "氤",
+    "char2_trad": "氳",
+    "char2_simp": "氲",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "蘡薁",
+    "word_simp": "蘡薁",
+    "char1_trad": "蘡",
+    "char1_simp": "蘡",
+    "char2_trad": "薁",
+    "char2_simp": "薁",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鸚鵡",
+    "word_simp": "鹦鹉",
+    "char1_trad": "鸚",
+    "char1_simp": "鹦",
+    "char2_trad": "鵡",
+    "char2_simp": "鹉",
+    "sources": "moedict"
+  },
+  {
+    "word_trad": "膃肭",
+    "word_simp": "腽肭",
+    "char1_trad": "膃",
+    "char1_simp": "腽",
+    "char2_trad": "肭",
+    "char2_simp": "肭",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "萵苣",
+    "word_simp": "莴苣",
+    "char1_trad": "萵",
+    "char1_simp": "莴",
+    "char2_trad": "苣",
+    "char2_simp": "苣",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "齷齪",
+    "word_simp": "龌龊",
+    "char1_trad": "齷",
+    "char1_simp": "龌",
+    "char2_trad": "齪",
+    "char2_simp": "龊",
+    "sources": "moedict|cedict"
+  },
+  {
+    "word_trad": "蜿蜒",
+    "word_simp": "蜿蜒",
+    "char1_trad": "蜿",
+    "char1_simp": "蜿",
+    "char2_trad": "蜒",
+    "char2_simp": "蜒",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "慫恿",
+    "word_simp": "怂恿",
+    "char1_trad": "慫",
+    "char1_simp": "怂",
+    "char2_trad": "恿",
+    "char2_simp": "恿",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "㘓哰",
+    "word_simp": "𪢌哰",
+    "char1_trad": "㘓",
+    "char1_simp": "𪢌",
+    "char2_trad": "哰",
+    "char2_simp": "哰",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鶆䴈",
+    "word_simp": "鶆䴈",
+    "char1_trad": "鶆",
+    "char1_simp": "鶆",
+    "char2_trad": "䴈",
+    "char2_simp": "䴈",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "吲哚",
+    "word_simp": "吲哚",
+    "char1_trad": "吲",
+    "char1_simp": "吲",
+    "char2_trad": "哚",
+    "char2_simp": "哚",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "嘌呤",
+    "word_simp": "嘌呤",
+    "char1_trad": "嘌",
+    "char1_simp": "嘌",
+    "char2_trad": "呤",
+    "char2_simp": "呤",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "嘲哳",
+    "word_simp": "嘲哳",
+    "char1_trad": "嘲",
+    "char1_simp": "嘲",
+    "char2_trad": "哳",
+    "char2_simp": "哳",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "囉唣",
+    "word_simp": "啰唣",
+    "char1_trad": "囉",
+    "char1_simp": "啰",
+    "char2_trad": "唣",
+    "char2_simp": "唣",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "囊膪",
+    "word_simp": "囊膪",
+    "char1_trad": "囊",
+    "char1_simp": "囊",
+    "char2_trad": "膪",
+    "char2_simp": "膪",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "圐圙",
+    "word_simp": "圐圙",
+    "char1_trad": "圐",
+    "char1_simp": "圐",
+    "char2_trad": "圙",
+    "char2_simp": "圙",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "嶺巆",
+    "word_simp": "岭巆",
+    "char1_trad": "嶺",
+    "char1_simp": "岭",
+    "char2_trad": "巆",
+    "char2_simp": "巆",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "帡幪",
+    "word_simp": "帡幪",
+    "char1_trad": "帡",
+    "char1_simp": "帡",
+    "char2_trad": "幪",
+    "char2_simp": "幪",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "怐愗",
+    "word_simp": "怐愗",
+    "char1_trad": "怐",
+    "char1_simp": "怐",
+    "char2_trad": "愗",
+    "char2_simp": "愗",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "掙扎",
+    "word_simp": "挣扎",
+    "char1_trad": "掙",
+    "char1_simp": "挣",
+    "char2_trad": "扎",
+    "char2_simp": "扎",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "曱甴",
+    "word_simp": "曱甴",
+    "char1_trad": "曱",
+    "char1_simp": "曱",
+    "char2_trad": "甴",
+    "char2_simp": "甴",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "榲桲",
+    "word_simp": "榅桲",
+    "char1_trad": "榲",
+    "char1_simp": "榅",
+    "char2_trad": "桲",
+    "char2_simp": "桲",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "氆氌",
+    "word_simp": "氆氇",
+    "char1_trad": "氆",
+    "char1_simp": "氆",
+    "char2_trad": "氌",
+    "char2_simp": "氇",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "汫濙",
+    "word_simp": "汫濙",
+    "char1_trad": "汫",
+    "char1_simp": "汫",
+    "char2_trad": "濙",
+    "char2_simp": "濙",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "猞猁",
+    "word_simp": "猞猁",
+    "char1_trad": "猞",
+    "char1_simp": "猞",
+    "char2_trad": "猁",
+    "char2_simp": "猁",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "瘛瘲",
+    "word_simp": "瘛疭",
+    "char1_trad": "瘛",
+    "char1_simp": "瘛",
+    "char2_trad": "瘲",
+    "char2_simp": "疭",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "瘰癧",
+    "word_simp": "瘰疬",
+    "char1_trad": "瘰",
+    "char1_simp": "瘰",
+    "char2_trad": "癧",
+    "char2_simp": "疬",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "磅礡",
+    "word_simp": "磅礡",
+    "char1_trad": "磅",
+    "char1_simp": "磅",
+    "char2_trad": "礡",
+    "char2_simp": "礡",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "胼胝",
+    "word_simp": "胼胝",
+    "char1_trad": "胼",
+    "char1_simp": "胼",
+    "char2_trad": "胝",
+    "char2_simp": "胝",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "醃臢",
+    "word_simp": "腌臜",
+    "char1_trad": "醃",
+    "char1_simp": "腌",
+    "char2_trad": "臢",
+    "char2_simp": "臜",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "菝葜",
+    "word_simp": "菝葜",
+    "char1_trad": "菝",
+    "char1_simp": "菝",
+    "char2_trad": "葜",
+    "char2_simp": "葜",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "菥蓂",
+    "word_simp": "菥蓂",
+    "char1_trad": "菥",
+    "char1_simp": "菥",
+    "char2_trad": "蓂",
+    "char2_simp": "蓂",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "菩薩",
+    "word_simp": "菩萨",
+    "char1_trad": "菩",
+    "char1_simp": "菩",
+    "char2_trad": "薩",
+    "char2_simp": "萨",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "虸蚄",
+    "word_simp": "虸蚄",
+    "char1_trad": "虸",
+    "char1_simp": "虸",
+    "char2_trad": "蚄",
+    "char2_simp": "蚄",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "蜙蝑",
+    "word_simp": "蜙蝑",
+    "char1_trad": "蜙",
+    "char1_simp": "蜙",
+    "char2_trad": "蝑",
+    "char2_simp": "蝑",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "蝄蜽",
+    "word_simp": "蝄蜽",
+    "char1_trad": "蝄",
+    "char1_simp": "蝄",
+    "char2_trad": "蜽",
+    "char2_simp": "蜽",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "螮蝀",
+    "word_simp": "䗖𬟽",
+    "char1_trad": "螮",
+    "char1_simp": "䗖",
+    "char2_trad": "蝀",
+    "char2_simp": "𬟽",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "袷袢",
+    "word_simp": "袷袢",
+    "char1_trad": "袷",
+    "char1_simp": "袷",
+    "char2_trad": "袢",
+    "char2_simp": "袢",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "襤褸",
+    "word_simp": "褴褛",
+    "char1_trad": "襤",
+    "char1_simp": "褴",
+    "char2_trad": "褸",
+    "char2_simp": "褛",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "酕醄",
+    "word_simp": "酕醄",
+    "char1_trad": "酕",
+    "char1_simp": "酕",
+    "char2_trad": "醄",
+    "char2_simp": "醄",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鏌鋣",
+    "word_simp": "镆铘",
+    "char1_trad": "鏌",
+    "char1_simp": "镆",
+    "char2_trad": "鋣",
+    "char2_simp": "铘",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "閌閬",
+    "word_simp": "闶阆",
+    "char1_trad": "閌",
+    "char1_simp": "闶",
+    "char2_trad": "閬",
+    "char2_simp": "阆",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "靰鞡",
+    "word_simp": "靰鞡",
+    "char1_trad": "靰",
+    "char1_simp": "靰",
+    "char2_trad": "鞡",
+    "char2_simp": "鞡",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "餄餎",
+    "word_simp": "饸饹",
+    "char1_trad": "餄",
+    "char1_simp": "饸",
+    "char2_trad": "餎",
+    "char2_simp": "饹",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "餎餷",
+    "word_simp": "饹馇",
+    "char1_trad": "餎",
+    "char1_simp": "饹",
+    "char2_trad": "餷",
+    "char2_simp": "馇",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "髝髞",
+    "word_simp": "髝髞",
+    "char1_trad": "髝",
+    "char1_simp": "髝",
+    "char2_trad": "髞",
+    "char2_simp": "髞",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鰟鮍",
+    "word_simp": "鳑鲏",
+    "char1_trad": "鰟",
+    "char1_simp": "鳑",
+    "char2_trad": "鮍",
+    "char2_simp": "鲏",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鯕鰍",
+    "word_simp": "鲯鳅",
+    "char1_trad": "鯕",
+    "char1_simp": "鲯",
+    "char2_trad": "鰍",
+    "char2_simp": "鳅",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鵖鴔",
+    "word_simp": "鵖𫛡",
+    "char1_trad": "鵖",
+    "char1_simp": "鵖",
+    "char2_trad": "鴔",
+    "char2_simp": "𫛡",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鴯鶓",
+    "word_simp": "鸸鹋",
+    "char1_trad": "鴯",
+    "char1_simp": "鸸",
+    "char2_trad": "鶓",
+    "char2_simp": "鹋",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鷿鷈",
+    "word_simp": "𬸯鷈",
+    "char1_trad": "鷿",
+    "char1_simp": "𬸯",
+    "char2_trad": "鷈",
+    "char2_simp": "鷈",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "鷫鸘",
+    "word_simp": "鹔鹴",
+    "char1_trad": "鷫",
+    "char1_simp": "鹔",
+    "char2_trad": "鸘",
+    "char2_simp": "鹴",
+    "sources": "cedict"
+  },
+  {
+    "word_trad": "齱齵",
+    "word_simp": "齱齵",
+    "char1_trad": "齱",
+    "char1_simp": "齱",
+    "char2_trad": "齵",
+    "char2_simp": "齵",
+    "sources": "cedict"
+  }
+]
