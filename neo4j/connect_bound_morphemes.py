@@ -10,8 +10,9 @@ Ingests the unified bound morpheme catalog into the Neo4j graph:
 2. Refines [:contains_morph] relationships:
    - Sets r.morpheme_type = 'bound_root' for stems that are bound morphemes
    - Sets r.is_bound = true
-3. Creates [:cranberry_pair_with] relationships between paired bound morphemes:
-   (:morpheme {morph: '玻'})-[:cranberry_pair_with {word: '玻璃'}]->(:morpheme {morph: '璃'})
+3. Combines paired cranberry morphemes into a 2-character :morpheme node:
+   (:morpheme {morph: '玻', pinyin: 'bo1'})-[:combines_into {position: 0}]->(:morpheme {morph: '玻璃', pinyin: 'bo1 li5', is_cranberry: true})
+   (:morpheme {morph: '璃', pinyin: 'li5'})-[:combines_into {position: 1}]->(:morpheme {morph: '玻璃', pinyin: 'bo1 li5', is_cranberry: true})
 4. Creates [:abbreviation_of] relationships between :word nodes:
    (:word {headword: '中科院'})-[:abbreviation_of {components: '中國 + 社會 + 科學院'}]->(:word {headword: '中國社會科學院'})
 
@@ -139,10 +140,13 @@ def run_dry_run(bound_morphs: List[Dict], cranberry_pairs: List[Dict], abbrev_pa
     print(f"  • Contextual Bound morphemes (is_bound = 'contextual'): {contextual:5,d}")
     print(f"  • Cranberry morphemes (is_cranberry = true):          {cranberries:5,d}")
 
-    print(f"\nLoaded {len(cranberry_pairs):,} Cranberry pairs ([:cranberry_pair_with] edges):")
-    print("  Sample Cranberry edges to create:")
+    print(f"\nLoaded {len(cranberry_pairs):,} Cranberry pairs (to combine into 2-character :morpheme nodes):")
+    print("  Sample combinations to create:")
     for p in cranberry_pairs[:8]:
-        print(f"    (:morpheme {{morph: '{p['char1_trad']}'}}) <-[:cranberry_pair_with {{word: '{p['word_trad']}'}}]-> (:morpheme {{morph: '{p['char2_trad']}'}})")
+        py = p.get('word_pinyin', '')
+        py1 = p.get('pinyin1', '')
+        py2 = p.get('pinyin2', '')
+        print(f"    (:morpheme {{morph: '{p['char1_trad']}', pinyin: '{py1}'}}) --[:combines_into {{pos: 0}}]-> (:morpheme {{morph: '{p['word_trad']}', pinyin: '{py}'}}) <-[:combines_into {{pos: 1}}]-- (:morpheme {{morph: '{p['char2_trad']}', pinyin: '{py2}'}})")
 
     print(f"\nLoaded {len(abbrev_pairs):,} Abbreviation pairs ([:abbreviation_of] edges):")
     print("  Sample Abbreviation edges to create:")
@@ -208,25 +212,140 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
             if b_idx % 5 == 0 or b_idx == len(morph_batches):
                 print(f"  Processed edge batch {b_idx}/{len(morph_batches)} ({refined_edges:,} edges updated)")
 
-        # Step 3: Create [:cranberry_pair_with] relationships between :morpheme nodes
-        print("\nStep 3/4: Creating [:cranberry_pair_with] relationships between paired morphemes...")
+        # Step 3: Combine cranberry morphemes into 2-character :morpheme nodes
+        print("\nStep 3/4: Combining cranberry morphemes into 2-character :morpheme nodes...")
+        # Clear any obsolete cranberry_pair_with edges
+        del_res = session.run("MATCH ()-[r:cranberry_pair_with]->() DELETE r")
+        cnt_del = del_res.consume().counters.relationships_deleted
+        if cnt_del > 0:
+            print(f"  Cleared {cnt_del:,} obsolete [:cranberry_pair_with] cross-product edges.")
+
         cypher_cranberry = """
         UNWIND $batch AS item
-        MATCH (m1:morpheme)
-        WHERE m1.morph = item.char1_trad OR m1.morph = item.char1_simp
-        MATCH (m2:morpheme)
-        WHERE m2.morph = item.char2_trad OR m2.morph = item.char2_simp
-        MERGE (m1)-[r1:cranberry_pair_with {word: item.word_trad}]->(m2)
-        MERGE (m2)-[r2:cranberry_pair_with {word: item.word_trad}]->(m1)
-        RETURN count(r1) + count(r2) AS cnt
+        MERGE (cran:morpheme {morpheme_id: item.cranberry_morpheme_id})
+        SET cran.morph = item.word_trad,
+            cran.morph_simp = item.word_simp,
+            cran.pinyin = item.word_pinyin,
+            cran.is_cranberry = true,
+            cran.is_ambiguous = false,
+            cran.char_length = 2
+
+        WITH item, cran
+
+        CALL (item, cran) {
+            OPTIONAL MATCH (existing_m1:morpheme)
+            WHERE (existing_m1.morph = item.char1_trad OR existing_m1.morph = item.char1_simp)
+              AND (existing_m1.is_ambiguous IS NULL OR existing_m1.is_ambiguous = false)
+              AND (item.pinyin1 IN split(existing_m1.pinyin, ' / ') OR ANY(part IN split(existing_m1.pinyin, ' / ') WHERE replace(replace(replace(replace(replace(part, '1', ''), '2', ''), '3', ''), '4', ''), '5', '') = item.base1))
+            WITH item, cran, existing_m1
+            ORDER BY (CASE WHEN existing_m1 IS NOT NULL AND item.pinyin1 IN split(existing_m1.pinyin, ' / ') THEN 1 ELSE 2 END)
+            LIMIT 1
+            CALL (item, cran, existing_m1) {
+                WITH item, cran, existing_m1
+                WHERE existing_m1 IS NOT NULL
+                MERGE (existing_m1)-[:combines_into {position: 0, word: item.word_trad}]->(cran)
+                RETURN count(*) AS c1_e
+            }
+            CALL (item, cran, existing_m1) {
+                WITH item, cran, existing_m1
+                WHERE existing_m1 IS NULL
+                MERGE (new_m1:morpheme {morpheme_id: item.char1_trad + '_' + item.pinyin1})
+                ON CREATE SET new_m1.morph = item.char1_trad, new_m1.pinyin = item.pinyin1, new_m1.is_ambiguous = false, new_m1.is_bound = true, new_m1.is_cranberry = true
+                MERGE (new_m1)-[:combines_into {position: 0, word: item.word_trad}]->(cran)
+                RETURN count(*) AS c1_n
+            }
+            RETURN count(*) AS res1
+        }
+
+        CALL (item, cran) {
+            OPTIONAL MATCH (existing_m2:morpheme)
+            WHERE (existing_m2.morph = item.char2_trad OR existing_m2.morph = item.char2_simp)
+              AND (existing_m2.is_ambiguous IS NULL OR existing_m2.is_ambiguous = false)
+              AND (item.pinyin2 IN split(existing_m2.pinyin, ' / ') OR ANY(part IN split(existing_m2.pinyin, ' / ') WHERE replace(replace(replace(replace(replace(part, '1', ''), '2', ''), '3', ''), '4', ''), '5', '') = item.base2))
+            WITH item, cran, existing_m2
+            ORDER BY (CASE WHEN existing_m2 IS NOT NULL AND item.pinyin2 IN split(existing_m2.pinyin, ' / ') THEN 1 ELSE 2 END)
+            LIMIT 1
+            CALL (item, cran, existing_m2) {
+                WITH item, cran, existing_m2
+                WHERE existing_m2 IS NOT NULL
+                MERGE (existing_m2)-[:combines_into {position: 1, word: item.word_trad}]->(cran)
+                RETURN count(*) AS c2_e
+            }
+            CALL (item, cran, existing_m2) {
+                WITH item, cran, existing_m2
+                WHERE existing_m2 IS NULL
+                MERGE (new_m2:morpheme {morpheme_id: item.char2_trad + '_' + item.pinyin2})
+                ON CREATE SET new_m2.morph = item.char2_trad, new_m2.pinyin = item.pinyin2, new_m2.is_ambiguous = false, new_m2.is_bound = true, new_m2.is_cranberry = true
+                MERGE (new_m2)-[:combines_into {position: 1, word: item.word_trad}]->(cran)
+                RETURN count(*) AS c2_n
+            }
+            RETURN count(*) AS res2
+        }
+
+        RETURN count(cran) AS cnt
         """
         cranberry_batches = [cranberry_pairs[i:i + batch_size] for i in range(0, len(cranberry_pairs), batch_size)]
-        cranberry_edges = 0
+        cranberry_nodes = 0
         for b_idx, b in enumerate(cranberry_batches, 1):
             res = session.run(cypher_cranberry, batch=b)
             cnt = res.single()["cnt"]
-            cranberry_edges += cnt
-            print(f"  Processed cranberry batch {b_idx}/{len(cranberry_batches)} ({cranberry_edges:,} edges created)")
+            cranberry_nodes += cnt
+            print(f"  Processed cranberry batch {b_idx}/{len(cranberry_batches)} ({cranberry_nodes:,} 2-char morphemes merged)")
+
+        # Count total combines_into relationships
+        res_edges = session.run("MATCH ()-[r:combines_into]->() RETURN count(r) AS cnt")
+        combines_edges = res_edges.single()["cnt"]
+
+        # Step 3b: Ensure :word nodes exist for cranberry morphemes and connect them
+        print("\nStep 3b/4: Connecting :word nodes to 2-character cranberry morphemes (3-tier hierarchy)...")
+        cypher_word_cran = """
+        UNWIND $batch AS item
+        MATCH (cran:morpheme {morpheme_id: item.cranberry_morpheme_id})
+
+        CALL (item) {
+            OPTIONAL MATCH (w_found:word)
+            WHERE (w_found.headword = item.word_trad OR w_found.headword = item.word_simp)
+              AND (w_found.is_ambiguous IS NULL OR w_found.is_ambiguous = false)
+            WITH item, w_found
+            ORDER BY (CASE WHEN w_found.pinyin = item.word_pinyin THEN 1 ELSE 2 END)
+            LIMIT 1
+
+            CALL (item, w_found) {
+                WITH item, w_found
+                WHERE w_found IS NOT NULL
+                RETURN w_found AS w
+                UNION
+                WITH item, w_found
+                WHERE w_found IS NULL
+                MERGE (w_new:word {word_id: item.word_trad + '_' + item.word_pinyin})
+                ON CREATE SET w_new.headword = item.word_trad,
+                              w_new.headword_simp = item.word_simp,
+                              w_new.pinyin = item.word_pinyin,
+                              w_new.is_ambiguous = false,
+                              w_new.is_cranberry = true
+                RETURN w_new AS w
+            }
+            RETURN w
+        }
+
+        WITH item, cran, w
+
+        CALL (w) {
+            OPTIONAL MATCH (w)-[r_old:contains_morph]->(old_m:morpheme)
+            WHERE old_m.char_length IS NULL OR old_m.char_length = 1
+            DELETE r_old
+            RETURN count(r_old) AS del_cnt
+        }
+
+        MERGE (w)-[r:contains_morph {position: 0}]->(cran)
+        SET r.morpheme_type = 'root',
+            r.is_bound = false
+
+        RETURN count(w) AS cnt
+        """
+        res_wc = session.run(cypher_word_cran, batch=cranberry_pairs)
+        word_cran_cnt = res_wc.single()["cnt"]
+        print(f"  Connected {word_cran_cnt:,} :word nodes to their 2-character cranberry morphemes.")
 
         # Step 4: Create [:abbreviation_of] relationships between :word nodes
         print("\nStep 4/4: Creating [:abbreviation_of] relationships between :word nodes...")
@@ -249,10 +368,12 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
     elapsed = time.time() - t0
     print("\n" + "=" * 80)
     print(f"NEO4J INGESTION COMPLETE in {elapsed:.2f} seconds!")
-    print(f"  • Updated :morpheme nodes:             {updated_morphs:,}")
-    print(f"  • Refined [:contains_morph] edges:     {refined_edges:,}")
-    print(f"  • Created [:cranberry_pair_with] edges: {cranberry_edges:,}")
-    print(f"  • Created [:abbreviation_of] edges:     {abbrev_edges:,}")
+    print(f"  • Updated :morpheme nodes:                 {updated_morphs:,}")
+    print(f"  • Refined [:contains_morph] edges:         {refined_edges:,}")
+    print(f"  • Combined 2-character cranberry morphemes: {cranberry_nodes:,}")
+    print(f"  • Total [:combines_into] edges:            {combines_edges:,}")
+    print(f"  • Words linked to 2-char morphemes:        {word_cran_cnt:,}")
+    print(f"  • Created [:abbreviation_of] edges:         {abbrev_edges:,}")
     print("=" * 80)
 
 

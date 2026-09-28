@@ -41,6 +41,8 @@ VIKI_ANNOTATION_PATH = os.path.join(
     "Tříznaková slova a existence jejich podřetězců jako samostatných slov - new ann. for B..csv"
 )
 CEDICT_BOUND_PATH = os.path.join(REPO_ROOT, "data", "morphemes", "used_in_morphs.tsv")
+CEDICT_TS_PATH = os.path.join(REPO_ROOT, "data", "raw", "cedict", "cedict_ts.u8")
+SINEMORPH_PATH = os.path.join(REPO_ROOT, "sinemorph-0.6.tsv")
 
 OUTPUT_UNIFIED_TSV = os.path.join(SCRIPT_DIR, "output", "unified_bound_morphemes.tsv")
 OUTPUT_UNIFIED_JSON = os.path.join(SCRIPT_DIR, "output", "unified_bound_morphemes.json")
@@ -56,6 +58,67 @@ def to_simp(text: str) -> str:
 
 def to_trad(text: str) -> str:
     return s2t.convert(text) if s2t and text else text
+
+
+def load_word_pinyin_lookup() -> Dict[str, Tuple[str, str, str]]:
+    """Loads exact disyllabic Pinyin for words from MOEDICT, Sinemorph, and CEDICT."""
+    lookup = {}
+
+    # 1. MOEDICT associated word pinyin
+    if os.path.exists(MOEDICT_BOUND_PATH):
+        with open(MOEDICT_BOUND_PATH, "r", encoding="utf-8") as f:
+            for r in csv.DictReader(f, delimiter="\t"):
+                w = r.get("associated_word_trad", "").strip()
+                py = r.get("associated_word_pinyin", "").strip()
+                if w and py:
+                    sylls = re.findall(r'[a-zA-ZüÜ:]+[1-5]?', py.replace('[', '').replace(']', ''))
+                    if len(sylls) == 2:
+                        lookup[w] = (sylls[0].lower(), sylls[1].lower(), f"{sylls[0].lower()} {sylls[1].lower()}")
+                        lookup[to_simp(w)] = lookup[w]
+
+    # 2. Sinemorph 0.6
+    if os.path.exists(SINEMORPH_PATH):
+        with open(SINEMORPH_PATH, "r", encoding="utf-8") as f:
+            for r in csv.DictReader(f, delimiter="\t"):
+                w = r.get("headword", "").strip()
+                pron = r.get("pronunc", "").split(" / ")[0].strip()
+                if w and pron and w not in lookup:
+                    sylls = re.findall(r'[a-zA-ZüÜ:]+[1-5]?', pron)
+                    if len(sylls) == 2:
+                        lookup[w] = (sylls[0].lower(), sylls[1].lower(), f"{sylls[0].lower()} {sylls[1].lower()}")
+                        lookup[to_simp(w)] = lookup[w]
+
+    # 3. CC-CEDICT
+    if os.path.exists(CEDICT_TS_PATH):
+        with open(CEDICT_TS_PATH, "r", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("#"): continue
+                m = re.match(r'^(\S+)\s+(\S+)\s+\[([^\]]+)\]', line)
+                if m:
+                    t, s_val, p = m.groups()
+                    if t not in lookup or s_val not in lookup:
+                        sylls = re.findall(r'[a-zA-ZüÜ:]+[1-5]?', p)
+                        if len(sylls) == 2:
+                            val = (sylls[0].lower(), sylls[1].lower(), f"{sylls[0].lower()} {sylls[1].lower()}")
+                            if t not in lookup: lookup[t] = val
+                            if s_val not in lookup: lookup[s_val] = val
+
+    # 4. Manual classical fallsbacks
+    manual = {
+        '嶺巆': ('ling3', 'hong2', 'ling3 hong2'), '岭巆': ('ling3', 'hong2', 'ling3 hong2'),
+        '葷粥': ('xun1', 'yu4', 'xun1 yu4'), '荤粥': ('xun1', 'yu4', 'xun1 yu4'),
+        '鶆䴈': ('lai2', 'ao2', 'lai2 ao2'),
+        '齱齵': ('zou1', 'yu2', 'zou1 yu2'),
+        '鵖鴔': ('bi1', 'fu2', 'bi1 fu2'), '鵖𫛡': ('bi1', 'fu2', 'bi1 fu2'),
+        '汫濙': ('jing3', 'ying2', 'jing3 ying2'),
+        '磅礡': ('pang2', 'bo2', 'pang2 bo2'),
+        '鏌鋣': ('mo4', 'ye2', 'mo4 ye2'), '镆铘': ('mo4', 'ye2', 'mo4 ye2'),
+        '鷿鷈': ('pi4', 'ti2', 'pi4 ti2'), '𬸯鷈': ('pi4', 'ti2', 'pi4 ti2')
+    }
+    for k, v in manual.items():
+        lookup[k] = v
+
+    return lookup
 
 
 def load_moedict_bound():
@@ -232,6 +295,8 @@ def main():
     for w, chars in ced_pairs.items():
         combined_pairs[w].update(chars)
 
+    pinyin_lookup = load_word_pinyin_lookup()
+
     cranberry_records = []
     cranberry_morph_partners = {} # char -> partner
 
@@ -249,13 +314,22 @@ def main():
             if w_trad in ced_pairs and len(ced_pairs[w_trad]) >= 2:
                 sources.append("cedict")
 
+            p1, p2, word_py = pinyin_lookup.get(w_trad) or pinyin_lookup.get(w_simp) or ("", "", "")
+            cran_id = f"{w_trad}_{word_py}" if word_py else f"{w_trad}_unknown"
+
             cranberry_records.append({
                 "word_trad": w_trad,
                 "word_simp": w_simp,
+                "word_pinyin": word_py,
+                "cranberry_morpheme_id": cran_id,
                 "char1_trad": c1_trad,
                 "char1_simp": c1_simp,
+                "pinyin1": p1,
+                "base1": re.sub(r'[1-5]', '', p1).lower() if p1 else "",
                 "char2_trad": c2_trad,
                 "char2_simp": c2_simp,
+                "pinyin2": p2,
+                "base2": re.sub(r'[1-5]', '', p2).lower() if p2 else "",
                 "sources": "|".join(sources) or "moedict|cedict"
             })
 
@@ -357,7 +431,11 @@ def main():
 
     # 4B. Cranberry Pairs TSV & JSON
     with open(OUTPUT_CRANBERRY_TSV, "w", encoding="utf-8", newline="") as f:
-        fieldnames = ["word_trad", "word_simp", "char1_trad", "char1_simp", "char2_trad", "char2_simp", "sources"]
+        fieldnames = [
+            "word_trad", "word_simp", "word_pinyin", "cranberry_morpheme_id",
+            "char1_trad", "char1_simp", "pinyin1", "base1",
+            "char2_trad", "char2_simp", "pinyin2", "base2", "sources"
+        ]
         writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter="\t")
         writer.writeheader()
         writer.writerows(cranberry_records)

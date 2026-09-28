@@ -37,7 +37,7 @@ flowchart TD
 | **3** | `neo4j/connect_words_to_morphemes.py` | Edges: `[:contains_morph]` | **300,949** | Word-to-morpheme relations with position & affix type |
 | **4** | `neo4j/connect_ambiguous_morphemes.py` | Nodes & Edges | **1,050** umbrella nodes<br>**2,229** `[:morph_ambiguity]` | Connects polyphonic morphemes (letter differences) under umbrella parent nodes |
 | **5** | `neo4j/split_ambiguous_words.py` | Nodes & Edges | **1,632** ambiguous parents<br>**3,383** child `:word` nodes<br>**3,383** `[:word_ambiguity]` | Splits letter-differing words by pronunciation; resolves POS via Moedict |
-| **6** | `neo4j/connect_bound_morphemes.py` | Properties & Edges | **2,482** bound morphemes<br>**1,092** `[:cranberry_pair_with]`<br>**39** `[:abbreviation_of]` | Connects cranberry pairs (连绵词) and word abbreviations |
+| **6** | `neo4j/connect_bound_morphemes.py` | Nodes & Edges | **2,482** bound morpheme flags<br>**299** combined 2-char `:morpheme` nodes<br>**598** `[:combines_into]`<br>**39** `[:abbreviation_of]` | Merges 2-char cranberry morphemes (连绵词) and connects constituent morphemes |
 | **7** | `neo4j/connect_word_derivations.py` | Edges: `:word` $\rightarrow$ `:word` | **3,374** `[:derived_from]`<br>**14,569** `[:compound_of]` | Links complex words to constituent base words (Signal 1 WFS) |
 
 ---
@@ -63,25 +63,31 @@ flowchart TD
 * **Uniqueness Constraint**: `(:morpheme {morpheme_id})` is unique.
 * **Tone-Merging**: Syllable pronunciations differing *only* in tone digits (1–5) are unified into a single `:morpheme` node (e.g. `个_ge3 / ge4 / ge5`, `中_zhong1 / zhong4`, `行_hang2 / hang4 / hang5`).
 * **Parent Ambiguity**: Characters whose readings differ *only* by tone do **not** have an `#AMBIGUOUS` parent node. Only true polyphonic characters (多音字 with distinct base letters, e.g. `行` as `hang`, `heng`, `xing`) possess an umbrella parent morpheme (`pinyin = '#AMBIGUOUS'`).
+* **Cranberry Morphemes (连绵词)**: Disyllabic monomorphemic units (双音节单纯词 / 语素, e.g. `玻璃`, `蜘蛛`, `噢咻`, `狴犴`) are represented as 2-character `:morpheme` nodes with `char_length = 2` and `is_cranberry = true`.
 
 | Property | Type | Example | Description |
 | :--- | :---: | :---: | :--- |
-| `morpheme_id` | `String` | `"行_hang2 / hang4 / hang5"`, `"行_#AMBIGUOUS"` | Unique identifier (`{morph}_{pinyin}`) |
-| `morph` | `String` | `"行"` | Single Chinese character |
-| `pinyin` | `String` | `"hang2 / hang4 / hang5"`, `"#AMBIGUOUS"` | Pinyin syllable(s) or `'#AMBIGUOUS'` |
+| `morpheme_id` | `String` | `"行_hang2 / hang4 / hang5"`, `"玻璃_bo1 li5"` | Unique identifier (`{morph}_{pinyin}`) |
+| `morph` | `String` | `"行"`, `"玻璃"` | Chinese character(s) |
+| `pinyin` | `String` | `"hang2 / hang4 / hang5"`, `"bo1 li5"` | Pinyin syllable(s) or `'#AMBIGUOUS'` |
 | `is_ambiguous` | `Boolean` | `false`, `true` | `true` only for umbrella parent morphemes |
-| `is_proper_name`| `Boolean` | `false` | `true` if capitalized or from a PROPN headword |
+| `is_bound` | `Boolean / String` | `true`, `'contextual'` | Boundness status |
+| `is_cranberry` | `Boolean` | `true`, `false` | `true` for cranberry morphemes & 2-char combined units |
+| `char_length` | `Integer` | `1`, `2` | Character length (2 for combined cranberry morphemes) |
 
 ### C. Relationship `[:contains_morph]`
 * Direction: `(:word)-[:contains_morph]->(:morpheme)`
 * **Factorization on Split Words**:
   - **Common Morphemes**: If a character position has the exact same pronunciation across all readings of a headword (e.g. `创_chuang1 / chuang4` in `重创`), it connects directly to the ambiguous parent node `(:word {pinyin: '#AMBIGUOUS'})`.
   - **Differentiating Morphemes**: If a character position varies across readings (e.g. `重_chong2` vs `重_zhong4` in `重创`), each variant connects strictly to its corresponding child word node.
+* **Cranberry Monomorphemic Words (3-Tier Hierarchy)**:
+  - For cranberry words (连绵词 / 单纯词, e.g. `萐莆`, `玻璃`, `蜘蛛`), the word node `(:word)` connects via `[:contains_morph {position: 0, morpheme_type: 'root'}]` strictly to the unified 2-character `:morpheme` node (`char_length = 2`).
+  - The word is purely monomorphemic (contains 1 root morpheme), and its constituent characters connect to the 2-character morpheme via `[:combines_into]`.
 
 | Property | Type | Example | Description |
 | :--- | :---: | :---: | :--- |
 | `position` | `Integer` | `0, 1, 2...` | 0-indexed position of the morpheme in the word |
-| `morpheme_type`| `String` | `'root'` | Morphological classification: `'root'`, `'prefix'`, `'suffix'`, `'infix'` |
+| `morpheme_type`| `String` | `'root'`, `'bound_root'` | Morphological classification: `'root'`, `'bound_root'`, `'prefix'`, `'suffix'`, `'infix'` |
 
 ### D. Relationship `[:morph_ambiguity]`
 * Direction: `(:morpheme {pinyin: '#AMBIGUOUS'})-[:morph_ambiguity]->(:morpheme {pinyin: <reading>})`
@@ -91,9 +97,10 @@ flowchart TD
 * Direction: `(:word {pinyin: '#AMBIGUOUS'})-[:word_ambiguity]->(:word {pinyin: <reading>})`
 * Connects an ambiguous headword umbrella node to its pronunciation-specific child lexical entries.
 
-### F. Relationship `[:cranberry_pair_with]`
-* Direction: `(:morpheme)-[:cranberry_pair_with {word: <host_word>}]->(:morpheme)`
-* Connects mutually bound paired morphemes in non-decomposable disyllabic words (連綿詞, e.g. `玻` $\longleftrightarrow$ `璃`, `蝴` $\longleftrightarrow$ `蝶`, `琵` $\longleftrightarrow$ `琶`).
+### F. Relationship `[:combines_into]`
+* Direction: `(:morpheme {char_length: 1})-[:combines_into {position: 0|1, word: <host_word>}]->(:morpheme {char_length: 2, is_cranberry: true})`
+* Connects the constituent single-character morphemes to their unified 2-character cranberry morpheme node (連綿詞, e.g. `玻_bo1` (pos 0) $\longrightarrow$ `玻璃_bo1 li5` $\longleftarrow$ `璃_li5` (pos 1); `噢_yu3` (pos 0) $\longrightarrow$ `噢咻_yu3 xu3` $\longleftarrow$ `咻_xu3` (pos 1)).
+* **Linguistic & Graph Precision**: Matches strictly against pronunciation-specific concrete morphemes, completely excluding `#AMBIGUOUS` umbrella nodes and preventing combinatorial cross-product clutter between unrelated phonetic readings.
 
 ### G. Relationship `[:abbreviation_of]`
 * Direction: `(:word)-[:abbreviation_of {components: <segmented_string>}]->(:word)`
@@ -236,10 +243,11 @@ RETURN child.word_id, child.pinyin, child.main_pos, r.position, r.morpheme_type,
 // 7. Find top polyphonic words split in the dictionary
 MATCH (parent:word {pinyin: '#AMBIGUOUS'})-[r:word_ambiguity]->(child:word)
 RETURN parent.headword AS headword, count(child) AS num_readings, collect(child.pinyin + ' [' + child.main_pos + ']') AS readings
-ORDER BY num_readings DESC
-// 8. Query mutually bound Cranberry pairs (連綿詞)
-MATCH (m1:morpheme)-[r:cranberry_pair_with]->(m2:morpheme)
-RETURN m1.morph AS char1, m2.morph AS char2, r.word AS host_word
+ORDER BY num_readings DESC;
+
+// 8. Query cranberry morphemes and their combined 2-character units (連綿詞)
+MATCH (m1:morpheme)-[r1:combines_into {position: 0}]->(cran:morpheme)<-[r2:combines_into {position: 1}]-(m2:morpheme)
+RETURN m1.morph AS char1, m1.pinyin AS py1, m2.morph AS char2, m2.pinyin AS py2, cran.morph AS combined, cran.pinyin AS word_pinyin
 LIMIT 15;
 
 // 9. Query compound word abbreviations and their expanded forms
