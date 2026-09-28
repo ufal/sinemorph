@@ -48,6 +48,7 @@ SINEMORPH_PATH = os.path.join(REPO_ROOT, "sinemorph-0.6.tsv")
 UNIFIED_BOUND_PATH = os.path.join(SCRIPT_DIR, "output", "unified_bound_morphemes.tsv")
 CRANBERRY_PAIRS_PATH = os.path.join(SCRIPT_DIR, "output", "cranberry_pairs.tsv")
 SPLIT_REVIEW_PATH = os.path.join(SCRIPT_DIR, "output", "split_ambiguous_words_review.tsv")
+SPLIT_POS_REVIEW_PATH = os.path.join(SCRIPT_DIR, "output", "split_pos_words_review.tsv")
 
 OUTPUT_DERIVATIONS_TSV = os.path.join(SCRIPT_DIR, "output", "word_base_derivations.tsv")
 OUTPUT_DERIVATIONS_JSON = os.path.join(SCRIPT_DIR, "output", "word_base_derivations.json")
@@ -100,7 +101,11 @@ def load_reference_data():
         with open(SPLIT_REVIEW_PATH, 'r', encoding='utf-8') as f:
             for r in csv.DictReader(f, delimiter='\t'):
                 umbrella_parents.add(r['headword'])
-    print(f"Loaded {len(umbrella_parents):,} umbrella parent headwords.")
+    if os.path.exists(SPLIT_POS_REVIEW_PATH):
+        with open(SPLIT_POS_REVIEW_PATH, 'r', encoding='utf-8') as f:
+            for r in csv.DictReader(f, delimiter='\t'):
+                umbrella_parents.add(r['headword'])
+    print(f"Loaded {len(umbrella_parents):,} total umbrella parent headwords.")
 
     strictly_bound = set()
     if os.path.exists(UNIFIED_BOUND_PATH):

@@ -37,8 +37,9 @@ flowchart TD
 | **3** | `neo4j/connect_words_to_morphemes.py` | Edges: `[:contains_morph]` | **300,949** | Word-to-morpheme relations with position & affix type |
 | **4** | `neo4j/connect_ambiguous_morphemes.py` | Nodes & Edges | **1,050** umbrella nodes<br>**2,229** `[:morph_ambiguity]` | Connects polyphonic morphemes (letter differences) under umbrella parent nodes |
 | **5** | `neo4j/split_ambiguous_words.py` | Nodes & Edges | **1,632** ambiguous parents<br>**3,383** child `:word` nodes<br>**3,383** `[:word_ambiguity]` | Splits letter-differing words by pronunciation; resolves POS via Moedict |
+| **5b**| `neo4j/split_pos_ambiguous_words.py` | Nodes & Edges | **16,411** ambiguous parents<br>**35,696** child `:word` nodes<br>**35,696** `[:pos_ambiguity]` | Splits multi-POS words into umbrella parents (`main_pos: '#AMBIGUOUS'`) and child POS nodes |
 | **6** | `neo4j/connect_bound_morphemes.py` | Nodes & Edges | **2,482** bound morpheme flags<br>**299** combined 2-char `:morpheme` nodes<br>**598** `[:combines_into]`<br>**39** `[:abbreviation_of]` | Merges 2-char cranberry morphemes (连绵词) and connects constituent morphemes |
-| **7** | `neo4j/connect_word_derivations.py` | Edges: `:word` $\rightarrow$ `:word` | **3,374** `[:derived_from]`<br>**14,569** `[:compound_of]` | Links complex words to constituent base words (Signal 1 WFS) |
+| **7** | `neo4j/connect_word_derivations.py` | Edges: `:word` $\rightarrow$ `:word` | **3,374** `[:derived_from]`<br>**14,569** `[:compound_of]` | Links complex words to constituent base words (Signal 1 WFS; **6,778** connect to umbrella parents) |
 
 ---
 
@@ -96,6 +97,11 @@ flowchart TD
 ### E. Relationship `[:word_ambiguity]`
 * Direction: `(:word {pinyin: '#AMBIGUOUS'})-[:word_ambiguity]->(:word {pinyin: <reading>})`
 * Connects an ambiguous headword umbrella node to its pronunciation-specific child lexical entries.
+
+### E2. Relationship `[:pos_ambiguity]`
+* Direction: `(:word {is_ambiguous: true, main_pos: '#AMBIGUOUS'})-[:pos_ambiguity {pos: <pos>, weight: <float>}]->(:word {is_ambiguous: false})`
+* Connects an umbrella parent word node with ambiguous POS to its individual part-of-speech child nodes (e.g. `怎么_#AMBIGUOUS` $\longrightarrow$ `怎么_zen3 me5_ADV` and `怎么_zen3 me5_PRON`).
+* Child nodes have singular `main_pos` and `pos_distrib: null`. Compounds and derivations connect directly to the umbrella parent node.
 
 ### F. Relationship `[:combines_into]`
 * Direction: `(:morpheme {char_length: 1})-[:combines_into {position: 0|1, word: <host_word>}]->(:morpheme {char_length: 2, is_cranberry: true})`
