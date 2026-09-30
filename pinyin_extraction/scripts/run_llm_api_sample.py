@@ -10,7 +10,7 @@ Usage:
   python pinyin_extraction/scripts/run_llm_api_sample.py --dry-run --max-samples 5
 
   # Run full 6,616 batch inference using e-infra Qwen3.5-122b:
-  python pinyin_extraction/scripts/run_llm_api_sample.py --api-key sk-00ef62621e5d4d028b63130760f40a88 --model qwen3.5-122b --workers 20
+  python pinyin_extraction/scripts/run_llm_api_sample.py --api-key <your-api-key> --model qwen3.5-122b --workers 20
 """
 
 import sys
