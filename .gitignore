@@ -4,6 +4,7 @@ venv/
 # Data Outputs
 data/interim/
 data/processed/
+data/intercorp/
 data/raw/**/*.txt
 data/raw/**/*.csv
 data/raw/**/*.tsv
