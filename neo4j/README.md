@@ -59,6 +59,7 @@ flowchart TD
 | `freq_ppm` | `Float` | `1563.42` | Corpus frequency in Parts Per Million |
 | `main_pos` | `String` | `"NOUN"`, `"VERB"` | Part-of-Speech tag (resolved via Moedict for child nodes) |
 | `pos_distrib`| `String` | `"NOUN:0.98 | PROPN:0.02"` | Corpus POS distribution breakdown |
+| `ambiguous_construction` | `Boolean` | `false`, `true` | `true` for 3-char words with structural ambiguity (both AB & BC exist or neither exists), and all 4- & 5-char words. `false` for 1- & 2-char words and resolved 3-char compounds. (Also mirrored as `` `ambiguous construction` ``) |
 
 ### B. Node Label `:morpheme`
 * **Uniqueness Constraint**: `(:morpheme {morpheme_id})` is unique.
@@ -280,6 +281,12 @@ LIMIT 15;
 // 13. Trace a derivational chain from 3-char word to base word to character morphemes
 MATCH (c:word {headword: '人性化'})-[:derived_from]->(base:word)-[r:contains_morph]->(m:morpheme)
 RETURN c.headword, base.headword, r.position, m.morph, m.pinyin;
+
+// 14. Query words by construction ambiguity status
+MATCH (w:word)
+WHERE w.ambiguous_construction = true
+RETURN size(w.headword) AS char_len, count(w) AS ambiguous_count
+ORDER BY char_len;
 ```
 
 ---
@@ -350,6 +357,23 @@ python neo4j/connect_word_derivations.py
   - **17,701** connections to specific reading nodes
 * **`neo4j/output/held_off_ambiguous_compounds.tsv`**: **2,839** structurally tied compounds (where both `[AB]` and `[BC]` are words and neither is a bound affix), held off for Signal 2 (corpus PMI & syntactic head skew).
 * **Evaluation Accuracy**: Validated on Viki's 5,999 gold-annotated compound tree structures, achieving **97.96% accuracy** (2,545 matches out of 2,598 testable trees, with only 53 mismatches).
+
+### F. Word Ambiguous Construction Dataset
+Identifies words that require morphological constituency resolution due to structural ambiguity or multi-character length:
+- **1- and 2-character words**: Marked as `ambiguous_construction = false` (all covered / base monomorphemic or disyllabic compounds).
+- **3-character words**:
+  - `ambiguous_construction = true` for cases of structural ambiguity: both `AB` and `BC` exist as candidate subwords (2,839 tied compounds) or neither exists in the lexicon (6,436 unlisted base words). Total = 9,275 words (34.3%).
+  - `ambiguous_construction = false` for resolved 3-character compounds (17,730 words, 65.7%).
+- **4- and 5-character words**: Marked as `ambiguous_construction = true` (10,661 4-character words, 2,846 5-character words).
+
+```bash
+# Audit or batch-update Neo4j word nodes:
+python neo4j/set_ambiguous_construction.py --dry-run
+python neo4j/set_ambiguous_construction.py
+```
+
+* **`neo4j/output/word_ambiguous_construction.tsv`**: Full catalog of 123,407 words with columns `headword`, `char_length`, `ambiguous_construction`, and `reason`.
+
 
 
 

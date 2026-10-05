@@ -53,6 +53,7 @@ SPLIT_POS_REVIEW_PATH = os.path.join(SCRIPT_DIR, "output", "split_pos_words_revi
 OUTPUT_DERIVATIONS_TSV = os.path.join(SCRIPT_DIR, "output", "word_base_derivations.tsv")
 OUTPUT_DERIVATIONS_JSON = os.path.join(SCRIPT_DIR, "output", "word_base_derivations.json")
 OUTPUT_HELD_OFF_TSV = os.path.join(SCRIPT_DIR, "output", "held_off_ambiguous_compounds.tsv")
+OUTPUT_AMBIGUOUS_CONSTRUCTION_TSV = os.path.join(SCRIPT_DIR, "output", "word_ambiguous_construction.tsv")
 
 # Linguistic Affixes
 PREFIXES: Set[str] = {
@@ -493,8 +494,52 @@ def main():
         writer.writeheader()
         writer.writerows(held_off_ties)
 
+    # 3. Ambiguous Construction Review TSV
+    resolved_3char = {p["compound_headword"] for p in all_pairs if len(p["compound_headword"]) == 3}
+    ambig_records = []
+    for hw in lexicon.keys():
+        L = len(hw)
+        if L in (1, 2):
+            is_ambig = False
+            reason = "single_character_root" if L == 1 else "two_character_word"
+        elif L == 3:
+            if hw in resolved_3char:
+                is_ambig = False
+                reason = "resolved_base_derivation"
+            else:
+                is_ambig = True
+                ab, bc = hw[:2], hw[1:]
+                if ab in lexicon and bc in lexicon:
+                    reason = "tied_candidates_both_exist"
+                elif ab not in lexicon and bc not in lexicon:
+                    reason = "unlisted_base_neither_exists"
+                else:
+                    reason = "unresolved_three_char"
+        elif L in (4, 5):
+            is_ambig = True
+            reason = "four_character_compound" if L == 4 else "five_character_compound"
+        else:
+            is_ambig = True
+            reason = f"{L}_character_compound"
+
+        ambig_records.append({
+            "headword": hw,
+            "char_length": L,
+            "ambiguous_construction": is_ambig,
+            "reason": reason
+        })
+
+    with open(OUTPUT_AMBIGUOUS_CONSTRUCTION_TSV, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["headword", "char_length", "ambiguous_construction", "reason"], delimiter="\t")
+        writer.writeheader()
+        writer.writerows(ambig_records)
+
+    tot_amb = sum(1 for r in ambig_records if r["ambiguous_construction"])
     print(f"\nWrote Word Derivation Relationships to:\n  - {OUTPUT_DERIVATIONS_TSV}\n  - {OUTPUT_DERIVATIONS_JSON}")
     print(f"Wrote Held-off Ambiguous Ties to:\n  - {OUTPUT_HELD_OFF_TSV}")
+    print(f"Wrote Word Ambiguous Construction to:\n  - {OUTPUT_AMBIGUOUS_CONSTRUCTION_TSV}")
+    print(f"  • Ambiguous Construction (true):  {tot_amb:,} ({tot_amb / len(ambig_records) * 100:.1f}%)")
+    print(f"  • Non-Ambiguous (false):         {len(ambig_records) - tot_amb:,} ({(len(ambig_records) - tot_amb) / len(ambig_records) * 100:.1f}%)")
 
 
 if __name__ == "__main__":

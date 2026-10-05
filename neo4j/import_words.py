@@ -11,6 +11,7 @@ Node properties:
   - freq_ppm: float (Corpus frequency in parts per million)
   - main_pos: string (Primary Part of Speech tag)
   - pos_distrib: string (POS distribution breakdown)
+  - ambiguous_construction / 'ambiguous construction': boolean (true for ambiguous 3-char compounds and all 4/5-char words; false for 1/2-char and resolved 3-char words)
 
 Usage:
   # Dry run (test file parsing without Neo4j connection):
@@ -28,7 +29,7 @@ import sys
 import time
 import argparse
 import pandas as pd
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Set
 
 # Attempt to load .env from neo4j/ directory or repo root
 try:
@@ -123,6 +124,21 @@ def parse_arguments() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def load_resolved_3char_set() -> Set[str]:
+    """Loads 3-character compounds that have unambiguous base derivations."""
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    deriv_path = os.path.join(current_dir, "output", "word_base_derivations.tsv")
+    resolved = set()
+    if os.path.exists(deriv_path):
+        import csv
+        with open(deriv_path, "r", encoding="utf-8") as f:
+            for r in csv.DictReader(f, delimiter="\t"):
+                hw = r.get("compound_headword", "").strip()
+                if len(hw) == 3:
+                    resolved.add(hw)
+    return resolved
+
+
 def load_dataset(tsv_path: str) -> List[Dict[str, Any]]:
     """Loads and formats sinemorph TSV data for Neo4j ingestion."""
     if not os.path.exists(tsv_path):
@@ -140,6 +156,10 @@ def load_dataset(tsv_path: str) -> List[Dict[str, Any]]:
     if missing:
         raise ValueError(f"TSV is missing required columns: {missing}")
 
+    resolved_3char = load_resolved_3char_set()
+    if resolved_3char:
+        print(f"Loaded {len(resolved_3char):,} resolved 3-character compounds for construction classification.")
+
     records = []
     for _, row in df.iterrows():
         hw = row["headword"].strip()
@@ -151,12 +171,23 @@ def load_dataset(tsv_path: str) -> List[Dict[str, Any]]:
         except ValueError:
             freq = 0.0
 
+        L = len(hw)
+        if L in (1, 2):
+            is_ambig = False
+        elif L == 3:
+            is_ambig = (hw not in resolved_3char)
+        elif L in (4, 5):
+            is_ambig = True
+        else:
+            is_ambig = True
+
         records.append({
             "headword": hw,
             "pinyin": row[pinyin_col].strip(),
             "freq_ppm": freq,
             "main_pos": row["main_pos"].strip(),
-            "pos_distrib": row["pos_distrib"].strip()
+            "pos_distrib": row["pos_distrib"].strip(),
+            "ambiguous_construction": is_ambig
         })
 
     print(f"Loaded {len(records):,} valid headword records.")
@@ -205,7 +236,9 @@ def batch_import(
     SET w.pinyin = item.pinyin,
         w.freq_ppm = item.freq_ppm,
         w.main_pos = item.main_pos,
-        w.pos_distrib = item.pos_distrib
+        w.pos_distrib = item.pos_distrib,
+        w.ambiguous_construction = item.ambiguous_construction,
+        w.`ambiguous construction` = item.ambiguous_construction
     """
 
     total = len(records)
@@ -249,6 +282,11 @@ def verify_import(driver: Driver, database: str, label: str, expected_count: int
         total = result.single()["total"]
         print(f"Total :{label} nodes: {total:,} (Expected: {expected_count:,})")
 
+        res_amb = session.run(f"MATCH (n:{label}) WHERE n.ambiguous_construction IS NOT NULL RETURN n.ambiguous_construction AS ambig, count(n) AS cnt ORDER BY ambig DESC")
+        print("\nAmbiguous Construction breakdown in graph:")
+        for r in res_amb:
+            print(f"  ambiguous_construction = {str(r['ambig']):<5}: {r['cnt']:,} nodes")
+
         result = session.run(f"MATCH (n:{label}) WHERE n.headword = '中国' RETURN n LIMIT 1")
         record = result.single()
         if record:
@@ -264,11 +302,25 @@ def main():
     records = load_dataset(args.tsv)
 
     if args.dry_run:
+        from collections import Counter
+        stats_len = Counter(len(r["headword"]) for r in records)
+        amb_len = Counter(len(r["headword"]) for r in records if r["ambiguous_construction"])
+        tot_amb = sum(amb_len.values())
+        tot_words = len(records)
+
         print("\n[DRY RUN MODE]")
         print(f"Source TSV: {args.tsv}")
         print(f"Total records parsed: {len(records):,}")
         print(f"Target Label: :{args.label}")
         print(f"Batch Size: {args.batch_size}")
+
+        print("\nAmbiguous Construction Breakdown:")
+        for L in sorted(stats_len.keys()):
+            cnt = stats_len[L]
+            amb = amb_len[L]
+            print(f"  Length {L}: Total={cnt:>6,d} | Ambiguous (true)={amb:>6,d} ({amb/cnt*100:5.1f}%) | Non-ambiguous (false)={cnt-amb:>6,d}")
+        print(f"Grand Total: {tot_words:,} words (ambiguous: {tot_amb:,}, non-ambiguous: {tot_words - tot_amb:,})")
+
         print("\nSample Record (first 2 records):")
         for r in records[:2]:
             print(" ", r)

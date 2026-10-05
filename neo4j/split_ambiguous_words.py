@@ -434,7 +434,9 @@ def execute_word_splits(
                   child.pinyin = child_data.child_pinyin,
                   child.main_pos = child_data.resolved_pos,
                   child.freq_ppm = item.freq_ppm,
-                  child.is_ambiguous = false
+                  child.is_ambiguous = false,
+                  child.ambiguous_construction = parent.ambiguous_construction,
+                  child.`ambiguous construction` = parent.`ambiguous construction`
     MERGE (parent)-[:word_ambiguity]->(child)
     """
 

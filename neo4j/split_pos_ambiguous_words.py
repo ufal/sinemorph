@@ -282,7 +282,9 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int, words_to_sp
         child.pos_weight = ch.weight,
         child.freq_ppm = ch.freq_ppm,
         child.pos_distrib = null,
-        child.is_ambiguous = false
+        child.is_ambiguous = false,
+        child.ambiguous_construction = p.ambiguous_construction,
+        child.`ambiguous construction` = p.`ambiguous construction`
 
     MERGE (p)-[r:pos_ambiguity]->(child)
     SET r.pos = ch.pos,
