@@ -2702,8 +2702,6 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 血管瘤	血管瘤_#AMBIGUOUS	xue4 guan3 liu2 / xie3 guan3 liu2	NOUN:1.0	xie3 guan3 liu2	血管瘤_xie3 guan3 liu2	NOUN	single_headword_pos
 血液循环	血液循环_#AMBIGUOUS	xue4 ye4 xun2 huan2 / xie3 ye4 xun2 huan2	NOUN:1.0	xue4 ye4 xun2 huan2	血液循环_xue4 ye4 xun2 huan2	NOUN	single_headword_pos
 血液循环	血液循环_#AMBIGUOUS	xue4 ye4 xun2 huan2 / xie3 ye4 xun2 huan2	NOUN:1.0	xie3 ye4 xun2 huan2	血液循环_xie3 ye4 xun2 huan2	NOUN	single_headword_pos
-血浓于水	血浓于水_#AMBIGUOUS	xue4 nong2 yu2 shui3 / xie3 nong2 yu2 shui3	PROVERB:1.0	xue4 nong2 yu2 shui3	血浓于水_xue4 nong2 yu2 shui3	PROVERB	single_headword_pos
-血浓于水	血浓于水_#AMBIGUOUS	xue4 nong2 yu2 shui3 / xie3 nong2 yu2 shui3	PROVERB:1.0	xie3 nong2 yu2 shui3	血浓于水_xie3 nong2 yu2 shui3	PROVERB	single_headword_pos
 血汗钱	血汗钱_#AMBIGUOUS	xue4 han4 qian2 / xie3 han4 qian2	NOUN:1.0	xue4 han4 qian2	血汗钱_xue4 han4 qian2	NOUN	single_headword_pos
 血汗钱	血汗钱_#AMBIGUOUS	xue4 han4 qian2 / xie3 han4 qian2	NOUN:1.0	xie3 han4 qian2	血汗钱_xie3 han4 qian2	NOUN	single_headword_pos
 血崩	血崩_#AMBIGUOUS	xue4 beng1 / xie3 beng1	VERB:1.0	xue4 beng1	血崩_xue4 beng1	VERB	single_headword_pos
@@ -3075,310 +3073,310 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 一宿	一宿_#AMBIGUOUS	yi1 xiu3 / yi1 su4	NOUN:1.0	yi1 su4	一宿_yi1 su4	NOUN	single_headword_pos
 䠀	䠀_#AMBIGUOUS	chang3 / tang1	NOUN:1.0	chang3	䠀_chang3	NOUN	single_headword_pos
 䠀	䠀_#AMBIGUOUS	chang3 / tang1	NOUN:1.0	tang1	䠀_tang1	NOUN	single_headword_pos
-鸡血石	鸡血石_#AMBIGUOUS	ji1 xue4 shi2 / ji1 xie3 shi2		ji1 xue4 shi2	鸡血石_ji1 xue4 shi2		single_headword_pos
-鸡血石	鸡血石_#AMBIGUOUS	ji1 xue4 shi2 / ji1 xie3 shi2		ji1 xie3 shi2	鸡血石_ji1 xie3 shi2		single_headword_pos
-鬫	鬫_#AMBIGUOUS	kan4 / han3		kan4	鬫_kan4		single_headword_pos
-鬫	鬫_#AMBIGUOUS	kan4 / han3		han3	鬫_han3		single_headword_pos
-骨都都	骨都都_#AMBIGUOUS	gu3 dou1 dou1 / gu1 du1 du1		gu3 dou1 dou1	骨都都_gu3 dou1 dou1		single_headword_pos
-骨都都	骨都都_#AMBIGUOUS	gu3 dou1 dou1 / gu1 du1 du1		gu1 du1 du1	骨都都_gu1 du1 du1		single_headword_pos
-骨血	骨血_#AMBIGUOUS	gu3 xue4 / gu3 xie3		gu3 xue4	骨血_gu3 xue4		single_headword_pos
-骨血	骨血_#AMBIGUOUS	gu3 xue4 / gu3 xie3		gu3 xie3	骨血_gu3 xie3		single_headword_pos
-驺从	驺从_#AMBIGUOUS	zou1 cong2 / zou1 zong4		zou1 cong2	驺从_zou1 cong2		single_headword_pos
-驺从	驺从_#AMBIGUOUS	zou1 cong2 / zou1 zong4		zou1 zong4	驺从_zou1 zong4		single_headword_pos
-飞也似的	飞也似的_#AMBIGUOUS	fei1 ye3 shi4 de5 / fei1 ye3 si4 de5		fei1 ye3 shi4 de5	飞也似的_fei1 ye3 shi4 de5		single_headword_pos
-飞也似的	飞也似的_#AMBIGUOUS	fei1 ye3 shi4 de5 / fei1 ye3 si4 de5		fei1 ye3 si4 de5	飞也似的_fei1 ye3 si4 de5		single_headword_pos
-颤声	颤声_#AMBIGUOUS	chan4 sheng1 / zhan4 sheng1		chan4 sheng1	颤声_chan4 sheng1		single_headword_pos
-颤声	颤声_#AMBIGUOUS	chan4 sheng1 / zhan4 sheng1		zhan4 sheng1	颤声_zhan4 sheng1		single_headword_pos
-露头	露头_#AMBIGUOUS	lou4 tou2 / lu4 tou2		lou4 tou2	露头_lou4 tou2		single_headword_pos
-露头	露头_#AMBIGUOUS	lou4 tou2 / lu4 tou2		lu4 tou2	露头_lu4 tou2		single_headword_pos
-霡霂	霡霂_#AMBIGUOUS	mai4 mu4 / mo4 mu4		mai4 mu4	霡霂_mai4 mu4		single_headword_pos
-霡霂	霡霂_#AMBIGUOUS	mai4 mu4 / mo4 mu4		mo4 mu4	霡霂_mo4 mu4		single_headword_pos
-雏儿	雏儿_#AMBIGUOUS	chu2 er2 / chu2 r5		chu2 er2	雏儿_chu2 er2		single_headword_pos
-雏儿	雏儿_#AMBIGUOUS	chu2 er2 / chu2 r5		chu2 r5	雏儿_chu2 r5		single_headword_pos
-隽楚	隽楚_#AMBIGUOUS	juan4 chu3 / jun4 chu3		juan4 chu3	隽楚_juan4 chu3		single_headword_pos
-隽楚	隽楚_#AMBIGUOUS	juan4 chu3 / jun4 chu3		jun4 chu3	隽楚_jun4 chu3		single_headword_pos
-隽拔	隽拔_#AMBIGUOUS	juan4 ba2 / jun4 ba2		juan4 ba2	隽拔_juan4 ba2		single_headword_pos
-隽拔	隽拔_#AMBIGUOUS	juan4 ba2 / jun4 ba2		jun4 ba2	隽拔_jun4 ba2		single_headword_pos
-阑槛	阑槛_#AMBIGUOUS	lan2 jian4 / lan2 kan3		lan2 jian4	阑槛_lan2 jian4		single_headword_pos
-阑槛	阑槛_#AMBIGUOUS	lan2 jian4 / lan2 kan3		lan2 kan3	阑槛_lan2 kan3		single_headword_pos
-钦赐	钦赐_#AMBIGUOUS	qin1 ci4 / qin1 si4		qin1 ci4	钦赐_qin1 ci4		single_headword_pos
-钦赐	钦赐_#AMBIGUOUS	qin1 ci4 / qin1 si4		qin1 si4	钦赐_qin1 si4		single_headword_pos
-鉄	鉄_#AMBIGUOUS	tie3 / zhi4		tie3	鉄_tie3		single_headword_pos
-鉄	鉄_#AMBIGUOUS	tie3 / zhi4		zhi4	鉄_zhi4		single_headword_pos
-重办	重办_#AMBIGUOUS	zhong4 ban4 / chong2 ban4		zhong4 ban4	重办_zhong4 ban4		single_headword_pos
-重办	重办_#AMBIGUOUS	zhong4 ban4 / chong2 ban4		chong2 ban4	重办_chong2 ban4		single_headword_pos
-酵母菌	酵母菌_#AMBIGUOUS	jiao4 mu3 jun1 / xiao4 mu3 jun4		jiao4 mu3 jun1	酵母菌_jiao4 mu3 jun1		single_headword_pos
-酵母菌	酵母菌_#AMBIGUOUS	jiao4 mu3 jun1 / xiao4 mu3 jun4		xiao4 mu3 jun4	酵母菌_xiao4 mu3 jun4		single_headword_pos
-酪素	酪素_#AMBIGUOUS	lao4 su4 / luo4 su4		lao4 su4	酪素_lao4 su4		single_headword_pos
-酪素	酪素_#AMBIGUOUS	lao4 su4 / luo4 su4		luo4 su4	酪素_luo4 su4		single_headword_pos
-酪农业	酪农业_#AMBIGUOUS	lao4 nong2 ye4 / luo4 nong2 ye4		lao4 nong2 ye4	酪农业_lao4 nong2 ye4		single_headword_pos
-酪农业	酪农业_#AMBIGUOUS	lao4 nong2 ye4 / luo4 nong2 ye4		luo4 nong2 ye4	酪农业_luo4 nong2 ye4		single_headword_pos
-酥酪	酥酪_#AMBIGUOUS	su1 lao4 / su1 luo4		su1 lao4	酥酪_su1 lao4		single_headword_pos
-酥酪	酥酪_#AMBIGUOUS	su1 lao4 / su1 luo4		su1 luo4	酥酪_su1 luo4		single_headword_pos
-配称	配称_#AMBIGUOUS	pei4 chen4 / pei4 cheng4		pei4 chen4	配称_pei4 chen4		single_headword_pos
-配称	配称_#AMBIGUOUS	pei4 chen4 / pei4 cheng4		pei4 cheng4	配称_pei4 cheng4		single_headword_pos
-那末	那末_#AMBIGUOUS	na4 me5 / na4 mo4		na4 me5	那末_na4 me5		single_headword_pos
-那末	那末_#AMBIGUOUS	na4 me5 / na4 mo4		na4 mo4	那末_na4 mo4		single_headword_pos
-轻车简从	轻车简从_#AMBIGUOUS	qing1 che1 jian3 cong2 / qing1 ju1 jian3 zong4		qing1 che1 jian3 cong2	轻车简从_qing1 che1 jian3 cong2		single_headword_pos
-轻车简从	轻车简从_#AMBIGUOUS	qing1 che1 jian3 cong2 / qing1 ju1 jian3 zong4		qing1 ju1 jian3 zong4	轻车简从_qing1 ju1 jian3 zong4		single_headword_pos
-转文	转文_#AMBIGUOUS	zhuai3 wen2 / zhuan3 wen2		zhuai3 wen2	转文_zhuai3 wen2		single_headword_pos
-转文	转文_#AMBIGUOUS	zhuai3 wen2 / zhuan3 wen2		zhuan3 wen2	转文_zhuan3 wen2		single_headword_pos
-轧制	轧制_#AMBIGUOUS	zha2 zhi4 / ya4 zhi4		zha2 zhi4	轧制_zha2 zhi4		single_headword_pos
-轧制	轧制_#AMBIGUOUS	zha2 zhi4 / ya4 zhi4		ya4 zhi4	轧制_ya4 zhi4		single_headword_pos
-踶跂	踶跂_#AMBIGUOUS	di4 zhi1 / zhi4 qi2		di4 zhi1	踶跂_di4 zhi1		single_headword_pos
-踶跂	踶跂_#AMBIGUOUS	di4 zhi1 / zhi4 qi2		zhi4 qi2	踶跂_zhi4 qi2		single_headword_pos
-赚哄	赚哄_#AMBIGUOUS	zhuan4 hong3 / zuan4 hong3		zhuan4 hong3	赚哄_zhuan4 hong3		single_headword_pos
-赚哄	赚哄_#AMBIGUOUS	zhuan4 hong3 / zuan4 hong3		zuan4 hong3	赚哄_zuan4 hong3		single_headword_pos
-赅括	赅括_#AMBIGUOUS	gai1 kuo4 / gai1 gua1		gai1 kuo4	赅括_gai1 kuo4		single_headword_pos
-赅括	赅括_#AMBIGUOUS	gai1 kuo4 / gai1 gua1		gai1 gua1	赅括_gai1 gua1		single_headword_pos
-谜儿	谜儿_#AMBIGUOUS	mei4 r5 / mi2 r5		mei4 r5	谜儿_mei4 r5		single_headword_pos
-谜儿	谜儿_#AMBIGUOUS	mei4 r5 / mi2 r5		mi2 r5	谜儿_mi2 r5		single_headword_pos
-调谑	调谑_#AMBIGUOUS	tiao2 xue4 / tiao2 nu:e4		tiao2 xue4	调谑_tiao2 xue4		single_headword_pos
-调谑	调谑_#AMBIGUOUS	tiao2 xue4 / tiao2 nu:e4		tiao2 nu:e4	调谑_tiao2 nu:e4		single_headword_pos
-调嘴	调嘴_#AMBIGUOUS	tiao2 zui3 / diao4 zui3		tiao2 zui3	调嘴_tiao2 zui3		single_headword_pos
-调嘴	调嘴_#AMBIGUOUS	tiao2 zui3 / diao4 zui3		diao4 zui3	调嘴_diao4 zui3		single_headword_pos
-诱掖	诱掖_#AMBIGUOUS	you4 ye4 / you4 yi4		you4 ye4	诱掖_you4 ye4		single_headword_pos
-诱掖	诱掖_#AMBIGUOUS	you4 ye4 / you4 yi4		you4 yi4	诱掖_you4 yi4		single_headword_pos
-觧	觧_#AMBIGUOUS	jie3 / jie4 / xie4		jie3 / jie4	觧_jie3 / jie4		single_headword_pos
-觧	觧_#AMBIGUOUS	jie3 / jie4 / xie4		xie4	觧_xie4		single_headword_pos
-角口	角口_#AMBIGUOUS	jue2 kou3 / jiao3 kou3		jue2 kou3	角口_jue2 kou3		single_headword_pos
-角口	角口_#AMBIGUOUS	jue2 kou3 / jiao3 kou3		jiao3 kou3	角口_jiao3 kou3		single_headword_pos
-要著	要著_#AMBIGUOUS	yao4 zhuo2 / yao4 zhu4		yao4 zhuo2	要著_yao4 zhuo2		single_headword_pos
-要著	要著_#AMBIGUOUS	yao4 zhuo2 / yao4 zhu4		yao4 zhu4	要著_yao4 zhu4		single_headword_pos
-襆头	襆头_#AMBIGUOUS	fu2 tou2 / pu2 tou2		fu2 tou2	襆头_fu2 tou2		single_headword_pos
-襆头	襆头_#AMBIGUOUS	fu2 tou2 / pu2 tou2		pu2 tou2	襆头_pu2 tou2		single_headword_pos
-袒免	袒免_#AMBIGUOUS	tan3 mian3 / tan3 wen4		tan3 mian3	袒免_tan3 mian3		single_headword_pos
-袒免	袒免_#AMBIGUOUS	tan3 mian3 / tan3 wen4		tan3 wen4	袒免_tan3 wen4		single_headword_pos
-行神	行神_#AMBIGUOUS	hang2 shen2 / xing2 shen2		hang2 shen2	行神_hang2 shen2		single_headword_pos
-行神	行神_#AMBIGUOUS	hang2 shen2 / xing2 shen2		xing2 shen2	行神_xing2 shen2		single_headword_pos
-血刃	血刃_#AMBIGUOUS	xue4 ren4 / xie3 ren4		xue4 ren4	血刃_xue4 ren4		single_headword_pos
-血刃	血刃_#AMBIGUOUS	xue4 ren4 / xie3 ren4		xie3 ren4	血刃_xie3 ren4		single_headword_pos
-蟊贼	蟊贼_#AMBIGUOUS	mao2 zei2 / mao2 ze2		mao2 zei2	蟊贼_mao2 zei2		single_headword_pos
-蟊贼	蟊贼_#AMBIGUOUS	mao2 zei2 / mao2 ze2		mao2 ze2	蟊贼_mao2 ze2		single_headword_pos
-蝳蝐	蝳蝐_#AMBIGUOUS	dai4 mao4 / dai4 mei4		dai4 mao4	蝳蝐_dai4 mao4		single_headword_pos
-蝳蝐	蝳蝐_#AMBIGUOUS	dai4 mao4 / dai4 mei4		dai4 mei4	蝳蝐_dai4 mei4		single_headword_pos
-蜗行	蜗行_#AMBIGUOUS	wo1 xing2 / gua1 xing2		wo1 xing2	蜗行_wo1 xing2		single_headword_pos
-蜗行	蜗行_#AMBIGUOUS	wo1 xing2 / gua1 xing2		gua1 xing2	蜗行_gua1 xing2		single_headword_pos
-蜗庐	蜗庐_#AMBIGUOUS	wo1 lu2 / gua1 lu2		wo1 lu2	蜗庐_wo1 lu2		single_headword_pos
-蜗庐	蜗庐_#AMBIGUOUS	wo1 lu2 / gua1 lu2		gua1 lu2	蜗庐_gua1 lu2		single_headword_pos
-蜕壳	蜕壳_#AMBIGUOUS	tui4 ke2 / tui4 qiao4		tui4 ke2	蜕壳_tui4 ke2		single_headword_pos
-蜕壳	蜕壳_#AMBIGUOUS	tui4 ke2 / tui4 qiao4		tui4 qiao4	蜕壳_tui4 qiao4		single_headword_pos
-蛰虫	蛰虫_#AMBIGUOUS	zhe2 chong2 / zhi2 chong2		zhe2 chong2	蛰虫_zhe2 chong2		single_headword_pos
-蛰虫	蛰虫_#AMBIGUOUS	zhe2 chong2 / zhi2 chong2		zhi2 chong2	蛰虫_zhi2 chong2		single_headword_pos
-蛤蚌	蛤蚌_#AMBIGUOUS	ge2 bang4 / ge2 beng4		ge2 bang4	蛤蚌_ge2 bang4		single_headword_pos
-蛤蚌	蛤蚌_#AMBIGUOUS	ge2 bang4 / ge2 beng4		ge2 beng4	蛤蚌_ge2 beng4		single_headword_pos
-薢	薢_#AMBIGUOUS	xiao4 / jie1 / xie4		xiao4	薢_xiao4		single_headword_pos
-薢	薢_#AMBIGUOUS	xiao4 / jie1 / xie4		jie1	薢_jie1		single_headword_pos
-薢	薢_#AMBIGUOUS	xiao4 / jie1 / xie4		xie4	薢_xie4		single_headword_pos
-蕹菜	蕹菜_#AMBIGUOUS	weng4 cai4 / yong1 cai4		weng4 cai4	蕹菜_weng4 cai4		single_headword_pos
-蕹菜	蕹菜_#AMBIGUOUS	weng4 cai4 / yong1 cai4		yong1 cai4	蕹菜_yong1 cai4		single_headword_pos
-蓦地	蓦地_#AMBIGUOUS	mo4 de5 / mo4 di4		mo4 de5	蓦地_mo4 de5		single_headword_pos
-蓦地	蓦地_#AMBIGUOUS	mo4 de5 / mo4 di4		mo4 di4	蓦地_mo4 di4		single_headword_pos
-落栈	落栈_#AMBIGUOUS	lao4 zhan4 / luo4 zhan4		lao4 zhan4	落栈_lao4 zhan4		single_headword_pos
-落栈	落栈_#AMBIGUOUS	lao4 zhan4 / luo4 zhan4		luo4 zhan4	落栈_luo4 zhan4		single_headword_pos
-落了	落了_#AMBIGUOUS	la4 le5 / lao4 le5		la4 le5	落了_la4 le5		single_headword_pos
-落了	落了_#AMBIGUOUS	la4 le5 / lao4 le5		lao4 le5	落了_lao4 le5		single_headword_pos
-荠苎	荠苎_#AMBIGUOUS	ji4 zhu4 / ji4 ning2		ji4 zhu4	荠苎_ji4 zhu4		single_headword_pos
-荠苎	荠苎_#AMBIGUOUS	ji4 zhu4 / ji4 ning2		ji4 ning2	荠苎_ji4 ning2		single_headword_pos
-茳芏	茳芏_#AMBIGUOUS	jiang1 du4 / jiang1 tu3		jiang1 du4	茳芏_jiang1 du4		single_headword_pos
-茳芏	茳芏_#AMBIGUOUS	jiang1 du4 / jiang1 tu3		jiang1 tu3	茳芏_jiang1 tu3		single_headword_pos
-芣苢	芣苢_#AMBIGUOUS	fu2 yi3 / fou2 yi3		fu2 yi3	芣苢_fu2 yi3		single_headword_pos
-芣苢	芣苢_#AMBIGUOUS	fu2 yi3 / fou2 yi3		fou2 yi3	芣苢_fou2 yi3		single_headword_pos
-艨艟	艨艟_#AMBIGUOUS	meng2 chong1 / meng2 tong2		meng2 chong1	艨艟_meng2 chong1		single_headword_pos
-艨艟	艨艟_#AMBIGUOUS	meng2 chong1 / meng2 tong2		meng2 tong2	艨艟_meng2 tong2		single_headword_pos
-脚癣	脚癣_#AMBIGUOUS	jiao3 xuan3 / jiao3 xian3		jiao3 xuan3	脚癣_jiao3 xuan3		single_headword_pos
-脚癣	脚癣_#AMBIGUOUS	jiao3 xuan3 / jiao3 xian3		jiao3 xian3	脚癣_jiao3 xian3		single_headword_pos
-脑贫血	脑贫血_#AMBIGUOUS	nao3 pin2 xue4 / nao3 pin2 xie3		nao3 pin2 xue4	脑贫血_nao3 pin2 xue4		single_headword_pos
-脑贫血	脑贫血_#AMBIGUOUS	nao3 pin2 xue4 / nao3 pin2 xie3		nao3 pin2 xie3	脑贫血_nao3 pin2 xie3		single_headword_pos
-胸有丘壑	胸有丘壑_#AMBIGUOUS	xiong1 you3 qiu1 he4 / xiong1 you3 qiu1 huo4		xiong1 you3 qiu1 he4	胸有丘壑_xiong1 you3 qiu1 he4		single_headword_pos
-胸有丘壑	胸有丘壑_#AMBIGUOUS	xiong1 you3 qiu1 he4 / xiong1 you3 qiu1 huo4		xiong1 you3 qiu1 huo4	胸有丘壑_xiong1 you3 qiu1 huo4		single_headword_pos
-胆颤心惊	胆颤心惊_#AMBIGUOUS	dan3 chan4 xin1 jing1 / dan3 zhan4 xin1 jing1		dan3 chan4 xin1 jing1	胆颤心惊_dan3 chan4 xin1 jing1		single_headword_pos
-胆颤心惊	胆颤心惊_#AMBIGUOUS	dan3 chan4 xin1 jing1 / dan3 zhan4 xin1 jing1		dan3 zhan4 xin1 jing1	胆颤心惊_dan3 zhan4 xin1 jing1		single_headword_pos
-胆惊心颤	胆惊心颤_#AMBIGUOUS	dan3 jing1 xin1 chan4 / dan3 jing1 xin1 zhan4		dan3 jing1 xin1 chan4	胆惊心颤_dan3 jing1 xin1 chan4		single_headword_pos
-胆惊心颤	胆惊心颤_#AMBIGUOUS	dan3 jing1 xin1 chan4 / dan3 jing1 xin1 zhan4		dan3 jing1 xin1 zhan4	胆惊心颤_dan3 jing1 xin1 zhan4		single_headword_pos
-肘腋	肘腋_#AMBIGUOUS	zhou3 ye4 / zhou3 yi4		zhou3 ye4	肘腋_zhou3 ye4		single_headword_pos
-肘腋	肘腋_#AMBIGUOUS	zhou3 ye4 / zhou3 yi4		zhou3 yi4	肘腋_zhou3 yi4		single_headword_pos
-缉访	缉访_#AMBIGUOUS	ji1 fang3 / qi4 fang3		ji1 fang3	缉访_ji1 fang3		single_headword_pos
-缉访	缉访_#AMBIGUOUS	ji1 fang3 / qi4 fang3		qi4 fang3	缉访_qi4 fang3		single_headword_pos
-绿林豪客	绿林豪客_#AMBIGUOUS	lu4 lin2 hao2 ke4 / lu:4 lin2 hao2 ke4		lu4 lin2 hao2 ke4	绿林豪客_lu4 lin2 hao2 ke4		single_headword_pos
-绿林豪客	绿林豪客_#AMBIGUOUS	lu4 lin2 hao2 ke4 / lu:4 lin2 hao2 ke4		lu:4 lin2 hao2 ke4	绿林豪客_lu:4 lin2 hao2 ke4		single_headword_pos
-称意	称意_#AMBIGUOUS	chen4 yi4 / cheng4 yi4		chen4 yi4	称意_chen4 yi4		single_headword_pos
-称意	称意_#AMBIGUOUS	chen4 yi4 / cheng4 yi4		cheng4 yi4	称意_cheng4 yi4		single_headword_pos
-瞑眩	瞑眩_#AMBIGUOUS	ming2 xuan4 / mian4 xuan4		ming2 xuan4	瞑眩_ming2 xuan4		single_headword_pos
-瞑眩	瞑眩_#AMBIGUOUS	ming2 xuan4 / mian4 xuan4		mian4 xuan4	瞑眩_mian4 xuan4		single_headword_pos
-眦睚	眦睚_#AMBIGUOUS	zi4 ya2 / zi4 yai2		zi4 ya2	眦睚_zi4 ya2		single_headword_pos
-眦睚	眦睚_#AMBIGUOUS	zi4 ya2 / zi4 yai2		zi4 yai2	眦睚_zi4 yai2		single_headword_pos
-疙疸	疙疸_#AMBIGUOUS	ge1 da5 / ge1 dan3		ge1 da5	疙疸_ge1 da5		single_headword_pos
-疙疸	疙疸_#AMBIGUOUS	ge1 da5 / ge1 dan3		ge1 dan3	疙疸_ge1 dan3		single_headword_pos
-瑯琊山	瑯琊山_#AMBIGUOUS	lang2 ya2 shan1 / lang2 ye2 shan1		lang2 ya2 shan1	瑯琊山_lang2 ya2 shan1		single_headword_pos
-瑯琊山	瑯琊山_#AMBIGUOUS	lang2 ya2 shan1 / lang2 ye2 shan1		lang2 ye2 shan1	瑯琊山_lang2 ye2 shan1		single_headword_pos
-爪尖儿	爪尖儿_#AMBIGUOUS	zhua3 jian1 r5 / zhao3 jian1 r5		zhua3 jian1 r5	爪尖儿_zhua3 jian1 r5		single_headword_pos
-爪尖儿	爪尖儿_#AMBIGUOUS	zhua3 jian1 r5 / zhao3 jian1 r5		zhao3 jian1 r5	爪尖儿_zhao3 jian1 r5		single_headword_pos
-燥子	燥子_#AMBIGUOUS	zao4 zi5 / sao4 zi5		zao4 zi5	燥子_zao4 zi5		single_headword_pos
-燥子	燥子_#AMBIGUOUS	zao4 zi5 / sao4 zi5		sao4 zi5	燥子_sao4 zi5		single_headword_pos
-焌油	焌油_#AMBIGUOUS	qu1 you2 / jun4 you2		qu1 you2	焌油_qu1 you2		single_headword_pos
-焌油	焌油_#AMBIGUOUS	qu1 you2 / jun4 you2		jun4 you2	焌油_jun4 you2		single_headword_pos
-热痉挛	热痉挛_#AMBIGUOUS	re4 jing4 luan2 / re4 jing4 lu:an2		re4 jing4 luan2	热痉挛_re4 jing4 luan2		single_headword_pos
-热痉挛	热痉挛_#AMBIGUOUS	re4 jing4 luan2 / re4 jing4 lu:an2		re4 jing4 lu:an2	热痉挛_re4 jing4 lu:an2		single_headword_pos
-溪壑	溪壑_#AMBIGUOUS	xi1 he4 / xi1 huo4		xi1 he4	溪壑_xi1 he4		single_headword_pos
-溪壑	溪壑_#AMBIGUOUS	xi1 he4 / xi1 huo4		xi1 huo4	溪壑_xi1 huo4		single_headword_pos
-混淆黑白	混淆黑白_#AMBIGUOUS	hun4 xiao2 hei1 bai2 / hun4 yao2 hei1 bai2		hun4 xiao2 hei1 bai2	混淆黑白_hun4 xiao2 hei1 bai2		single_headword_pos
-混淆黑白	混淆黑白_#AMBIGUOUS	hun4 xiao2 hei1 bai2 / hun4 yao2 hei1 bai2		hun4 yao2 hei1 bai2	混淆黑白_hun4 yao2 hei1 bai2		single_headword_pos
-淆杂	淆杂_#AMBIGUOUS	xiao2 za2 / yao2 za2		xiao2 za2	淆杂_xiao2 za2		single_headword_pos
-淆杂	淆杂_#AMBIGUOUS	xiao2 za2 / yao2 za2		yao2 za2	淆杂_yao2 za2		single_headword_pos
-涧壑	涧壑_#AMBIGUOUS	jian4 he4 / jian4 huo4		jian4 he4	涧壑_jian4 he4		single_headword_pos
-涧壑	涧壑_#AMBIGUOUS	jian4 he4 / jian4 huo4		jian4 huo4	涧壑_jian4 huo4		single_headword_pos
-气塞	气塞_#AMBIGUOUS	qi4 sai1 / qi4 se4		qi4 sai1	气塞_qi4 sai1		single_headword_pos
-气塞	气塞_#AMBIGUOUS	qi4 sai1 / qi4 se4		qi4 se4	气塞_qi4 se4		single_headword_pos
-殗殜	殗殜_#AMBIGUOUS	ye4 die2 / ye4 ye4		ye4 die2	殗殜_ye4 die2		single_headword_pos
-殗殜	殗殜_#AMBIGUOUS	ye4 die2 / ye4 ye4		ye4 ye4	殗殜_ye4 ye4		single_headword_pos
-歺	歺_#AMBIGUOUS	can1 / dai3		can1	歺_can1		single_headword_pos
-歺	歺_#AMBIGUOUS	can1 / dai3		dai3	歺_dai3		single_headword_pos
-檃栝	檃栝_#AMBIGUOUS	yin3 kuo4 / yin3 gua1		yin3 kuo4	檃栝_yin3 kuo4		single_headword_pos
-檃栝	檃栝_#AMBIGUOUS	yin3 kuo4 / yin3 gua1		yin3 gua1	檃栝_yin3 gua1		single_headword_pos
-模压	模压_#AMBIGUOUS	mu2 ya1 / mo2 ya1		mu2 ya1	模压_mu2 ya1		single_headword_pos
-模压	模压_#AMBIGUOUS	mu2 ya1 / mo2 ya1		mo2 ya1	模压_mo2 ya1		single_headword_pos
-槑	槑_#AMBIGUOUS	mei2 / dai1		mei2	槑_mei2		single_headword_pos
-槑	槑_#AMBIGUOUS	mei2 / dai1		dai1	槑_dai1		single_headword_pos
-榜笞	榜笞_#AMBIGUOUS	peng2 chi1 / beng4 chi1		peng2 chi1	榜笞_peng2 chi1		single_headword_pos
-榜笞	榜笞_#AMBIGUOUS	peng2 chi1 / beng4 chi1		beng4 chi1	榜笞_beng4 chi1		single_headword_pos
-桧柏	桧柏_#AMBIGUOUS	gui4 bai3 / kuai4 bo2		gui4 bai3	桧柏_gui4 bai3		single_headword_pos
-桧柏	桧柏_#AMBIGUOUS	gui4 bai3 / kuai4 bo2		kuai4 bo2	桧柏_kuai4 bo2		single_headword_pos
-枘凿	枘凿_#AMBIGUOUS	rui4 zao2 / rui4 zuo4		rui4 zao2	枘凿_rui4 zao2		single_headword_pos
-枘凿	枘凿_#AMBIGUOUS	rui4 zao2 / rui4 zuo4		rui4 zuo4	枘凿_rui4 zuo4		single_headword_pos
-林壑	林壑_#AMBIGUOUS	lin2 he4 / lin2 huo4		lin2 he4	林壑_lin2 he4		single_headword_pos
-林壑	林壑_#AMBIGUOUS	lin2 he4 / lin2 huo4		lin2 huo4	林壑_lin2 huo4		single_headword_pos
-曳引车	曳引车_#AMBIGUOUS	ye4 yin3 che1 / yi4 yin3 che1		ye4 yin3 che1	曳引车_ye4 yin3 che1		single_headword_pos
-曳引车	曳引车_#AMBIGUOUS	ye4 yin3 che1 / yi4 yin3 che1		yi4 yin3 che1	曳引车_yi4 yin3 che1		single_headword_pos
-断行	断行_#AMBIGUOUS	duan4 hang2 / duan4 xing2		duan4 hang2	断行_duan4 hang2		single_headword_pos
-断行	断行_#AMBIGUOUS	duan4 hang2 / duan4 xing2		duan4 xing2	断行_duan4 xing2		single_headword_pos
-敲锣边儿	敲锣边儿_#AMBIGUOUS	qiao1 luo2 bian1 er5 / qiao1 luo2 bian1 r5		qiao1 luo2 bian1 er5	敲锣边儿_qiao1 luo2 bian1 er5		single_headword_pos
-敲锣边儿	敲锣边儿_#AMBIGUOUS	qiao1 luo2 bian1 er5 / qiao1 luo2 bian1 r5		qiao1 luo2 bian1 r5	敲锣边儿_qiao1 luo2 bian1 r5		single_headword_pos
-故辙	故辙_#AMBIGUOUS	gu4 zhe2 / gu4 che4		gu4 zhe2	故辙_gu4 zhe2		single_headword_pos
-故辙	故辙_#AMBIGUOUS	gu4 zhe2 / gu4 che4		gu4 che4	故辙_gu4 che4		single_headword_pos
-捋虎须	捋虎须_#AMBIGUOUS	luo1 hu3 xu1 / le4 hu3 xu1		luo1 hu3 xu1	捋虎须_luo1 hu3 xu1		single_headword_pos
-捋虎须	捋虎须_#AMBIGUOUS	luo1 hu3 xu1 / le4 hu3 xu1		le4 hu3 xu1	捋虎须_le4 hu3 xu1		single_headword_pos
-括毒	括毒_#AMBIGUOUS	kuo4 du2 / gua1 du2		kuo4 du2	括毒_kuo4 du2		single_headword_pos
-括毒	括毒_#AMBIGUOUS	kuo4 du2 / gua1 du2		gua1 du2	括毒_gua1 du2		single_headword_pos
-拘挛儿	拘挛儿_#AMBIGUOUS	ju1 luan2 r5 / ju1 lu:an2 r5		ju1 luan2 r5	拘挛儿_ju1 luan2 r5		single_headword_pos
-拘挛儿	拘挛儿_#AMBIGUOUS	ju1 luan2 r5 / ju1 lu:an2 r5		ju1 lu:an2 r5	拘挛儿_ju1 lu:an2 r5		single_headword_pos
-拘挛	拘挛_#AMBIGUOUS	ju1 luan2 / ju1 lu:an2		ju1 luan2	拘挛_ju1 luan2		single_headword_pos
-拘挛	拘挛_#AMBIGUOUS	ju1 luan2 / ju1 lu:an2		ju1 lu:an2	拘挛_ju1 lu:an2		single_headword_pos
-拆烂污	拆烂污_#AMBIGUOUS	che4 lan4 wu1 / chai1 lan4 wu1		che4 lan4 wu1	拆烂污_che4 lan4 wu1		single_headword_pos
-拆烂污	拆烂污_#AMBIGUOUS	che4 lan4 wu1 / chai1 lan4 wu1		chai1 lan4 wu1	拆烂污_chai1 lan4 wu1		single_headword_pos
-折耗	折耗_#AMBIGUOUS	she2 hao4 / zhe2 hao4		she2 hao4	折耗_she2 hao4		single_headword_pos
-折耗	折耗_#AMBIGUOUS	she2 hao4 / zhe2 hao4		zhe2 hao4	折耗_zhe2 hao4		single_headword_pos
-抗血清	抗血清_#AMBIGUOUS	kang4 xue4 qing1 / kang4 xie3 qing1		kang4 xue4 qing1	抗血清_kang4 xue4 qing1		single_headword_pos
-抗血清	抗血清_#AMBIGUOUS	kang4 xue4 qing1 / kang4 xie3 qing1		kang4 xie3 qing1	抗血清_kang4 xie3 qing1		single_headword_pos
-抗凝血剂	抗凝血剂_#AMBIGUOUS	kang4 ning2 xue4 ji4 / kang4 ning2 xie3 ji4		kang4 ning2 xue4 ji4	抗凝血剂_kang4 ning2 xue4 ji4		single_headword_pos
-抗凝血剂	抗凝血剂_#AMBIGUOUS	kang4 ning2 xue4 ji4 / kang4 ning2 xie3 ji4		kang4 ning2 xie3 ji4	抗凝血剂_kang4 ning2 xie3 ji4		single_headword_pos
-抓子儿	抓子儿_#AMBIGUOUS	zhua1 zi3 r5 / chua3 zi3 r5		zhua1 zi3 r5	抓子儿_zhua1 zi3 r5		single_headword_pos
-抓子儿	抓子儿_#AMBIGUOUS	zhua1 zi3 r5 / chua3 zi3 r5		chua3 zi3 r5	抓子儿_chua3 zi3 r5		single_headword_pos
-慑人	慑人_#AMBIGUOUS	she4 ren2 / zhe2 ren2		she4 ren2	慑人_she4 ren2		single_headword_pos
-慑人	慑人_#AMBIGUOUS	she4 ren2 / zhe2 ren2		zhe2 ren2	慑人_zhe2 ren2		single_headword_pos
-怯生生	怯生生_#AMBIGUOUS	qie4 sheng1 sheng1 / que4 sheng1 sheng1		qie4 sheng1 sheng1	怯生生_qie4 sheng1 sheng1		single_headword_pos
-怯生生	怯生生_#AMBIGUOUS	qie4 sheng1 sheng1 / que4 sheng1 sheng1		que4 sheng1 sheng1	怯生生_que4 sheng1 sheng1		single_headword_pos
-怔住	怔住_#AMBIGUOUS	zheng4 zhu4 / leng4 zhu4		zheng4 zhu4	怔住_zheng4 zhu4		single_headword_pos
-怔住	怔住_#AMBIGUOUS	zheng4 zhu4 / leng4 zhu4		leng4 zhu4	怔住_leng4 zhu4		single_headword_pos
-怎么搞的	怎么搞的_#AMBIGUOUS	zen3 me5 gao3 de5 / ze3 me5 gao3 de5		zen3 me5 gao3 de5	怎么搞的_zen3 me5 gao3 de5		single_headword_pos
-怎么搞的	怎么搞的_#AMBIGUOUS	zen3 me5 gao3 de5 / ze3 me5 gao3 de5		ze3 me5 gao3 de5	怎么搞的_ze3 me5 gao3 de5		single_headword_pos
-心拙口夯	心拙口夯_#AMBIGUOUS	xin1 zhuo1 kou3 ben4 / xin1 zhuo2 kou3 hang1		xin1 zhuo1 kou3 ben4	心拙口夯_xin1 zhuo1 kou3 ben4		single_headword_pos
-心拙口夯	心拙口夯_#AMBIGUOUS	xin1 zhuo1 kou3 ben4 / xin1 zhuo2 kou3 hang1		xin1 zhuo2 kou3 hang1	心拙口夯_xin1 zhuo2 kou3 hang1		single_headword_pos
-心惊胆颤	心惊胆颤_#AMBIGUOUS	xin1 jing1 dan3 chan4 / xin1 jing1 dan3 zhan4		xin1 jing1 dan3 chan4	心惊胆颤_xin1 jing1 dan3 chan4		single_headword_pos
-心惊胆颤	心惊胆颤_#AMBIGUOUS	xin1 jing1 dan3 chan4 / xin1 jing1 dan3 zhan4		xin1 jing1 dan3 zhan4	心惊胆颤_xin1 jing1 dan3 zhan4		single_headword_pos
-当轴	当轴_#AMBIGUOUS	dang1 zhou2 / dang1 zhu2		dang1 zhou2	当轴_dang1 zhou2		single_headword_pos
-当轴	当轴_#AMBIGUOUS	dang1 zhou2 / dang1 zhu2		dang1 zhu2	当轴_dang1 zhu2		single_headword_pos
-张弛	张弛_#AMBIGUOUS	zhang1 chi2 / zhang1 shi3		zhang1 chi2	张弛_zhang1 chi2		single_headword_pos
-张弛	张弛_#AMBIGUOUS	zhang1 chi2 / zhang1 shi3		zhang1 shi3	张弛_zhang1 shi3		single_headword_pos
-庅	庅_#AMBIGUOUS	me5 / mo2		me5	庅_me5		single_headword_pos
-庅	庅_#AMBIGUOUS	me5 / mo2		mo2	庅_mo2		single_headword_pos
-干和	干和_#AMBIGUOUS	gan1 he2 / qian2 he2		gan1 he2	干和_gan1 he2		single_headword_pos
-干和	干和_#AMBIGUOUS	gan1 he2 / qian2 he2		qian2 he2	干和_qian2 he2		single_headword_pos
-巴刹	巴刹_#AMBIGUOUS	ba1 sha1 / ba1 cha4		ba1 sha1	巴刹_ba1 sha1		single_headword_pos
-巴刹	巴刹_#AMBIGUOUS	ba1 sha1 / ba1 cha4		ba1 cha4	巴刹_ba1 cha4		single_headword_pos
-嵘	嵘_#AMBIGUOUS	rong2 / hong2		rong2	嵘_rong2		single_headword_pos
-嵘	嵘_#AMBIGUOUS	rong2 / hong2		hong2	嵘_hong2		single_headword_pos
-媕婀	媕婀_#AMBIGUOUS	an1 e1 / yan3 e1		an1 e1	媕婀_an1 e1		single_headword_pos
-媕婀	媕婀_#AMBIGUOUS	an1 e1 / yan3 e1		yan3 e1	媕婀_yan3 e1		single_headword_pos
-夹肢窝	夹肢窝_#AMBIGUOUS	ga1 zhi5 wo1 / jia2 zhi1 wo1		ga1 zhi5 wo1	夹肢窝_ga1 zhi5 wo1		single_headword_pos
-夹肢窝	夹肢窝_#AMBIGUOUS	ga1 zhi5 wo1 / jia2 zhi1 wo1		jia2 zhi1 wo1	夹肢窝_jia2 zhi1 wo1		single_headword_pos
-大括弧	大括弧_#AMBIGUOUS	da4 kuo4 hu2 / da4 gua1 hu2		da4 kuo4 hu2	大括弧_da4 kuo4 hu2		single_headword_pos
-大括弧	大括弧_#AMBIGUOUS	da4 kuo4 hu2 / da4 gua1 hu2		da4 gua1 hu2	大括弧_da4 gua1 hu2		single_headword_pos
-壑谷	壑谷_#AMBIGUOUS	he4 gu3 / huo4 gu3		he4 gu3	壑谷_he4 gu3		single_headword_pos
-壑谷	壑谷_#AMBIGUOUS	he4 gu3 / huo4 gu3		huo4 gu3	壑谷_huo4 gu3		single_headword_pos
-塞耳	塞耳_#AMBIGUOUS	sai1 er3 / se4 er3		sai1 er3	塞耳_sai1 er3		single_headword_pos
-塞耳	塞耳_#AMBIGUOUS	sai1 er3 / se4 er3		se4 er3	塞耳_se4 er3		single_headword_pos
-塞渊	塞渊_#AMBIGUOUS	sai1 yuan1 / se4 yuan1		sai1 yuan1	塞渊_sai1 yuan1		single_headword_pos
-塞渊	塞渊_#AMBIGUOUS	sai1 yuan1 / se4 yuan1		se4 yuan1	塞渊_se4 yuan1		single_headword_pos
-坯布	坯布_#AMBIGUOUS	pi1 bu4 / pei1 bu4		pi1 bu4	坯布_pi1 bu4		single_headword_pos
-坯布	坯布_#AMBIGUOUS	pi1 bu4 / pei1 bu4		pei1 bu4	坯布_pei1 bu4		single_headword_pos
-坆	坆_#AMBIGUOUS	fen2 / mei2		fen2	坆_fen2		single_headword_pos
-坆	坆_#AMBIGUOUS	fen2 / mei2		mei2	坆_mei2		single_headword_pos
-圆凿方枘	圆凿方枘_#AMBIGUOUS	yuan2 zao2 fang1 rui4 / yuan2 zuo4 fang1 rui4		yuan2 zao2 fang1 rui4	圆凿方枘_yuan2 zao2 fang1 rui4		single_headword_pos
-圆凿方枘	圆凿方枘_#AMBIGUOUS	yuan2 zao2 fang1 rui4 / yuan2 zuo4 fang1 rui4		yuan2 zuo4 fang1 rui4	圆凿方枘_yuan2 zuo4 fang1 rui4		single_headword_pos
-嚼蜡	嚼蜡_#AMBIGUOUS	jiao2 la4 / jue2 la4		jiao2 la4	嚼蜡_jiao2 la4		single_headword_pos
-嚼蜡	嚼蜡_#AMBIGUOUS	jiao2 la4 / jue2 la4		jue2 la4	嚼蜡_jue2 la4		single_headword_pos
-嘲哳	嘲哳_#AMBIGUOUS	zhao1 zha1 / chao2 zha2		zhao1 zha1	嘲哳_zhao1 zha1		single_headword_pos
-嘲哳	嘲哳_#AMBIGUOUS	zhao1 zha1 / chao2 zha2		chao2 zha2	嘲哳_chao2 zha2		single_headword_pos
-喁喁	喁喁_#AMBIGUOUS	yong2 yong2 / yu2 yu2		yong2 yong2	喁喁_yong2 yong2		single_headword_pos
-喁喁	喁喁_#AMBIGUOUS	yong2 yong2 / yu2 yu2		yu2 yu2	喁喁_yu2 yu2		single_headword_pos
-啴缓	啴缓_#AMBIGUOUS	chan3 huan3 / tan1 huan3		chan3 huan3	啴缓_chan3 huan3		single_headword_pos
-啴缓	啴缓_#AMBIGUOUS	chan3 huan3 / tan1 huan3		tan1 huan3	啴缓_tan1 huan3		single_headword_pos
-啴啴	啴啴_#AMBIGUOUS	chan3 chan3 / tan1 tan1		chan3 chan3	啴啴_chan3 chan3		single_headword_pos
-啴啴	啴啴_#AMBIGUOUS	chan3 chan3 / tan1 tan1		tan1 tan1	啴啴_tan1 tan1		single_headword_pos
-啪嚓	啪嚓_#AMBIGUOUS	pa1 cha1 / pa1 ca1		pa1 cha1	啪嚓_pa1 cha1		single_headword_pos
-啪嚓	啪嚓_#AMBIGUOUS	pa1 cha1 / pa1 ca1		pa1 ca1	啪嚓_pa1 ca1		single_headword_pos
-哑然失笑	哑然失笑_#AMBIGUOUS	ya3 ran2 shi1 xiao4 / e4 ran2 shi1 xiao4		ya3 ran2 shi1 xiao4	哑然失笑_ya3 ran2 shi1 xiao4		single_headword_pos
-哑然失笑	哑然失笑_#AMBIGUOUS	ya3 ran2 shi1 xiao4 / e4 ran2 shi1 xiao4		e4 ran2 shi1 xiao4	哑然失笑_e4 ran2 shi1 xiao4		single_headword_pos
-呫嗫	呫嗫_#AMBIGUOUS	tie4 nie4 / che4 zhe2		tie4 nie4	呫嗫_tie4 nie4		single_headword_pos
-呫嗫	呫嗫_#AMBIGUOUS	tie4 nie4 / che4 zhe2		che4 zhe2	呫嗫_che4 zhe2		single_headword_pos
-呫呫	呫呫_#AMBIGUOUS	tie4 tie4 / che4 che4		tie4 tie4	呫呫_tie4 tie4		single_headword_pos
-呫呫	呫呫_#AMBIGUOUS	tie4 tie4 / che4 che4		che4 che4	呫呫_che4 che4		single_headword_pos
-取模	取模_#AMBIGUOUS	qu3 mo2 / qu3 mu2		qu3 mo2	取模_qu3 mo2		single_headword_pos
-取模	取模_#AMBIGUOUS	qu3 mo2 / qu3 mu2		qu3 mu2	取模_qu3 mu2		single_headword_pos
-发颤	发颤_#AMBIGUOUS	fa1 chan4 / fa1 zhan4		fa1 chan4	发颤_fa1 chan4		single_headword_pos
-发颤	发颤_#AMBIGUOUS	fa1 chan4 / fa1 zhan4		fa1 zhan4	发颤_fa1 zhan4		single_headword_pos
-发怔	发怔_#AMBIGUOUS	fa1 zheng1 / fa1 leng4		fa1 zheng1	发怔_fa1 zheng1		single_headword_pos
-发怔	发怔_#AMBIGUOUS	fa1 zheng1 / fa1 leng4		fa1 leng4	发怔_fa1 leng4		single_headword_pos
-反角	反角_#AMBIGUOUS	fan3 jiao3 / fan3 jue2		fan3 jiao3	反角_fan3 jiao3		single_headword_pos
-反角	反角_#AMBIGUOUS	fan3 jiao3 / fan3 jue2		fan3 jue2	反角_fan3 jue2		single_headword_pos
-厕身	厕身_#AMBIGUOUS	ce4 shen1 / ci4 shen1		ce4 shen1	厕身_ce4 shen1		single_headword_pos
-厕身	厕身_#AMBIGUOUS	ce4 shen1 / ci4 shen1		ci4 shen1	厕身_ci4 shen1		single_headword_pos
-卝	卝_#AMBIGUOUS	guan4 / kuang4		guan4	卝_guan4		single_headword_pos
-卝	卝_#AMBIGUOUS	guan4 / kuang4		kuang4	卝_kuang4		single_headword_pos
-卜宅	卜宅_#AMBIGUOUS	bu3 zhai2 / bu3 zhe4		bu3 zhai2	卜宅_bu3 zhai2		single_headword_pos
-卜宅	卜宅_#AMBIGUOUS	bu3 zhai2 / bu3 zhe4		bu3 zhe4	卜宅_bu3 zhe4		single_headword_pos
-半间不界	半间不界_#AMBIGUOUS	ban4 gan1 bu4 ga4 / ban4 jian4 bu4 jie4		ban4 gan1 bu4 ga4	半间不界_ban4 gan1 bu4 ga4		single_headword_pos
-半间不界	半间不界_#AMBIGUOUS	ban4 gan1 bu4 ga4 / ban4 jian4 bu4 jie4		ban4 jian4 bu4 jie4	半间不界_ban4 jian4 bu4 jie4		single_headword_pos
-劵	劵_#AMBIGUOUS	quan4 / juan4		quan4	劵_quan4		single_headword_pos
-劵	劵_#AMBIGUOUS	quan4 / juan4		juan4	劵_juan4		single_headword_pos
-削瘦	削瘦_#AMBIGUOUS	xue1 shou4 / xiao1 shou4		xue1 shou4	削瘦_xue1 shou4		single_headword_pos
-削瘦	削瘦_#AMBIGUOUS	xue1 shou4 / xiao1 shou4		xiao1 shou4	削瘦_xiao1 shou4		single_headword_pos
-削球	削球_#AMBIGUOUS	xiao1 qiu2 / xue4 qiu2		xiao1 qiu2	削球_xiao1 qiu2		single_headword_pos
-削球	削球_#AMBIGUOUS	xiao1 qiu2 / xue4 qiu2		xue4 qiu2	削球_xue4 qiu2		single_headword_pos
-初露锋芒	初露锋芒_#AMBIGUOUS	chu1 lu4 feng1 mang2 / chu1 lou4 feng1 mang2		chu1 lu4 feng1 mang2	初露锋芒_chu1 lu4 feng1 mang2		single_headword_pos
-初露锋芒	初露锋芒_#AMBIGUOUS	chu1 lu4 feng1 mang2 / chu1 lou4 feng1 mang2		chu1 lou4 feng1 mang2	初露锋芒_chu1 lou4 feng1 mang2		single_headword_pos
-凿枘	凿枘_#AMBIGUOUS	zao2 rui4 / zuo4 rui4		zao2 rui4	凿枘_zao2 rui4		single_headword_pos
-凿枘	凿枘_#AMBIGUOUS	zao2 rui4 / zuo4 rui4		zuo4 rui4	凿枘_zuo4 rui4		single_headword_pos
-冰壑	冰壑_#AMBIGUOUS	bing1 he4 / bing1 huo4		bing1 he4	冰壑_bing1 he4		single_headword_pos
-冰壑	冰壑_#AMBIGUOUS	bing1 he4 / bing1 huo4		bing1 huo4	冰壑_bing1 huo4		single_headword_pos
-光禄大夫	光禄大夫_#AMBIGUOUS	guang1 lu4 dai4 fu5 / guang1 lu4 da4 fu1		guang1 lu4 dai4 fu5	光禄大夫_guang1 lu4 dai4 fu5		single_headword_pos
-光禄大夫	光禄大夫_#AMBIGUOUS	guang1 lu4 dai4 fu5 / guang1 lu4 da4 fu1		guang1 lu4 da4 fu1	光禄大夫_guang1 lu4 da4 fu1		single_headword_pos
-先零	先零_#AMBIGUOUS	xian1 lian2 / xian1 ling2		xian1 lian2	先零_xian1 lian2		single_headword_pos
-先零	先零_#AMBIGUOUS	xian1 lian2 / xian1 ling2		xian1 ling2	先零_xian1 ling2		single_headword_pos
-像模像样	像模像样_#AMBIGUOUS	xiang4 mu2 xiang4 yang4 / xiang4 mo2 xiang4 yang4		xiang4 mu2 xiang4 yang4	像模像样_xiang4 mu2 xiang4 yang4		single_headword_pos
-像模像样	像模像样_#AMBIGUOUS	xiang4 mu2 xiang4 yang4 / xiang4 mo2 xiang4 yang4		xiang4 mo2 xiang4 yang4	像模像样_xiang4 mo2 xiang4 yang4		single_headword_pos
-做得了	做得了_#AMBIGUOUS	zuo4 de2 le5 / zuo4 de5 liao3		zuo4 de2 le5	做得了_zuo4 de2 le5		single_headword_pos
-做得了	做得了_#AMBIGUOUS	zuo4 de2 le5 / zuo4 de5 liao3		zuo4 de5 liao3	做得了_zuo4 de5 liao3		single_headword_pos
-余车	余车_#AMBIGUOUS	yu2 che1 / yu2 ju1		yu2 che1	余车_yu2 che1		single_headword_pos
-余车	余车_#AMBIGUOUS	yu2 che1 / yu2 ju1		yu2 ju1	余车_yu2 ju1		single_headword_pos
-从父	从父_#AMBIGUOUS	cong2 fu4 / zong4 fu4		cong2 fu4	从父_cong2 fu4		single_headword_pos
-从父	从父_#AMBIGUOUS	cong2 fu4 / zong4 fu4		zong4 fu4	从父_zong4 fu4		single_headword_pos
-从吏	从吏_#AMBIGUOUS	cong2 li4 / zong4 li4		cong2 li4	从吏_cong2 li4		single_headword_pos
-从吏	从吏_#AMBIGUOUS	cong2 li4 / zong4 li4		zong4 li4	从吏_zong4 li4		single_headword_pos
-亝	亝_#AMBIGUOUS	qi2 / zhai1		qi2	亝_qi2		single_headword_pos
-亝	亝_#AMBIGUOUS	qi2 / zhai1		zhai1	亝_zhai1		single_headword_pos
-临死不怯	临死不怯_#AMBIGUOUS	lin2 si3 bu4 qie4 / lin2 si3 bu4 que4		lin2 si3 bu4 qie4	临死不怯_lin2 si3 bu4 qie4		single_headword_pos
-临死不怯	临死不怯_#AMBIGUOUS	lin2 si3 bu4 qie4 / lin2 si3 bu4 que4		lin2 si3 bu4 que4	临死不怯_lin2 si3 bu4 que4		single_headword_pos
-㕥	㕥_#AMBIGUOUS	shen1 / yi3		shen1	㕥_shen1		single_headword_pos
-㕥	㕥_#AMBIGUOUS	shen1 / yi3		yi3	㕥_yi3		single_headword_pos
+鸡血石	鸡血石_#AMBIGUOUS	ji1 xue4 shi2 / ji1 xie3 shi2	NOUN:1.0	ji1 xue4 shi2	鸡血石_ji1 xue4 shi2	NOUN	single_headword_pos
+鸡血石	鸡血石_#AMBIGUOUS	ji1 xue4 shi2 / ji1 xie3 shi2	NOUN:1.0	ji1 xie3 shi2	鸡血石_ji1 xie3 shi2	NOUN	single_headword_pos
+鬫	鬫_#AMBIGUOUS	kan4 / han3	NOUN:1.0	kan4	鬫_kan4	NOUN	single_headword_pos
+鬫	鬫_#AMBIGUOUS	kan4 / han3	NOUN:1.0	han3	鬫_han3	NOUN	single_headword_pos
+骨都都	骨都都_#AMBIGUOUS	gu3 dou1 dou1 / gu1 du1 du1	ADV:1.0	gu3 dou1 dou1	骨都都_gu3 dou1 dou1	ADV	single_headword_pos
+骨都都	骨都都_#AMBIGUOUS	gu3 dou1 dou1 / gu1 du1 du1	ADV:1.0	gu1 du1 du1	骨都都_gu1 du1 du1	ADV	single_headword_pos
+骨血	骨血_#AMBIGUOUS	gu3 xue4 / gu3 xie3	NOUN:1.0	gu3 xue4	骨血_gu3 xue4	NOUN	single_headword_pos
+骨血	骨血_#AMBIGUOUS	gu3 xue4 / gu3 xie3	NOUN:1.0	gu3 xie3	骨血_gu3 xie3	NOUN	single_headword_pos
+驺从	驺从_#AMBIGUOUS	zou1 cong2 / zou1 zong4	NOUN:1.0	zou1 cong2	驺从_zou1 cong2	NOUN	single_headword_pos
+驺从	驺从_#AMBIGUOUS	zou1 cong2 / zou1 zong4	NOUN:1.0	zou1 zong4	驺从_zou1 zong4	NOUN	single_headword_pos
+飞也似的	飞也似的_#AMBIGUOUS	fei1 ye3 shi4 de5 / fei1 ye3 si4 de5	VERB:1.0	fei1 ye3 shi4 de5	飞也似的_fei1 ye3 shi4 de5	VERB	single_headword_pos
+飞也似的	飞也似的_#AMBIGUOUS	fei1 ye3 shi4 de5 / fei1 ye3 si4 de5	VERB:1.0	fei1 ye3 si4 de5	飞也似的_fei1 ye3 si4 de5	VERB	single_headword_pos
+颤声	颤声_#AMBIGUOUS	chan4 sheng1 / zhan4 sheng1	NOUN:1.0	chan4 sheng1	颤声_chan4 sheng1	NOUN	single_headword_pos
+颤声	颤声_#AMBIGUOUS	chan4 sheng1 / zhan4 sheng1	NOUN:1.0	zhan4 sheng1	颤声_zhan4 sheng1	NOUN	single_headword_pos
+露头	露头_#AMBIGUOUS	lou4 tou2 / lu4 tou2	VERB:1.0	lou4 tou2	露头_lou4 tou2	VERB	single_headword_pos
+露头	露头_#AMBIGUOUS	lou4 tou2 / lu4 tou2	VERB:1.0	lu4 tou2	露头_lu4 tou2	VERB	single_headword_pos
+霡霂	霡霂_#AMBIGUOUS	mai4 mu4 / mo4 mu4	ADJ:1.0	mai4 mu4	霡霂_mai4 mu4	ADJ	single_headword_pos
+霡霂	霡霂_#AMBIGUOUS	mai4 mu4 / mo4 mu4	ADJ:1.0	mo4 mu4	霡霂_mo4 mu4	ADJ	single_headword_pos
+雏儿	雏儿_#AMBIGUOUS	chu2 er2 / chu2 r5	NOUN:1.0	chu2 er2	雏儿_chu2 er2	NOUN	single_headword_pos
+雏儿	雏儿_#AMBIGUOUS	chu2 er2 / chu2 r5	NOUN:1.0	chu2 r5	雏儿_chu2 r5	NOUN	single_headword_pos
+隽楚	隽楚_#AMBIGUOUS	juan4 chu3 / jun4 chu3	ADJ:1.0	juan4 chu3	隽楚_juan4 chu3	ADJ	single_headword_pos
+隽楚	隽楚_#AMBIGUOUS	juan4 chu3 / jun4 chu3	ADJ:1.0	jun4 chu3	隽楚_jun4 chu3	ADJ	single_headword_pos
+隽拔	隽拔_#AMBIGUOUS	juan4 ba2 / jun4 ba2	NOUN:1.0	juan4 ba2	隽拔_juan4 ba2	NOUN	single_headword_pos
+隽拔	隽拔_#AMBIGUOUS	juan4 ba2 / jun4 ba2	NOUN:1.0	jun4 ba2	隽拔_jun4 ba2	NOUN	single_headword_pos
+阑槛	阑槛_#AMBIGUOUS	lan2 jian4 / lan2 kan3	VERB:1.0	lan2 jian4	阑槛_lan2 jian4	VERB	single_headword_pos
+阑槛	阑槛_#AMBIGUOUS	lan2 jian4 / lan2 kan3	VERB:1.0	lan2 kan3	阑槛_lan2 kan3	VERB	single_headword_pos
+钦赐	钦赐_#AMBIGUOUS	qin1 ci4 / qin1 si4	VERB:1.0	qin1 ci4	钦赐_qin1 ci4	VERB	single_headword_pos
+钦赐	钦赐_#AMBIGUOUS	qin1 ci4 / qin1 si4	VERB:1.0	qin1 si4	钦赐_qin1 si4	VERB	single_headword_pos
+鉄	鉄_#AMBIGUOUS	tie3 / zhi4	NOUN:1.0	tie3	鉄_tie3	NOUN	single_headword_pos
+鉄	鉄_#AMBIGUOUS	tie3 / zhi4	NOUN:1.0	zhi4	鉄_zhi4	NOUN	single_headword_pos
+重办	重办_#AMBIGUOUS	zhong4 ban4 / chong2 ban4	VERB:1.0	zhong4 ban4	重办_zhong4 ban4	VERB	single_headword_pos
+重办	重办_#AMBIGUOUS	zhong4 ban4 / chong2 ban4	VERB:1.0	chong2 ban4	重办_chong2 ban4	VERB	single_headword_pos
+酵母菌	酵母菌_#AMBIGUOUS	jiao4 mu3 jun1 / xiao4 mu3 jun4	VERB:1.0	jiao4 mu3 jun1	酵母菌_jiao4 mu3 jun1	VERB	single_headword_pos
+酵母菌	酵母菌_#AMBIGUOUS	jiao4 mu3 jun1 / xiao4 mu3 jun4	VERB:1.0	xiao4 mu3 jun4	酵母菌_xiao4 mu3 jun4	VERB	single_headword_pos
+酪素	酪素_#AMBIGUOUS	lao4 su4 / luo4 su4	NOUN:1.0	lao4 su4	酪素_lao4 su4	NOUN	single_headword_pos
+酪素	酪素_#AMBIGUOUS	lao4 su4 / luo4 su4	NOUN:1.0	luo4 su4	酪素_luo4 su4	NOUN	single_headword_pos
+酪农业	酪农业_#AMBIGUOUS	lao4 nong2 ye4 / luo4 nong2 ye4	NOUN:1.0	lao4 nong2 ye4	酪农业_lao4 nong2 ye4	NOUN	single_headword_pos
+酪农业	酪农业_#AMBIGUOUS	lao4 nong2 ye4 / luo4 nong2 ye4	NOUN:1.0	luo4 nong2 ye4	酪农业_luo4 nong2 ye4	NOUN	single_headword_pos
+酥酪	酥酪_#AMBIGUOUS	su1 lao4 / su1 luo4	NOUN:1.0	su1 lao4	酥酪_su1 lao4	NOUN	single_headword_pos
+酥酪	酥酪_#AMBIGUOUS	su1 lao4 / su1 luo4	NOUN:1.0	su1 luo4	酥酪_su1 luo4	NOUN	single_headword_pos
+配称	配称_#AMBIGUOUS	pei4 chen4 / pei4 cheng4	NOUN:1.0	pei4 chen4	配称_pei4 chen4	NOUN	single_headword_pos
+配称	配称_#AMBIGUOUS	pei4 chen4 / pei4 cheng4	NOUN:1.0	pei4 cheng4	配称_pei4 cheng4	NOUN	single_headword_pos
+那末	那末_#AMBIGUOUS	na4 me5 / na4 mo4	ADV:1.0	na4 me5	那末_na4 me5	ADV	single_headword_pos
+那末	那末_#AMBIGUOUS	na4 me5 / na4 mo4	ADV:1.0	na4 mo4	那末_na4 mo4	ADV	single_headword_pos
+轻车简从	轻车简从_#AMBIGUOUS	qing1 che1 jian3 cong2 / qing1 ju1 jian3 zong4	VERB:1.0	qing1 che1 jian3 cong2	轻车简从_qing1 che1 jian3 cong2	VERB	single_headword_pos
+轻车简从	轻车简从_#AMBIGUOUS	qing1 che1 jian3 cong2 / qing1 ju1 jian3 zong4	VERB:1.0	qing1 ju1 jian3 zong4	轻车简从_qing1 ju1 jian3 zong4	VERB	single_headword_pos
+转文	转文_#AMBIGUOUS	zhuai3 wen2 / zhuan3 wen2	VERB:1.0	zhuai3 wen2	转文_zhuai3 wen2	VERB	single_headword_pos
+转文	转文_#AMBIGUOUS	zhuai3 wen2 / zhuan3 wen2	VERB:1.0	zhuan3 wen2	转文_zhuan3 wen2	VERB	single_headword_pos
+轧制	轧制_#AMBIGUOUS	zha2 zhi4 / ya4 zhi4	NOUN:1.0	zha2 zhi4	轧制_zha2 zhi4	NOUN	single_headword_pos
+轧制	轧制_#AMBIGUOUS	zha2 zhi4 / ya4 zhi4	NOUN:1.0	ya4 zhi4	轧制_ya4 zhi4	NOUN	single_headword_pos
+踶跂	踶跂_#AMBIGUOUS	di4 zhi1 / zhi4 qi2	NOUN:1.0	di4 zhi1	踶跂_di4 zhi1	NOUN	single_headword_pos
+踶跂	踶跂_#AMBIGUOUS	di4 zhi1 / zhi4 qi2	NOUN:1.0	zhi4 qi2	踶跂_zhi4 qi2	NOUN	single_headword_pos
+赚哄	赚哄_#AMBIGUOUS	zhuan4 hong3 / zuan4 hong3	VERB:1.0	zhuan4 hong3	赚哄_zhuan4 hong3	VERB	single_headword_pos
+赚哄	赚哄_#AMBIGUOUS	zhuan4 hong3 / zuan4 hong3	VERB:1.0	zuan4 hong3	赚哄_zuan4 hong3	VERB	single_headword_pos
+赅括	赅括_#AMBIGUOUS	gai1 kuo4 / gai1 gua1	VERB:1.0	gai1 kuo4	赅括_gai1 kuo4	VERB	single_headword_pos
+赅括	赅括_#AMBIGUOUS	gai1 kuo4 / gai1 gua1	VERB:1.0	gai1 gua1	赅括_gai1 gua1	VERB	single_headword_pos
+谜儿	谜儿_#AMBIGUOUS	mei4 r5 / mi2 r5	NOUN:1.0	mei4 r5	谜儿_mei4 r5	NOUN	single_headword_pos
+谜儿	谜儿_#AMBIGUOUS	mei4 r5 / mi2 r5	NOUN:1.0	mi2 r5	谜儿_mi2 r5	NOUN	single_headword_pos
+调谑	调谑_#AMBIGUOUS	tiao2 xue4 / tiao2 nu:e4	VERB:1.0	tiao2 xue4	调谑_tiao2 xue4	VERB	single_headword_pos
+调谑	调谑_#AMBIGUOUS	tiao2 xue4 / tiao2 nu:e4	VERB:1.0	tiao2 nu:e4	调谑_tiao2 nu:e4	VERB	single_headword_pos
+调嘴	调嘴_#AMBIGUOUS	tiao2 zui3 / diao4 zui3	VERB:1.0	tiao2 zui3	调嘴_tiao2 zui3	VERB	single_headword_pos
+调嘴	调嘴_#AMBIGUOUS	tiao2 zui3 / diao4 zui3	VERB:1.0	diao4 zui3	调嘴_diao4 zui3	VERB	single_headword_pos
+诱掖	诱掖_#AMBIGUOUS	you4 ye4 / you4 yi4	VERB:1.0	you4 ye4	诱掖_you4 ye4	VERB	single_headword_pos
+诱掖	诱掖_#AMBIGUOUS	you4 ye4 / you4 yi4	VERB:1.0	you4 yi4	诱掖_you4 yi4	VERB	single_headword_pos
+觧	觧_#AMBIGUOUS	jie3 / jie4 / xie4	VERB:1.0	jie3 / jie4	觧_jie3 / jie4	VERB	single_headword_pos
+觧	觧_#AMBIGUOUS	jie3 / jie4 / xie4	VERB:1.0	xie4	觧_xie4	VERB	single_headword_pos
+角口	角口_#AMBIGUOUS	jue2 kou3 / jiao3 kou3	VERB:1.0	jue2 kou3	角口_jue2 kou3	VERB	single_headword_pos
+角口	角口_#AMBIGUOUS	jue2 kou3 / jiao3 kou3	VERB:1.0	jiao3 kou3	角口_jiao3 kou3	VERB	single_headword_pos
+要著	要著_#AMBIGUOUS	yao4 zhuo2 / yao4 zhu4	NOUN:1.0	yao4 zhuo2	要著_yao4 zhuo2	NOUN	single_headword_pos
+要著	要著_#AMBIGUOUS	yao4 zhuo2 / yao4 zhu4	NOUN:1.0	yao4 zhu4	要著_yao4 zhu4	NOUN	single_headword_pos
+襆头	襆头_#AMBIGUOUS	fu2 tou2 / pu2 tou2	NOUN:1.0	fu2 tou2	襆头_fu2 tou2	NOUN	single_headword_pos
+襆头	襆头_#AMBIGUOUS	fu2 tou2 / pu2 tou2	NOUN:1.0	pu2 tou2	襆头_pu2 tou2	NOUN	single_headword_pos
+袒免	袒免_#AMBIGUOUS	tan3 mian3 / tan3 wen4	VERB:1.0	tan3 mian3	袒免_tan3 mian3	VERB	single_headword_pos
+袒免	袒免_#AMBIGUOUS	tan3 mian3 / tan3 wen4	VERB:1.0	tan3 wen4	袒免_tan3 wen4	VERB	single_headword_pos
+行神	行神_#AMBIGUOUS	hang2 shen2 / xing2 shen2	NOUN:1.0	hang2 shen2	行神_hang2 shen2	NOUN	single_headword_pos
+行神	行神_#AMBIGUOUS	hang2 shen2 / xing2 shen2	NOUN:1.0	xing2 shen2	行神_xing2 shen2	NOUN	single_headword_pos
+血刃	血刃_#AMBIGUOUS	xue4 ren4 / xie3 ren4	VERB:1.0	xue4 ren4	血刃_xue4 ren4	VERB	single_headword_pos
+血刃	血刃_#AMBIGUOUS	xue4 ren4 / xie3 ren4	VERB:1.0	xie3 ren4	血刃_xie3 ren4	VERB	single_headword_pos
+蟊贼	蟊贼_#AMBIGUOUS	mao2 zei2 / mao2 ze2	NOUN:1.0	mao2 zei2	蟊贼_mao2 zei2	NOUN	single_headword_pos
+蟊贼	蟊贼_#AMBIGUOUS	mao2 zei2 / mao2 ze2	NOUN:1.0	mao2 ze2	蟊贼_mao2 ze2	NOUN	single_headword_pos
+蝳蝐	蝳蝐_#AMBIGUOUS	dai4 mao4 / dai4 mei4	NOUN:1.0	dai4 mao4	蝳蝐_dai4 mao4	NOUN	single_headword_pos
+蝳蝐	蝳蝐_#AMBIGUOUS	dai4 mao4 / dai4 mei4	NOUN:1.0	dai4 mei4	蝳蝐_dai4 mei4	NOUN	single_headword_pos
+蜗行	蜗行_#AMBIGUOUS	wo1 xing2 / gua1 xing2	VERB:1.0	wo1 xing2	蜗行_wo1 xing2	VERB	single_headword_pos
+蜗行	蜗行_#AMBIGUOUS	wo1 xing2 / gua1 xing2	VERB:1.0	gua1 xing2	蜗行_gua1 xing2	VERB	single_headword_pos
+蜗庐	蜗庐_#AMBIGUOUS	wo1 lu2 / gua1 lu2	NOUN:1.0	wo1 lu2	蜗庐_wo1 lu2	NOUN	single_headword_pos
+蜗庐	蜗庐_#AMBIGUOUS	wo1 lu2 / gua1 lu2	NOUN:1.0	gua1 lu2	蜗庐_gua1 lu2	NOUN	single_headword_pos
+蜕壳	蜕壳_#AMBIGUOUS	tui4 ke2 / tui4 qiao4	VERB:1.0	tui4 ke2	蜕壳_tui4 ke2	VERB	single_headword_pos
+蜕壳	蜕壳_#AMBIGUOUS	tui4 ke2 / tui4 qiao4	VERB:1.0	tui4 qiao4	蜕壳_tui4 qiao4	VERB	single_headword_pos
+蛰虫	蛰虫_#AMBIGUOUS	zhe2 chong2 / zhi2 chong2	NOUN:1.0	zhe2 chong2	蛰虫_zhe2 chong2	NOUN	single_headword_pos
+蛰虫	蛰虫_#AMBIGUOUS	zhe2 chong2 / zhi2 chong2	NOUN:1.0	zhi2 chong2	蛰虫_zhi2 chong2	NOUN	single_headword_pos
+蛤蚌	蛤蚌_#AMBIGUOUS	ge2 bang4 / ge2 beng4	NOUN:1.0	ge2 bang4	蛤蚌_ge2 bang4	NOUN	single_headword_pos
+蛤蚌	蛤蚌_#AMBIGUOUS	ge2 bang4 / ge2 beng4	NOUN:1.0	ge2 beng4	蛤蚌_ge2 beng4	NOUN	single_headword_pos
+薢	薢_#AMBIGUOUS	xiao4 / jie1 / xie4	NOUN:1.0	xiao4	薢_xiao4	NOUN	single_headword_pos
+薢	薢_#AMBIGUOUS	xiao4 / jie1 / xie4	NOUN:1.0	jie1	薢_jie1	NOUN	single_headword_pos
+薢	薢_#AMBIGUOUS	xiao4 / jie1 / xie4	NOUN:1.0	xie4	薢_xie4	NOUN	single_headword_pos
+蕹菜	蕹菜_#AMBIGUOUS	weng4 cai4 / yong1 cai4	NOUN:1.0	weng4 cai4	蕹菜_weng4 cai4	NOUN	single_headword_pos
+蕹菜	蕹菜_#AMBIGUOUS	weng4 cai4 / yong1 cai4	NOUN:1.0	yong1 cai4	蕹菜_yong1 cai4	NOUN	single_headword_pos
+蓦地	蓦地_#AMBIGUOUS	mo4 de5 / mo4 di4	ADV:1.0	mo4 de5	蓦地_mo4 de5	ADV	single_headword_pos
+蓦地	蓦地_#AMBIGUOUS	mo4 de5 / mo4 di4	ADV:1.0	mo4 di4	蓦地_mo4 di4	ADV	single_headword_pos
+落栈	落栈_#AMBIGUOUS	lao4 zhan4 / luo4 zhan4	NOUN:1.0	lao4 zhan4	落栈_lao4 zhan4	NOUN	single_headword_pos
+落栈	落栈_#AMBIGUOUS	lao4 zhan4 / luo4 zhan4	NOUN:1.0	luo4 zhan4	落栈_luo4 zhan4	NOUN	single_headword_pos
+落了	落了_#AMBIGUOUS	la4 le5 / lao4 le5	VERB:1.0	la4 le5	落了_la4 le5	VERB	single_headword_pos
+落了	落了_#AMBIGUOUS	la4 le5 / lao4 le5	VERB:1.0	lao4 le5	落了_lao4 le5	VERB	single_headword_pos
+荠苎	荠苎_#AMBIGUOUS	ji4 zhu4 / ji4 ning2	NOUN:1.0	ji4 zhu4	荠苎_ji4 zhu4	NOUN	single_headword_pos
+荠苎	荠苎_#AMBIGUOUS	ji4 zhu4 / ji4 ning2	NOUN:1.0	ji4 ning2	荠苎_ji4 ning2	NOUN	single_headword_pos
+茳芏	茳芏_#AMBIGUOUS	jiang1 du4 / jiang1 tu3	NOUN:1.0	jiang1 du4	茳芏_jiang1 du4	NOUN	single_headword_pos
+茳芏	茳芏_#AMBIGUOUS	jiang1 du4 / jiang1 tu3	NOUN:1.0	jiang1 tu3	茳芏_jiang1 tu3	NOUN	single_headword_pos
+芣苢	芣苢_#AMBIGUOUS	fu2 yi3 / fou2 yi3	NOUN:1.0	fu2 yi3	芣苢_fu2 yi3	NOUN	single_headword_pos
+芣苢	芣苢_#AMBIGUOUS	fu2 yi3 / fou2 yi3	NOUN:1.0	fou2 yi3	芣苢_fou2 yi3	NOUN	single_headword_pos
+艨艟	艨艟_#AMBIGUOUS	meng2 chong1 / meng2 tong2	NOUN:1.0	meng2 chong1	艨艟_meng2 chong1	NOUN	single_headword_pos
+艨艟	艨艟_#AMBIGUOUS	meng2 chong1 / meng2 tong2	NOUN:1.0	meng2 tong2	艨艟_meng2 tong2	NOUN	single_headword_pos
+脚癣	脚癣_#AMBIGUOUS	jiao3 xuan3 / jiao3 xian3	NOUN:1.0	jiao3 xuan3	脚癣_jiao3 xuan3	NOUN	single_headword_pos
+脚癣	脚癣_#AMBIGUOUS	jiao3 xuan3 / jiao3 xian3	NOUN:1.0	jiao3 xian3	脚癣_jiao3 xian3	NOUN	single_headword_pos
+脑贫血	脑贫血_#AMBIGUOUS	nao3 pin2 xue4 / nao3 pin2 xie3	NOUN:1.0	nao3 pin2 xue4	脑贫血_nao3 pin2 xue4	NOUN	single_headword_pos
+脑贫血	脑贫血_#AMBIGUOUS	nao3 pin2 xue4 / nao3 pin2 xie3	NOUN:1.0	nao3 pin2 xie3	脑贫血_nao3 pin2 xie3	NOUN	single_headword_pos
+胸有丘壑	胸有丘壑_#AMBIGUOUS	xiong1 you3 qiu1 he4 / xiong1 you3 qiu1 huo4	ADJ:1.0	xiong1 you3 qiu1 he4	胸有丘壑_xiong1 you3 qiu1 he4	ADJ	single_headword_pos
+胸有丘壑	胸有丘壑_#AMBIGUOUS	xiong1 you3 qiu1 he4 / xiong1 you3 qiu1 huo4	ADJ:1.0	xiong1 you3 qiu1 huo4	胸有丘壑_xiong1 you3 qiu1 huo4	ADJ	single_headword_pos
+胆颤心惊	胆颤心惊_#AMBIGUOUS	dan3 chan4 xin1 jing1 / dan3 zhan4 xin1 jing1	NOUN:1.0	dan3 chan4 xin1 jing1	胆颤心惊_dan3 chan4 xin1 jing1	NOUN	single_headword_pos
+胆颤心惊	胆颤心惊_#AMBIGUOUS	dan3 chan4 xin1 jing1 / dan3 zhan4 xin1 jing1	NOUN:1.0	dan3 zhan4 xin1 jing1	胆颤心惊_dan3 zhan4 xin1 jing1	NOUN	single_headword_pos
+胆惊心颤	胆惊心颤_#AMBIGUOUS	dan3 jing1 xin1 chan4 / dan3 jing1 xin1 zhan4	NOUN:1.0	dan3 jing1 xin1 chan4	胆惊心颤_dan3 jing1 xin1 chan4	NOUN	single_headword_pos
+胆惊心颤	胆惊心颤_#AMBIGUOUS	dan3 jing1 xin1 chan4 / dan3 jing1 xin1 zhan4	NOUN:1.0	dan3 jing1 xin1 zhan4	胆惊心颤_dan3 jing1 xin1 zhan4	NOUN	single_headword_pos
+肘腋	肘腋_#AMBIGUOUS	zhou3 ye4 / zhou3 yi4	NOUN:1.0	zhou3 ye4	肘腋_zhou3 ye4	NOUN	single_headword_pos
+肘腋	肘腋_#AMBIGUOUS	zhou3 ye4 / zhou3 yi4	NOUN:1.0	zhou3 yi4	肘腋_zhou3 yi4	NOUN	single_headword_pos
+缉访	缉访_#AMBIGUOUS	ji1 fang3 / qi4 fang3	VERB:1.0	ji1 fang3	缉访_ji1 fang3	VERB	single_headword_pos
+缉访	缉访_#AMBIGUOUS	ji1 fang3 / qi4 fang3	VERB:1.0	qi4 fang3	缉访_qi4 fang3	VERB	single_headword_pos
+绿林豪客	绿林豪客_#AMBIGUOUS	lu4 lin2 hao2 ke4 / lu:4 lin2 hao2 ke4	NOUN:1.0	lu4 lin2 hao2 ke4	绿林豪客_lu4 lin2 hao2 ke4	NOUN	single_headword_pos
+绿林豪客	绿林豪客_#AMBIGUOUS	lu4 lin2 hao2 ke4 / lu:4 lin2 hao2 ke4	NOUN:1.0	lu:4 lin2 hao2 ke4	绿林豪客_lu:4 lin2 hao2 ke4	NOUN	single_headword_pos
+称意	称意_#AMBIGUOUS	chen4 yi4 / cheng4 yi4	VERB:1.0	chen4 yi4	称意_chen4 yi4	VERB	single_headword_pos
+称意	称意_#AMBIGUOUS	chen4 yi4 / cheng4 yi4	VERB:1.0	cheng4 yi4	称意_cheng4 yi4	VERB	single_headword_pos
+瞑眩	瞑眩_#AMBIGUOUS	ming2 xuan4 / mian4 xuan4	NOUN:1.0	ming2 xuan4	瞑眩_ming2 xuan4	NOUN	single_headword_pos
+瞑眩	瞑眩_#AMBIGUOUS	ming2 xuan4 / mian4 xuan4	NOUN:1.0	mian4 xuan4	瞑眩_mian4 xuan4	NOUN	single_headword_pos
+眦睚	眦睚_#AMBIGUOUS	zi4 ya2 / zi4 yai2	NOUN:1.0	zi4 ya2	眦睚_zi4 ya2	NOUN	single_headword_pos
+眦睚	眦睚_#AMBIGUOUS	zi4 ya2 / zi4 yai2	NOUN:1.0	zi4 yai2	眦睚_zi4 yai2	NOUN	single_headword_pos
+疙疸	疙疸_#AMBIGUOUS	ge1 da5 / ge1 dan3	NOUN:1.0	ge1 da5	疙疸_ge1 da5	NOUN	single_headword_pos
+疙疸	疙疸_#AMBIGUOUS	ge1 da5 / ge1 dan3	NOUN:1.0	ge1 dan3	疙疸_ge1 dan3	NOUN	single_headword_pos
+瑯琊山	瑯琊山_#AMBIGUOUS	lang2 ya2 shan1 / lang2 ye2 shan1	PROPN:1.0	lang2 ya2 shan1	瑯琊山_lang2 ya2 shan1	PROPN	single_headword_pos
+瑯琊山	瑯琊山_#AMBIGUOUS	lang2 ya2 shan1 / lang2 ye2 shan1	PROPN:1.0	lang2 ye2 shan1	瑯琊山_lang2 ye2 shan1	PROPN	single_headword_pos
+爪尖儿	爪尖儿_#AMBIGUOUS	zhua3 jian1 r5 / zhao3 jian1 r5	NOUN:1.0	zhua3 jian1 r5	爪尖儿_zhua3 jian1 r5	NOUN	single_headword_pos
+爪尖儿	爪尖儿_#AMBIGUOUS	zhua3 jian1 r5 / zhao3 jian1 r5	NOUN:1.0	zhao3 jian1 r5	爪尖儿_zhao3 jian1 r5	NOUN	single_headword_pos
+燥子	燥子_#AMBIGUOUS	zao4 zi5 / sao4 zi5	NOUN:1.0	zao4 zi5	燥子_zao4 zi5	NOUN	single_headword_pos
+燥子	燥子_#AMBIGUOUS	zao4 zi5 / sao4 zi5	NOUN:1.0	sao4 zi5	燥子_sao4 zi5	NOUN	single_headword_pos
+焌油	焌油_#AMBIGUOUS	qu1 you2 / jun4 you2	VERB:1.0	qu1 you2	焌油_qu1 you2	VERB	single_headword_pos
+焌油	焌油_#AMBIGUOUS	qu1 you2 / jun4 you2	VERB:1.0	jun4 you2	焌油_jun4 you2	VERB	single_headword_pos
+热痉挛	热痉挛_#AMBIGUOUS	re4 jing4 luan2 / re4 jing4 lu:an2	NOUN:1.0	re4 jing4 luan2	热痉挛_re4 jing4 luan2	NOUN	single_headword_pos
+热痉挛	热痉挛_#AMBIGUOUS	re4 jing4 luan2 / re4 jing4 lu:an2	NOUN:1.0	re4 jing4 lu:an2	热痉挛_re4 jing4 lu:an2	NOUN	single_headword_pos
+溪壑	溪壑_#AMBIGUOUS	xi1 he4 / xi1 huo4	NOUN:1.0	xi1 he4	溪壑_xi1 he4	NOUN	single_headword_pos
+溪壑	溪壑_#AMBIGUOUS	xi1 he4 / xi1 huo4	NOUN:1.0	xi1 huo4	溪壑_xi1 huo4	NOUN	single_headword_pos
+混淆黑白	混淆黑白_#AMBIGUOUS	hun4 xiao2 hei1 bai2 / hun4 yao2 hei1 bai2	VERB:1.0	hun4 xiao2 hei1 bai2	混淆黑白_hun4 xiao2 hei1 bai2	VERB	single_headword_pos
+混淆黑白	混淆黑白_#AMBIGUOUS	hun4 xiao2 hei1 bai2 / hun4 yao2 hei1 bai2	VERB:1.0	hun4 yao2 hei1 bai2	混淆黑白_hun4 yao2 hei1 bai2	VERB	single_headword_pos
+淆杂	淆杂_#AMBIGUOUS	xiao2 za2 / yao2 za2	VERB:1.0	xiao2 za2	淆杂_xiao2 za2	VERB	single_headword_pos
+淆杂	淆杂_#AMBIGUOUS	xiao2 za2 / yao2 za2	VERB:1.0	yao2 za2	淆杂_yao2 za2	VERB	single_headword_pos
+涧壑	涧壑_#AMBIGUOUS	jian4 he4 / jian4 huo4	NOUN:1.0	jian4 he4	涧壑_jian4 he4	NOUN	single_headword_pos
+涧壑	涧壑_#AMBIGUOUS	jian4 he4 / jian4 huo4	NOUN:1.0	jian4 huo4	涧壑_jian4 huo4	NOUN	single_headword_pos
+气塞	气塞_#AMBIGUOUS	qi4 sai1 / qi4 se4	NOUN:1.0	qi4 sai1	气塞_qi4 sai1	NOUN	single_headword_pos
+气塞	气塞_#AMBIGUOUS	qi4 sai1 / qi4 se4	NOUN:1.0	qi4 se4	气塞_qi4 se4	NOUN	single_headword_pos
+殗殜	殗殜_#AMBIGUOUS	ye4 die2 / ye4 ye4	ADJ:1.0	ye4 die2	殗殜_ye4 die2	ADJ	single_headword_pos
+殗殜	殗殜_#AMBIGUOUS	ye4 die2 / ye4 ye4	ADJ:1.0	ye4 ye4	殗殜_ye4 ye4	ADJ	single_headword_pos
+歺	歺_#AMBIGUOUS	can1 / dai3	NOUN:1.0	can1	歺_can1	NOUN	single_headword_pos
+歺	歺_#AMBIGUOUS	can1 / dai3	NOUN:1.0	dai3	歺_dai3	NOUN	single_headword_pos
+檃栝	檃栝_#AMBIGUOUS	yin3 kuo4 / yin3 gua1	NOUN:1.0	yin3 kuo4	檃栝_yin3 kuo4	NOUN	single_headword_pos
+檃栝	檃栝_#AMBIGUOUS	yin3 kuo4 / yin3 gua1	NOUN:1.0	yin3 gua1	檃栝_yin3 gua1	NOUN	single_headword_pos
+模压	模压_#AMBIGUOUS	mu2 ya1 / mo2 ya1	NOUN:1.0	mu2 ya1	模压_mu2 ya1	NOUN	single_headword_pos
+模压	模压_#AMBIGUOUS	mu2 ya1 / mo2 ya1	NOUN:1.0	mo2 ya1	模压_mo2 ya1	NOUN	single_headword_pos
+槑	槑_#AMBIGUOUS	mei2 / dai1	NOUN:1.0	mei2	槑_mei2	NOUN	single_headword_pos
+槑	槑_#AMBIGUOUS	mei2 / dai1	NOUN:1.0	dai1	槑_dai1	NOUN	single_headword_pos
+榜笞	榜笞_#AMBIGUOUS	peng2 chi1 / beng4 chi1	VERB:1.0	peng2 chi1	榜笞_peng2 chi1	VERB	single_headword_pos
+榜笞	榜笞_#AMBIGUOUS	peng2 chi1 / beng4 chi1	VERB:1.0	beng4 chi1	榜笞_beng4 chi1	VERB	single_headword_pos
+桧柏	桧柏_#AMBIGUOUS	gui4 bai3 / kuai4 bo2	NOUN:1.0	gui4 bai3	桧柏_gui4 bai3	NOUN	single_headword_pos
+桧柏	桧柏_#AMBIGUOUS	gui4 bai3 / kuai4 bo2	NOUN:1.0	kuai4 bo2	桧柏_kuai4 bo2	NOUN	single_headword_pos
+枘凿	枘凿_#AMBIGUOUS	rui4 zao2 / rui4 zuo4	ADJ:1.0	rui4 zao2	枘凿_rui4 zao2	ADJ	single_headword_pos
+枘凿	枘凿_#AMBIGUOUS	rui4 zao2 / rui4 zuo4	ADJ:1.0	rui4 zuo4	枘凿_rui4 zuo4	ADJ	single_headword_pos
+林壑	林壑_#AMBIGUOUS	lin2 he4 / lin2 huo4	NOUN:1.0	lin2 he4	林壑_lin2 he4	NOUN	single_headword_pos
+林壑	林壑_#AMBIGUOUS	lin2 he4 / lin2 huo4	NOUN:1.0	lin2 huo4	林壑_lin2 huo4	NOUN	single_headword_pos
+曳引车	曳引车_#AMBIGUOUS	ye4 yin3 che1 / yi4 yin3 che1	NOUN:1.0	ye4 yin3 che1	曳引车_ye4 yin3 che1	NOUN	single_headword_pos
+曳引车	曳引车_#AMBIGUOUS	ye4 yin3 che1 / yi4 yin3 che1	NOUN:1.0	yi4 yin3 che1	曳引车_yi4 yin3 che1	NOUN	single_headword_pos
+断行	断行_#AMBIGUOUS	duan4 hang2 / duan4 xing2	NOUN:1.0	duan4 hang2	断行_duan4 hang2	NOUN	single_headword_pos
+断行	断行_#AMBIGUOUS	duan4 hang2 / duan4 xing2	NOUN:1.0	duan4 xing2	断行_duan4 xing2	NOUN	single_headword_pos
+敲锣边儿	敲锣边儿_#AMBIGUOUS	qiao1 luo2 bian1 er5 / qiao1 luo2 bian1 r5	VERB:1.0	qiao1 luo2 bian1 er5	敲锣边儿_qiao1 luo2 bian1 er5	VERB	single_headword_pos
+敲锣边儿	敲锣边儿_#AMBIGUOUS	qiao1 luo2 bian1 er5 / qiao1 luo2 bian1 r5	VERB:1.0	qiao1 luo2 bian1 r5	敲锣边儿_qiao1 luo2 bian1 r5	VERB	single_headword_pos
+故辙	故辙_#AMBIGUOUS	gu4 zhe2 / gu4 che4	NOUN:1.0	gu4 zhe2	故辙_gu4 zhe2	NOUN	single_headword_pos
+故辙	故辙_#AMBIGUOUS	gu4 zhe2 / gu4 che4	NOUN:1.0	gu4 che4	故辙_gu4 che4	NOUN	single_headword_pos
+捋虎须	捋虎须_#AMBIGUOUS	luo1 hu3 xu1 / le4 hu3 xu1	VERB:1.0	luo1 hu3 xu1	捋虎须_luo1 hu3 xu1	VERB	single_headword_pos
+捋虎须	捋虎须_#AMBIGUOUS	luo1 hu3 xu1 / le4 hu3 xu1	VERB:1.0	le4 hu3 xu1	捋虎须_le4 hu3 xu1	VERB	single_headword_pos
+括毒	括毒_#AMBIGUOUS	kuo4 du2 / gua1 du2	ADJ:1.0	kuo4 du2	括毒_kuo4 du2	ADJ	single_headword_pos
+括毒	括毒_#AMBIGUOUS	kuo4 du2 / gua1 du2	ADJ:1.0	gua1 du2	括毒_gua1 du2	ADJ	single_headword_pos
+拘挛儿	拘挛儿_#AMBIGUOUS	ju1 luan2 r5 / ju1 lu:an2 r5	NOUN:1.0	ju1 luan2 r5	拘挛儿_ju1 luan2 r5	NOUN	single_headword_pos
+拘挛儿	拘挛儿_#AMBIGUOUS	ju1 luan2 r5 / ju1 lu:an2 r5	NOUN:1.0	ju1 lu:an2 r5	拘挛儿_ju1 lu:an2 r5	NOUN	single_headword_pos
+拘挛	拘挛_#AMBIGUOUS	ju1 luan2 / ju1 lu:an2	NOUN:1.0	ju1 luan2	拘挛_ju1 luan2	NOUN	single_headword_pos
+拘挛	拘挛_#AMBIGUOUS	ju1 luan2 / ju1 lu:an2	NOUN:1.0	ju1 lu:an2	拘挛_ju1 lu:an2	NOUN	single_headword_pos
+拆烂污	拆烂污_#AMBIGUOUS	che4 lan4 wu1 / chai1 lan4 wu1	VERB:1.0	che4 lan4 wu1	拆烂污_che4 lan4 wu1	VERB	single_headword_pos
+拆烂污	拆烂污_#AMBIGUOUS	che4 lan4 wu1 / chai1 lan4 wu1	VERB:1.0	chai1 lan4 wu1	拆烂污_chai1 lan4 wu1	VERB	single_headword_pos
+折耗	折耗_#AMBIGUOUS	she2 hao4 / zhe2 hao4	NOUN:1.0	she2 hao4	折耗_she2 hao4	NOUN	single_headword_pos
+折耗	折耗_#AMBIGUOUS	she2 hao4 / zhe2 hao4	NOUN:1.0	zhe2 hao4	折耗_zhe2 hao4	NOUN	single_headword_pos
+抗血清	抗血清_#AMBIGUOUS	kang4 xue4 qing1 / kang4 xie3 qing1	NOUN:1.0	kang4 xue4 qing1	抗血清_kang4 xue4 qing1	NOUN	single_headword_pos
+抗血清	抗血清_#AMBIGUOUS	kang4 xue4 qing1 / kang4 xie3 qing1	NOUN:1.0	kang4 xie3 qing1	抗血清_kang4 xie3 qing1	NOUN	single_headword_pos
+抗凝血剂	抗凝血剂_#AMBIGUOUS	kang4 ning2 xue4 ji4 / kang4 ning2 xie3 ji4	NOUN:1.0	kang4 ning2 xue4 ji4	抗凝血剂_kang4 ning2 xue4 ji4	NOUN	single_headword_pos
+抗凝血剂	抗凝血剂_#AMBIGUOUS	kang4 ning2 xue4 ji4 / kang4 ning2 xie3 ji4	NOUN:1.0	kang4 ning2 xie3 ji4	抗凝血剂_kang4 ning2 xie3 ji4	NOUN	single_headword_pos
+抓子儿	抓子儿_#AMBIGUOUS	zhua1 zi3 r5 / chua3 zi3 r5	VERB:1.0	zhua1 zi3 r5	抓子儿_zhua1 zi3 r5	VERB	single_headword_pos
+抓子儿	抓子儿_#AMBIGUOUS	zhua1 zi3 r5 / chua3 zi3 r5	VERB:1.0	chua3 zi3 r5	抓子儿_chua3 zi3 r5	VERB	single_headword_pos
+慑人	慑人_#AMBIGUOUS	she4 ren2 / zhe2 ren2	NOUN:1.0	she4 ren2	慑人_she4 ren2	NOUN	single_headword_pos
+慑人	慑人_#AMBIGUOUS	she4 ren2 / zhe2 ren2	NOUN:1.0	zhe2 ren2	慑人_zhe2 ren2	NOUN	single_headword_pos
+怯生生	怯生生_#AMBIGUOUS	qie4 sheng1 sheng1 / que4 sheng1 sheng1	NOUN:1.0	qie4 sheng1 sheng1	怯生生_qie4 sheng1 sheng1	NOUN	single_headword_pos
+怯生生	怯生生_#AMBIGUOUS	qie4 sheng1 sheng1 / que4 sheng1 sheng1	NOUN:1.0	que4 sheng1 sheng1	怯生生_que4 sheng1 sheng1	NOUN	single_headword_pos
+怔住	怔住_#AMBIGUOUS	zheng4 zhu4 / leng4 zhu4	VERB:1.0	zheng4 zhu4	怔住_zheng4 zhu4	VERB	single_headword_pos
+怔住	怔住_#AMBIGUOUS	zheng4 zhu4 / leng4 zhu4	VERB:1.0	leng4 zhu4	怔住_leng4 zhu4	VERB	single_headword_pos
+怎么搞的	怎么搞的_#AMBIGUOUS	zen3 me5 gao3 de5 / ze3 me5 gao3 de5	VERB:1.0	zen3 me5 gao3 de5	怎么搞的_zen3 me5 gao3 de5	VERB	single_headword_pos
+怎么搞的	怎么搞的_#AMBIGUOUS	zen3 me5 gao3 de5 / ze3 me5 gao3 de5	VERB:1.0	ze3 me5 gao3 de5	怎么搞的_ze3 me5 gao3 de5	VERB	single_headword_pos
+心拙口夯	心拙口夯_#AMBIGUOUS	xin1 zhuo1 kou3 ben4 / xin1 zhuo2 kou3 hang1	NOUN:1.0	xin1 zhuo1 kou3 ben4	心拙口夯_xin1 zhuo1 kou3 ben4	NOUN	single_headword_pos
+心拙口夯	心拙口夯_#AMBIGUOUS	xin1 zhuo1 kou3 ben4 / xin1 zhuo2 kou3 hang1	NOUN:1.0	xin1 zhuo2 kou3 hang1	心拙口夯_xin1 zhuo2 kou3 hang1	NOUN	single_headword_pos
+心惊胆颤	心惊胆颤_#AMBIGUOUS	xin1 jing1 dan3 chan4 / xin1 jing1 dan3 zhan4	NOUN:1.0	xin1 jing1 dan3 chan4	心惊胆颤_xin1 jing1 dan3 chan4	NOUN	single_headword_pos
+心惊胆颤	心惊胆颤_#AMBIGUOUS	xin1 jing1 dan3 chan4 / xin1 jing1 dan3 zhan4	NOUN:1.0	xin1 jing1 dan3 zhan4	心惊胆颤_xin1 jing1 dan3 zhan4	NOUN	single_headword_pos
+当轴	当轴_#AMBIGUOUS	dang1 zhou2 / dang1 zhu2	NOUN:1.0	dang1 zhou2	当轴_dang1 zhou2	NOUN	single_headword_pos
+当轴	当轴_#AMBIGUOUS	dang1 zhou2 / dang1 zhu2	NOUN:1.0	dang1 zhu2	当轴_dang1 zhu2	NOUN	single_headword_pos
+张弛	张弛_#AMBIGUOUS	zhang1 chi2 / zhang1 shi3	NOUN:1.0	zhang1 chi2	张弛_zhang1 chi2	NOUN	single_headword_pos
+张弛	张弛_#AMBIGUOUS	zhang1 chi2 / zhang1 shi3	NOUN:1.0	zhang1 shi3	张弛_zhang1 shi3	NOUN	single_headword_pos
+庅	庅_#AMBIGUOUS	me5 / mo2	PART:1.0	me5	庅_me5	PART	single_headword_pos
+庅	庅_#AMBIGUOUS	me5 / mo2	PART:1.0	mo2	庅_mo2	PART	single_headword_pos
+干和	干和_#AMBIGUOUS	gan1 he2 / qian2 he2	NOUN:1.0	gan1 he2	干和_gan1 he2	NOUN	single_headword_pos
+干和	干和_#AMBIGUOUS	gan1 he2 / qian2 he2	NOUN:1.0	qian2 he2	干和_qian2 he2	NOUN	single_headword_pos
+巴刹	巴刹_#AMBIGUOUS	ba1 sha1 / ba1 cha4	NOUN:1.0	ba1 sha1	巴刹_ba1 sha1	NOUN	single_headword_pos
+巴刹	巴刹_#AMBIGUOUS	ba1 sha1 / ba1 cha4	NOUN:1.0	ba1 cha4	巴刹_ba1 cha4	NOUN	single_headword_pos
+嵘	嵘_#AMBIGUOUS	rong2 / hong2	ADJ:1.0	rong2	嵘_rong2	ADJ	single_headword_pos
+嵘	嵘_#AMBIGUOUS	rong2 / hong2	ADJ:1.0	hong2	嵘_hong2	ADJ	single_headword_pos
+媕婀	媕婀_#AMBIGUOUS	an1 e1 / yan3 e1	ADJ:1.0	an1 e1	媕婀_an1 e1	ADJ	single_headword_pos
+媕婀	媕婀_#AMBIGUOUS	an1 e1 / yan3 e1	ADJ:1.0	yan3 e1	媕婀_yan3 e1	ADJ	single_headword_pos
+夹肢窝	夹肢窝_#AMBIGUOUS	ga1 zhi5 wo1 / jia2 zhi1 wo1	NOUN:1.0	ga1 zhi5 wo1	夹肢窝_ga1 zhi5 wo1	NOUN	single_headword_pos
+夹肢窝	夹肢窝_#AMBIGUOUS	ga1 zhi5 wo1 / jia2 zhi1 wo1	NOUN:1.0	jia2 zhi1 wo1	夹肢窝_jia2 zhi1 wo1	NOUN	single_headword_pos
+大括弧	大括弧_#AMBIGUOUS	da4 kuo4 hu2 / da4 gua1 hu2	NOUN:1.0	da4 kuo4 hu2	大括弧_da4 kuo4 hu2	NOUN	single_headword_pos
+大括弧	大括弧_#AMBIGUOUS	da4 kuo4 hu2 / da4 gua1 hu2	NOUN:1.0	da4 gua1 hu2	大括弧_da4 gua1 hu2	NOUN	single_headword_pos
+壑谷	壑谷_#AMBIGUOUS	he4 gu3 / huo4 gu3	NOUN:1.0	he4 gu3	壑谷_he4 gu3	NOUN	single_headword_pos
+壑谷	壑谷_#AMBIGUOUS	he4 gu3 / huo4 gu3	NOUN:1.0	huo4 gu3	壑谷_huo4 gu3	NOUN	single_headword_pos
+塞耳	塞耳_#AMBIGUOUS	sai1 er3 / se4 er3	VERB:1.0	sai1 er3	塞耳_sai1 er3	VERB	single_headword_pos
+塞耳	塞耳_#AMBIGUOUS	sai1 er3 / se4 er3	VERB:1.0	se4 er3	塞耳_se4 er3	VERB	single_headword_pos
+塞渊	塞渊_#AMBIGUOUS	sai1 yuan1 / se4 yuan1	NOUN:1.0	sai1 yuan1	塞渊_sai1 yuan1	NOUN	single_headword_pos
+塞渊	塞渊_#AMBIGUOUS	sai1 yuan1 / se4 yuan1	NOUN:1.0	se4 yuan1	塞渊_se4 yuan1	NOUN	single_headword_pos
+坯布	坯布_#AMBIGUOUS	pi1 bu4 / pei1 bu4	NOUN:1.0	pi1 bu4	坯布_pi1 bu4	NOUN	single_headword_pos
+坯布	坯布_#AMBIGUOUS	pi1 bu4 / pei1 bu4	NOUN:1.0	pei1 bu4	坯布_pei1 bu4	NOUN	single_headword_pos
+坆	坆_#AMBIGUOUS	fen2 / mei2	NOUN:1.0	fen2	坆_fen2	NOUN	single_headword_pos
+坆	坆_#AMBIGUOUS	fen2 / mei2	NOUN:1.0	mei2	坆_mei2	NOUN	single_headword_pos
+圆凿方枘	圆凿方枘_#AMBIGUOUS	yuan2 zao2 fang1 rui4 / yuan2 zuo4 fang1 rui4	NOUN:1.0	yuan2 zao2 fang1 rui4	圆凿方枘_yuan2 zao2 fang1 rui4	NOUN	single_headword_pos
+圆凿方枘	圆凿方枘_#AMBIGUOUS	yuan2 zao2 fang1 rui4 / yuan2 zuo4 fang1 rui4	NOUN:1.0	yuan2 zuo4 fang1 rui4	圆凿方枘_yuan2 zuo4 fang1 rui4	NOUN	single_headword_pos
+嚼蜡	嚼蜡_#AMBIGUOUS	jiao2 la4 / jue2 la4	NOUN:1.0	jiao2 la4	嚼蜡_jiao2 la4	NOUN	single_headword_pos
+嚼蜡	嚼蜡_#AMBIGUOUS	jiao2 la4 / jue2 la4	NOUN:1.0	jue2 la4	嚼蜡_jue2 la4	NOUN	single_headword_pos
+嘲哳	嘲哳_#AMBIGUOUS	zhao1 zha1 / chao2 zha2	ADV:1.0	zhao1 zha1	嘲哳_zhao1 zha1	ADV	single_headword_pos
+嘲哳	嘲哳_#AMBIGUOUS	zhao1 zha1 / chao2 zha2	ADV:1.0	chao2 zha2	嘲哳_chao2 zha2	ADV	single_headword_pos
+喁喁	喁喁_#AMBIGUOUS	yong2 yong2 / yu2 yu2	ADV:1.0	yong2 yong2	喁喁_yong2 yong2	ADV	single_headword_pos
+喁喁	喁喁_#AMBIGUOUS	yong2 yong2 / yu2 yu2	ADV:1.0	yu2 yu2	喁喁_yu2 yu2	ADV	single_headword_pos
+啴缓	啴缓_#AMBIGUOUS	chan3 huan3 / tan1 huan3	NOUN:1.0	chan3 huan3	啴缓_chan3 huan3	NOUN	single_headword_pos
+啴缓	啴缓_#AMBIGUOUS	chan3 huan3 / tan1 huan3	NOUN:1.0	tan1 huan3	啴缓_tan1 huan3	NOUN	single_headword_pos
+啴啴	啴啴_#AMBIGUOUS	chan3 chan3 / tan1 tan1	ADV:1.0	chan3 chan3	啴啴_chan3 chan3	ADV	single_headword_pos
+啴啴	啴啴_#AMBIGUOUS	chan3 chan3 / tan1 tan1	ADV:1.0	tan1 tan1	啴啴_tan1 tan1	ADV	single_headword_pos
+啪嚓	啪嚓_#AMBIGUOUS	pa1 cha1 / pa1 ca1	ADV:1.0	pa1 cha1	啪嚓_pa1 cha1	ADV	single_headword_pos
+啪嚓	啪嚓_#AMBIGUOUS	pa1 cha1 / pa1 ca1	ADV:1.0	pa1 ca1	啪嚓_pa1 ca1	ADV	single_headword_pos
+哑然失笑	哑然失笑_#AMBIGUOUS	ya3 ran2 shi1 xiao4 / e4 ran2 shi1 xiao4	VERB:1.0	ya3 ran2 shi1 xiao4	哑然失笑_ya3 ran2 shi1 xiao4	VERB	single_headword_pos
+哑然失笑	哑然失笑_#AMBIGUOUS	ya3 ran2 shi1 xiao4 / e4 ran2 shi1 xiao4	VERB:1.0	e4 ran2 shi1 xiao4	哑然失笑_e4 ran2 shi1 xiao4	VERB	single_headword_pos
+呫嗫	呫嗫_#AMBIGUOUS	tie4 nie4 / che4 zhe2	ADV:1.0	tie4 nie4	呫嗫_tie4 nie4	ADV	single_headword_pos
+呫嗫	呫嗫_#AMBIGUOUS	tie4 nie4 / che4 zhe2	ADV:1.0	che4 zhe2	呫嗫_che4 zhe2	ADV	single_headword_pos
+呫呫	呫呫_#AMBIGUOUS	tie4 tie4 / che4 che4	VERB:1.0	tie4 tie4	呫呫_tie4 tie4	VERB	single_headword_pos
+呫呫	呫呫_#AMBIGUOUS	tie4 tie4 / che4 che4	VERB:1.0	che4 che4	呫呫_che4 che4	VERB	single_headword_pos
+取模	取模_#AMBIGUOUS	qu3 mo2 / qu3 mu2	NOUN:1.0	qu3 mo2	取模_qu3 mo2	NOUN	single_headword_pos
+取模	取模_#AMBIGUOUS	qu3 mo2 / qu3 mu2	NOUN:1.0	qu3 mu2	取模_qu3 mu2	NOUN	single_headword_pos
+发颤	发颤_#AMBIGUOUS	fa1 chan4 / fa1 zhan4	VERB:1.0	fa1 chan4	发颤_fa1 chan4	VERB	single_headword_pos
+发颤	发颤_#AMBIGUOUS	fa1 chan4 / fa1 zhan4	VERB:1.0	fa1 zhan4	发颤_fa1 zhan4	VERB	single_headword_pos
+发怔	发怔_#AMBIGUOUS	fa1 zheng1 / fa1 leng4	VERB:1.0	fa1 zheng1	发怔_fa1 zheng1	VERB	single_headword_pos
+发怔	发怔_#AMBIGUOUS	fa1 zheng1 / fa1 leng4	VERB:1.0	fa1 leng4	发怔_fa1 leng4	VERB	single_headword_pos
+反角	反角_#AMBIGUOUS	fan3 jiao3 / fan3 jue2	NOUN:1.0	fan3 jiao3	反角_fan3 jiao3	NOUN	single_headword_pos
+反角	反角_#AMBIGUOUS	fan3 jiao3 / fan3 jue2	NOUN:1.0	fan3 jue2	反角_fan3 jue2	NOUN	single_headword_pos
+厕身	厕身_#AMBIGUOUS	ce4 shen1 / ci4 shen1	VERB:1.0	ce4 shen1	厕身_ce4 shen1	VERB	single_headword_pos
+厕身	厕身_#AMBIGUOUS	ce4 shen1 / ci4 shen1	VERB:1.0	ci4 shen1	厕身_ci4 shen1	VERB	single_headword_pos
+卝	卝_#AMBIGUOUS	guan4 / kuang4	ADJ:1.0	guan4	卝_guan4	ADJ	single_headword_pos
+卝	卝_#AMBIGUOUS	guan4 / kuang4	ADJ:1.0	kuang4	卝_kuang4	ADJ	single_headword_pos
+卜宅	卜宅_#AMBIGUOUS	bu3 zhai2 / bu3 zhe4	VERB:1.0	bu3 zhai2	卜宅_bu3 zhai2	VERB	single_headword_pos
+卜宅	卜宅_#AMBIGUOUS	bu3 zhai2 / bu3 zhe4	VERB:1.0	bu3 zhe4	卜宅_bu3 zhe4	VERB	single_headword_pos
+半间不界	半间不界_#AMBIGUOUS	ban4 gan1 bu4 ga4 / ban4 jian4 bu4 jie4	NOUN:1.0	ban4 gan1 bu4 ga4	半间不界_ban4 gan1 bu4 ga4	NOUN	single_headword_pos
+半间不界	半间不界_#AMBIGUOUS	ban4 gan1 bu4 ga4 / ban4 jian4 bu4 jie4	NOUN:1.0	ban4 jian4 bu4 jie4	半间不界_ban4 jian4 bu4 jie4	NOUN	single_headword_pos
+劵	劵_#AMBIGUOUS	quan4 / juan4	NOUN:1.0	quan4	劵_quan4	NOUN	single_headword_pos
+劵	劵_#AMBIGUOUS	quan4 / juan4	NOUN:1.0	juan4	劵_juan4	NOUN	single_headword_pos
+削瘦	削瘦_#AMBIGUOUS	xue1 shou4 / xiao1 shou4	NOUN:1.0	xue1 shou4	削瘦_xue1 shou4	NOUN	single_headword_pos
+削瘦	削瘦_#AMBIGUOUS	xue1 shou4 / xiao1 shou4	NOUN:1.0	xiao1 shou4	削瘦_xiao1 shou4	NOUN	single_headword_pos
+削球	削球_#AMBIGUOUS	xiao1 qiu2 / xue4 qiu2	VERB:1.0	xiao1 qiu2	削球_xiao1 qiu2	VERB	single_headword_pos
+削球	削球_#AMBIGUOUS	xiao1 qiu2 / xue4 qiu2	VERB:1.0	xue4 qiu2	削球_xue4 qiu2	VERB	single_headword_pos
+初露锋芒	初露锋芒_#AMBIGUOUS	chu1 lu4 feng1 mang2 / chu1 lou4 feng1 mang2	VERB:1.0	chu1 lu4 feng1 mang2	初露锋芒_chu1 lu4 feng1 mang2	VERB	single_headword_pos
+初露锋芒	初露锋芒_#AMBIGUOUS	chu1 lu4 feng1 mang2 / chu1 lou4 feng1 mang2	VERB:1.0	chu1 lou4 feng1 mang2	初露锋芒_chu1 lou4 feng1 mang2	VERB	single_headword_pos
+凿枘	凿枘_#AMBIGUOUS	zao2 rui4 / zuo4 rui4	NOUN:1.0	zao2 rui4	凿枘_zao2 rui4	NOUN	single_headword_pos
+凿枘	凿枘_#AMBIGUOUS	zao2 rui4 / zuo4 rui4	NOUN:1.0	zuo4 rui4	凿枘_zuo4 rui4	NOUN	single_headword_pos
+冰壑	冰壑_#AMBIGUOUS	bing1 he4 / bing1 huo4	ADV:1.0	bing1 he4	冰壑_bing1 he4	ADV	single_headword_pos
+冰壑	冰壑_#AMBIGUOUS	bing1 he4 / bing1 huo4	ADV:1.0	bing1 huo4	冰壑_bing1 huo4	ADV	single_headword_pos
+光禄大夫	光禄大夫_#AMBIGUOUS	guang1 lu4 dai4 fu5 / guang1 lu4 da4 fu1	NOUN:1.0	guang1 lu4 dai4 fu5	光禄大夫_guang1 lu4 dai4 fu5	NOUN	single_headword_pos
+光禄大夫	光禄大夫_#AMBIGUOUS	guang1 lu4 dai4 fu5 / guang1 lu4 da4 fu1	NOUN:1.0	guang1 lu4 da4 fu1	光禄大夫_guang1 lu4 da4 fu1	NOUN	single_headword_pos
+先零	先零_#AMBIGUOUS	xian1 lian2 / xian1 ling2	PROPN:1.0	xian1 lian2	先零_xian1 lian2	PROPN	single_headword_pos
+先零	先零_#AMBIGUOUS	xian1 lian2 / xian1 ling2	PROPN:1.0	xian1 ling2	先零_xian1 ling2	PROPN	single_headword_pos
+像模像样	像模像样_#AMBIGUOUS	xiang4 mu2 xiang4 yang4 / xiang4 mo2 xiang4 yang4	NOUN:1.0	xiang4 mu2 xiang4 yang4	像模像样_xiang4 mu2 xiang4 yang4	NOUN	single_headword_pos
+像模像样	像模像样_#AMBIGUOUS	xiang4 mu2 xiang4 yang4 / xiang4 mo2 xiang4 yang4	NOUN:1.0	xiang4 mo2 xiang4 yang4	像模像样_xiang4 mo2 xiang4 yang4	NOUN	single_headword_pos
+做得了	做得了_#AMBIGUOUS	zuo4 de2 le5 / zuo4 de5 liao3	VERB:1.0	zuo4 de2 le5	做得了_zuo4 de2 le5	VERB	single_headword_pos
+做得了	做得了_#AMBIGUOUS	zuo4 de2 le5 / zuo4 de5 liao3	VERB:1.0	zuo4 de5 liao3	做得了_zuo4 de5 liao3	VERB	single_headword_pos
+余车	余车_#AMBIGUOUS	yu2 che1 / yu2 ju1	NOUN:1.0	yu2 che1	余车_yu2 che1	NOUN	single_headword_pos
+余车	余车_#AMBIGUOUS	yu2 che1 / yu2 ju1	NOUN:1.0	yu2 ju1	余车_yu2 ju1	NOUN	single_headword_pos
+从父	从父_#AMBIGUOUS	cong2 fu4 / zong4 fu4	NOUN:1.0	cong2 fu4	从父_cong2 fu4	NOUN	single_headword_pos
+从父	从父_#AMBIGUOUS	cong2 fu4 / zong4 fu4	NOUN:1.0	zong4 fu4	从父_zong4 fu4	NOUN	single_headword_pos
+从吏	从吏_#AMBIGUOUS	cong2 li4 / zong4 li4	VERB:1.0	cong2 li4	从吏_cong2 li4	VERB	single_headword_pos
+从吏	从吏_#AMBIGUOUS	cong2 li4 / zong4 li4	VERB:1.0	zong4 li4	从吏_zong4 li4	VERB	single_headword_pos
+亝	亝_#AMBIGUOUS	qi2 / zhai1	VERB:1.0	qi2	亝_qi2	VERB	single_headword_pos
+亝	亝_#AMBIGUOUS	qi2 / zhai1	VERB:1.0	zhai1	亝_zhai1	VERB	single_headword_pos
+临死不怯	临死不怯_#AMBIGUOUS	lin2 si3 bu4 qie4 / lin2 si3 bu4 que4	VERB:1.0	lin2 si3 bu4 qie4	临死不怯_lin2 si3 bu4 qie4	VERB	single_headword_pos
+临死不怯	临死不怯_#AMBIGUOUS	lin2 si3 bu4 qie4 / lin2 si3 bu4 que4	VERB:1.0	lin2 si3 bu4 que4	临死不怯_lin2 si3 bu4 que4	VERB	single_headword_pos
+㕥	㕥_#AMBIGUOUS	shen1 / yi3	VERB:1.0	shen1	㕥_shen1	VERB	single_headword_pos
+㕥	㕥_#AMBIGUOUS	shen1 / yi3	VERB:1.0	yi3	㕥_yi3	VERB	single_headword_pos

@@ -8,38 +8,50 @@ The graph models words, their constituent morphemes (character + Pinyin syllable
 
 ## 1. Architecture & Pipeline Overview
 
-The pipeline runs in five ordered stages:
+The pipeline runs in ordered stages (Steps 1–7):
 
 ```mermaid
 flowchart TD
-    TSV[sinemorph-0.6.tsv] --> S1[1. import_words.py]
-    TSV --> S2[2. import_morphemes.py]
-    TSV --> S3[3. connect_words_to_morphemes.py]
-    S1 --> W[(:word)]
-    S2 --> M[(:morpheme)]
-    S3 --> E1[-(:contains_morph)->]
-    W --- E1
-    E1 --- M
-    M --> S4[4. connect_ambiguous_morphemes.py]
-    S4 --> U1[(:morpheme {pinyin: '#AMBIGUOUS'})]
-    U1 --> E2[-(:morph_ambiguity)->]
-    E2 --> M
-    W --> S5[5. split_ambiguous_words.py]
-    S5 --> U2[(:word {pinyin: '#AMBIGUOUS'})]
-    U2 --> E3[-(:word_ambiguity)->]
-    E3 --> W_CHILD[(:word {pinyin: <reading>})]
+    TSV["sinemorph-0.6.tsv"] --> S1["1. import_words.py"]
+    TSV --> S2["2. import_morphemes.py"]
+    TSV --> S3["3. connect_words_to_morphemes.py"]
+
+    S1 --> W["(:word)"]
+    S2 --> M["(:morpheme)"]
+    S3 --> REL1["[:contains_morph]"]
+    W --> REL1
+    REL1 --> M
+
+    M --> S4["4. connect_ambiguous_morphemes.py"]
+    S4 --> U1["(:morpheme {pinyin: '#AMBIGUOUS'})"]
+    U1 -->|":morph_ambiguity"| M
+
+    W --> S5["5. split_ambiguous_words.py"]
+    S5 --> U2["(:word {pinyin: '#AMBIGUOUS'})"]
+    U2 -->|":word_ambiguity"| W_CHILD["(:word {reading})"]
+
+    W --> S5b["5b. split_pos_ambiguous_words.py"]
+    S5b --> U3["(:word {main_pos: '#AMBIGUOUS'})"]
+    U3 -->|":pos_ambiguity"| W_POS["(:word {pos})"]
+
+    M --> S6["6. connect_bound_morphemes.py"]
+    S6 --> M_CRAN["(:morpheme {is_cranberry: true})"]
+    M -->|":combines_into"| M_CRAN
+
+    W --> S7["7. connect_word_derivations.py"]
+    S7 -->|":derived_from / :compound_of"| W
 ```
 
 | Step | Script | Target | Count | Description |
 | :---: | :--- | :---: | :---: | :--- |
-| **1** | `neo4j/import_words.py` | Nodes: `:word` | **124,028** | Headword lexical entries |
-| **2** | `neo4j/import_morphemes.py` | Nodes: `:morpheme` | **10,733** | Tone-merged character-syllable pairings across 9,554 characters |
-| **3** | `neo4j/connect_words_to_morphemes.py` | Edges: `[:contains_morph]` | **300,949** | Word-to-morpheme relations with position & affix type |
+| **1** | `neo4j/import_words.py` | Nodes: `:word` | **123,407** | Headword lexical entries with `ambiguous_construction` attribute |
+| **2** | `neo4j/import_morphemes.py` | Nodes: `:morpheme` | **10,732** | Tone-merged character-syllable pairings across 9,553 characters |
+| **3** | `neo4j/connect_words_to_morphemes.py` | Edges: `[:contains_morph]` | **298,394** | Word-to-morpheme relations with position & affix type (291,849 root, 5,757 suffix, 698 infix, 90 prefix) |
 | **4** | `neo4j/connect_ambiguous_morphemes.py` | Nodes & Edges | **1,050** umbrella nodes<br>**2,229** `[:morph_ambiguity]` | Connects polyphonic morphemes (letter differences) under umbrella parent nodes |
-| **5** | `neo4j/split_ambiguous_words.py` | Nodes & Edges | **1,632** ambiguous parents<br>**3,383** child `:word` nodes<br>**3,383** `[:word_ambiguity]` | Splits letter-differing words by pronunciation; resolves POS via Moedict |
+| **5** | `neo4j/split_ambiguous_words.py` | Nodes & Edges | **1,631** ambiguous parents<br>**3,381** child `:word` nodes<br>**3,381** `[:word_ambiguity]` | Splits letter-differing words by pronunciation; resolves POS via Moedict |
 | **5b**| `neo4j/split_pos_ambiguous_words.py` | Nodes & Edges | **16,411** ambiguous parents<br>**35,696** child `:word` nodes<br>**35,696** `[:pos_ambiguity]` | Splits multi-POS words into umbrella parents (`main_pos: '#AMBIGUOUS'`) and child POS nodes |
 | **6** | `neo4j/connect_bound_morphemes.py` | Nodes & Edges | **2,482** bound morpheme flags<br>**299** combined 2-char `:morpheme` nodes<br>**598** `[:combines_into]`<br>**39** `[:abbreviation_of]` | Merges 2-char cranberry morphemes (连绵词) and connects constituent morphemes |
-| **7** | `neo4j/connect_word_derivations.py` | Edges: `:word` $\rightarrow$ `:word` | **3,374** `[:derived_from]`<br>**14,569** `[:compound_of]` | Links complex words to constituent base words (Signal 1 WFS; **6,778** connect to umbrella parents) |
+| **7** | `neo4j/connect_word_derivations.py` | Edges: `:word` $\rightarrow$ `:word` | **3,374** `[:derived_from]`<br>**14,569** `[:compound_of]` | Links complex words to constituent base words (Signal 1 WFS; **6,778** connect to umbrella parents, **11,165** to specific readings) |
 
 ---
 
@@ -171,7 +183,7 @@ NEO4J_DATABASE=neo4j
 
 ### Dry Runs (Validate Data Parsing Offline)
 ```bash
-# 1. Test word parsing
+# 1. Test word parsing & construction ambiguity
 python neo4j/import_words.py --dry-run
 
 # 2. Test morpheme extraction
@@ -180,36 +192,54 @@ python neo4j/import_morphemes.py --dry-run
 # 3. Test relationship extraction & affix rules
 python neo4j/connect_words_to_morphemes.py --dry-run
 
-# 4. Test ambiguous umbrella morphemes
+# 4. Test ambiguous umbrella morphemes (requires Neo4j connection)
 python neo4j/connect_ambiguous_morphemes.py --dry-run
 
 # 5. Test ambiguous word splitting & review files generation
 python neo4j/split_ambiguous_words.py --dry-run
 
+# 5b. Test multi-POS word splitting & review files generation
+python neo4j/split_pos_ambiguous_words.py --dry-run
+
 # 6. Test bound morphemes, cranberry pairs, and abbreviation ingestion
 python neo4j/connect_bound_morphemes.py --dry-run
+
+# 7. Test word derivation and compounding pairs ingestion
+python neo4j/connect_word_derivations.py --dry-run
+
+# 8. Test word ambiguous construction attribute classification
+python neo4j/set_ambiguous_construction.py --dry-run
 ```
 
 ### Ingestion into Neo4j
-Execute the six scripts in sequence:
+Execute the scripts in sequence:
 ```bash
-# Step 1: Import 124,028 :word nodes
+# Step 1: Import 123,407 :word nodes (with ambiguous_construction attribute)
 python neo4j/import_words.py
 
-# Step 2: Import 10,733 tone-merged :morpheme nodes
+# Step 2: Import 10,732 tone-merged :morpheme nodes
 python neo4j/import_morphemes.py
 
-# Step 3: Connect words to morphemes (300,949 edges)
+# Step 3: Connect words to morphemes (298,394 edges)
 python neo4j/connect_words_to_morphemes.py
 
 # Step 4: Connect polyphonic morphemes to umbrella parents (1,050 umbrella nodes, 2,229 edges)
 python neo4j/connect_ambiguous_morphemes.py
 
-# Step 5: Split ambiguous words into parent + child nodes (1,632 parents, 3,383 children, 3,383 edges)
+# Step 5: Split ambiguous words into parent + child nodes (1,631 parents, 3,381 children, 3,381 edges)
 python neo4j/split_ambiguous_words.py
+
+# Step 5b: Split multi-POS words into parent + child nodes (16,411 parents, 35,696 children, 35,696 edges)
+python neo4j/split_pos_ambiguous_words.py
 
 # Step 6: Connect bound morphemes, cranberry pairs, and abbreviations
 python neo4j/connect_bound_morphemes.py
+
+# Step 7: Connect word derivations & compounds (17,943 edges: 3,374 derived_from, 14,569 compound_of)
+python neo4j/connect_word_derivations.py
+
+# Optional: Backfill / verify ambiguous construction attribute on live graph
+python neo4j/set_ambiguous_construction.py
 ```
 
 ---
@@ -320,9 +350,10 @@ python neo4j/extract_bound_morphemes.py
 * **`neo4j/output/bound_morphemes.json`**: Structured JSON dataset of bound morpheme references.
 
 ### C. Word Ambiguity Review Datasets
-Generated by `neo4j/split_ambiguous_words.py` for manual verification and linguistic audit:
-* **`neo4j/output/split_ambiguous_words_review.tsv`**: All 1,632 words split into 3,383 pronunciation-specific nodes with their resolved POS and resolution method.
-* **`neo4j/output/tone_only_words_review.tsv`**: All 2,983 multi-pinyin words whose readings differ only in tone (e.g. `ma4` vs `ma5`, `kan1` vs `kan4`) and remain preserved as single un-split words.
+Generated by `neo4j/split_ambiguous_words.py` and `neo4j/split_pos_ambiguous_words.py` for manual verification and linguistic audit:
+* **`neo4j/output/split_ambiguous_words_review.tsv`**: All 1,631 polyphonic words split into 3,381 pronunciation-specific child rows with resolved POS and resolution method.
+* **`neo4j/output/tone_only_words_review.tsv`**: All 2,975 multi-pinyin words whose readings differ only in tone (e.g. `ma4` vs `ma5`, `kan1` vs `kan4`) and remain preserved as single un-split words.
+* **`neo4j/output/split_pos_words_review.tsv`**: All 16,411 monophonic multi-POS words split into 35,696 child POS nodes with their respective POS weights.
 
 ### D. Unified Bound Morphemes, Cranberry Pairs, & Abbreviations
 Consolidates MOEDICT references, Viki's 3-character manual annotations, and CC-CEDICT glosses into graph-ready datasets:
@@ -353,8 +384,8 @@ python neo4j/connect_word_derivations.py
 * **`neo4j/output/word_base_derivations.tsv` & `.json`**: **17,943** extracted word-to-word relationships:
   - **3,374** `[:derived_from]` edges (affix-attached derivations)
   - **14,569** `[:compound_of]` edges (root / bound root / cranberry compounds)
-  - **242** direct connections to umbrella parent nodes (`#AMBIGUOUS`)
-  - **17,701** connections to specific reading nodes
+  - **6,778** direct connections to umbrella parent nodes (`#AMBIGUOUS`)
+  - **11,165** connections to specific reading nodes
 * **`neo4j/output/held_off_ambiguous_compounds.tsv`**: **2,839** structurally tied compounds (where both `[AB]` and `[BC]` are words and neither is a bound affix), held off for Signal 2 (corpus PMI & syntactic head skew).
 * **Evaluation Accuracy**: Validated on Viki's 5,999 gold-annotated compound tree structures, achieving **97.96% accuracy** (2,545 matches out of 2,598 testable trees, with only 53 mismatches).
 
@@ -373,8 +404,3 @@ python neo4j/set_ambiguous_construction.py
 ```
 
 * **`neo4j/output/word_ambiguous_construction.tsv`**: Full catalog of 123,407 words with columns `headword`, `char_length`, `ambiguous_construction`, and `reason`.
-
-
-
-
-
