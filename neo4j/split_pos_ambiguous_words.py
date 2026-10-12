@@ -271,7 +271,13 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int, words_to_sp
         p.is_ambiguous = true,
         p.main_pos = '#AMBIGUOUS',
         p.pinyin = item.pinyin,
+        p.freq_ppm = item.freq_ppm,
         p.pos_distrib = item.pos_distrib
+
+    WITH p, item
+    OPTIONAL MATCH (p)-[old_r:pos_ambiguity]->(old_child:word)
+    WHERE NOT old_r.pos IN [ch IN item.children | ch.pos]
+    DELETE old_r
 
     WITH p, item
     UNWIND item.children AS ch

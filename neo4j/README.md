@@ -49,9 +49,9 @@ flowchart TD
 | **3** | `neo4j/connect_words_to_morphemes.py` | Edges: `[:contains_morph]` | **298,394** | Word-to-morpheme relations with position & affix type (291,849 root, 5,757 suffix, 698 infix, 90 prefix) |
 | **4** | `neo4j/connect_ambiguous_morphemes.py` | Nodes & Edges | **1,050** umbrella nodes<br>**2,229** `[:morph_ambiguity]` | Connects polyphonic morphemes (letter differences) under umbrella parent nodes |
 | **5** | `neo4j/split_ambiguous_words.py` | Nodes & Edges | **1,631** ambiguous parents<br>**3,381** child `:word` nodes<br>**3,381** `[:word_ambiguity]` | Splits letter-differing words by pronunciation; resolves POS via Moedict |
-| **5b**| `neo4j/split_pos_ambiguous_words.py` | Nodes & Edges | **16,411** ambiguous parents<br>**35,696** child `:word` nodes<br>**35,696** `[:pos_ambiguity]` | Splits multi-POS words into umbrella parents (`main_pos: '#AMBIGUOUS'`) and child POS nodes |
+| **5b**| `neo4j/split_pos_ambiguous_words.py` | Nodes & Edges | **34,657** ambiguous parents<br>**83,490** child `:word` nodes<br>**82,579** `[:pos_ambiguity]` | Splits multi-POS words into umbrella parents (`main_pos: '#AMBIGUOUS'`) and child POS nodes |
 | **6** | `neo4j/connect_bound_morphemes.py` | Nodes & Edges | **2,482** bound morpheme flags<br>**299** combined 2-char `:morpheme` nodes<br>**598** `[:combines_into]`<br>**39** `[:abbreviation_of]` | Merges 2-char cranberry morphemes (连绵词) and connects constituent morphemes |
-| **7** | `neo4j/connect_word_derivations.py` | Edges: `:word` $\rightarrow$ `:word` | **3,374** `[:derived_from]`<br>**14,569** `[:compound_of]` | Links complex words to constituent base words (Signal 1 WFS; **6,778** connect to umbrella parents, **11,165** to specific readings) |
+| **7** | `neo4j/connect_word_derivations.py` | Edges: `:word` $\rightarrow$ `:word` | **3,374** `[:derived_from]`<br>**14,569** `[:compound_of]` | Links complex words to constituent base words (Signal 1 WFS; **9,079** connect to umbrella parents, **8,864** to specific readings) |
 
 ---
 
@@ -146,7 +146,7 @@ The classification of `morpheme_type` is determined by position and affix invent
 * **Prefixes**: `第`, `啊`
 * **Infixes**: `得`, `不`
 * **Derivational Suffixes**: `子`, `儿`, `头`, `巴`, `化`, `性`, `者`
-* **Grammatical Suffixes**: `了`, `着`, `过`, `们`, `门`
+* **Grammatical Suffixes**: `了`, `着`, `过`, `们` (and Traditional `們`)
 
 ### Rules & Parsing Logic
 1. **Single-Character Words**: Always marked as `'root'`.

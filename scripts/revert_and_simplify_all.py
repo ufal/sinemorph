@@ -192,8 +192,9 @@ def main():
             sys.exit(1)
             
         if os.path.exists(reverted_dest) and os.path.exists(simplified_dest):
-            print(f"Destination files already exist. Skipping target: {input_path}")
-            continue
+            if os.path.getmtime(input_path) <= os.path.getmtime(reverted_dest) and os.path.getmtime(input_path) <= os.path.getmtime(simplified_dest):
+                print(f"Destination files are up-to-date. Skipping target: {input_path}")
+                continue
             
         temp_rev = input_path + ".rev_tmp"
         temp_simp = input_path + ".simp_tmp"

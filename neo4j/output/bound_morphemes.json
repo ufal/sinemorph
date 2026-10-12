@@ -152,7 +152,7 @@
     "associated_word_trad": "餺飥",
     "associated_word_pinyin": "bo2 tuo1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「餺飥」條。"
   },
   {
@@ -380,7 +380,7 @@
     "associated_word_trad": "媬姆",
     "associated_word_pinyin": "bao3 mu3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「媬姆」條。"
   },
   {
@@ -404,7 +404,7 @@
     "associated_word_trad": "儤直",
     "associated_word_pinyin": "bao4 zhi2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「儤直」條。"
   },
   {
@@ -416,7 +416,7 @@
     "associated_word_trad": "螌蝥",
     "associated_word_pinyin": "ban1 mao2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「螌蝥」條。"
   },
   {
@@ -464,7 +464,7 @@
     "associated_word_trad": "弔膀子",
     "associated_word_pinyin": "diao4 bang4 zi5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "VERB",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「弔膀子」條。"
   },
   {
@@ -608,7 +608,7 @@
     "associated_word_trad": "嗶嘰",
     "associated_word_pinyin": "bi4 ji1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「嗶嗶剝剝」、「嗶嘰」等條。"
   },
   {
@@ -836,7 +836,7 @@
     "associated_word_trad": "鑌鐵",
     "associated_word_pinyin": "bin1 tie3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「鑌鐵」條。"
   },
   {
@@ -848,7 +848,7 @@
     "associated_word_trad": "屏營",
     "associated_word_pinyin": "bing1 ying2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "ADJ",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「屏營」條。"
   },
   {
@@ -1076,7 +1076,7 @@
     "associated_word_trad": "猼且",
     "associated_word_pinyin": "pao2 ju1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「猼且」條。"
   },
   {
@@ -1124,7 +1124,7 @@
     "associated_word_trad": "磻溪",
     "associated_word_pinyin": "pan2 xi1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「磻溪」條。"
   },
   {
@@ -1532,7 +1532,7 @@
     "associated_word_trad": "猵狙",
     "associated_word_pinyin": "pian4 ju1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「猵狙」條。"
   },
   {
@@ -1544,7 +1544,7 @@
     "associated_word_trad": "娉婷",
     "associated_word_pinyin": "ping1 ting2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "ADJ",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「娉婷」、「娉娉褭褭」條。"
   },
   {
@@ -1652,7 +1652,7 @@
     "associated_word_trad": "螞螂",
     "associated_word_pinyin": "ma1 lang5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「螞螂」條。"
   },
   {
@@ -1700,7 +1700,7 @@
     "associated_word_trad": "嗎呼",
     "associated_word_pinyin": "ma3 hu5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「嗎啡」、「嗎呼」等條。"
   },
   {
@@ -1892,7 +1892,7 @@
     "associated_word_trad": "霢霂",
     "associated_word_pinyin": "mo4 mu4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「霢霢」、「霢霂」等條。"
   },
   {
@@ -2048,7 +2048,7 @@
     "associated_word_trad": "顢頇",
     "associated_word_pinyin": "man2 han1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "ADJ",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「顢頇」條。"
   },
   {
@@ -2060,7 +2060,7 @@
     "associated_word_trad": "蛖螻",
     "associated_word_pinyin": "mang2 lou2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「蛖螻」條。"
   },
   {
@@ -2132,7 +2132,7 @@
     "associated_word_trad": "曚曨",
     "associated_word_pinyin": "meng2 long2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「曚曨」條。"
   },
   {
@@ -2168,7 +2168,7 @@
     "associated_word_trad": "艨艟",
     "associated_word_pinyin": "meng2 tong2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「艨艟」條。"
   },
   {
@@ -2192,7 +2192,7 @@
     "associated_word_trad": "懵憒",
     "associated_word_pinyin": "meng2 kui4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「懵懵」、「懵憒」等條。"
   },
   {
@@ -2300,7 +2300,7 @@
     "associated_word_trad": "蘼藿",
     "associated_word_pinyin": "mi2 huo4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「蘼藿」、「蘼蕪」等條。"
   },
   {
@@ -2408,7 +2408,7 @@
     "associated_word_trad": "瞑眩",
     "associated_word_pinyin": "mian4 xuan4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「瞑眩」條。"
   },
   {
@@ -2468,7 +2468,7 @@
     "associated_word_trad": "洺河",
     "associated_word_pinyin": "ming2 he2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「洺河」條。"
   },
   {
@@ -2576,7 +2576,7 @@
     "associated_word_trad": "霢霂",
     "associated_word_pinyin": "mo4 mu4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「霢霂」條。"
   },
   {
@@ -3020,7 +3020,7 @@
     "associated_word_trad": "艴然",
     "associated_word_pinyin": "fu2 ran2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "ADJ",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「艴然」條。"
   },
   {
@@ -3056,7 +3056,7 @@
     "associated_word_trad": "萊菔",
     "associated_word_pinyin": "lai2 fu2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「萊菔」條。"
   },
   {
@@ -3104,7 +3104,7 @@
     "associated_word_trad": "滏陽河",
     "associated_word_pinyin": "fu3 yang2 he2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「滏陽河」條。"
   },
   {
@@ -3296,7 +3296,7 @@
     "associated_word_trad": "蝳蝐",
     "associated_word_pinyin": "dai4 mei4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「蝳蝐」條。"
   },
   {
@@ -3380,7 +3380,7 @@
     "associated_word_trad": "膻中",
     "associated_word_pinyin": "dan4 zhong1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「膻中」條。"
   },
   {
@@ -3392,7 +3392,7 @@
     "associated_word_trad": "菡萏",
     "associated_word_pinyin": "han4 dan4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "NOUN",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「菡萏」條。"
   },
   {
@@ -3404,7 +3404,7 @@
     "associated_word_trad": "篔簹",
     "associated_word_pinyin": "yun2 dang1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "PROPN",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「篔簹」條。"
   },
   {
@@ -3428,7 +3428,7 @@
     "associated_word_trad": "鐺鐺",
     "associated_word_pinyin": "dang1 dang1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「鋃鐺」、「鐺鐺」等條。"
   },
   {
@@ -3500,7 +3500,7 @@
     "associated_word_trad": "藋粱",
     "associated_word_pinyin": "di2 liang2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「藋粱」條。"
   },
   {
@@ -3524,7 +3524,7 @@
     "associated_word_trad": "玓瓅",
     "associated_word_pinyin": "di4 li4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「玓瓅」條。"
   },
   {
@@ -3536,7 +3536,7 @@
     "associated_word_trad": "逮逮",
     "associated_word_pinyin": "di4 di4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "ADJ",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「逮逮」條。"
   },
   {
@@ -3668,7 +3668,7 @@
     "associated_word_trad": "乣軍",
     "associated_word_pinyin": "diu1 jun1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「乣軍」條。"
   },
   {
@@ -3692,7 +3692,7 @@
     "associated_word_trad": "痶腳",
     "associated_word_pinyin": "dian3 jiao3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「痶腳」條。"
   },
   {
@@ -3872,7 +3872,7 @@
     "associated_word_trad": "餶飿",
     "associated_word_pinyin": "gu3 duo4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「餶飿」條。"
   },
   {
@@ -4040,7 +4040,7 @@
     "associated_word_trad": "嗒喪",
     "associated_word_pinyin": "ta4 sang4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「嗒然」、「嗒喪」等條。"
   },
   {
@@ -4208,7 +4208,7 @@
     "associated_word_trad": "嘽嘽",
     "associated_word_pinyin": "tan1 tan1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「嘽嘽」、「嘽緩」等條。"
   },
   {
@@ -4220,7 +4220,7 @@
     "associated_word_trad": "嘽緩",
     "associated_word_pinyin": "tan1 huan3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「嘽嘽」、「嘽緩」等條。"
   },
   {
@@ -4364,7 +4364,7 @@
     "associated_word_trad": "钂鈀",
     "associated_word_pinyin": "tang3 ba3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「钂鈀」、「钂叉」等條。"
   },
   {
@@ -4376,7 +4376,7 @@
     "associated_word_trad": "钂叉",
     "associated_word_pinyin": "tang3 cha1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「钂鈀」、「钂叉」等條。"
   },
   {
@@ -4556,7 +4556,7 @@
     "associated_word_trad": "湉湉",
     "associated_word_pinyin": "tian2 tian2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「湉湉」、「澶湉」等條。"
   },
   {
@@ -4628,7 +4628,7 @@
     "associated_word_trad": "蝘蜓",
     "associated_word_pinyin": "yan3 ting2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "NOUN",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「蜻蜓」、「蝘蜓」等條。"
   },
   {
@@ -4688,7 +4688,7 @@
     "associated_word_trad": "於菟",
     "associated_word_pinyin": "wu1 tu2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "NOUN",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「於菟」條。"
   },
   {
@@ -4724,7 +4724,7 @@
     "associated_word_trad": "餺飥",
     "associated_word_pinyin": "bo2 tuo1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「餺飥」條。"
   },
   {
@@ -5000,7 +5000,7 @@
     "associated_word_trad": "艨艟",
     "associated_word_pinyin": "meng2 tong2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「艨艟」條。"
   },
   {
@@ -5252,7 +5252,7 @@
     "associated_word_trad": "阢隉",
     "associated_word_pinyin": "wu4 nie4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「阢隉」條。"
   },
   {
@@ -5264,7 +5264,7 @@
     "associated_word_trad": "呫囁",
     "associated_word_pinyin": "che4 zhe2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「呫囁」、「囁嚅」等條。"
   },
   {
@@ -5288,7 +5288,7 @@
     "associated_word_trad": "噍吧哖事件",
     "associated_word_pinyin": "jiao1 ba1 nian2 shi4 jian4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「噍吧哖事件」條。"
   },
   {
@@ -5300,7 +5300,7 @@
     "associated_word_trad": "𧑗蝦",
     "associated_word_pinyin": "ning2 xia1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「𧑗蝦」條。"
   },
   {
@@ -5456,7 +5456,7 @@
     "associated_word_trad": "瘌痢",
     "associated_word_pinyin": "la4 li4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「瘌痢」條。"
   },
   {
@@ -5492,7 +5492,7 @@
     "associated_word_trad": "㶟水",
     "associated_word_pinyin": "lei3 shui3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「㶟水」條。"
   },
   {
@@ -5576,7 +5576,7 @@
     "associated_word_trad": "撈什子",
     "associated_word_pinyin": "lao2 shi2 zi5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「撈什子」條。"
   },
   {
@@ -5612,7 +5612,7 @@
     "associated_word_trad": "犵狫族",
     "associated_word_pinyin": "qi4 lao3 zu2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「犵狫族」條。"
   },
   {
@@ -5648,7 +5648,7 @@
     "associated_word_trad": "栳栳",
     "associated_word_pinyin": "lao3 lao3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「栲栳」、「栳栳」、「栳樟」等條。"
   },
   {
@@ -5768,7 +5768,7 @@
     "associated_word_trad": "鞮鞻",
     "associated_word_pinyin": "di1 lou2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「鞮鞻」條。"
   },
   {
@@ -5840,7 +5840,7 @@
     "associated_word_trad": "啷噹",
     "associated_word_pinyin": "lang1 dang1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「啷噹」條。"
   },
   {
@@ -5852,7 +5852,7 @@
     "associated_word_trad": "浪浪",
     "associated_word_pinyin": "lang2 lang2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "ADJ",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「浪浪」、「滄浪」等條。"
   },
   {
@@ -5948,7 +5948,7 @@
     "associated_word_trad": "愣兒",
     "associated_word_pinyin": "lengr1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「愣兒」條。"
   },
   {
@@ -5960,7 +5960,7 @@
     "associated_word_trad": "崚峭",
     "associated_word_pinyin": "leng2 qiao4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「崚峭」、「崚嶒」等條。"
   },
   {
@@ -5996,7 +5996,7 @@
     "associated_word_trad": "哩嚕",
     "associated_word_pinyin": "li1 lu1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「哩嚕」、「哩哩囉囉」等條。"
   },
   {
@@ -6008,7 +6008,7 @@
     "associated_word_trad": "哩哩囉囉",
     "associated_word_pinyin": "li1 li5 luo1 luo1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「哩嚕」、「哩哩囉囉」等條。"
   },
   {
@@ -6080,7 +6080,7 @@
     "associated_word_trad": "黃鸝",
     "associated_word_pinyin": "huang2 li2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「黃鸝」條。"
   },
   {
@@ -6236,7 +6236,7 @@
     "associated_word_trad": "玓瓅",
     "associated_word_pinyin": "di4 li4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「玓瓅」條。"
   },
   {
@@ -6248,7 +6248,7 @@
     "associated_word_trad": "咧咧",
     "associated_word_pinyin": "lie1 lie5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "VERB",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「咧咧」條。"
   },
   {
@@ -6320,7 +6320,7 @@
     "associated_word_trad": "燎漿泡",
     "associated_word_pinyin": "liao2 jiang1 pao4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「燎漿泡」條。"
   },
   {
@@ -6452,7 +6452,7 @@
     "associated_word_trad": "謰語",
     "associated_word_pinyin": "lian2 yu3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「謰語」條。"
   },
   {
@@ -6488,7 +6488,7 @@
     "associated_word_trad": "襝衽",
     "associated_word_pinyin": "lian4 ren4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「襝衽」條。"
   },
   {
@@ -6572,7 +6572,7 @@
     "associated_word_trad": "跳踉",
     "associated_word_pinyin": "tiao4 liang2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「跳踉」條。"
   },
   {
@@ -6608,7 +6608,7 @@
     "associated_word_trad": "轀輬",
     "associated_word_pinyin": "wen1 liang2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「轀輬」條。"
   },
   {
@@ -6632,7 +6632,7 @@
     "associated_word_trad": "裲襠",
     "associated_word_pinyin": "liang3 dang1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「裲襠」條。"
   },
   {
@@ -6656,7 +6656,7 @@
     "associated_word_trad": "嘹喨",
     "associated_word_pinyin": "liao2 liang4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「嘹喨」條。"
   },
   {
@@ -6752,7 +6752,7 @@
     "associated_word_trad": "酃淥",
     "associated_word_pinyin": "ling2 lu4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「酃淥」、「酃湖」、「酃縣」等條。"
   },
   {
@@ -6764,7 +6764,7 @@
     "associated_word_trad": "酃湖",
     "associated_word_pinyin": "ling2 hu2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「酃淥」、「酃湖」、「酃縣」等條。"
   },
   {
@@ -6812,7 +6812,7 @@
     "associated_word_trad": "哩嚕",
     "associated_word_pinyin": "li1 lu1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「嚕囌」、「哩嚕」等條。"
   },
   {
@@ -6848,7 +6848,7 @@
     "associated_word_trad": "轆轤",
     "associated_word_pinyin": "lu4 lu2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「轆轤」條。"
   },
   {
@@ -6872,7 +6872,7 @@
     "associated_word_trad": "磠砂",
     "associated_word_pinyin": "lu3 sha1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「磠砂」條。"
   },
   {
@@ -6920,7 +6920,7 @@
     "associated_word_trad": "轆轤",
     "associated_word_pinyin": "lu4 lu2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「轆轤」、「轆轆」等條。"
   },
   {
@@ -7076,7 +7076,7 @@
     "associated_word_trad": "瓔珞",
     "associated_word_pinyin": "ying1 luo4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「瓔珞」條。"
   },
   {
@@ -7112,7 +7112,7 @@
     "associated_word_trad": "囫圇",
     "associated_word_pinyin": "hu2 lun2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「囫圇」條。"
   },
   {
@@ -7196,7 +7196,7 @@
     "associated_word_trad": "曚曨",
     "associated_word_pinyin": "meng2 long2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「曨曨」、「曚曨」等條。"
   },
   {
@@ -7232,7 +7232,7 @@
     "associated_word_trad": "矇矓",
     "associated_word_pinyin": "meng2 long2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「矇矓」條。"
   },
   {
@@ -7268,7 +7268,7 @@
     "associated_word_trad": "痀瘻",
     "associated_word_pinyin": "ju1 lu:2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「痀瘻」條。"
   },
   {
@@ -7316,7 +7316,7 @@
     "associated_word_trad": "嘎調",
     "associated_word_pinyin": "ga2 diao4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「嘎調」、「嘎嘎兒」等條。"
   },
   {
@@ -7328,7 +7328,7 @@
     "associated_word_trad": "嘎嘎兒",
     "associated_word_pinyin": "ga2 gar5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「嘎調」、「嘎嘎兒」等條。"
   },
   {
@@ -7484,7 +7484,7 @@
     "associated_word_trad": "公合",
     "associated_word_pinyin": "gong1 ge3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「公合」條。"
   },
   {
@@ -7544,7 +7544,7 @@
     "associated_word_trad": "岣嶁",
     "associated_word_pinyin": "gou3 lou3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「岣嶁」、「岣嶁碑」等條。"
   },
   {
@@ -7556,7 +7556,7 @@
     "associated_word_trad": "岣嶁碑",
     "associated_word_pinyin": "gou3 lou3 bei1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「岣嶁」、「岣嶁碑」等條。"
   },
   {
@@ -7640,7 +7640,7 @@
     "associated_word_trad": "罡風",
     "associated_word_pinyin": "gang1 feng1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「罡風」、「天罡」等條。"
   },
   {
@@ -7664,7 +7664,7 @@
     "associated_word_trad": "鶬鶊",
     "associated_word_pinyin": "cang1 geng1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「鶬鶊」條。"
   },
   {
@@ -7844,7 +7844,7 @@
     "associated_word_trad": "餶飿",
     "associated_word_pinyin": "gu3 duo4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「餶飿」條。"
   },
   {
@@ -7880,7 +7880,7 @@
     "associated_word_trad": "估衣",
     "associated_word_pinyin": "gu4 yi1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "NOUN",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「估衣」條。"
   },
   {
@@ -7892,7 +7892,7 @@
     "associated_word_trad": "咭咭呱呱",
     "associated_word_pinyin": "ji1 ji1 gua1 gua1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「咭咭呱呱」條。"
   },
   {
@@ -7904,7 +7904,7 @@
     "associated_word_trad": "䒷蔞",
     "associated_word_pinyin": "gua1 lou2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「䒷蔞」條。"
   },
   {
@@ -7916,7 +7916,7 @@
     "associated_word_trad": "鶬鴰",
     "associated_word_pinyin": "cang1 gua1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「鶬鴰」、「老鴰」等條。"
   },
   {
@@ -7988,7 +7988,7 @@
     "associated_word_trad": "坩堝",
     "associated_word_pinyin": "gan1 guo1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「坩堝」條。"
   },
   {
@@ -8216,7 +8216,7 @@
     "associated_word_trad": "佧喇",
     "associated_word_pinyin": "ka3 la1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「佧喇」、「佧佤」等條。"
   },
   {
@@ -8252,7 +8252,7 @@
     "associated_word_trad": "砢磣",
     "associated_word_pinyin": "ke1 chen3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「砢磣」條。"
   },
   {
@@ -8384,7 +8384,7 @@
     "associated_word_trad": "侃侃",
     "associated_word_pinyin": "kan3 kan3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "ADJ",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「侃侃」、「侃爾」等條。"
   },
   {
@@ -8432,7 +8432,7 @@
     "associated_word_trad": "轗軻",
     "associated_word_pinyin": "kan3 ke1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「轗軻」條。"
   },
   {
@@ -8468,7 +8468,7 @@
     "associated_word_trad": "匟床",
     "associated_word_pinyin": "kang4 chuang2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「匟床」條。"
   },
   {
@@ -8504,7 +8504,7 @@
     "associated_word_trad": "矻矻",
     "associated_word_pinyin": "ku4 ku4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PART",
     "reference_text": "參見「矻矻」條。"
   },
   {
@@ -8672,7 +8672,7 @@
     "associated_word_trad": "洭水",
     "associated_word_pinyin": "kuang1 shui3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「洭水」條。"
   },
   {
@@ -8696,7 +8696,7 @@
     "associated_word_trad": "涳濛",
     "associated_word_pinyin": "kong1 meng2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「涳濛」條。"
   },
   {
@@ -8768,7 +8768,7 @@
     "associated_word_trad": "悾憁",
     "associated_word_pinyin": "kong3 zong3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「悾憁」條。"
   },
   {
@@ -8864,7 +8864,7 @@
     "associated_word_trad": "涸乾",
     "associated_word_pinyin": "hao4 gan1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「涸乾」條。"
   },
   {
@@ -8900,7 +8900,7 @@
     "associated_word_trad": "顢頇",
     "associated_word_pinyin": "man2 han1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "ADJ",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「顢頇」條。"
   },
   {
@@ -8948,7 +8948,7 @@
     "associated_word_trad": "菡萏",
     "associated_word_pinyin": "han4 dan4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "NOUN",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「菡萏」條。"
   },
   {
@@ -8972,7 +8972,7 @@
     "associated_word_trad": "樹行子",
     "associated_word_pinyin": "shu4 hang4 zi5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「行行」、「樹行子」等條。"
   },
   {
@@ -9068,7 +9068,7 @@
     "associated_word_trad": "囫圇",
     "associated_word_pinyin": "hu2 lun2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「囫圇」條。"
   },
   {
@@ -9080,7 +9080,7 @@
     "associated_word_trad": "猢猻",
     "associated_word_pinyin": "hu2 sun1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「猢猻」條。"
   },
   {
@@ -9200,7 +9200,7 @@
     "associated_word_trad": "化子",
     "associated_word_pinyin": "hua1 zi5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「化子」條。"
   },
   {
@@ -9212,7 +9212,7 @@
     "associated_word_trad": "嘩喇喇",
     "associated_word_pinyin": "hua1 la1 la1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「嘩喇喇」條。"
   },
   {
@@ -9236,7 +9236,7 @@
     "associated_word_trad": "豁拳",
     "associated_word_pinyin": "hua2 quan2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「豁拳」條。"
   },
   {
@@ -9308,7 +9308,7 @@
     "associated_word_trad": "俳佪",
     "associated_word_pinyin": "pai2 huai2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「俳佪」條。"
   },
   {
@@ -9416,7 +9416,7 @@
     "associated_word_trad": "洹水",
     "associated_word_pinyin": "huan2 shui3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「洹水」條。"
   },
   {
@@ -9548,7 +9548,7 @@
     "associated_word_trad": "艅艎",
     "associated_word_pinyin": "yu2 huang2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「艅艎」條。"
   },
   {
@@ -9620,7 +9620,7 @@
     "associated_word_trad": "渹湱",
     "associated_word_pinyin": "hong1 huo4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「渹湱」條。"
   },
   {
@@ -9704,7 +9704,7 @@
     "associated_word_trad": "咭咭呱呱",
     "associated_word_pinyin": "ji1 ji1 gua1 gua1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「咭噹噹」、「咭叮噹」、「咭咭呱呱」、「咭吱咯吱」等條。"
   },
   {
@@ -9824,7 +9824,7 @@
     "associated_word_trad": "炭墼",
     "associated_word_pinyin": "tan4 ji2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「炭墼」、「土墼」等條。"
   },
   {
@@ -9836,7 +9836,7 @@
     "associated_word_trad": "土墼",
     "associated_word_pinyin": "tu3 ji2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「炭墼」、「土墼」等條。"
   },
   {
@@ -9992,7 +9992,7 @@
     "associated_word_trad": "梜提",
     "associated_word_pinyin": "jia2 ti2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「梜提」條。"
   },
   {
@@ -10160,7 +10160,7 @@
     "associated_word_trad": "蛣蜣",
     "associated_word_pinyin": "jie2 qiang1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「蛣蜣」條。"
   },
   {
@@ -10172,7 +10172,7 @@
     "associated_word_trad": "啑血",
     "associated_word_pinyin": "jie2 xue4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "NOUN",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「啑血」條。"
   },
   {
@@ -10220,7 +10220,7 @@
     "associated_word_trad": "咄嗟",
     "associated_word_pinyin": "duo4 jie4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "VERB",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「咄嗟」條。"
   },
   {
@@ -10268,7 +10268,7 @@
     "associated_word_trad": "僬僬",
     "associated_word_pinyin": "jiao1 jiao1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「僬僬」、「僬僥」等條。"
   },
   {
@@ -10280,7 +10280,7 @@
     "associated_word_trad": "僬僥",
     "associated_word_pinyin": "jiao1 yao2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「僬僬」、「僬僥」等條。"
   },
   {
@@ -10388,7 +10388,7 @@
     "associated_word_trad": "儌倖",
     "associated_word_pinyin": "jiao3 xing4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「儌倖」條。"
   },
   {
@@ -10400,7 +10400,7 @@
     "associated_word_trad": "徼幸",
     "associated_word_pinyin": "jiao1 xing4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「徼幸」條。"
   },
   {
@@ -10412,7 +10412,7 @@
     "associated_word_trad": "赳赳",
     "associated_word_pinyin": "jiu1 jiu1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「赳赳」條。"
   },
   {
@@ -10448,7 +10448,7 @@
     "associated_word_trad": "戔戔",
     "associated_word_pinyin": "jian1 jian1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "ADJ",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「戔戔」條。"
   },
   {
@@ -10472,7 +10472,7 @@
     "associated_word_trad": "鶼鰈",
     "associated_word_pinyin": "jian1 die2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "AUX",
     "reference_text": "參見「鶼鰈」、「鶼鶼」等條。"
   },
   {
@@ -10568,7 +10568,7 @@
     "associated_word_trad": "寒螿",
     "associated_word_pinyin": "han2 jiang1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "NOUN",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「寒螿」條。"
   },
   {
@@ -10724,7 +10724,7 @@
     "associated_word_trad": "齟齬",
     "associated_word_pinyin": "ju3 yu3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「齟齬」條。"
   },
   {
@@ -10784,7 +10784,7 @@
     "associated_word_trad": "商蚷",
     "associated_word_pinyin": "shang1 ju4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「商蚷」條。"
   },
   {
@@ -10808,7 +10808,7 @@
     "associated_word_trad": "噘嘴",
     "associated_word_pinyin": "jue1 zui3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「噘嘴」條。"
   },
   {
@@ -10952,7 +10952,7 @@
     "associated_word_trad": "郪江",
     "associated_word_pinyin": "qi1 jiang1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「郪江」條。"
   },
   {
@@ -10976,7 +10976,7 @@
     "associated_word_trad": "淇水",
     "associated_word_pinyin": "qi2 shui3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「淇水」條。"
   },
   {
@@ -11084,7 +11084,7 @@
     "associated_word_trad": "稽顙",
     "associated_word_pinyin": "qi3 sang3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「稽首」、「稽顙」等條。"
   },
   {
@@ -11120,7 +11120,7 @@
     "associated_word_trad": "犵狫族",
     "associated_word_pinyin": "qi4 lao3 zu2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「犵黨」、「犵狫族」條。"
   },
   {
@@ -11204,7 +11204,7 @@
     "associated_word_trad": "踥踥",
     "associated_word_pinyin": "qie4 qie4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「踥蹀」、「踥踥」等條。"
   },
   {
@@ -11252,7 +11252,7 @@
     "associated_word_trad": "蕉萃",
     "associated_word_pinyin": "qiao2 cui4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「蕉萃」條。"
   },
   {
@@ -11372,7 +11372,7 @@
     "associated_word_trad": "嶔崎",
     "associated_word_pinyin": "qin1 qi2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "ADJ",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「嶔崎」、「嶔崟」等條。"
   },
   {
@@ -11408,7 +11408,7 @@
     "associated_word_trad": "蓁椒",
     "associated_word_pinyin": "qin2 jiao1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「蓁椒」條。"
   },
   {
@@ -11432,7 +11432,7 @@
     "associated_word_trad": "錆色",
     "associated_word_pinyin": "qiang1 se4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「錆色」條。"
   },
   {
@@ -11468,7 +11468,7 @@
     "associated_word_trad": "蘠蘼",
     "associated_word_pinyin": "qiang2 mi2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「蘠蘼」條。"
   },
   {
@@ -11744,7 +11744,7 @@
     "associated_word_trad": "惓惓",
     "associated_word_pinyin": "quan2 quan2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「惓惓」條。"
   },
   {
@@ -11900,7 +11900,7 @@
     "associated_word_trad": "窸窣",
     "associated_word_pinyin": "xi1 su4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "ADJ",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「窸窣」條。"
   },
   {
@@ -11924,7 +11924,7 @@
     "associated_word_trad": "木樨",
     "associated_word_pinyin": "mu4 xi1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "NOUN",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「木樨」條。"
   },
   {
@@ -12032,7 +12032,7 @@
     "associated_word_trad": "肸肸",
     "associated_word_pinyin": "xi4 xi4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「肸肸」、「肸蠁」等條。"
   },
   {
@@ -12044,7 +12044,7 @@
     "associated_word_trad": "肸蠁",
     "associated_word_pinyin": "xi4 xiang4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「肸肸」、「肸蠁」等條。"
   },
   {
@@ -12068,7 +12068,7 @@
     "associated_word_trad": "屭屭",
     "associated_word_pinyin": "xi4 xi4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「贔屭」、「屭屭」等條。"
   },
   {
@@ -12404,7 +12404,7 @@
     "associated_word_trad": "栙䉶",
     "associated_word_pinyin": "xiang2 shuang1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「栙䉶」條。"
   },
   {
@@ -12452,7 +12452,7 @@
     "associated_word_trad": "莕菜",
     "associated_word_pinyin": "xing4 cai4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「莕菜」條。"
   },
   {
@@ -12488,7 +12488,7 @@
     "associated_word_trad": "余余",
     "associated_word_pinyin": "xu2 xu2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「余余」、「余吾鎮」等條。"
   },
   {
@@ -12500,7 +12500,7 @@
     "associated_word_trad": "余吾鎮",
     "associated_word_pinyin": "xu2 wu2 zhen4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「余余」、「余吾鎮」等條。"
   },
   {
@@ -12536,7 +12536,7 @@
     "associated_word_trad": "芧栗",
     "associated_word_pinyin": "xu4 li4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「芧栗」條。"
   },
   {
@@ -12548,7 +12548,7 @@
     "associated_word_trad": "頊頊",
     "associated_word_pinyin": "xu4 xu4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「頊頊」、「顓頊」等條。"
   },
   {
@@ -12644,7 +12644,7 @@
     "associated_word_trad": "葷允",
     "associated_word_pinyin": "xun1 yun3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「葷粥」、「葷允」等條。"
   },
   {
@@ -12800,7 +12800,7 @@
     "associated_word_trad": "踶跂",
     "associated_word_pinyin": "zhi4 qi2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「踶跂」條。"
   },
   {
@@ -12836,7 +12836,7 @@
     "associated_word_trad": "挓挲",
     "associated_word_pinyin": "zha1 sha5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「挓挲」條。"
   },
   {
@@ -12884,7 +12884,7 @@
     "associated_word_trad": "霅溪",
     "associated_word_pinyin": "zha2 xi1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「霅溪」條。"
   },
   {
@@ -12968,7 +12968,7 @@
     "associated_word_trad": "摺子",
     "associated_word_pinyin": "zhe2 zi5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「摺子」條。"
   },
   {
@@ -13160,7 +13160,7 @@
     "associated_word_trad": "湞水",
     "associated_word_pinyin": "zhen1 shui3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「湞水」條。"
   },
   {
@@ -13172,7 +13172,7 @@
     "associated_word_trad": "溱水",
     "associated_word_pinyin": "zhen1 shui3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「溱水」、「溱溱」等條。"
   },
   {
@@ -13208,7 +13208,7 @@
     "associated_word_trad": "漳江",
     "associated_word_pinyin": "zhang1 jiang1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「漳江」條。"
   },
   {
@@ -13304,7 +13304,7 @@
     "associated_word_trad": "崢嶸",
     "associated_word_pinyin": "zheng1 rong2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「崢嶸」條。"
   },
   {
@@ -13544,7 +13544,7 @@
     "associated_word_trad": "訰訰",
     "associated_word_pinyin": "zhun4 zhun4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「訰訰」條。"
   },
   {
@@ -13628,7 +13628,7 @@
     "associated_word_trad": "荎藸",
     "associated_word_pinyin": "chi2 chu2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「荎藸」條。"
   },
   {
@@ -13724,7 +13724,7 @@
     "associated_word_trad": "呫囁",
     "associated_word_pinyin": "che4 zhe2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「呫囁」、「呫呫」、「呫嚅」等條。"
   },
   {
@@ -13736,7 +13736,7 @@
     "associated_word_trad": "呫呫",
     "associated_word_pinyin": "che4 che4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「呫囁」、「呫呫」、「呫嚅」等條。"
   },
   {
@@ -13748,7 +13748,7 @@
     "associated_word_trad": "呫嚅",
     "associated_word_pinyin": "che4 ru2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「呫囁」、「呫呫」、「呫嚅」等條。"
   },
   {
@@ -13868,7 +13868,7 @@
     "associated_word_trad": "嬋娟",
     "associated_word_pinyin": "chan2 juan1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「嬋連」、「嬋娟」等條。"
   },
   {
@@ -14048,7 +14048,7 @@
     "associated_word_trad": "倘佯",
     "associated_word_pinyin": "chang2 yang2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「倘佯」條。"
   },
   {
@@ -14120,7 +14120,7 @@
     "associated_word_trad": "滁河",
     "associated_word_pinyin": "chu2 he2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「滁河」、「滁縣」等條。"
   },
   {
@@ -14192,7 +14192,7 @@
     "associated_word_trad": "荎藸",
     "associated_word_pinyin": "chi2 chu2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「荎藸」條。"
   },
   {
@@ -14240,7 +14240,7 @@
     "associated_word_trad": "抓子兒",
     "associated_word_pinyin": "chua3 zir3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「抓子兒」條。"
   },
   {
@@ -14252,7 +14252,7 @@
     "associated_word_trad": "婥約",
     "associated_word_pinyin": "chuo4 yue1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「婥約」條。"
   },
   {
@@ -14312,7 +14312,7 @@
     "associated_word_trad": "鳲鳩",
     "associated_word_pinyin": "shi1 jiu1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "NOUN",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「鳲鳩」條。"
   },
   {
@@ -14324,7 +14324,7 @@
     "associated_word_trad": "拾翻",
     "associated_word_pinyin": "shi1 fan5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「拾翻」條。"
   },
   {
@@ -14444,7 +14444,7 @@
     "associated_word_trad": "挓挲",
     "associated_word_pinyin": "zha1 sha5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「挓挲」條。"
   },
   {
@@ -14456,7 +14456,7 @@
     "associated_word_trad": "阿闍梨",
     "associated_word_pinyin": "a1 she2 li2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「阿闍梨」條。"
   },
   {
@@ -14504,7 +14504,7 @@
     "associated_word_trad": "歙硯",
     "associated_word_pinyin": "she4 yan4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「歙縣」、「歙硯」等條。"
   },
   {
@@ -14612,7 +14612,7 @@
     "associated_word_trad": "剡溪",
     "associated_word_pinyin": "shan4 xi1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「剡溪」條。"
   },
   {
@@ -14756,7 +14756,7 @@
     "associated_word_trad": "胜鍵",
     "associated_word_pinyin": "sheng1 jian4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「胜鍵」、「雙胜類」等條。"
   },
   {
@@ -14840,7 +14840,7 @@
     "associated_word_trad": "沭河",
     "associated_word_pinyin": "shu4 he2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「沭河」條。"
   },
   {
@@ -14888,7 +14888,7 @@
     "associated_word_trad": "驌驦",
     "associated_word_pinyin": "su4 shuang1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「驌驦」條。"
   },
   {
@@ -14900,7 +14900,7 @@
     "associated_word_trad": "栙䉶",
     "associated_word_pinyin": "xiang2 shuang1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「栙䉶」條。"
   },
   {
@@ -15176,7 +15176,7 @@
     "associated_word_trad": "瑽瑢",
     "associated_word_pinyin": "cong1 rong2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「瑽瑢」條。"
   },
   {
@@ -15188,7 +15188,7 @@
     "associated_word_trad": "崢嶸",
     "associated_word_pinyin": "zheng1 rong2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「崢嶸」條。"
   },
   {
@@ -15200,7 +15200,7 @@
     "associated_word_trad": "蠑螺",
     "associated_word_pinyin": "rong2 luo2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「蠑螺」、「蠑螈」等條。"
   },
   {
@@ -15416,7 +15416,7 @@
     "associated_word_trad": "蹧蹋",
     "associated_word_pinyin": "zao1 ta5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「蹧蹋」、「蹧踐」等條。"
   },
   {
@@ -15428,7 +15428,7 @@
     "associated_word_trad": "蹧踐",
     "associated_word_pinyin": "zao1 jian5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「蹧蹋」、「蹧踐」等條。"
   },
   {
@@ -15524,7 +15524,7 @@
     "associated_word_trad": "繒繃",
     "associated_word_pinyin": "zeng4 beng3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「繒繃」條。"
   },
   {
@@ -15584,7 +15584,7 @@
     "associated_word_trad": "估倧",
     "associated_word_pinyin": "gu1 zong1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「估倧」條。"
   },
   {
@@ -15620,7 +15620,7 @@
     "associated_word_trad": "悾憁",
     "associated_word_pinyin": "kong3 zong3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「悾憁」、「憁恫」等條。"
   },
   {
@@ -15692,7 +15692,7 @@
     "associated_word_trad": "鳧茈",
     "associated_word_pinyin": "fu2 ci2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「鳧茈」條。"
   },
   {
@@ -15788,7 +15788,7 @@
     "associated_word_trad": "綷縩",
     "associated_word_pinyin": "cui4 cai4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「綷縩」條。"
   },
   {
@@ -15860,7 +15860,7 @@
     "associated_word_trad": "參錯",
     "associated_word_pinyin": "cen1 cuo4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "ADJ",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「參差」、「參錯」等條。"
   },
   {
@@ -15872,7 +15872,7 @@
     "associated_word_trad": "鶬鶊",
     "associated_word_pinyin": "cang1 geng1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「鶬鶊」、「鶬鴰」等條。"
   },
   {
@@ -15884,7 +15884,7 @@
     "associated_word_trad": "鶬鴰",
     "associated_word_pinyin": "cang1 gua1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「鶬鶊」、「鶬鴰」等條。"
   },
   {
@@ -15896,7 +15896,7 @@
     "associated_word_trad": "駔子",
     "associated_word_pinyin": "cang3 zi5",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「駔子」條。"
   },
   {
@@ -15944,7 +15944,7 @@
     "associated_word_trad": "猥獕",
     "associated_word_pinyin": "wei3 cui1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「猥獕」條。"
   },
   {
@@ -15968,7 +15968,7 @@
     "associated_word_trad": "脺液",
     "associated_word_pinyin": "cui4 ye4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「脺臟」、「脺液」等條。"
   },
   {
@@ -15992,7 +15992,7 @@
     "associated_word_trad": "瑽瑢",
     "associated_word_pinyin": "cong1 rong2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「瑽瑢」條。"
   },
   {
@@ -16064,7 +16064,7 @@
     "associated_word_trad": "洒家",
     "associated_word_pinyin": "sa3 jia1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "PRON",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「洒家」條。"
   },
   {
@@ -16184,7 +16184,7 @@
     "associated_word_trad": "擻抖抖",
     "associated_word_pinyin": "sou3 dou3 dou3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「抖擻」、「擻抖抖」等條。"
   },
   {
@@ -16244,7 +16244,7 @@
     "associated_word_trad": "涑水",
     "associated_word_pinyin": "su4 shui3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「涑水」條。"
   },
   {
@@ -16256,7 +16256,7 @@
     "associated_word_trad": "觳觫",
     "associated_word_pinyin": "hu2 su4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "VERB",
+    "associated_word_upos": "PART",
     "reference_text": "參見「觳觫」條。"
   },
   {
@@ -16340,7 +16340,7 @@
     "associated_word_trad": "驌驦",
     "associated_word_pinyin": "su4 shuang1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「驌驦」條。"
   },
   {
@@ -16496,7 +16496,7 @@
     "associated_word_trad": "猢猻",
     "associated_word_pinyin": "hu2 sun1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「猢猻」條。"
   },
   {
@@ -16508,7 +16508,7 @@
     "associated_word_trad": "薞蕪",
     "associated_word_pinyin": "sun1 wu2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「薞蕪」條。"
   },
   {
@@ -16676,7 +16676,7 @@
     "associated_word_trad": "靉靉",
     "associated_word_pinyin": "ai4 ai4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「靉靆」、「靉靉」等條。"
   },
   {
@@ -16748,7 +16748,7 @@
     "associated_word_trad": "媕婀",
     "associated_word_pinyin": "an1 e1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「媕婀」條。"
   },
   {
@@ -16832,7 +16832,7 @@
     "associated_word_trad": "蛜威",
     "associated_word_pinyin": "yi1 wei1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「蛜威」條。"
   },
   {
@@ -17036,7 +17036,7 @@
     "associated_word_trad": "銚芅",
     "associated_word_pinyin": "yao2 yi4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「銚芅」條。"
   },
   {
@@ -17060,7 +17060,7 @@
     "associated_word_trad": "洩洩",
     "associated_word_pinyin": "yi4 yi4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "ADJ",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「洩洩」條。"
   },
   {
@@ -17120,7 +17120,7 @@
     "associated_word_trad": "泄泄",
     "associated_word_pinyin": "yi4 yi4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "ADJ",
+    "associated_word_upos": "VERB",
     "reference_text": "參見「泄沓」、「泄泄」等條。"
   },
   {
@@ -17216,7 +17216,7 @@
     "associated_word_trad": "哼唷",
     "associated_word_pinyin": "heng1 yo1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADV",
     "reference_text": "參見「哼唷」條。"
   },
   {
@@ -17300,7 +17300,7 @@
     "associated_word_trad": "岌嶪",
     "associated_word_pinyin": "ji2 ye4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「岌嶪」條。"
   },
   {
@@ -17360,7 +17360,7 @@
     "associated_word_trad": "僬僥",
     "associated_word_pinyin": "jiao1 yao2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「僬僥」條。"
   },
   {
@@ -17552,7 +17552,7 @@
     "associated_word_trad": "懨懨",
     "associated_word_pinyin": "yan1 yan1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「懨懨」條。"
   },
   {
@@ -17636,7 +17636,7 @@
     "associated_word_trad": "媕婀",
     "associated_word_pinyin": "an1 e1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「媕婀」條。"
   },
   {
@@ -17696,7 +17696,7 @@
     "associated_word_trad": "氤氳",
     "associated_word_pinyin": "yin1 yun1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「氤氳」條。"
   },
   {
@@ -17792,7 +17792,7 @@
     "associated_word_trad": "檃栝",
     "associated_word_pinyin": "yin3 gua1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「檃栝」條。"
   },
   {
@@ -17828,7 +17828,7 @@
     "associated_word_trad": "瓔珞",
     "associated_word_pinyin": "ying1 luo4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「瓔珞」條。"
   },
   {
@@ -17900,7 +17900,7 @@
     "associated_word_trad": "潁河",
     "associated_word_pinyin": "ying3 he2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「潁河」條。"
   },
   {
@@ -17924,7 +17924,7 @@
     "associated_word_trad": "浯水",
     "associated_word_pinyin": "wu2 shui3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「浯水」條。"
   },
   {
@@ -18032,7 +18032,7 @@
     "associated_word_trad": "阢隉",
     "associated_word_pinyin": "wu4 nie4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「阢隉」條。"
   },
   {
@@ -18080,7 +18080,7 @@
     "associated_word_trad": "婺女",
     "associated_word_pinyin": "wu4 nu:3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「婺女」、「婺川」等條。"
   },
   {
@@ -18332,7 +18332,7 @@
     "associated_word_trad": "蛜蝛",
     "associated_word_pinyin": "yi1 wei1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「蛜蝛」條。"
   },
   {
@@ -18344,7 +18344,7 @@
     "associated_word_trad": "濰河",
     "associated_word_pinyin": "wei2 he2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「濰河」條。"
   },
   {
@@ -18368,7 +18368,7 @@
     "associated_word_trad": "洧河",
     "associated_word_pinyin": "wei3 he2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「洧河」條。"
   },
   {
@@ -18464,7 +18464,7 @@
     "associated_word_trad": "琬琰",
     "associated_word_pinyin": "wan3 yan3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "NOUN",
+    "associated_word_upos": "PROPN",
     "reference_text": "參見「琬圭」、「琬琰」等條。"
   },
   {
@@ -18536,7 +18536,7 @@
     "associated_word_trad": "轀輬",
     "associated_word_pinyin": "wen1 liang2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「轀輬」、「轀車」等條。"
   },
   {
@@ -18548,7 +18548,7 @@
     "associated_word_trad": "轀車",
     "associated_word_pinyin": "wen1 che1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「轀輬」、「轀車」等條。"
   },
   {
@@ -18704,7 +18704,7 @@
     "associated_word_trad": "艅艎",
     "associated_word_pinyin": "yu2 huang2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「艅艎」條。"
   },
   {
@@ -18800,7 +18800,7 @@
     "associated_word_trad": "齟齬",
     "associated_word_pinyin": "ju3 yu3",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「齟齬」條。"
   },
   {
@@ -18872,7 +18872,7 @@
     "associated_word_trad": "鴝鵒",
     "associated_word_pinyin": "qu2 yu4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「鴝鵒」條。"
   },
   {
@@ -19052,7 +19052,7 @@
     "associated_word_trad": "螈蠶",
     "associated_word_pinyin": "yuan2 can2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「蠑螈」、「螈蠶」等條。"
   },
   {
@@ -19076,7 +19076,7 @@
     "associated_word_trad": "氤氳",
     "associated_word_pinyin": "yin1 yun1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "ADJ",
     "reference_text": "參見「氤氳」條。"
   },
   {
@@ -19088,7 +19088,7 @@
     "associated_word_trad": "蕓薹",
     "associated_word_pinyin": "yun2 tai2",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「蕓薹」、「蕓輝」等條。"
   },
   {
@@ -19124,7 +19124,7 @@
     "associated_word_trad": "篔簹",
     "associated_word_pinyin": "yun2 dang1",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "PROPN",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「篔簹」條。"
   },
   {
@@ -19220,7 +19220,7 @@
     "associated_word_trad": "屯留縣",
     "associated_word_pinyin": "chun2 liu2 xian4",
     "associated_word_zh_pos": "",
-    "associated_word_upos": "",
+    "associated_word_upos": "NOUN",
     "reference_text": "參見「屯留縣」條。"
   },
   {

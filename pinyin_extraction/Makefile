@@ -28,7 +28,7 @@ LLM_SAMPLES := $(OUTPUT_DIR)/llm_eval_samples.tsv
 CATEGORIES_FILE := ChatGPT\ Acceptable\ Categories\ ABCDEF.txt
 LLM_CACHE := $(OUTPUT_DIR)/llm_predictions_cache.json
 
-.PHONY: all cedict sample-cedict moedict sample-moedict sample-both llm sample-llm phrase-filter pos-enrich prompts clean
+.PHONY: all cedict sample-cedict moedict sample-moedict sample-both llm sample-llm phrase-filter pos-enrich update-frequencies prompts clean
 
 # Run entire end-to-end pipeline
 all: cedict sample-cedict moedict sample-moedict sample-both llm sample-llm pos-enrich
@@ -118,6 +118,10 @@ phrase-filter:
 # Step 8: Universal Dependencies POS Enrichment & Phrase Sanitation
 pos-enrich: phrase-filter
 	$(PYTHON) $(SCRIPTS_DIR)/enrich_headword_pos.py --apply
+
+# Step 9: Refresh Corpus Frequencies and UPOS from Re-parsed Treebanks
+update-frequencies:
+	$(PYTHON) $(SCRIPTS_DIR)/update_corpus_frequencies.py
 
 clean:
 	$(PYTHON) -c "import shutil, os; shutil.rmtree(r'$(OUTPUT_DIR)', ignore_errors=True)"

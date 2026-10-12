@@ -58,7 +58,7 @@ except ImportError:
 PREFIXES: Set[str] = {"第", "啊"}
 INFIXES: Set[str] = {"得", "不"}
 DERIVATIONAL_SUFFIXES: Set[str] = {"子", "儿", "头", "巴", "化", "性", "者"}
-GRAMMATICAL_SUFFIXES: Set[str] = {"了", "着", "过", "们", "门"}
+GRAMMATICAL_SUFFIXES: Set[str] = {"了", "着", "过", "们", "們"}
 ALL_SUFFIXES: Set[str] = DERIVATIONAL_SUFFIXES | GRAMMATICAL_SUFFIXES
 
 

@@ -18,12 +18,23 @@ except ImportError:
 def flush_batch(pipeline, batch, outfile, log_fh, processed, total, start_time):
     if not batch:
         return processed
-    # Trankit expects a single document string (sentences separated by newlines)
-    # or a list-of-lists (for pre-tokenized input). Pass as a plain string.
-    doc = pipeline('\n'.join(batch))
-    conllu_str = trankit2conllu(doc)
-    if conllu_str:
-        outfile.write(conllu_str)
+
+    conllu_chunks = []
+    for sent in batch:
+        try:
+            # Process each individual line as an independent sentence
+            doc = pipeline(sent, is_sent=True)
+            conllu_str = trankit2conllu(doc)
+            if conllu_str:
+                conllu_chunks.append(conllu_str.strip() + '\n\n')
+        except Exception as e:
+            if log_fh:
+                log_fh.write(f"Warning: Failed to parse sentence '{sent[:30]}...': {e}\n")
+
+    if conllu_chunks:
+        outfile.write(''.join(conllu_chunks))
+        outfile.flush()
+
     processed += len(batch)
 
     elapsed = time.time() - start_time

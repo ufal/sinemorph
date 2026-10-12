@@ -232,13 +232,32 @@ def batch_import(
     """Imports headwords in batches using UNWIND and MERGE."""
     cypher_merge = f"""
     UNWIND $batch AS item
-    MERGE (w:{label} {{headword: item.headword}})
-    SET w.pinyin = item.pinyin,
-        w.freq_ppm = item.freq_ppm,
-        w.main_pos = item.main_pos,
+    CALL (item) {{
+        OPTIONAL MATCH (cand:{label})
+        WHERE cand.headword = item.headword
+          AND (cand.is_ambiguous = true OR (cand.is_ambiguous = false AND cand.pos_weight IS NULL AND NOT ()-[:word_ambiguity]->(cand)))
+        WITH item, cand
+        CALL (item, cand) {{
+            WITH item, cand
+            WHERE cand IS NOT NULL
+            RETURN cand AS w
+            UNION
+            WITH item, cand
+            WHERE cand IS NULL
+            CREATE (new_w:{label} {{headword: item.headword, is_ambiguous: false}})
+            RETURN new_w AS w
+        }}
+        RETURN w
+    }}
+    SET w.freq_ppm = item.freq_ppm,
         w.pos_distrib = item.pos_distrib,
         w.ambiguous_construction = item.ambiguous_construction,
         w.`ambiguous construction` = item.ambiguous_construction
+    WITH w, item
+    WHERE w.is_ambiguous = false OR w.is_ambiguous IS NULL
+    SET w.pinyin = item.pinyin,
+        w.main_pos = item.main_pos,
+        w.word_id = coalesce(w.word_id, item.headword + '_' + item.pinyin)
     """
 
     total = len(records)

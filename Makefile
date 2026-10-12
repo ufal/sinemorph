@@ -50,6 +50,7 @@ INTERCORP_CONLLU_SIMPLIFIED := $(DATA_PROCESSED)/intercorp/intercorp_combined_si
 LEIPZIG := $(DATA_PROCESSED)/leipzig/leipzig_pos_frequencies.tsv
 MOEDICT := $(DATA_RAW)/moedict/moedict.csv
 WIKTIONARY := $(DATA_RAW)/wiktionary/zh-extract.jsonl
+SINEMORPH_06 := sinemorph-0.6.tsv
 
 # Interim and Processed outputs
 UNIFIED_TSV := $(DATA_INTERIM)/unified_lemmas.tsv
@@ -253,7 +254,7 @@ extract-bad-morphs:
 	$(PYTHON) $(SCRIPTS)/extract_bad_morphs.py --input "data/raw/error_morph_removal/Tříznaková slova a existence jejich podřetězců jako samostatných slov - new ann. for B..csv" --output $(BAD_MORPHS)
 
 # Filter the unified TSV using bad morphs and baseline score validation
-filter-unified: extract-bad-morphs
+filter-unified: build-unified extract-bad-morphs
 	$(PYTHON) $(SCRIPTS)/filter_unified_tsv.py --input $(UNIFIED_TSV) --output $(FILTERED_TSV) --filter-list $(BAD_MORPHS)
 
 # Filter out words listed in the CEDICT filter proposals (idioms, variants, literary, etc.)
@@ -324,7 +325,32 @@ treebank-pos:
 pinyin:
 	$(MAKE) -C pinyin_extraction all
 
+# ==============================================================================
+# Pipeline Stage 5: Release Datasets & Downstream Orchestration
+# ==============================================================================
+# Update sinemorph-0.6.tsv with newly calculated Leipzig and Intercorp frequencies
+update-sinemorph $(SINEMORPH_06): $(LEIPZIG) $(INTERCORP)
+	$(MAKE) -C pinyin_extraction update-frequencies
+
+# Master target to run all downstream steps following corpus re-tagging
+downstream: $(LEIPZIG) $(DATA_INTERIM)/leipzig.tsv build-unified threelettersubstrings treebank-filter update-sinemorph
+	@echo "All downstream processing and sinemorph-0.6 update completed successfully."
+
+# Ingest updated Sinemorph 0.6 dataset, frequencies, and ambiguities into Neo4j
+update-neo4j: $(SINEMORPH_06)
+	$(PYTHON) neo4j/import_words.py
+	$(PYTHON) neo4j/split_ambiguous_words.py
+	$(PYTHON) neo4j/split_pos_ambiguous_words.py
+	$(PYTHON) neo4j/extract_word_derivation_pairs.py
+	$(PYTHON) neo4j/connect_word_derivations.py
+	$(PYTHON) neo4j/set_ambiguous_construction.py
+
+# Generate Table 2 and the 8 appendix LaTeX tables for the paper
+tables paper-tables: $(SINEMORPH_06) $(UNIFIED_TSV)
+	$(PYTHON) scripts/compute_paper_tables.py
+
 clean:
 	$(PYTHON_SYSTEM) -c "import shutil, os; [shutil.rmtree(d, ignore_errors=True) for d in [r'$(DATA_INTERIM)', 'cache']]; os.makedirs(r'$(DATA_INTERIM)', exist_ok=True); os.makedirs(r'$(DATA_PROCESSED)', exist_ok=True)"
 
-.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified cedict-filter treebank-filter filter-score append-signatures filter-all filter-except-score extract-morphemes calculate-similarity clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig freq-intercorp treebank-pos split-subtitles tag-intercorp combine-intercorp calculate-coverage pinyin
+.PHONY: all data-raw init threelettersubstrings extract-bad-morphs filter-unified cedict-filter treebank-filter filter-score append-signatures filter-all filter-except-score extract-morphemes calculate-similarity clean build-unified prepare-leipzig filter-leipzig tag-leipzig freq-leipzig freq-intercorp treebank-pos split-subtitles tag-intercorp combine-intercorp calculate-coverage pinyin downstream update-sinemorph update-neo4j tables paper-tables
+

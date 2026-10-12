@@ -69,7 +69,7 @@ except ImportError:
 PREFIXES: Set[str] = {"第", "啊"}
 INFIXES: Set[str] = {"得", "不"}
 DERIVATIONAL_SUFFIXES: Set[str] = {"子", "儿", "头", "巴", "化", "性", "者"}
-GRAMMATICAL_SUFFIXES: Set[str] = {"了", "着", "过", "们", "门"}
+GRAMMATICAL_SUFFIXES: Set[str] = {"了", "着", "过", "们", "們"}
 ALL_SUFFIXES: Set[str] = DERIVATIONAL_SUFFIXES | GRAMMATICAL_SUFFIXES
 
 
@@ -374,6 +374,8 @@ def update_standard_and_tone_words(
     cypher_update = """
     UNWIND $batch AS item
     MATCH (w:word {headword: item.headword})
+    WHERE (w.is_ambiguous = false OR w.is_ambiguous IS NULL)
+      AND w.pos_weight IS NULL
     SET w.word_id = item.word_id,
         w.is_ambiguous = false
     """
@@ -420,7 +422,9 @@ def execute_word_splits(
        OR (p.headword = item.headword AND (p.word_id IS NULL OR p.word_id = item.headword))
     SET p.pinyin = '#AMBIGUOUS',
         p.word_id = item.parent_word_id,
-        p.is_ambiguous = true
+        p.is_ambiguous = true,
+        p.freq_ppm = item.freq_ppm,
+        p.pos_distrib = item.pos_distrib
     """
 
     # Step 2: Create child nodes & [:word_ambiguity] relationships: (parent)-[:word_ambiguity]->(child)
@@ -430,13 +434,13 @@ def execute_word_splits(
     WITH parent, item
     UNWIND item.children AS child_data
     MERGE (child:word {word_id: child_data.word_id})
-    ON CREATE SET child.headword = item.headword,
-                  child.pinyin = child_data.child_pinyin,
-                  child.main_pos = child_data.resolved_pos,
-                  child.freq_ppm = item.freq_ppm,
-                  child.is_ambiguous = false,
-                  child.ambiguous_construction = parent.ambiguous_construction,
-                  child.`ambiguous construction` = parent.`ambiguous construction`
+    SET child.headword = item.headword,
+        child.pinyin = child_data.child_pinyin,
+        child.main_pos = child_data.resolved_pos,
+        child.freq_ppm = item.freq_ppm,
+        child.is_ambiguous = false,
+        child.ambiguous_construction = parent.ambiguous_construction,
+        child.`ambiguous construction` = parent.`ambiguous construction`
     MERGE (parent)-[:word_ambiguity]->(child)
     """
 
