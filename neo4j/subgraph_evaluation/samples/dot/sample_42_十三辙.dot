@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_十三" [label="十三\nshi2 san1 NUM", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "word_十三辙" [label="十三辙\nshi2 san1 zhe2 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_十" [label="十\nshi2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_三" [label="三\nsan1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_辙" [label="辙\nzhe2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_十三辙" -> "word_十三" [label="compound_of (辙, root)", color="#00796B", style="solid"];
+    "word_十三" -> "morph_十" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_十三" -> "morph_三" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_十三辙" -> "morph_十" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_十三辙" -> "morph_三" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_十三辙" -> "morph_辙" [label="pos:2 [root]", color="#78909C", style="dashed"];
+}

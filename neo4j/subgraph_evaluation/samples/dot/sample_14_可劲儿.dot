@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_可劲儿" [label="可劲儿\nke3 jin4 r5 ADV", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "word_可劲" [label="可劲\nke3 jin4 ADJ", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "morph_可" [label="可\nke3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_劲" [label="劲\njin4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_儿" [label="儿\nr5", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_可劲儿" -> "word_可劲" [label="derived_from (儿, suffix)", color="#1565C0", style="solid"];
+    "word_可劲儿" -> "morph_可" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_可劲儿" -> "morph_劲" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_可劲儿" -> "morph_儿" [label="pos:2 [suffix]", color="#78909C", style="dashed"];
+    "word_可劲" -> "morph_可" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_可劲" -> "morph_劲" [label="pos:1 [root]", color="#78909C", style="dashed"];
+}

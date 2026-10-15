@@ -1,0 +1,14 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_荎藸" [label="荎藸\nchi2 chu2 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_荎藸" [label="荎藸\nchi2 chu2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_荎" [label="荎\nchi2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_藸" [label="藸\nchu2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_荎藸" -> "morph_荎藸" [label="pos:0 [cranberry_root]", color="#78909C", style="dashed"];
+    "morph_荎" -> "morph_荎藸" [label="combines_into (pos 0)", color="#78909C", style="solid"];
+    "morph_藸" -> "morph_荎藸" [label="combines_into (pos 1)", color="#78909C", style="solid"];
+}

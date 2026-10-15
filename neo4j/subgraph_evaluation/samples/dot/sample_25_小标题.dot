@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_小标题" [label="小标题\nxiao3 biao1 ti2 VERB", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "word_标题" [label="标题\nbiao1 ti2 NOUN", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "morph_小" [label="小\nxiao3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_标" [label="标\nbiao1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_题" [label="题\nti2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_小标题" -> "word_标题" [label="derived_from (小, prefix)", color="#1565C0", style="solid"];
+    "word_小标题" -> "morph_小" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_小标题" -> "morph_标" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_小标题" -> "morph_题" [label="pos:2 [root]", color="#78909C", style="dashed"];
+    "word_标题" -> "morph_标" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_标题" -> "morph_题" [label="pos:1 [root]", color="#78909C", style="dashed"];
+}

@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_解析" [label="解析\njie3 xi1 VERB", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "word_解析度" [label="解析度\njie3 xi1 du4 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_解" [label="解\njie3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_析" [label="析\nxi1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_度" [label="度\ndu4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_解析度" -> "word_解析" [label="derived_from (度, suffix)", color="#1565C0", style="solid"];
+    "word_解析" -> "morph_解" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_解析" -> "morph_析" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_解析度" -> "morph_解" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_解析度" -> "morph_析" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_解析度" -> "morph_度" [label="pos:2 [root]", color="#78909C", style="dashed"];
+}

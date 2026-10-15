@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_表面" [label="表面\nbiao3 mian4 NOUN", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "word_表面化" [label="表面化\nbiao3 mian4 hua4 VERB", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_表" [label="表\nbiao3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_面" [label="面\nmian4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_化" [label="化\nhua4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_表面化" -> "word_表面" [label="derived_from (化, suffix)", color="#1565C0", style="solid"];
+    "word_表面" -> "morph_表" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_表面" -> "morph_面" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_表面化" -> "morph_表" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_表面化" -> "morph_面" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_表面化" -> "morph_化" [label="pos:2 [suffix]", color="#78909C", style="dashed"];
+}

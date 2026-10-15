@@ -1,0 +1,26 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_橄榄" [label="橄榄\ngan3 lan3 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "word_橄榄油" [label="橄榄油\ngan3 lan3 you2 NOUN", fillcolor="#F3E5F5", color="#7B1FA2", penwidth=1.5];
+    "word_橄榄枝" [label="橄榄枝\ngan3 lan3 zhi1 NOUN", fillcolor="#F3E5F5", color="#7B1FA2", penwidth=1.5];
+    "morph_橄榄" [label="橄榄\ngan3 lan3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_橄" [label="橄\ngan3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_榄" [label="榄\nlan3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_油" [label="油\nyou2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_枝" [label="枝\nzhi1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_橄榄油" -> "word_橄榄" [label="compound_of (油, root)", color="#00796B", style="solid"];
+    "word_橄榄枝" -> "word_橄榄" [label="compound_of (枝, root)", color="#00796B", style="solid"];
+    "word_橄榄" -> "morph_橄榄" [label="pos:0 [cranberry_root]", color="#78909C", style="dashed"];
+    "morph_橄" -> "morph_橄榄" [label="combines_into (pos 0)", color="#78909C", style="solid"];
+    "morph_榄" -> "morph_橄榄" [label="combines_into (pos 1)", color="#78909C", style="solid"];
+    "word_橄榄油" -> "morph_橄" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_橄榄油" -> "morph_榄" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_橄榄油" -> "morph_油" [label="pos:2 [root]", color="#78909C", style="dashed"];
+    "word_橄榄枝" -> "morph_橄" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_橄榄枝" -> "morph_榄" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_橄榄枝" -> "morph_枝" [label="pos:2 [root]", color="#78909C", style="dashed"];
+}

@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_闹新房" [label="闹新房\nnao4 xin1 fang2 VERB", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "word_新房" [label="新房\nxin1 fang2 NOUN", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "morph_闹" [label="闹\nnao4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_新" [label="新\nxin1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_房" [label="房\nfang2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_闹新房" -> "word_新房" [label="compound_of (闹, root)", color="#00796B", style="solid"];
+    "word_闹新房" -> "morph_闹" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_闹新房" -> "morph_新" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_闹新房" -> "morph_房" [label="pos:2 [root]", color="#78909C", style="dashed"];
+    "word_新房" -> "morph_新" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_新房" -> "morph_房" [label="pos:1 [root]", color="#78909C", style="dashed"];
+}

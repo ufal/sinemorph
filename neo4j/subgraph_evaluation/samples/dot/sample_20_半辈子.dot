@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_辈子" [label="辈子\nbei4 zi5 NOUN", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "word_半辈子" [label="半辈子\nban4 bei4 zi5 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_辈" [label="辈\nbei4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_子" [label="子\nzi5", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_半" [label="半\nban4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_半辈子" -> "word_辈子" [label="derived_from (半, prefix)", color="#1565C0", style="solid"];
+    "word_辈子" -> "morph_辈" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_辈子" -> "morph_子" [label="pos:1 [suffix]", color="#78909C", style="dashed"];
+    "word_半辈子" -> "morph_半" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_半辈子" -> "morph_辈" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_半辈子" -> "morph_子" [label="pos:2 [suffix]", color="#78909C", style="dashed"];
+}

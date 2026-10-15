@@ -1,0 +1,14 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_芎䓖" [label="芎䓖\nxiong1 qiong2 / qiong1 qiong2 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_芎䓖" [label="芎䓖\nqiong1 qiong2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_芎" [label="芎\nqiong1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_䓖" [label="䓖\nqiong2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_芎䓖" -> "morph_芎䓖" [label="pos:0 [cranberry_root]", color="#78909C", style="dashed"];
+    "morph_芎" -> "morph_芎䓖" [label="combines_into (pos 0)", color="#78909C", style="solid"];
+    "morph_䓖" -> "morph_芎䓖" [label="combines_into (pos 1)", color="#78909C", style="solid"];
+}

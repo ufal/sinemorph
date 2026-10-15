@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_杂音" [label="杂音\nza2 yin1 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "word_心杂音" [label="心杂音\nxin1 za2 yin1 NOUN", fillcolor="#F3E5F5", color="#7B1FA2", penwidth=1.5];
+    "morph_杂" [label="杂\nza2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_音" [label="音\nyin1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_心" [label="心\nxin1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_心杂音" -> "word_杂音" [label="compound_of (心, root)", color="#00796B", style="solid"];
+    "word_杂音" -> "morph_杂" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_杂音" -> "morph_音" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_心杂音" -> "morph_心" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_心杂音" -> "morph_杂" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_心杂音" -> "morph_音" [label="pos:2 [root]", color="#78909C", style="dashed"];
+}

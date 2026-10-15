@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_绝缘体" [label="绝缘体\njue2 yuan2 ti3 NOUN", fillcolor="#F3E5F5", color="#7B1FA2", penwidth=1.5];
+    "word_绝缘" [label="绝缘\njue2 yuan2 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_绝" [label="绝\njue2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_缘" [label="缘\nyuan2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_体" [label="体\nti3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_绝缘体" -> "word_绝缘" [label="compound_of (体, bound_root)", color="#00796B", style="solid"];
+    "word_绝缘体" -> "morph_绝" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_绝缘体" -> "morph_缘" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_绝缘体" -> "morph_体" [label="pos:2 [root]", color="#78909C", style="dashed"];
+    "word_绝缘" -> "morph_绝" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_绝缘" -> "morph_缘" [label="pos:1 [root]", color="#78909C", style="dashed"];
+}

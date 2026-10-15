@@ -404,3 +404,10 @@ python neo4j/set_ambiguous_construction.py
 ```
 
 * **`neo4j/output/word_ambiguous_construction.tsv`**: Full catalog of 123,407 words with columns `headword`, `char_length`, `ambiguous_construction`, and `reason`.
+
+### G. Subgraph Quality Evaluation & Image Export
+Extracts and freezes a representative sample of 50 subgraphs for quality assessment, manual error classification, and regression tracking:
+- See **[`neo4j/subgraph_evaluation/README.md`](subgraph_evaluation/README.md)** for full documentation, visual conventions, and annotation protocols.
+- Runs via `python neo4j/subgraph_evaluation/export_sample_subgraphs.py`.
+- Generates frozen JSON data, 100 PNG/SVG diagrams, Graphviz `.dot` files, an interactive gallery (`index.html`), and annotation sheets (`.tsv`, `.csv`).
+

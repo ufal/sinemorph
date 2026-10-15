@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SineMorph 0.6 - Quality Evaluation & Subgraph Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1565c0;
+            --primary-light: #e3f2fd;
+            --success: #2e7d32;
+            --warning: #f57f17;
+            --danger: #c62828;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding: 24px;
+            line-height: 1.5;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a8a, #0284c7);
+            color: white;
+            padding: 28px 32px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.2);
+        }
+        .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+        .header p { color: #e0f2fe; font-size: 14px; max-width: 800px; }
+        .stats-bar {
+            display: flex; gap: 16px; margin-top: 20px; flex-wrap: wrap;
+        }
+        .stat-badge {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            padding: 6px 14px; border-radius: 20px;
+            font-size: 13px; font-weight: 500;
+        }
+        .toolbar {
+            display: flex; gap: 12px; margin-bottom: 20px; align-items: center; flex-wrap: wrap;
+            background: var(--card-bg); padding: 14px 18px; border-radius: 10px; border: 1px solid var(--border);
+        }
+        .search-box {
+            flex: 1; min-width: 200px; padding: 8px 14px; border: 1px solid var(--border);
+            border-radius: 8px; font-size: 14px; outline: none;
+        }
+        .filter-select {
+            padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: white;
+        }
+        .btn {
+            padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+            border: none; transition: all 0.2s;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: #0d47a1; }
+        .btn-export { background: var(--success); color: white; }
+        .btn-export:hover { background: #1b5e20; }
+
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px;
+        }
+        .card {
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+            overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.1);
+        }
+        .card-header {
+            padding: 14px 18px; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .card-title { font-size: 17px; font-weight: 700; color: #1e293b; }
+        .card-badge {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            padding: 3px 8px; border-radius: 6px; background: var(--primary-light); color: var(--primary);
+        }
+        .card-img-container {
+            background: #ffffff; padding: 12px; text-align: center; border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+        .card-img {
+            max-width: 100%; height: 210px; object-fit: contain;
+        }
+        .card-body { padding: 14px 18px; font-size: 13px; flex: 1; }
+        .card-summary { color: var(--text-muted); margin-bottom: 12px; }
+        
+        .annotation-area {
+            background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
+        }
+        .annotation-area select, .annotation-area input {
+            width: 100%; padding: 6px 10px; margin-top: 6px; font-size: 12px;
+            border: 1px solid var(--border); border-radius: 6px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px); z-index: 1000;
+            justify-content: center; align-items: center; padding: 24px;
+        }
+        .modal-content {
+            background: white; border-radius: 14px; max-width: 1100px; width: 100%; max-height: 90vh;
+            display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .modal-header {
+            padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between;
+            align-items: center; font-weight: 700; font-size: 18px;
+        }
+        .modal-body {
+            padding: 20px; overflow-y: auto; text-align: center; background: #fafafa;
+        }
+        .modal-body img {
+            max-width: 100%; height: auto; border-radius: 8px;
+        }
+        .close-btn { font-size: 24px; cursor: pointer; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>SineMorph 0.6 - Quality Evaluation Sample Gallery</h1>
+        <p>A frozen, representative sample of 50 subgraphs delimited for morphological quality annotation. Inspect word derivations, cranberry compounding, and morpheme attachments.</p>
+        <div class="stats-bar">
+            <span class="stat-badge">Sample Size: 50 Subgraphs</span>
+            <span class="stat-badge">Coverage: Suffix Derivations, Compounds, Cranberry, Multi-Hop</span>
+            <span class="stat-badge">Status: Frozen for Annotation</span>
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <input type="text" id="searchInput" class="search-box" placeholder="Search headword or pinyin...">
+        <select id="categoryFilter" class="filter-select">
+            <option value="ALL">All Categories</option>
+            <option value="affix_derivation">Affix Derivations (-化, -性, -儿, etc.)</option>
+            <option value="root_compound">Root Compounds</option>
+            <option value="multi_hop_chain">Multi-Hop Chains</option>
+            <option value="cranberry_monomorphemic">Cranberry Morphemes</option>
+            <option value="root_base_with_descendants">Base Words</option>
+        </select>
+        <button class="btn btn-export" onclick="exportAnnotationsTSV()">Download Annotations (TSV)</button>
+        <button class="btn btn-primary" onclick="window.print()">Print Report / PDF</button>
+    </div>
+
+    <div class="grid" id="sampleGrid"></div>
+
+    <!-- Modal for full size inspection -->
+    <div class="modal" id="imageModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <span id="modalTitle">Sample Inspection</span>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img id="modalImg" src="" alt="Sample Subgraph">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const samples = [{"sample_id": 1, "seed": "核轰炸", "category": "multi_hop_chain", "num_nodes": 7, "num_edges": 11, "summary": "Seed: 核轰炸 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2", "image": "images/sample_01_核轰炸.svg", "png_image": "images/sample_01_核轰炸.png"}, {"sample_id": 2, "seed": "打击乐", "category": "multi_hop_chain", "num_nodes": 7, "num_edges": 11, "summary": "Seed: 打击乐 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2", "image": "images/sample_02_打击乐.svg", "png_image": "images/sample_02_打击乐.png"}, {"sample_id": 3, "seed": "一大早", "category": "multi_hop_chain", "num_nodes": 7, "num_edges": 11, "summary": "Seed: 一大早 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2", "image": "images/sample_03_一大早.svg", "png_image": "images/sample_03_一大早.png"}, {"sample_id": 4, "seed": "天文学", "category": "multi_hop_chain", "num_nodes": 7, "num_edges": 11, "summary": "Seed: 天文学 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2", "image": "images/sample_04_天文学.svg", "png_image": "images/sample_04_天文学.png"}, {"sample_id": 5, "seed": "走背字", "category": "multi_hop_chain", "num_nodes": 7, "num_edges": 11, "summary": "Seed: 走背字 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2", "image": "images/sample_05_走背字.svg", "png_image": "images/sample_05_走背字.png"}, {"sample_id": 6, "seed": "透视画", "category": "multi_hop_chain", "num_nodes": 7, "num_edges": 11, "summary": "Seed: 透视画 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2", "image": "images/sample_06_透视画.svg", "png_image": "images/sample_06_透视画.png"}, {"sample_id": 7, "seed": "咖啡馆", "category": "multi_hop_chain", "num_nodes": 7, "num_edges": 11, "summary": "Seed: 咖啡馆 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2", "image": "images/sample_07_咖啡馆.svg", "png_image": "images/sample_07_咖啡馆.png"}, {"sample_id": 8, "seed": "瓜子脸", "category": "multi_hop_chain", "num_nodes": 7, "num_edges": 11, "summary": "Seed: 瓜子脸 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2", "image": "images/sample_08_瓜子脸.svg", "png_image": "images/sample_08_瓜子脸.png"}, {"sample_id": 9, "seed": "解析度", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 解析度 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_09_解析度.svg", "png_image": "images/sample_09_解析度.png"}, {"sample_id": 10, "seed": "找碴儿", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 找碴儿 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_10_找碴儿.svg", "png_image": "images/sample_10_找碴儿.png"}, {"sample_id": 11, "seed": "典型化", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 典型化 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_11_典型化.svg", "png_image": "images/sample_11_典型化.png"}, {"sample_id": 12, "seed": "中毒性", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 中毒性 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_12_中毒性.svg", "png_image": "images/sample_12_中毒性.png"}, {"sample_id": 13, "seed": "男人家", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 男人家 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_13_男人家.svg", "png_image": "images/sample_13_男人家.png"}, {"sample_id": 14, "seed": "可劲儿", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 可劲儿 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_14_可劲儿.svg", "png_image": "images/sample_14_可劲儿.png"}, {"sample_id": 15, "seed": "症状性", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 症状性 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_15_症状性.svg", "png_image": "images/sample_15_症状性.png"}, {"sample_id": 16, "seed": "表面化", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 表面化 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_16_表面化.svg", "png_image": "images/sample_16_表面化.png"}, {"sample_id": 17, "seed": "格式化", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 格式化 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_17_格式化.svg", "png_image": "images/sample_17_格式化.png"}, {"sample_id": 18, "seed": "潜水员", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 潜水员 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_18_潜水员.svg", "png_image": "images/sample_18_潜水员.png"}, {"sample_id": 19, "seed": "上门费", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 上门费 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_19_上门费.svg", "png_image": "images/sample_19_上门费.png"}, {"sample_id": 20, "seed": "半辈子", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 半辈子 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_20_半辈子.svg", "png_image": "images/sample_20_半辈子.png"}, {"sample_id": 21, "seed": "老半天", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 老半天 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_21_老半天.svg", "png_image": "images/sample_21_老半天.png"}, {"sample_id": 22, "seed": "警惕性", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 警惕性 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_22_警惕性.svg", "png_image": "images/sample_22_警惕性.png"}, {"sample_id": 23, "seed": "跳楼机", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 跳楼机 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_23_跳楼机.svg", "png_image": "images/sample_23_跳楼机.png"}, {"sample_id": 24, "seed": "终端机", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 终端机 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_24_终端机.svg", "png_image": "images/sample_24_终端机.png"}, {"sample_id": 25, "seed": "小标题", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 小标题 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_25_小标题.svg", "png_image": "images/sample_25_小标题.png"}, {"sample_id": 26, "seed": "海洋性", "category": "affix_derivation", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 海洋性 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_26_海洋性.svg", "png_image": "images/sample_26_海洋性.png"}, {"sample_id": 27, "seed": "捕鱼权", "category": "root_compound", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 捕鱼权 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_27_捕鱼权.svg", "png_image": "images/sample_27_捕鱼权.png"}, {"sample_id": 28, "seed": "闹新房", "category": "root_compound", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 闹新房 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_28_闹新房.svg", "png_image": "images/sample_28_闹新房.png"}, {"sample_id": 29, "seed": "奶奶的", "category": "root_compound", "num_nodes": 4, "num_edges": 6, "summary": "Seed: 奶奶的 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_29_奶奶的.svg", "png_image": "images/sample_29_奶奶的.png"}, {"sample_id": 30, "seed": "自由行", "category": "root_compound", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 自由行 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_30_自由行.svg", "png_image": "images/sample_30_自由行.png"}, {"sample_id": 31, "seed": "活死人", "category": "root_compound", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 活死人 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_31_活死人.svg", "png_image": "images/sample_31_活死人.png"}, {"sample_id": 32, "seed": "吹冷风", "category": "root_compound", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 吹冷风 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_32_吹冷风.svg", "png_image": "images/sample_32_吹冷风.png"}, {"sample_id": 33, "seed": "爽歪歪", "category": "root_compound", "num_nodes": 4, "num_edges": 6, "summary": "Seed: 爽歪歪 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_33_爽歪歪.svg", "png_image": "images/sample_33_爽歪歪.png"}, {"sample_id": 34, "seed": "哑终端", "category": "root_compound", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 哑终端 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_34_哑终端.svg", "png_image": "images/sample_34_哑终端.png"}, {"sample_id": 35, "seed": "镇静药", "category": "root_compound", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 镇静药 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_35_镇静药.svg", "png_image": "images/sample_35_镇静药.png"}, {"sample_id": 36, "seed": "烟雾剂", "category": "root_compound", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 烟雾剂 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_36_烟雾剂.svg", "png_image": "images/sample_36_烟雾剂.png"}, {"sample_id": 37, "seed": "大货车", "category": "root_compound", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 大货车 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_37_大货车.svg", "png_image": "images/sample_37_大货车.png"}, {"sample_id": 38, "seed": "底夸克", "category": "root_compound", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 底夸克 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_38_底夸克.svg", "png_image": "images/sample_38_底夸克.png"}, {"sample_id": 39, "seed": "研究室", "category": "root_compound", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 研究室 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_39_研究室.svg", "png_image": "images/sample_39_研究室.png"}, {"sample_id": 40, "seed": "主力军", "category": "root_compound", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 主力军 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_40_主力军.svg", "png_image": "images/sample_40_主力军.png"}, {"sample_id": 41, "seed": "好本领", "category": "root_compound", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 好本领 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_41_好本领.svg", "png_image": "images/sample_41_好本领.png"}, {"sample_id": 42, "seed": "十三辙", "category": "root_compound", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 十三辙 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1", "image": "images/sample_42_十三辙.svg", "png_image": "images/sample_42_十三辙.png"}, {"sample_id": 43, "seed": "芎䓖", "category": "cranberry_monomorphemic", "num_nodes": 4, "num_edges": 3, "summary": "Seed: 芎䓖 | Ancestors: 0 | Descendants: 0 | Derivations/Compounds: 0", "image": "images/sample_43_芎䓖.svg", "png_image": "images/sample_43_芎䓖.png"}, {"sample_id": 44, "seed": "蟛蜞", "category": "cranberry_monomorphemic", "num_nodes": 4, "num_edges": 3, "summary": "Seed: 蟛蜞 | Ancestors: 0 | Descendants: 0 | Derivations/Compounds: 0", "image": "images/sample_44_蟛蜞.svg", "png_image": "images/sample_44_蟛蜞.png"}, {"sample_id": 45, "seed": "橄榄", "category": "cranberry_monomorphemic", "num_nodes": 8, "num_edges": 11, "summary": "Seed: 橄榄 | Ancestors: 0 | Descendants: 2 | Derivations/Compounds: 2", "image": "images/sample_45_橄榄.svg", "png_image": "images/sample_45_橄榄.png"}, {"sample_id": 46, "seed": "荎藸", "category": "cranberry_monomorphemic", "num_nodes": 4, "num_edges": 3, "summary": "Seed: 荎藸 | Ancestors: 0 | Descendants: 0 | Derivations/Compounds: 0", "image": "images/sample_46_荎藸.svg", "png_image": "images/sample_46_荎藸.png"}, {"sample_id": 47, "seed": "莴苣", "category": "cranberry_monomorphemic", "num_nodes": 4, "num_edges": 3, "summary": "Seed: 莴苣 | Ancestors: 0 | Descendants: 0 | Derivations/Compounds: 0", "image": "images/sample_47_莴苣.svg", "png_image": "images/sample_47_莴苣.png"}, {"sample_id": 48, "seed": "绝缘", "category": "root_base_with_descendants", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 绝缘 | Ancestors: 0 | Descendants: 1 | Derivations/Compounds: 1", "image": "images/sample_48_绝缘.svg", "png_image": "images/sample_48_绝缘.png"}, {"sample_id": 49, "seed": "秘书", "category": "root_base_with_descendants", "num_nodes": 7, "num_edges": 10, "summary": "Seed: 秘书 | Ancestors: 0 | Descendants: 2 | Derivations/Compounds: 2", "image": "images/sample_49_秘书.svg", "png_image": "images/sample_49_秘书.png"}, {"sample_id": 50, "seed": "杂音", "category": "root_base_with_descendants", "num_nodes": 5, "num_edges": 6, "summary": "Seed: 杂音 | Ancestors: 0 | Descendants: 1 | Derivations/Compounds: 1", "image": "images/sample_50_杂音.svg", "png_image": "images/sample_50_杂音.png"}];
+        const annotations = {};
+
+        function renderCards() {
+            const grid = document.getElementById('sampleGrid');
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+
+            grid.innerHTML = '';
+            samples.forEach(s => {
+                if (search && !s.seed.toLowerCase().includes(search) && !s.summary.toLowerCase().includes(search)) return;
+                if (category !== 'ALL' && s.category !== category) return;
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span class="card-title">#${s.sample_id.toString().padStart(2, '0')} ${s.seed}</span>
+                        <span class="card-badge">${s.category.replace(/_/g, ' ')}</span>
+                    </div>
+                    <div class="card-img-container" onclick="openModal('${s.image}', '#${s.sample_id} ${s.seed}')">
+                        <img src="${s.image}" alt="${s.seed}" class="card-img" onerror="this.src='${s.png_image}'">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-summary">${s.summary}</div>
+                        <div class="annotation-area">
+                            <label style="font-weight:600; font-size:12px;">Annotate Quality:</label>
+                            <select onchange="updateAnnotation(${s.sample_id}, 'status', this.value)">
+                                <option value="">Select Judgment...</option>
+                                <option value="CORRECT">✅ Fully Correct</option>
+                                <option value="INCORRECT">❌ Problematic Spot</option>
+                                <option value="PARTIAL">⚠️ Partially Correct</option>
+                            </select>
+                            <input type="text" placeholder="Error type (e.g. wrong base, affix error, false compound)"
+                                   onchange="updateAnnotation(${s.sample_id}, 'notes', this.value)">
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function updateAnnotation(id, key, val) {
+            if (!annotations[id]) annotations[id] = { status: '', notes: '' };
+            annotations[id][key] = val;
+        }
+
+        function exportAnnotationsTSV() {
+            let tsv = "sample_id\tseed_word\tcategory\tjudgment\terror_notes\n";
+            samples.forEach(s => {
+                const a = annotations[s.sample_id] || { status: 'UNANNOTATED', notes: '' };
+                tsv += `${s.sample_id}\t${s.seed}\t${s.category}\t${a.status || 'UNANNOTATED'}\t${a.notes || ''}\n`;
+            });
+            const blob = new Blob([tsv], { type: 'text/tab-separated-values' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "sinemorph_0.6_evaluation_annotated.tsv";
+            a.click();
+        }
+
+        function openModal(imgSrc, title) {
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('imageModal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        document.getElementById('searchInput').addEventListener('input', renderCards);
+        document.getElementById('categoryFilter').addEventListener('change', renderCards);
+        renderCards();
+    </script>
+</body>
+</html>

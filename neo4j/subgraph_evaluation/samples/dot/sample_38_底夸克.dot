@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_夸克" [label="夸克\nkua1 ke4 NOUN", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "word_底夸克" [label="底夸克\ndi3 kua1 ke4 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_夸" [label="夸\nkua1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_克" [label="克\nke4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_底" [label="底\ndi3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_底夸克" -> "word_夸克" [label="compound_of (底, root)", color="#00796B", style="solid"];
+    "word_夸克" -> "morph_夸" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_夸克" -> "morph_克" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_底夸克" -> "morph_底" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_底夸克" -> "morph_夸" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_底夸克" -> "morph_克" [label="pos:2 [root]", color="#78909C", style="dashed"];
+}

@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_本领" [label="本领\nben3 ling3 NOUN", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "word_好本领" [label="好本领\nhao3 ben3 ling3 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_本" [label="本\nben3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_领" [label="领\nling3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_好" [label="好\nhao3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_好本领" -> "word_本领" [label="compound_of (好, root)", color="#00796B", style="solid"];
+    "word_本领" -> "morph_本" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_本领" -> "morph_领" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_好本领" -> "morph_好" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_好本领" -> "morph_本" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_好本领" -> "morph_领" [label="pos:2 [root]", color="#78909C", style="dashed"];
+}
