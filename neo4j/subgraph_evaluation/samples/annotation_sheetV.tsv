@@ -1,0 +1,51 @@
+sample_id	seed_word	category	num_words	num_derivations	num_morphemes	subgraph_summary	image_file	is_yes (Yes/No/Partial)	error_category (wrong_base/wrong_affix/false_compound/cranberry_error/segmentation/other)	problematic_nodes_or_edges	annotator_notes
+1	核轰炸	multi_hop_chain	3	2	4	Seed: 核轰炸 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2	images/sample_01_核轰炸.png	partial	false_derivation, incorrect_affix_type	(“derived_from” edge change to “compound_of”): “核轰炸机_he2 hong1 zha4 ji1” ->(compound_of) “核轰炸_he2 hong1 zha4” + “机_ji1 / ji5, 机_ji1 / ji5” (not suffix but bound root) 	what was first? 核轰炸 (nuclear bomb) x 轰炸机 (bomber) = 核轰炸机 (nuclear bomber)
+2	打击乐	multi_hop_chain	3	2	4	Seed: 打击乐 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2	images/sample_02_打击乐.png	partial	false_derivation, segmentation, incorrect_affix_type	(in seed to desc relationship:) “derived_from” edge change to “compound_of”, “器_qi4” (not suffix)	器 not suffix but bound root. ab+cd segmentation, not abc+d, note: 99% of 4 syll.=ab+cd
+3	一大早	multi_hop_chain	3	2	4	Seed: 一大早 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2	images/sample_03_一大早.png	partial	other 		base word (大早_#AMBIGUOUS）in neo4j not linked to morphemes/words (大 and 早 both free roots) 
+4	天文学	multi_hop_chain	3	2	4	Seed: 天文学 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2	images/sample_04_天文学.png	partial 	incorrect_affix_type	“天文学_tian1 wen2 xue2” -> “天文_tian1 wen2” change edge from “derived_from” to “compound_of”	学 is not an affix, problem within base word to seed word edge
+5	走背字	multi_hop_chain	3	2	4	Seed: 走背字 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2	images/sample_05_走背字.png	yes			
+6	透视画	multi_hop_chain	3	2	4	Seed: 透视画 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2	images/sample_06_透视画.png	partial	incorrect_affix_type	seed “透视画_tou4 shi4 hua4” to desc “透视画法_tou4 shi4 hua4 fa3” edge should be “compound_of”	法 is not suffix but bound root
+7	咖啡馆	multi_hop_chain	3	2	4	Seed: 咖啡馆 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2	images/sample_07_咖啡馆.png	partial			I am thinking, should we also say that 咖啡 (translit. “coffee” “kāfēi”) is not only word but morpheme? also 拿铁咖啡_na2 tie3 ka1 fei1 bad segmentation of na2tie3
+8	瓜子脸	multi_hop_chain	3	2	4	Seed: 瓜子脸 | Ancestors: 1 | Descendants: 1 | Derivations/Compounds: 2	images/sample_08_瓜子脸.png	yes			
+9	解析度	affix_derivation	2	1	3	Seed: 解析度 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_09_解析度.png	partial	incorrect_affix_type	base word to seed: not “derived_from” but “compound_of”	度 is not a suffix but a bound root
+10	找碴儿	affix_derivation	2	1	3	Seed: 找碴儿 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_10_找碴儿.png	yes			
+11	典型化	affix_derivation	2	1	3	Seed: 典型化 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_11_典型化.png	yes 			
+12	中毒性	affix_derivation	2	1	3	Seed: 中毒性 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_12_中毒性.png	yes			
+13	男人家	affix_derivation	2	1	3	Seed: 男人家 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_13_男人家.png	partial	incorrect_affix_type	base word to seed word: not “derived_from” but “compound_of”	家 not suffix but a polysemic root
+14	可劲儿	affix_derivation	2	1	3	Seed: 可劲儿 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_14_可劲儿.png	yes			
+15	症状性	affix_derivation	2	1	3	Seed: 症状性 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_15_症状性.png	yes			
+16	表面化	affix_derivation	2	1	3	Seed: 表面化 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_16_表面化.png	yes			
+17	格式化	affix_derivation	2	1	3	Seed: 格式化 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_17_格式化.png	yes			
+18	潜水员	affix_derivation	2	1	3	Seed: 潜水员 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_18_潜水员.png	partial	incorrect_affix_type	base word to seed word: not “derived_from” but “compound_of”	员 not suffix but bound root
+19	上门费	affix_derivation	2	1	3	Seed: 上门费 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_19_上门费.png	partial	incorrect_affix_type	base word to seed word: not “derived_from” but “compound_of”	费 not suffix but bound root
+20	半辈子	affix_derivation	2	1	3	Seed: 半辈子 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_20_半辈子.png	partial	incorrect_affix_type, false_derivation	edge from base to seed word wrong, change to “compound_of”	半 not prefix, node marked correctly, edge wrong
+21	老半天	affix_derivation	2	1	3	Seed: 老半天 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_21_老半天.png	partial	incorrect_affix_type, false_derivation	edge from base to seed word wrong, change to “compound_of”	老 not prefix, node marked correctly, edge wrong
+22	警惕性	affix_derivation	2	1	3	Seed: 警惕性 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_22_警惕性.png	yes			
+23	跳楼机	affix_derivation	2	1	3	Seed: 跳楼机 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_23_跳楼机.png	partial	incorrect_affix_type, false_derivation	edge from base to seed word wrong, change to “compound_of”	机 not sufix but bound root, node marked correctly
+24	终端机	affix_derivation	2	1	3	Seed: 终端机 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_24_终端机.png	partial	incorrect_affix_type, false_derivation	edge from base to seed word wrong, change to “compound_of”	机 not sufix but bound root, node marked correctly
+25	小标题	affix_derivation	2	1	3	Seed: 小标题 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_25_小标题.png	partial	incorrect_affix_type, false_derivation	edge from base to seed word wrong, change to “compound_of”	小 not prefix but free root, node marked correctly
+26	海洋性	affix_derivation	2	1	3	Seed: 海洋性 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_26_海洋性.png	yes			
+27	捕鱼权	root_compound	2	1	3	Seed: 捕鱼权 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_27_捕鱼权.png	yes			
+28	闹新房	root_compound	2	1	3	Seed: 闹新房 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_28_闹新房.png	yes			
+29	奶奶的	root_compound	2	1	2	Seed: 奶奶的 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_29_奶奶的.png	yes			surprised to see the main POS to be INTJ
+30	自由行	root_compound	2	1	3	Seed: 自由行 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_30_自由行.png	yes			
+31	活死人	root_compound	2	1	3	Seed: 活死人 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_31_活死人.png	yes			
+32	吹冷风	root_compound	2	1	3	Seed: 吹冷风 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_32_吹冷风.png	yes			
+33	爽歪歪	root_compound	2	1	2	Seed: 爽歪歪 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_33_爽歪歪.png	no	wrong_base_word	歪_wai1 / wai3 / wai5	歪歪 indivisible adjectival suffix, special case
+34	哑终端	root_compound	2	1	3	Seed: 哑终端 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_34_哑终端.png	yes			
+35	镇静药	root_compound	2	1	3	Seed: 镇静药 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_35_镇静药.png	yes			
+36	烟雾剂	root_compound	2	1	3	Seed: 烟雾剂 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_36_烟雾剂.png	yes			
+37	大货车	root_compound	2	1	3	Seed: 大货车 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_37_大货车.png	yes			
+38	底夸克	root_compound	2	1	3	Seed: 底夸克 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_38_底夸克.png	partial	cranberry_error		夸克 in this sense a transliteration, so indivisible, polysemic morph, in this case cranberry (=bound form)
+39	研究室	root_compound	2	1	3	Seed: 研究室 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_39_研究室.png	yes			
+40	主力军	root_compound	2	1	3	Seed: 主力军 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_40_主力军.png	yes			
+41	好本领	root_compound	2	1	3	Seed: 好本领 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_41_好本领.png	partial	other	“本_ben3 / ben5” - “strictly_bound”	im wondering, it is also a free root, so polysemic, probably not attested for in our sources, add?
+42	十三辙	root_compound	2	1	3	Seed: 十三辙 | Ancestors: 1 | Descendants: 0 | Derivations/Compounds: 1	images/sample_42_十三辙.png	yes			
+43	芎䓖	cranberry_monomorphemic	1	0	3	Seed: 芎䓖 | Ancestors: 0 | Descendants: 0 | Derivations/Compounds: 0	images/sample_43_芎䓖.png	partial	missing edge	headword: “芎䓖_qiong1 qiong2”	missing connected edge to morpheme type: “芎䓖_qiong1 qiong2”
+44	蟛蜞	cranberry_monomorphemic	1	0	3	Seed: 蟛蜞 | Ancestors: 0 | Descendants: 0 | Derivations/Compounds: 0	images/sample_44_蟛蜞.png	yes			
+45	橄榄	cranberry_monomorphemic	3	2	5	Seed: 橄榄 | Ancestors: 0 | Descendants: 2 | Derivations/Compounds: 2	images/sample_45_橄榄.png	yes			
+46	荎藸	cranberry_monomorphemic	1	0	3	Seed: 荎藸 | Ancestors: 0 | Descendants: 0 | Derivations/Compounds: 0	images/sample_46_荎藸.png	yes			
+47	莴苣	cranberry_monomorphemic	1	0	3	Seed: 莴苣 | Ancestors: 0 | Descendants: 0 | Derivations/Compounds: 0	images/sample_47_莴苣.png	yes			
+48	绝缘	root_base_with_descendants	2	1	3	Seed: 绝缘 | Ancestors: 0 | Descendants: 1 | Derivations/Compounds: 1	images/sample_48_绝缘.png	yes			
+49	秘书	root_base_with_descendants	3	2	4	Seed: 秘书 | Ancestors: 0 | Descendants: 2 | Derivations/Compounds: 2	images/sample_49_秘书.png	yes			
+50	杂音	root_base_with_descendants	2	1	3	Seed: 杂音 | Ancestors: 0 | Descendants: 1 | Derivations/Compounds: 1	images/sample_50_杂音.png	yes			
