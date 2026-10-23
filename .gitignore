@@ -46,3 +46,8 @@ data/raw/**/*.conllu
 .vscode/
 scratch/
 .env
+
+# DuckDB build artifact (regenerate via `python duckdb/build_db.py`) & Marimo local editor state
+duckdb/output/
+duckdb/__marimo__/
+duckdb/layouts/
