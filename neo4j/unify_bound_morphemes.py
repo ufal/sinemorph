@@ -347,9 +347,8 @@ def main():
         "bound_types": set(),
         "sources": set(),
         "host_words": set(),
-        "is_cranberry": False,
-        "cranberry_partner_trad": "",
-        "cranberry_word_trad": ""
+        "bound_partner_trad": "",
+        "bound_word_trad": ""
     })
 
     all_raw_entries = moe_entries + ced_entries + viki_entries
@@ -373,10 +372,9 @@ def main():
             d["host_words"].add(item["host_word_trad"])
 
         if ct in cranberry_morph_partners:
-            d["is_cranberry"] = True
             partner, host_w = cranberry_morph_partners[ct]
-            d["cranberry_partner_trad"] = partner
-            d["cranberry_word_trad"] = host_w
+            d["bound_partner_trad"] = partner
+            d["bound_word_trad"] = host_w
 
     # Determine consolidated bound_type:
     # If strictly_bound in MOEDICT/CEDICT or Viki 'b' -> strictly_bound
@@ -397,9 +395,8 @@ def main():
             "pinyin": " / ".join(sorted(d["pinyins"])) if d["pinyins"] else "",
             "bound_type": final_bound_type,
             "sources": "|".join(sorted(d["sources"])),
-            "is_cranberry": d["is_cranberry"],
-            "cranberry_partner": d["cranberry_partner_trad"],
-            "cranberry_host_word": d["cranberry_word_trad"],
+            "bound_partner": d["bound_partner_trad"],
+            "bound_host_word": d["bound_word_trad"],
             "host_word_count": len(d["host_words"]),
             "sample_host_words": " | ".join(sorted(list(d["host_words"]))[:5])
         })
@@ -408,7 +405,8 @@ def main():
     b_counts = Counter(r["bound_type"] for r in unified_morph_rows)
     print(f"  - Strictly Bound (b):    {b_counts['strictly_bound']:,}")
     print(f"  - Contextual Bound (bf):  {b_counts['contextual_bound']:,}")
-    print(f"  - Cranberry Morphemes:   {sum(1 for r in unified_morph_rows if r['is_cranberry']):,}")
+    paired_count = sum(1 for r in unified_morph_rows if r['bound_partner'])
+    print(f"  - Multi-char Bound Components: {paired_count:,}")
 
     # 4. Save Outputs
     os.makedirs(os.path.dirname(OUTPUT_UNIFIED_TSV), exist_ok=True)
@@ -417,8 +415,7 @@ def main():
     with open(OUTPUT_UNIFIED_TSV, "w", encoding="utf-8", newline="") as f:
         fieldnames = [
             "character_trad", "character_simp", "pinyin", "bound_type", "sources",
-            "is_cranberry", "cranberry_partner", "cranberry_host_word",
-            "host_word_count", "sample_host_words"
+            "bound_partner", "bound_host_word", "host_word_count", "sample_host_words"
         ]
         writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter="\t")
         writer.writeheader()
@@ -426,6 +423,7 @@ def main():
 
     with open(OUTPUT_UNIFIED_JSON, "w", encoding="utf-8") as f:
         json.dump(unified_morph_rows, f, ensure_ascii=False, indent=2)
+
 
     print(f"\nWrote Unified Bound Morphemes to:\n  - {OUTPUT_UNIFIED_TSV}\n  - {OUTPUT_UNIFIED_JSON}")
 

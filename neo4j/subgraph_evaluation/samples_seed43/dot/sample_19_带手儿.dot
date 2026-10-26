@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_带手儿" [label="带手儿\ndai4 shou3 r5 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "word_带手" [label="带手\ndai4 shou3 VERB", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "morph_带" [label="带\ndai4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_手" [label="手\nshou3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_儿" [label="儿\nr5", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_带手儿" -> "word_带手" [label="derived_from (儿, suffix)", color="#1565C0", style="solid"];
+    "word_带手儿" -> "morph_带" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_带手儿" -> "morph_手" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_带手儿" -> "morph_儿" [label="pos:2 [suffix]", color="#78909C", style="dashed"];
+    "word_带手" -> "morph_带" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_带手" -> "morph_手" [label="pos:1 [root]", color="#78909C", style="dashed"];
+}

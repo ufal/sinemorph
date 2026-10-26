@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_草垫" [label="草垫\ncao3 dian4 NOUN", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "word_草垫子" [label="草垫子\ncao3 dian4 zi5 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_草" [label="草\ncao3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_垫" [label="垫\ndian4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_子" [label="子\nzi5", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_草垫子" -> "word_草垫" [label="derived_from (子, suffix)", color="#1565C0", style="solid"];
+    "word_草垫" -> "morph_草" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_草垫" -> "morph_垫" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_草垫子" -> "morph_草" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_草垫子" -> "morph_垫" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_草垫子" -> "morph_子" [label="pos:2 [suffix]", color="#78909C", style="dashed"];
+}

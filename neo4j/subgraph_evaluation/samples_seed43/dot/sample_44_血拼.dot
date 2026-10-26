@@ -1,0 +1,14 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_血拼" [label="血拼\nxue4 pin1 VERB", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_血拼" [label="血拼\nxue4 pin1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_血" [label="血\nxue4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_拼" [label="拼\npin1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_血拼" -> "morph_血拼" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "morph_血" -> "morph_血拼" [label="combines_into (pos 0)", color="#78909C", style="solid"];
+    "morph_拼" -> "morph_血拼" [label="combines_into (pos 1)", color="#78909C", style="solid"];
+}

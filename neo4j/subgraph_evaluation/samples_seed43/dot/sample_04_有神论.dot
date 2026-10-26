@@ -1,0 +1,25 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_有神" [label="有神\nyou3 shen2 ADJ", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "word_有神论者" [label="有神论者\nyou3 shen2 lun4 zhe3 NOUN", fillcolor="#F3E5F5", color="#7B1FA2", penwidth=1.5];
+    "word_有神论" [label="有神论\nyou3 shen2 lun4 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_有" [label="有\nyou3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_神" [label="神\nshen2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_论" [label="论\nlun4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_者" [label="者\nzhe3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_有神论者" -> "word_有神论" [label="derived_from (者, suffix)", color="#1565C0", style="solid"];
+    "word_有神论" -> "word_有神" [label="compound_of (论, bound_root)", color="#00796B", style="solid"];
+    "word_有神" -> "morph_有" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_有神" -> "morph_神" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_有神论者" -> "morph_有" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_有神论者" -> "morph_神" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_有神论者" -> "morph_论" [label="pos:2 [root]", color="#78909C", style="dashed"];
+    "word_有神论者" -> "morph_者" [label="pos:3 [suffix]", color="#78909C", style="dashed"];
+    "word_有神论" -> "morph_有" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_有神论" -> "morph_神" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_有神论" -> "morph_论" [label="pos:2 [root]", color="#78909C", style="dashed"];
+}

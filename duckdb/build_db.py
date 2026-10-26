@@ -58,13 +58,8 @@ DB_PATH = os.path.join(OUTPUT_DIR, "sinemorph.duckdb")
 SINEMORPH_TSV = os.path.join(REPO_ROOT, "sinemorph-0.6.tsv")
 MORPHEME_POS_TSV = os.path.join(NEO4J_DIR, "output", "morpheme_pinyin_pos.tsv")
 
-# The smaller, issue-38-winning affix inventory (from connect_words_to_morphemes.py,
-# and already independently matched by split_ambiguous_words.py's own copy).
-SMALL_PREFIXES = {"第", "啊"}
-SMALL_INFIXES = {"得", "不"}
-SMALL_DERIVATIONAL_SUFFIXES = {"子", "儿", "头", "巴", "化", "性", "者"}
-SMALL_GRAMMATICAL_SUFFIXES = {"了", "着", "过", "们", "們"}
-SMALL_ALL_SUFFIXES = SMALL_DERIVATIONAL_SUFFIXES | SMALL_GRAMMATICAL_SUFFIXES
+# Canonical affix inventory references (centralized in neo4j/affix_config.py, configurable via .env)
+# All loaded modules below import directly from affix_config.py.
 
 
 def load_module(name, path):
@@ -98,25 +93,18 @@ def main():
     split_words_mod = load_module("sm_split_ambiguous_words", os.path.join(NEO4J_DIR, "split_ambiguous_words.py"))
     split_pos_mod = load_module("sm_split_pos_ambiguous_words", os.path.join(NEO4J_DIR, "split_pos_ambiguous_words.py"))
 
-    # --- Issue #38 fix: force the smaller affix inventory onto the WFS module ---
-    log(f"extract_word_derivation_pairs.py's OWN affix sets (pre-override): "
-        f"PREFIXES={len(wfs_mod.PREFIXES)} chars, "
-        f"DERIVATIONAL_SUFFIXES={len(wfs_mod.DERIVATIONAL_SUFFIXES)} chars")
-    wfs_mod.PREFIXES = set(SMALL_PREFIXES)
-    wfs_mod.DERIVATIONAL_SUFFIXES = set(SMALL_DERIVATIONAL_SUFFIXES)
-    wfs_mod.GRAMMATICAL_SUFFIXES = set(SMALL_GRAMMATICAL_SUFFIXES)
-    wfs_mod.ALL_AFFIX_SUFFIXES = set(SMALL_ALL_SUFFIXES)
-    log(f"Overrode to the smaller inventory (issue #38): "
-        f"PREFIXES={sorted(wfs_mod.PREFIXES)}, "
-        f"DERIVATIONAL_SUFFIXES={sorted(wfs_mod.DERIVATIONAL_SUFFIXES)}, "
-        f"GRAMMATICAL_SUFFIXES={sorted(wfs_mod.GRAMMATICAL_SUFFIXES)}")
-    # Sanity: three independent copies of "the small set" now agree (connect_words_to_morphemes.py
-    # and split_ambiguous_words.py already shipped with the small set; only extract_word_derivation_pairs.py
-    # needed the runtime override above).
+    # Sanity: ensure all loaded modules share the canonical affix inventories from affix_config
+    log(f"Affix inventories verified from affix_config (.env): "
+        f"PREFIXES={sorted(connect_words_mod.PREFIXES)}, "
+        f"DERIVATIONAL_SUFFIXES={sorted(connect_words_mod.DERIVATIONAL_SUFFIXES)}, "
+        f"GRAMMATICAL_SUFFIXES={sorted(connect_words_mod.GRAMMATICAL_SUFFIXES)}, "
+        f"INFIXES={sorted(connect_words_mod.INFIXES)}")
     assert connect_words_mod.ALL_SUFFIXES == wfs_mod.ALL_AFFIX_SUFFIXES == split_words_mod.ALL_SUFFIXES, \
-        "Affix inventories still disagree after override -- aborting."
-    assert connect_words_mod.PREFIXES == wfs_mod.PREFIXES == split_words_mod.PREFIXES
-    assert connect_words_mod.INFIXES == split_words_mod.INFIXES == SMALL_INFIXES
+        "Affix inventories disagree across modules -- aborting."
+    assert connect_words_mod.PREFIXES == wfs_mod.PREFIXES == split_words_mod.PREFIXES, \
+        "Prefix inventories disagree across modules -- aborting."
+    assert connect_words_mod.INFIXES == split_words_mod.INFIXES, \
+        "Infix inventories disagree across modules -- aborting."
 
     # =====================================================================
     # 1. CONTAINS_MORPH source records, per headword, flattened word_id
@@ -158,7 +146,6 @@ def main():
             "pinyin": r["pinyin"],
             "is_ambiguous": False,
             "is_bound": bound_lookup.get(r["morph"]),
-            "is_cranberry": False,
             "char_length": 1,
         })
     log(f"  -> {len(morpheme_rows):,} single-char morpheme rows (expected ~10,732 before cranberry additions)")
@@ -172,7 +159,6 @@ def main():
             "pinyin": p["word_pinyin"],
             "is_ambiguous": False,
             "is_bound": None,
-            "is_cranberry": True,
             "char_length": 2,
         })
     log(f"  -> +{len(cranberry_pairs):,} cranberry morpheme rows (expected ~299)")
@@ -203,7 +189,6 @@ def main():
                 "pinyin": "#AMBIGUOUS",
                 "is_ambiguous": True,
                 "is_bound": None,
-                "is_cranberry": False,
                 "char_length": len(morph),
             })
             for cid in ids:
@@ -548,7 +533,7 @@ def main():
                 ["word_id", "headword", "pinyin", "is_ambiguous", "freq_ppm", "main_pos", "pos_distrib",
                  "ambiguous_construction", "pos_weight"])
     write_table("morpheme", morpheme_rows,
-                ["morpheme_id", "morph", "pinyin", "is_ambiguous", "is_bound", "is_cranberry", "char_length"])
+                ["morpheme_id", "morph", "pinyin", "is_ambiguous", "is_bound", "char_length"])
     write_table("contains_morph", contains_morph_rows,
                 ["word_id", "morpheme_id", "position", "morpheme_type"])
     write_table("derived_from", derived_from_rows,

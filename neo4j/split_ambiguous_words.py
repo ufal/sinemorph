@@ -65,18 +65,24 @@ except ImportError:
     sys.exit(1)
 
 
-# Linguistic Affix inventories for word-morpheme classification
-PREFIXES: Set[str] = {"第", "啊"}
-INFIXES: Set[str] = {"得", "不"}
-DERIVATIONAL_SUFFIXES: Set[str] = {"子", "儿", "头", "巴", "化", "性", "者"}
-GRAMMATICAL_SUFFIXES: Set[str] = {"了", "着", "过", "们", "們"}
-ALL_SUFFIXES: Set[str] = DERIVATIONAL_SUFFIXES | GRAMMATICAL_SUFFIXES
+# Linguistic Affix inventories for word-morpheme classification (centralized in affix_config, configurable via .env)
+try:
+    from affix_config import PREFIXES, INFIXES, DERIVATIONAL_SUFFIXES, GRAMMATICAL_SUFFIXES, ALL_SUFFIXES
+except ImportError:
+    _neo4j_dir = os.path.dirname(os.path.abspath(__file__))
+    if _neo4j_dir not in sys.path:
+        sys.path.insert(0, _neo4j_dir)
+    from affix_config import PREFIXES, INFIXES, DERIVATIONAL_SUFFIXES, GRAMMATICAL_SUFFIXES, ALL_SUFFIXES
 
 
 def classify_morpheme_positions(headword: str) -> List[str]:
     """
     Classifies each character position of a headword into:
     'root', 'prefix', 'suffix', or 'infix'.
+
+    Special restrictions for '不':
+    - '不' is only an infix within 3-character words (in 4+ char words it is a root).
+    - In 3-character words, if '不' is followed by '是' (.不是), it is a root, not an infix.
     """
     L = len(headword)
     if L <= 1:
@@ -101,6 +107,12 @@ def classify_morpheme_positions(headword: str) -> List[str]:
     # 3. Infix detection (strictly between position 1 and L-2)
     for i in range(1, L - 1):
         if types[i] == "root" and headword[i] in INFIXES:
+            # '不' is only an infix within 3-character words (in 4+ char words it is a root)
+            if headword[i] == "不" and L != 3:
+                continue
+            # In 3-character words, if '不' is followed by '是' (.不是), '不' is a root, not an infix
+            if headword[i] == "不" and i + 1 < L and headword[i + 1] == "是":
+                continue
             types[i] = "infix"
 
     return types
@@ -343,21 +355,24 @@ def migrate_constraints(driver: Driver, database: str):
     print("\n--- Migrating Neo4j Constraints & Indexes ---")
     with driver.session(database=database) as session:
         # Check and drop old constraint on headword
-        constraints = session.run("SHOW CONSTRAINTS").data()
-        for c in constraints:
-            if c.get("labelsOrTypes") == ["word"] and "headword" in c.get("properties", []):
-                name = c.get("name")
-                print(f"Dropping obsolete constraint: {name} (on :word {{headword}})...")
-                session.run(f"DROP CONSTRAINT {name}")
+        try:
+            constraints = session.run("SHOW CONSTRAINTS").data()
+            for c in constraints:
+                if c.get("labelsOrTypes") == ["word"] and "headword" in c.get("properties", []):
+                    name = c.get("name")
+                    print(f"Dropping obsolete constraint: {name} (on :word {{headword}})...")
+                    session.run(f"DROP CONSTRAINT {name}")
 
-        # Create new constraint on word_id
-        print("Creating uniqueness constraint on (:word {word_id})...")
-        session.run("CREATE CONSTRAINT constraint_word_id IF NOT EXISTS FOR (w:word) REQUIRE w.word_id IS UNIQUE")
+            # Create new constraint on word_id
+            print("Creating uniqueness constraint on (:word {word_id})...")
+            session.run("CREATE CONSTRAINT constraint_word_id IF NOT EXISTS FOR (w:word) REQUIRE w.word_id IS UNIQUE")
 
-        # Create index on headword for fast lookup
-        print("Creating index on (:word {headword})...")
-        session.run("CREATE INDEX index_word_headword IF NOT EXISTS FOR (w:word) ON (w.headword)")
-        print("Constraint migration complete.")
+            # Create index on headword for fast lookup
+            print("Creating index on (:word {headword})...")
+            session.run("CREATE INDEX index_word_headword IF NOT EXISTS FOR (w:word) ON (w.headword)")
+            print("Constraint migration complete.")
+        except Exception as e:
+            print(f"  Note: Schema constraint/index migration skipped ({e}). Proceeding...")
 
 
 def update_standard_and_tone_words(
@@ -417,9 +432,7 @@ def execute_word_splits(
     cypher_parent = """
     UNWIND $batch AS item
     MATCH (p:word)
-    WHERE p.word_id = item.parent_word_id
-       OR (p.headword = item.headword AND p.is_ambiguous = true)
-       OR (p.headword = item.headword AND (p.word_id IS NULL OR p.word_id = item.headword))
+    WHERE p.headword = item.headword AND p.pos_weight IS NULL
     SET p.pinyin = '#AMBIGUOUS',
         p.word_id = item.parent_word_id,
         p.is_ambiguous = true,
@@ -439,8 +452,7 @@ def execute_word_splits(
         child.main_pos = child_data.resolved_pos,
         child.freq_ppm = item.freq_ppm,
         child.is_ambiguous = false,
-        child.ambiguous_construction = parent.ambiguous_construction,
-        child.`ambiguous construction` = parent.`ambiguous construction`
+        child.ambiguous_construction = parent.ambiguous_construction
     MERGE (parent)-[:word_ambiguity]->(child)
     """
 

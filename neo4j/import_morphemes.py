@@ -183,7 +183,10 @@ def setup_schema(driver: Driver, database: str):
     """
     print("Ensuring unique constraint on (:morpheme {morpheme_id})...")
     with driver.session(database=database) as session:
-        session.run(cypher_constraint)
+        try:
+            session.run(cypher_constraint)
+        except Exception as e:
+            print(f"  Note: Schema constraint creation skipped ({e}). Proceeding...")
 
 
 def clear_existing_morphemes(driver: Driver, database: str):

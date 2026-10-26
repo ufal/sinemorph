@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_合法化" [label="合法化\nhe2 fa3 hua4 VERB", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "word_合法" [label="合法\nhe2 fa3 ADJ", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "morph_合" [label="合\nhe2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_法" [label="法\nfa3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_化" [label="化\nhua4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_合法化" -> "word_合法" [label="derived_from (化, suffix)", color="#1565C0", style="solid"];
+    "word_合法化" -> "morph_合" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_合法化" -> "morph_法" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_合法化" -> "morph_化" [label="pos:2 [suffix]", color="#78909C", style="dashed"];
+    "word_合法" -> "morph_合" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_合法" -> "morph_法" [label="pos:1 [root]", color="#78909C", style="dashed"];
+}

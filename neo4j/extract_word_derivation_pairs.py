@@ -55,17 +55,14 @@ OUTPUT_DERIVATIONS_JSON = os.path.join(SCRIPT_DIR, "output", "word_base_derivati
 OUTPUT_HELD_OFF_TSV = os.path.join(SCRIPT_DIR, "output", "held_off_ambiguous_compounds.tsv")
 OUTPUT_AMBIGUOUS_CONSTRUCTION_TSV = os.path.join(SCRIPT_DIR, "output", "word_ambiguous_construction.tsv")
 
-# Linguistic Affixes
-PREFIXES: Set[str] = {
-    '第', '啊', '反', '非', '超', '微', '半', '小', '老', '前', '后', '後'
-}
-DERIVATIONAL_SUFFIXES: Set[str] = {
-    '子', '儿', '兒', '头', '頭', '巴', '化', '性', '者', '员', '員',
-    '师', '師', '家', '器', '机', '機', '法', '感', '费', '費', '率',
-    '度', '学', '學'
-}
-GRAMMATICAL_SUFFIXES: Set[str] = {'了', '着', '著', '过', '過', '们', '們'}
-ALL_AFFIX_SUFFIXES: Set[str] = DERIVATIONAL_SUFFIXES | GRAMMATICAL_SUFFIXES
+# Linguistic Affixes (centralized in affix_config, configurable via .env)
+try:
+    from affix_config import PREFIXES, INFIXES, DERIVATIONAL_SUFFIXES, GRAMMATICAL_SUFFIXES, ALL_SUFFIXES, ALL_AFFIX_SUFFIXES
+except ImportError:
+    _neo4j_dir = os.path.dirname(os.path.abspath(__file__))
+    if _neo4j_dir not in sys.path:
+        sys.path.insert(0, _neo4j_dir)
+    from affix_config import PREFIXES, INFIXES, DERIVATIONAL_SUFFIXES, GRAMMATICAL_SUFFIXES, ALL_SUFFIXES, ALL_AFFIX_SUFFIXES
 
 
 def get_base_letters(pinyin_str: str) -> str:
@@ -82,6 +79,10 @@ def load_lexicon() -> Dict[str, Dict[str, Any]]:
         for r in reader:
             hw = r['headword']
             pinyin = r['pronunc']
+            # Exclude syntactic phrases ending with question particle 吗 / 嗎 (e.g. 不是吗, 不香吗, 约吗)
+            if len(hw) > 1 and (hw.endswith('吗') or hw.endswith('嗎')):
+                if any(part.endswith('ma5') or part.endswith(' ma') for part in pinyin.split('/')):
+                    continue
             readings = [p.strip() for p in pinyin.split('/') if p.strip()]
             lexicon[hw] = {
                 'headword': hw,
@@ -127,14 +128,14 @@ def load_reference_data():
     if os.path.exists(UNIFIED_BOUND_PATH):
         with open(UNIFIED_BOUND_PATH, 'r', encoding='utf-8') as f:
             for r in csv.DictReader(f, delimiter='\t'):
-                if r.get('is_cranberry') == 'True' or r.get('host_word_count') == '1':
+                if r.get('bound_partner') or r.get('host_word_count') == '1':
                     for w in r.get('sample_host_words', '').split('|'):
                         w = w.strip()
                         if len(w) == 2:
                             cranberry_words.add(w)
                             if t2s:
                                 cranberry_words.add(t2s.convert(w))
-    print(f"Loaded {len(cranberry_words):,} cranberry host words.")
+    print(f"Loaded {len(cranberry_words):,} multi-character bound host words.")
 
     return umbrella_parents, strictly_bound, cranberry_words
 
@@ -201,12 +202,12 @@ def process_word(
         in_ab = ab in lexicon
         in_bc = bc in lexicon
 
-        ab_is_cranberry = ab in cranberry_words
-        bc_is_cranberry = bc in cranberry_words
+        ab_is_multichar = ab in cranberry_words
+        bc_is_multichar = bc in cranberry_words
 
-        # Case 1A: Cranberry protection on [ab]
-        # (e.g. 蜘蛛网, 咖啡厅 -> 蜘蛛/咖啡 cannot be split, must be [AB] + C)
-        if in_ab and ab_is_cranberry and not (in_bc and bc_is_cranberry):
+        # Case 1A: Multi-character morpheme protection on [ab]
+        # (e.g. 蜘蛛网, 咖啡厅 -> 蜘蛛/咖啡 are bound multi-char morphemes, cannot be split, must be [AB] + C)
+        if in_ab and ab_is_multichar and not (in_bc and bc_is_multichar):
             node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, umbrella_parents)
             if node_id:
                 results.append({
@@ -221,13 +222,13 @@ def process_word(
                     "attached_morpheme": c3,
                     "morpheme_type": "suffix" if c3 in ALL_AFFIX_SUFFIXES else ("bound_root" if c3 in strictly_bound else "root"),
                     "branching": "left",
-                    "rule_reason": "cranberry_protection_left"
+                    "rule_reason": "multichar_protection_left"
                 })
                 return results, None
 
-        # Case 1B: Cranberry protection on [bc]
-        # (e.g. 碎[玻璃] -> 玻璃 cannot be split, must be A + [BC])
-        if in_bc and bc_is_cranberry and not (in_ab and ab_is_cranberry):
+        # Case 1B: Multi-character morpheme protection on [bc]
+        # (e.g. 碎[玻璃] -> 玻璃 is a bound multi-char morpheme, cannot be split, must be A + [BC])
+        if in_bc and bc_is_multichar and not (in_ab and ab_is_multichar):
             node_id, pyn, is_parent = match_base_node(bc, sub_pinyin_bc, lexicon, umbrella_parents)
             if node_id:
                 results.append({
@@ -242,7 +243,7 @@ def process_word(
                     "attached_morpheme": c1,
                     "morpheme_type": "prefix" if c1 in PREFIXES else ("bound_root" if c1 in strictly_bound else "root"),
                     "branching": "right",
-                    "rule_reason": "cranberry_protection_right"
+                    "rule_reason": "multichar_protection_right"
                 })
                 return results, None
 

@@ -35,7 +35,7 @@ flowchart TD
     U3 -->|":pos_ambiguity"| W_POS["(:word {pos})"]
 
     M --> S6["6. connect_bound_morphemes.py"]
-    S6 --> M_CRAN["(:morpheme {is_cranberry: true})"]
+    S6 --> M_CRAN["(:morpheme {char_length: 2})"]
     M -->|":combines_into"| M_CRAN
 
     W --> S7["7. connect_word_derivations.py"]
@@ -71,13 +71,13 @@ flowchart TD
 | `freq_ppm` | `Float` | `1563.42` | Corpus frequency in Parts Per Million |
 | `main_pos` | `String` | `"NOUN"`, `"VERB"` | Part-of-Speech tag (resolved via Moedict for child nodes) |
 | `pos_distrib`| `String` | `"NOUN:0.98 | PROPN:0.02"` | Corpus POS distribution breakdown |
-| `ambiguous_construction` | `Boolean` | `false`, `true` | `true` for 3-char words with structural ambiguity (both AB & BC exist or neither exists), and all 4- & 5-char words. `false` for 1- & 2-char words and resolved 3-char compounds. (Also mirrored as `` `ambiguous construction` ``) |
+| `ambiguous_construction` | `Boolean` | `false`, `true` | `true` for 3-char words with structural ambiguity (both AB & BC exist or neither exists), and all 4- & 5-char words. `false` for 1- & 2-char words and resolved 3-char compounds. |
 
 ### B. Node Label `:morpheme`
 * **Uniqueness Constraint**: `(:morpheme {morpheme_id})` is unique.
 * **Tone-Merging**: Syllable pronunciations differing *only* in tone digits (1–5) are unified into a single `:morpheme` node (e.g. `个_ge3 / ge4 / ge5`, `中_zhong1 / zhong4`, `行_hang2 / hang4 / hang5`).
 * **Parent Ambiguity**: Characters whose readings differ *only* by tone do **not** have an `#AMBIGUOUS` parent node. Only true polyphonic characters (多音字 with distinct base letters, e.g. `行` as `hang`, `heng`, `xing`) possess an umbrella parent morpheme (`pinyin = '#AMBIGUOUS'`).
-* **Cranberry Morphemes (连绵词)**: Disyllabic monomorphemic units (双音节单纯词 / 语素, e.g. `玻璃`, `蜘蛛`, `噢咻`, `狴犴`) are represented as 2-character `:morpheme` nodes with `char_length = 2` and `is_cranberry = true`.
+* **Multi-Character Morphemes (连绵词 / 双音节单纯词)**: Disyllabic monomorphemic units (e.g. `玻璃`, `蜘蛛`, `噢咻`, `狴犴`) are represented as 2-character `:morpheme` nodes with `char_length = 2`. Their constituent single characters are bound forms (`is_bound = true`) that are bound together into this composite morpheme via `[:combines_into]`.
 
 | Property | Type | Example | Description |
 | :--- | :---: | :---: | :--- |
@@ -85,9 +85,8 @@ flowchart TD
 | `morph` | `String` | `"行"`, `"玻璃"` | Chinese character(s) |
 | `pinyin` | `String` | `"hang2 / hang4 / hang5"`, `"bo1 li5"` | Pinyin syllable(s) or `'#AMBIGUOUS'` |
 | `is_ambiguous` | `Boolean` | `false`, `true` | `true` only for umbrella parent morphemes |
-| `is_bound` | `Boolean / String` | `true`, `'contextual'` | Boundness status |
-| `is_cranberry` | `Boolean` | `true`, `false` | `true` for cranberry morphemes & 2-char combined units |
-| `char_length` | `Integer` | `1`, `2` | Character length (2 for combined cranberry morphemes) |
+| `is_bound` | `Boolean / String` | `true`, `'contextual'` | Boundness status (`true` for bound characters/roots) |
+| `char_length` | `Integer` | `1`, `2` | Character length (2 for multi-character morphemes) |
 
 ### C. Relationship `[:contains_morph]`
 * Direction: `(:word)-[:contains_morph]->(:morpheme)`
@@ -117,8 +116,8 @@ flowchart TD
 * Child nodes have singular `main_pos` and `pos_distrib: null`. Compounds and derivations connect directly to the umbrella parent node.
 
 ### F. Relationship `[:combines_into]`
-* Direction: `(:morpheme {char_length: 1})-[:combines_into {position: 0|1, word: <host_word>}]->(:morpheme {char_length: 2, is_cranberry: true})`
-* Connects the constituent single-character morphemes to their unified 2-character cranberry morpheme node (連綿詞, e.g. `玻_bo1` (pos 0) $\longrightarrow$ `玻璃_bo1 li5` $\longleftarrow$ `璃_li5` (pos 1); `噢_yu3` (pos 0) $\longrightarrow$ `噢咻_yu3 xu3` $\longleftarrow$ `咻_xu3` (pos 1)).
+* Direction: `(:morpheme {char_length: 1, is_bound: true})-[:combines_into {position: 0|1, word: <host_word>}]->(:morpheme {char_length: 2})`
+* Connects the constituent bound single-character morphemes to their unified 2-character morpheme node (連綿詞, e.g. `玻_bo1` (pos 0) $\longrightarrow$ `玻璃_bo1 li5` $\longleftarrow$ `璃_li5` (pos 1); `噢_yu3` (pos 0) $\longrightarrow$ `噢咻_yu3 xu3` $\longleftarrow$ `咻_xu3` (pos 1)).
 * **Linguistic & Graph Precision**: Matches strictly against pronunciation-specific concrete morphemes, completely excluding `#AMBIGUOUS` umbrella nodes and preventing combinatorial cross-product clutter between unrelated phonetic readings.
 
 ### G. Relationship `[:abbreviation_of]`
@@ -142,11 +141,16 @@ flowchart TD
 
 The classification of `morpheme_type` is determined by position and affix inventories:
 
-### Affix Inventories
+### Affix Inventories (Configurable via `.env` / `affix_config.py`)
+Canonical simplified Chinese affix inventory (aligned with COLING specification):
 * **Prefixes**: `第`, `啊`
-* **Infixes**: `得`, `不`
-* **Derivational Suffixes**: `子`, `儿`, `头`, `巴`, `化`, `性`, `者`
-* **Grammatical Suffixes**: `了`, `着`, `过`, `们` (and Traditional `們`)
+* **Infixes** (polysemous / free roots): `得`, `不`
+* **Derivational Suffixes**:
+  * *Polysemous / free roots (verbs)*: `子`, `儿`, `化`, `性`
+  * *Non-polysemous*: `头`, `巴`, `者`
+* **Grammatical Suffixes**:
+  * *Polysemous / free roots (verbs)*: `了`, `过`
+  * *Non-polysemous*: `着`, `们`
 
 ### Rules & Parsing Logic
 1. **Single-Character Words**: Always marked as `'root'`.
@@ -157,6 +161,9 @@ The classification of `morpheme_type` is determined by position and affix invent
    - Supports stacked suffixes (e.g. `人性化` $\rightarrow$ `化` is suffix, `性` is suffix; `老头儿` $\rightarrow$ `儿` is suffix, `头` is suffix).
 4. **Infix Detection**:
    - For characters strictly inside a word (`0 < position < len - 1`), if matching `得` or `不` and not already marked as an affix, marked as `'infix'` (e.g. `吃不消`, `对得起`).
+   - **Special rules for `不`**:
+     - `不` is only treated as an infix in **3-character words** (in 4+ character idioms like `痛不欲生` or `截然不同`, it functions as a negation `'root'`).
+     - In 3-character words, if `不` is followed by `是` (`.不是`, e.g. `可不是`, `是不是`, `莫不是`), `不` is marked as `'root'` rather than `'infix'`.
 5. **Default**: All other positions are marked as `'root'`.
 
 ### Safeguard: Root Preservation
@@ -211,8 +218,22 @@ python neo4j/connect_word_derivations.py --dry-run
 python neo4j/set_ambiguous_construction.py --dry-run
 ```
 
-### Ingestion into Neo4j
-Execute the scripts in sequence:
+### Automated Full Pipeline Execution & Database Reset
+You can reset the database and execute all ingestion stages automatically with a single command using [`neo4j/run_pipeline.py`](file:///e:/sinemorph/neo4j/run_pipeline.py):
+
+```bash
+# Wipe database completely and rerun the entire pipeline from scratch:
+python neo4j/run_pipeline.py --clear
+
+# Run ingestion without wiping (updates in-place):
+python neo4j/run_pipeline.py
+
+# Wipe the database only (leaves it blank):
+python neo4j/run_pipeline.py --wipe-only
+```
+
+### Manual Ingestion Step-by-Step
+Alternatively, execute the individual scripts in sequence:
 ```bash
 # Step 1: Import 123,407 :word nodes (with ambiguous_construction attribute)
 python neo4j/import_words.py

@@ -6,13 +6,12 @@ Ingests the unified bound morpheme catalog into the Neo4j graph:
 1. Updates :morpheme nodes with boundness metadata:
    - m.is_bound = true (strictly bound) | 'contextual' (bound/free)
    - m.bound_type = 'strictly_bound' | 'contextual_bound'
-   - m.is_cranberry = true
 2. Refines [:contains_morph] relationships:
    - Sets r.morpheme_type = 'bound_root' for stems that are bound morphemes
    - Sets r.is_bound = true
-3. Combines paired cranberry morphemes into a 2-character :morpheme node:
-   (:morpheme {morph: '玻', pinyin: 'bo1'})-[:combines_into {position: 0}]->(:morpheme {morph: '玻璃', pinyin: 'bo1 li5', is_cranberry: true})
-   (:morpheme {morph: '璃', pinyin: 'li5'})-[:combines_into {position: 1}]->(:morpheme {morph: '玻璃', pinyin: 'bo1 li5', is_cranberry: true})
+3. Combines bound constituent morphemes into a 2-character :morpheme node:
+   (:morpheme {morph: '玻', pinyin: 'bo1', is_bound: true})-[:combines_into {position: 0}]->(:morpheme {morph: '玻璃', pinyin: 'bo1 li5', char_length: 2})
+   (:morpheme {morph: '璃', pinyin: 'li5', is_bound: true})-[:combines_into {position: 1}]->(:morpheme {morph: '玻璃', pinyin: 'bo1 li5', char_length: 2})
 4. Creates [:abbreviation_of] relationships between :word nodes:
    (:word {headword: '中科院'})-[:abbreviation_of {components: '中國 + 社會 + 科學院'}]->(:word {headword: '中國社會科學院'})
 
@@ -134,13 +133,13 @@ def run_dry_run(bound_morphs: List[Dict], cranberry_pairs: List[Dict], abbrev_pa
     print(f"Loaded {len(bound_morphs):,} unified bound morphemes:")
     strictly = sum(1 for m in bound_morphs if m["bound_type"] == "strictly_bound")
     contextual = sum(1 for m in bound_morphs if m["bound_type"] == "contextual_bound")
-    cranberries = sum(1 for m in bound_morphs if m["is_cranberry"] == "True")
+    multi_char_comps = sum(1 for m in bound_morphs if m.get("bound_partner"))
 
     print(f"  • Strictly Bound morphemes (is_bound = true):        {strictly:5,d}")
     print(f"  • Contextual Bound morphemes (is_bound = 'contextual'): {contextual:5,d}")
-    print(f"  • Cranberry morphemes (is_cranberry = true):          {cranberries:5,d}")
+    print(f"  • Multi-char bound components (bound together):      {multi_char_comps:5,d}")
 
-    print(f"\nLoaded {len(cranberry_pairs):,} Cranberry pairs (to combine into 2-character :morpheme nodes):")
+    print(f"\nLoaded {len(cranberry_pairs):,} multi-character bound pairs (combined into 2-character :morpheme nodes):")
     print("  Sample combinations to create:")
     for p in cranberry_pairs[:8]:
         py = p.get('word_pinyin', '')
@@ -180,8 +179,7 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
                             WHEN item.bound_type = 'contextual_bound' THEN 'contextual'
                             ELSE true 
                          END,
-            m.bound_type = item.bound_type,
-            m.is_cranberry = (item.is_cranberry = 'True')
+            m.bound_type = item.bound_type
         RETURN count(m) AS cnt
         """
 
@@ -214,11 +212,12 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
 
         # Step 3: Combine cranberry morphemes into 2-character :morpheme nodes
         print("\nStep 3/4: Combining cranberry morphemes into 2-character :morpheme nodes...")
-        # Clear any obsolete cranberry_pair_with edges
+        # Clear any obsolete cranberry_pair_with edges and legacy is_cranberry properties
         del_res = session.run("MATCH ()-[r:cranberry_pair_with]->() DELETE r")
         cnt_del = del_res.consume().counters.relationships_deleted
         if cnt_del > 0:
             print(f"  Cleared {cnt_del:,} obsolete [:cranberry_pair_with] cross-product edges.")
+        session.run("MATCH (n) WHERE n.is_cranberry IS NOT NULL REMOVE n.is_cranberry")
 
         cypher_cranberry = """
         UNWIND $batch AS item
@@ -226,9 +225,10 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
         SET cran.morph = item.word_trad,
             cran.morph_simp = item.word_simp,
             cran.pinyin = item.word_pinyin,
-            cran.is_cranberry = true,
             cran.is_ambiguous = false,
-            cran.char_length = 2
+            cran.char_length = 2,
+            cran.is_bound = true,
+            cran.bound_type = 'strictly_bound'
 
         WITH item, cran
 
@@ -243,6 +243,7 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
             CALL (item, cran, existing_m1) {
                 WITH item, cran, existing_m1
                 WHERE existing_m1 IS NOT NULL
+                SET existing_m1.is_bound = true
                 MERGE (existing_m1)-[:combines_into {position: 0, word: item.word_trad}]->(cran)
                 RETURN count(*) AS c1_e
             }
@@ -250,7 +251,7 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
                 WITH item, cran, existing_m1
                 WHERE existing_m1 IS NULL
                 MERGE (new_m1:morpheme {morpheme_id: item.char1_trad + '_' + item.pinyin1})
-                ON CREATE SET new_m1.morph = item.char1_trad, new_m1.pinyin = item.pinyin1, new_m1.is_ambiguous = false, new_m1.is_bound = true, new_m1.is_cranberry = true
+                ON CREATE SET new_m1.morph = item.char1_trad, new_m1.pinyin = item.pinyin1, new_m1.is_ambiguous = false, new_m1.is_bound = true
                 MERGE (new_m1)-[:combines_into {position: 0, word: item.word_trad}]->(cran)
                 RETURN count(*) AS c1_n
             }
@@ -268,6 +269,7 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
             CALL (item, cran, existing_m2) {
                 WITH item, cran, existing_m2
                 WHERE existing_m2 IS NOT NULL
+                SET existing_m2.is_bound = true
                 MERGE (existing_m2)-[:combines_into {position: 1, word: item.word_trad}]->(cran)
                 RETURN count(*) AS c2_e
             }
@@ -275,7 +277,7 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
                 WITH item, cran, existing_m2
                 WHERE existing_m2 IS NULL
                 MERGE (new_m2:morpheme {morpheme_id: item.char2_trad + '_' + item.pinyin2})
-                ON CREATE SET new_m2.morph = item.char2_trad, new_m2.pinyin = item.pinyin2, new_m2.is_ambiguous = false, new_m2.is_bound = true, new_m2.is_cranberry = true
+                ON CREATE SET new_m2.morph = item.char2_trad, new_m2.pinyin = item.pinyin2, new_m2.is_ambiguous = false, new_m2.is_bound = true
                 MERGE (new_m2)-[:combines_into {position: 1, word: item.word_trad}]->(cran)
                 RETURN count(*) AS c2_n
             }
@@ -321,8 +323,7 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
                 ON CREATE SET w_new.headword = item.word_trad,
                               w_new.headword_simp = item.word_simp,
                               w_new.pinyin = item.word_pinyin,
-                              w_new.is_ambiguous = false,
-                              w_new.is_cranberry = true
+                              w_new.is_ambiguous = false
                 RETURN w_new AS w
             }
             RETURN w
@@ -338,8 +339,8 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
         }
 
         MERGE (w)-[r:contains_morph {position: 0}]->(cran)
-        SET r.morpheme_type = 'root',
-            r.is_bound = false
+        SET r.morpheme_type = 'bound_root',
+            r.is_bound = true
 
         RETURN count(w) AS cnt
         """

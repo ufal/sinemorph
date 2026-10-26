@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_处理" [label="处理\nchu3 li3 VERB", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "word_处理者" [label="处理者\nchu3 li3 zhe3 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_处" [label="处\nchu3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_理" [label="理\nli3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_者" [label="者\nzhe3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_处理者" -> "word_处理" [label="derived_from (者, suffix)", color="#1565C0", style="solid"];
+    "word_处理" -> "morph_处" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_处理" -> "morph_理" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_处理者" -> "morph_处" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_处理者" -> "morph_理" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_处理者" -> "morph_者" [label="pos:2 [suffix]", color="#78909C", style="dashed"];
+}

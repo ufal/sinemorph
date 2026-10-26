@@ -11,7 +11,7 @@ Node properties:
   - freq_ppm: float (Corpus frequency in parts per million)
   - main_pos: string (Primary Part of Speech tag)
   - pos_distrib: string (POS distribution breakdown)
-  - ambiguous_construction / 'ambiguous construction': boolean (true for ambiguous 3-char compounds and all 4/5-char words; false for 1/2-char and resolved 3-char words)
+  - ambiguous_construction: boolean (true for ambiguous 3-char compounds and all 4/5-char words; false for 1/2-char and resolved 3-char words)
 
 Usage:
   # Dry run (test file parsing without Neo4j connection):
@@ -166,6 +166,12 @@ def load_dataset(tsv_path: str) -> List[Dict[str, Any]]:
         if not hw:
             continue
 
+        # Exclude syntactic phrases ending with question particle 吗 / 嗎 (e.g. 不是吗, 不香吗, 约吗)
+        if len(hw) > 1 and (hw.endswith('吗') or hw.endswith('嗎')):
+            py_str = row[pinyin_col].strip() if pinyin_col else ""
+            if any(part.endswith('ma5') or part.endswith(' ma') for part in py_str.split(' / ')):
+                continue
+
         try:
             freq = float(row["freq_ppm"]) if row["freq_ppm"].strip() else 0.0
         except ValueError:
@@ -198,7 +204,10 @@ def setup_schema(driver: Driver, database: str, label: str):
     """Ensures index on headword property for fast lookups and indexing."""
     print(f"Ensuring index on (:{label} {{headword}})...")
     with driver.session(database=database) as session:
-        session.run("CREATE INDEX index_word_headword IF NOT EXISTS FOR (n:word) ON (n.headword)")
+        try:
+            session.run("CREATE INDEX index_word_headword IF NOT EXISTS FOR (n:word) ON (n.headword)")
+        except Exception as e:
+            print(f"  Note: Schema index creation skipped ({e}). Proceeding...")
 
 
 def clear_existing_nodes(driver: Driver, database: str, label: str):
@@ -251,8 +260,7 @@ def batch_import(
     }}
     SET w.freq_ppm = item.freq_ppm,
         w.pos_distrib = item.pos_distrib,
-        w.ambiguous_construction = item.ambiguous_construction,
-        w.`ambiguous construction` = item.ambiguous_construction
+        w.ambiguous_construction = item.ambiguous_construction
     WITH w, item
     WHERE w.is_ambiguous = false OR w.is_ambiguous IS NULL
     SET w.pinyin = item.pinyin,

@@ -1,0 +1,20 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_山鹡鸰" [label="山鹡鸰\nshan1 ji2 ling2 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "word_鹡鸰" [label="鹡鸰\nji2 ling2 NOUN", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "morph_山" [label="山\nshan1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_鹡" [label="鹡\nji2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_鸰" [label="鸰\nling2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_鹡鸰" [label="鹡鸰\nji2 ling2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_山鹡鸰" -> "word_鹡鸰" [label="compound_of (山, root)", color="#00796B", style="solid"];
+    "word_山鹡鸰" -> "morph_山" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_山鹡鸰" -> "morph_鹡" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_山鹡鸰" -> "morph_鸰" [label="pos:2 [root]", color="#78909C", style="dashed"];
+    "word_鹡鸰" -> "morph_鹡鸰" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "morph_鹡" -> "morph_鹡鸰" [label="combines_into (pos 0)", color="#78909C", style="solid"];
+    "morph_鸰" -> "morph_鹡鸰" [label="combines_into (pos 1)", color="#78909C", style="solid"];
+}

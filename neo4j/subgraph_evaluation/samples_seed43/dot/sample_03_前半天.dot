@@ -1,0 +1,25 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_半天" [label="半天\nban4 tian1 NOUN", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "word_前半天儿" [label="前半天儿\nqian2 ban4 tian1 r5 NOUN", fillcolor="#F3E5F5", color="#7B1FA2", penwidth=1.5];
+    "word_前半天" [label="前半天\nqian2 ban4 tian1 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_半" [label="半\nban4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_天" [label="天\ntian1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_前" [label="前\nqian2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_儿" [label="儿\nr5", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_前半天儿" -> "word_前半天" [label="derived_from (儿, suffix)", color="#1565C0", style="solid"];
+    "word_前半天" -> "word_半天" [label="compound_of (前, root)", color="#00796B", style="solid"];
+    "word_半天" -> "morph_半" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_半天" -> "morph_天" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_前半天儿" -> "morph_前" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_前半天儿" -> "morph_半" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_前半天儿" -> "morph_天" [label="pos:2 [root]", color="#78909C", style="dashed"];
+    "word_前半天儿" -> "morph_儿" [label="pos:3 [suffix]", color="#78909C", style="dashed"];
+    "word_前半天" -> "morph_前" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_前半天" -> "morph_半" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_前半天" -> "morph_天" [label="pos:2 [root]", color="#78909C", style="dashed"];
+}

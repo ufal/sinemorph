@@ -35,6 +35,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 得	得_#AMBIGUOUS	de4 / de2 / de5 / dei3 / dai3	PART:0.47|AUX:0.37|VERB:0.16	de4 / de2 / de5	得_de4 / de2 / de5	VERB	morpheme_pinyin_pos
 得	得_#AMBIGUOUS	de4 / de2 / de5 / dei3 / dai3	PART:0.47|AUX:0.37|VERB:0.16	dei3	得_dei3	ADV	morpheme_pinyin_pos
 得	得_#AMBIGUOUS	de4 / de2 / de5 / dei3 / dai3	PART:0.47|AUX:0.37|VERB:0.16	dai3	得_dai3	VERB	morpheme_pinyin_pos
+于	于_#AMBIGUOUS	yu2 / wu1	VERB:0.67|ADP:0.33	yu2	于_yu2	VERB	morpheme_pinyin_pos
+于	于_#AMBIGUOUS	yu2 / wu1	VERB:0.67|ADP:0.33	wu1	于_wu1	NOUN	morpheme_pinyin_pos
 啊	啊_#AMBIGUOUS	a1 / a2 / a3 / a4 / a5 / o1	PART:0.8|PRON:0.16	a1 / a2 / a3 / a4 / a5	啊_a1 / a2 / a3 / a4 / a5	PART	morpheme_pinyin_pos
 啊	啊_#AMBIGUOUS	a1 / a2 / a3 / a4 / a5 / o1	PART:0.8|PRON:0.16	o1	啊_o1	PART	fallback_main_pos
 它	它_#AMBIGUOUS	ta1 / tuo1	PRON:1.0	ta1	它_ta1	PRON	single_headword_pos
@@ -90,6 +92,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 称	称_#AMBIGUOUS	chen4 / cheng4 / cheng1	VERB:0.96	cheng4 / cheng1	称_cheng4 / cheng1	VERB	single_headword_pos
 吃	吃_#AMBIGUOUS	chi1 / ji2	VERB:0.97	chi1	吃_chi1	VERB	single_headword_pos
 吃	吃_#AMBIGUOUS	chi1 / ji2	VERB:0.97	ji2	吃_ji2	VERB	single_headword_pos
+车	车_#AMBIGUOUS	che1 / ju1	NOUN:0.6|PART:0.39	che1	车_che1	NOUN	morpheme_pinyin_pos
+车	车_#AMBIGUOUS	che1 / ju1	NOUN:0.6|PART:0.39	ju1	车_ju1	NOUN	fallback_main_pos
 行	行_#AMBIGUOUS	hang2 / heng2 / xing2	VERB:0.72|NOUN:0.12|ADJ:0.07	hang2	行_hang2	NOUN	morpheme_pinyin_pos
 行	行_#AMBIGUOUS	hang2 / heng2 / xing2	VERB:0.72|NOUN:0.12|ADJ:0.07	heng2	行_heng2	VERB	fallback_main_pos
 行	行_#AMBIGUOUS	hang2 / heng2 / xing2	VERB:0.72|NOUN:0.12|ADJ:0.07	xing2	行_xing2	VERB	morpheme_pinyin_pos
@@ -209,8 +213,12 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 北	北_#AMBIGUOUS	bei3 / bo4	NOUN:0.99	bo4	北_bo4	NOUN	single_headword_pos
 读	读_#AMBIGUOUS	du2 / dou4	VERB:0.97	du2	读_du2	VERB	single_headword_pos
 读	读_#AMBIGUOUS	du2 / dou4	VERB:0.97	dou4	读_dou4	VERB	single_headword_pos
+解	解_#AMBIGUOUS	xie4 / jie3	VERB:0.85|NOUN:0.06	xie4	解_xie4	VERB	morpheme_pinyin_pos
+解	解_#AMBIGUOUS	xie4 / jie3	VERB:0.85|NOUN:0.06	jie3	解_jie3	VERB	morpheme_pinyin_pos
 呆	呆_#AMBIGUOUS	dai1 / ai2	VERB:0.96	dai1	呆_dai1	VERB	single_headword_pos
 呆	呆_#AMBIGUOUS	dai1 / ai2	VERB:0.96	ai2	呆_ai2	VERB	single_headword_pos
+角	角_#AMBIGUOUS	jue2 / jiao3	NOUN:0.77|PART:0.22	jue2	角_jue2	NOUN	morpheme_pinyin_pos
+角	角_#AMBIGUOUS	jue2 / jiao3	NOUN:0.77|PART:0.22	jiao3	角_jiao3	NOUN	morpheme_pinyin_pos
 色	色_#AMBIGUOUS	shai3 / se4 / she4	PART:0.73|NOUN:0.27	shai3	色_shai3	NOUN	morpheme_pinyin_pos
 色	色_#AMBIGUOUS	shai3 / se4 / she4	PART:0.73|NOUN:0.27	se4	色_se4	NOUN	morpheme_pinyin_pos
 色	色_#AMBIGUOUS	shai3 / se4 / she4	PART:0.73|NOUN:0.27	she4	色_she4	NOUN	morpheme_pinyin_pos
@@ -222,6 +230,10 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 脚	脚_#AMBIGUOUS	jiao3 / jue2	NOUN:0.95	jue2	脚_jue2	NOUN	single_headword_pos
 弹	弹_#AMBIGUOUS	dan4 / tan2	PART:0.42|VERB:0.3|NOUN:0.23	dan4	弹_dan4	NOUN	morpheme_pinyin_pos
 弹	弹_#AMBIGUOUS	dan4 / tan2	PART:0.42|VERB:0.3|NOUN:0.23	tan2	弹_tan2	VERB	morpheme_pinyin_pos
+查	查_#AMBIGUOUS	zha1 / cha2	VERB:0.95	zha1	查_zha1	VERB	single_headword_pos
+查	查_#AMBIGUOUS	zha1 / cha2	VERB:0.95	cha2	查_cha2	VERB	single_headword_pos
+南	南_#AMBIGUOUS	nan2 / na1	NOUN:0.93	nan2	南_nan2	NOUN	single_headword_pos
+南	南_#AMBIGUOUS	nan2 / na1	NOUN:0.93	na1	南_na1	NOUN	single_headword_pos
 艘	艘_#AMBIGUOUS	sou1 / sao1	NOUN:1.0	sou1	艘_sou1	NOUN	single_headword_pos
 艘	艘_#AMBIGUOUS	sou1 / sao1	NOUN:1.0	sao1	艘_sao1	NOUN	single_headword_pos
 垃圾	垃圾_#AMBIGUOUS	la1 ji1 / le4 se4	NOUN:0.99	la1 ji1	垃圾_la1 ji1	NOUN	single_headword_pos
@@ -232,6 +244,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 较	较_#AMBIGUOUS	jiao4 / jiao3 / jue2	ADV:0.74|ADP:0.21	jue2	较_jue2	VERB	morpheme_pinyin_pos
 卡	卡_#AMBIGUOUS	ka3 / qia3	PART:0.72|NOUN:0.16|VERB:0.06|PROPN:0.06	ka3	卡_ka3	NOUN	morpheme_pinyin_pos
 卡	卡_#AMBIGUOUS	ka3 / qia3	PART:0.72|NOUN:0.16|VERB:0.06|PROPN:0.06	qia3	卡_qia3	PART	fallback_main_pos
+强	强_#AMBIGUOUS	qiang2 / jiang4	ADJ:0.61|NOUN:0.17|PART:0.08	qiang2	强_qiang2	ADJ	morpheme_pinyin_pos
+强	强_#AMBIGUOUS	qiang2 / jiang4	ADJ:0.61|NOUN:0.17|PART:0.08	jiang4	强_jiang4	ADJ	morpheme_pinyin_pos
 剧	剧_#AMBIGUOUS	ju4 / ji2	PART:0.86|NOUN:0.13	ju4	剧_ju4	NOUN	morpheme_pinyin_pos
 剧	剧_#AMBIGUOUS	ju4 / ji2	PART:0.86|NOUN:0.13	ji2	剧_ji2	PART	fallback_main_pos
 传	传_#AMBIGUOUS	chuan2 / zhuan4	PART:0.48|VERB:0.43|NOUN:0.06	chuan2	传_chuan2	VERB	morpheme_pinyin_pos
@@ -250,6 +264,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 颜色	颜色_#AMBIGUOUS	yan2 se4 / yan2 shai5	NOUN:1.0	yan2 shai5	颜色_yan2 shai5	NOUN	single_headword_pos
 亲	亲_#AMBIGUOUS	qin1 / qing4	VERB:0.5|NOUN:0.18|ADJ:0.16|PART:0.12	qin1	亲_qin1	NOUN	morpheme_pinyin_pos
 亲	亲_#AMBIGUOUS	qin1 / qing4	VERB:0.5|NOUN:0.18|ADJ:0.16|PART:0.12	qing4	亲_qing4	VERB	fallback_main_pos
+红	红_#AMBIGUOUS	hong2 / gong1	NOUN:0.51|PART:0.2|ADJ:0.15|PROPN:0.12	hong2	红_hong2	NOUN	morpheme_pinyin_pos
+红	红_#AMBIGUOUS	hong2 / gong1	NOUN:0.51|PART:0.2|ADJ:0.15|PROPN:0.12	gong1	红_gong1	NOUN	morpheme_pinyin_pos
 底	底_#AMBIGUOUS	di3 / de5	NOUN:0.65|ADP:0.33	di3	底_di3	NOUN	morpheme_pinyin_pos
 底	底_#AMBIGUOUS	di3 / de5	NOUN:0.65|ADP:0.33	de5	底_de5	PART	morpheme_pinyin_pos
 发行	发行_#AMBIGUOUS	fa1 xing2 / fa1 hang2	VERB:0.89|NOUN:0.11	fa1 xing2	发行_fa1 xing2	VERB	fallback_main_pos
@@ -392,12 +408,20 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 术	术_#AMBIGUOUS	shu4 / zhu2 / sui4	PART:0.83|NOUN:0.13	sui4	术_sui4	NOUN	morpheme_pinyin_pos
 怎	怎_#AMBIGUOUS	zen3 / ze3	ADV:0.98	zen3	怎_zen3	ADV	single_headword_pos
 怎	怎_#AMBIGUOUS	zen3 / ze3	ADV:0.98	ze3	怎_ze3	ADV	single_headword_pos
+盖	盖_#AMBIGUOUS	ge3 / gai4	VERB:0.67|PROPN:0.13|PART:0.12|NOUN:0.06	ge3	盖_ge3	NOUN	morpheme_pinyin_pos
+盖	盖_#AMBIGUOUS	ge3 / gai4	VERB:0.67|PROPN:0.13|PART:0.12|NOUN:0.06	gai4	盖_gai4	NOUN	morpheme_pinyin_pos
 大厦	大厦_#AMBIGUOUS	da4 sha4 / da4 xia4	NOUN:1.0	da4 sha4	大厦_da4 sha4	NOUN	single_headword_pos
 大厦	大厦_#AMBIGUOUS	da4 sha4 / da4 xia4	NOUN:1.0	da4 xia4	大厦_da4 xia4	NOUN	single_headword_pos
+居	居_#AMBIGUOUS	ju1 / ji1	VERB:0.86|NOUN:0.05	ju1	居_ju1	VERB	morpheme_pinyin_pos
+居	居_#AMBIGUOUS	ju1 / ji1	VERB:0.86|NOUN:0.05	ji1	居_ji1	PART	morpheme_pinyin_pos
+乘	乘_#AMBIGUOUS	cheng2 / sheng4	VERB:0.9|NOUN:0.07	cheng2	乘_cheng2	VERB	morpheme_pinyin_pos
+乘	乘_#AMBIGUOUS	cheng2 / sheng4	VERB:0.9|NOUN:0.07	sheng4	乘_sheng4	NOUN	morpheme_pinyin_pos
 大夫	大夫_#AMBIGUOUS	dai4 fu5 / da4 fu1	NOUN:0.73|PROPN:0.26	dai4 fu5	大夫_dai4 fu5	NOUN	fallback_main_pos
 大夫	大夫_#AMBIGUOUS	dai4 fu5 / da4 fu1	NOUN:0.73|PROPN:0.26	da4 fu1	大夫_da4 fu1	NOUN	fallback_main_pos
 圣	圣_#AMBIGUOUS	ku1 / sheng4	PROPN:0.36|PART:0.33|ADJ:0.21|NOUN:0.07	ku1	圣_ku1	PROPN	fallback_main_pos
 圣	圣_#AMBIGUOUS	ku1 / sheng4	PROPN:0.36|PART:0.33|ADJ:0.21|NOUN:0.07	sheng4	圣_sheng4	NOUN	morpheme_pinyin_pos
+番	番_#AMBIGUOUS	pan1 / fan1	NOUN:0.96	pan1	番_pan1	NOUN	single_headword_pos
+番	番_#AMBIGUOUS	pan1 / fan1	NOUN:0.96	fan1	番_fan1	NOUN	single_headword_pos
 零	零_#AMBIGUOUS	ling2 / lian2	NUM:0.79|ADJ:0.06|PART:0.06	ling2	零_ling2	ADJ	morpheme_pinyin_pos
 零	零_#AMBIGUOUS	ling2 / lian2	NUM:0.79|ADJ:0.06|PART:0.06	lian2	零_lian2	NOUN	morpheme_pinyin_pos
 埋	埋_#AMBIGUOUS	mai2 / man2	VERB:0.99	mai2	埋_mai2	VERB	single_headword_pos
@@ -475,6 +499,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 孩儿	孩儿_#AMBIGUOUS	hai2 r5 / hai2 er2	NOUN:1.0	hai2 er2	孩儿_hai2 er2	NOUN	single_headword_pos
 腊	腊_#AMBIGUOUS	xi1 / la4 / xi2	NOUN:0.71|PROPN:0.25	xi1 / xi2	腊_xi1 / xi2	NOUN	morpheme_pinyin_pos
 腊	腊_#AMBIGUOUS	xi1 / la4 / xi2	NOUN:0.71|PROPN:0.25	la4	腊_la4	NOUN	morpheme_pinyin_pos
+薄	薄_#AMBIGUOUS	bo2 / bao2	ADJ:0.42|PROPN:0.23|NOUN:0.18|PART:0.16	bo2	薄_bo2	ADJ	morpheme_pinyin_pos
+薄	薄_#AMBIGUOUS	bo2 / bao2	ADJ:0.42|PROPN:0.23|NOUN:0.18|PART:0.16	bao2	薄_bao2	ADJ	morpheme_pinyin_pos
 纯	纯_#AMBIGUOUS	chun2 / zhun3	PART:0.7|ADJ:0.2|ADV:0.06	chun2	纯_chun2	ADJ	morpheme_pinyin_pos
 纯	纯_#AMBIGUOUS	chun2 / zhun3	PART:0.7|ADJ:0.2|ADV:0.06	zhun3	纯_zhun3	VERB	morpheme_pinyin_pos
 价	价_#AMBIGUOUS	jie4 / jie5 / jia4 / ga5	NOUN:0.54|PART:0.42	jie4 / jie5	价_jie4 / jie5	NOUN	morpheme_pinyin_pos
@@ -540,6 +566,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 示	示_#AMBIGUOUS	shi4 / qi2	VERB:0.96	qi2	示_qi2	VERB	single_headword_pos
 曝光	曝光_#AMBIGUOUS	bao4 guang1 / pu4 guang1	VERB:0.86|NOUN:0.13	bao4 guang1	曝光_bao4 guang1	VERB	fallback_main_pos
 曝光	曝光_#AMBIGUOUS	bao4 guang1 / pu4 guang1	VERB:0.86|NOUN:0.13	pu4 guang1	曝光_pu4 guang1	VERB	fallback_main_pos
+露	露_#AMBIGUOUS	lu4 / lou4	VERB:0.74|PROPN:0.15|PART:0.07	lu4	露_lu4	VERB	morpheme_pinyin_pos
+露	露_#AMBIGUOUS	lu4 / lou4	VERB:0.74|PROPN:0.15|PART:0.07	lou4	露_lou4	VERB	morpheme_pinyin_pos
 拆	拆_#AMBIGUOUS	chai1 / che4	VERB:0.99	chai1	拆_chai1	VERB	single_headword_pos
 拆	拆_#AMBIGUOUS	chai1 / che4	VERB:0.99	che4	拆_che4	VERB	single_headword_pos
 鲜血	鲜血_#AMBIGUOUS	xian1 xue4 / xian1 xie3	NOUN:0.96	xian1 xue4	鲜血_xian1 xue4	NOUN	single_headword_pos
@@ -667,6 +695,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 宁	宁_#AMBIGUOUS	zhu4 / ning4 / Ning2 / ning2	PROPN:0.65|ADV:0.3	ning4 / Ning2 / ning2	宁_ning4 / Ning2 / ning2	ADV	morpheme_pinyin_pos
 声调	声调_#AMBIGUOUS	sheng1 diao4 / sheng1 tiao2	NOUN:0.99	sheng1 diao4	声调_sheng1 diao4	NOUN	single_headword_pos
 声调	声调_#AMBIGUOUS	sheng1 diao4 / sheng1 tiao2	NOUN:0.99	sheng1 tiao2	声调_sheng1 tiao2	NOUN	single_headword_pos
+盛	盛_#AMBIGUOUS	sheng4 / cheng2	PROPN:0.35|ADJ:0.25|VERB:0.19|NOUN:0.15	sheng4	盛_sheng4	ADJ	morpheme_pinyin_pos
+盛	盛_#AMBIGUOUS	sheng4 / cheng2	PROPN:0.35|ADJ:0.25|VERB:0.19|NOUN:0.15	cheng2	盛_cheng2	VERB	morpheme_pinyin_pos
 忠告	忠告_#AMBIGUOUS	zhong1 gao4 / zhong1 gu4	NOUN:0.92|VERB:0.08	zhong1 gao4	忠告_zhong1 gao4	NOUN	fallback_main_pos
 忠告	忠告_#AMBIGUOUS	zhong1 gao4 / zhong1 gu4	NOUN:0.92|VERB:0.08	zhong1 gu4	忠告_zhong1 gu4	NOUN	fallback_main_pos
 町	町_#AMBIGUOUS	ding1 / ting3	PART:0.87|NOUN:0.13	ding1	町_ding1	NOUN	morpheme_pinyin_pos
@@ -677,6 +707,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 血缘	血缘_#AMBIGUOUS	xue4 yuan2 / xie3 yuan2	NOUN:1.0	xie3 yuan2	血缘_xie3 yuan2	NOUN	single_headword_pos
 寻	寻_#AMBIGUOUS	xun2 / xin2	VERB:0.84|AUX:0.08	xun2	寻_xun2	VERB	morpheme_pinyin_pos
 寻	寻_#AMBIGUOUS	xun2 / xin2	VERB:0.84|AUX:0.08	xin2	寻_xin2	VERB	morpheme_pinyin_pos
+召	召_#AMBIGUOUS	shao4 / zhao4	VERB:0.85|NOUN:0.08|PROPN:0.05	shao4	召_shao4	NOUN	morpheme_pinyin_pos
+召	召_#AMBIGUOUS	shao4 / zhao4	VERB:0.85|NOUN:0.08|PROPN:0.05	zhao4	召_zhao4	VERB	morpheme_pinyin_pos
 酵	酵_#AMBIGUOUS	jiao4 / xiao4	VERB:0.63|NOUN:0.19|PART:0.16	jiao4	酵_jiao4	VERB	fallback_main_pos
 酵	酵_#AMBIGUOUS	jiao4 / xiao4	VERB:0.63|NOUN:0.19|PART:0.16	xiao4	酵_xiao4	VERB	fallback_main_pos
 钻	钻_#AMBIGUOUS	zhen1 / zuan4 / zuan1	VERB:0.82|NOUN:0.09|PART:0.06	zhen1	钻_zhen1	VERB	fallback_main_pos
@@ -689,6 +721,10 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 矿	矿_#AMBIGUOUS	kuang4 / gong3	PART:0.59|NOUN:0.39	gong3	矿_gong3	PART	fallback_main_pos
 胎儿	胎儿_#AMBIGUOUS	tai1 er2 / tai1 r5	NOUN:1.0	tai1 er2	胎儿_tai1 er2	NOUN	single_headword_pos
 胎儿	胎儿_#AMBIGUOUS	tai1 er2 / tai1 r5	NOUN:1.0	tai1 r5	胎儿_tai1 r5	NOUN	single_headword_pos
+仇	仇_#AMBIGUOUS	qiu2 / chou2	NOUN:0.79|PROPN:0.15	qiu2	仇_qiu2	NOUN	morpheme_pinyin_pos
+仇	仇_#AMBIGUOUS	qiu2 / chou2	NOUN:0.79|PROPN:0.15	chou2	仇_chou2	NOUN	morpheme_pinyin_pos
+扁	扁_#AMBIGUOUS	pian1 / bian3	VERB:0.68|PROPN:0.12|ADJ:0.1|PART:0.05	pian1	扁_pian1	ADJ	morpheme_pinyin_pos
+扁	扁_#AMBIGUOUS	pian1 / bian3	VERB:0.68|PROPN:0.12|ADJ:0.1|PART:0.05	bian3	扁_bian3	ADJ	morpheme_pinyin_pos
 分校	分校_#AMBIGUOUS	fen1 xiao4 / fen1 jiao4	NOUN:0.99	fen1 xiao4	分校_fen1 xiao4	NOUN	single_headword_pos
 分校	分校_#AMBIGUOUS	fen1 xiao4 / fen1 jiao4	NOUN:0.99	fen1 jiao4	分校_fen1 jiao4	NOUN	single_headword_pos
 洒	洒_#AMBIGUOUS	sa3 / xi3 / xian3 / cui3	VERB:0.97	sa3	洒_sa3	VERB	single_headword_pos
@@ -757,6 +793,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 重创	重创_#AMBIGUOUS	zhong4 chuang1 / chong2 chuang1	VERB:0.71|NOUN:0.29	chong2 chuang1	重创_chong2 chuang1	VERB	fallback_main_pos
 血型	血型_#AMBIGUOUS	xue4 xing2 / xie3 xing2	NOUN:1.0	xue4 xing2	血型_xue4 xing2	NOUN	single_headword_pos
 血型	血型_#AMBIGUOUS	xue4 xing2 / xie3 xing2	NOUN:1.0	xie3 xing2	血型_xie3 xing2	NOUN	single_headword_pos
+暴	暴_#AMBIGUOUS	bao4 / pu4	NOUN:0.4|PART:0.35|VERB:0.18	bao4	暴_bao4	VERB	morpheme_pinyin_pos
+暴	暴_#AMBIGUOUS	bao4 / pu4	NOUN:0.4|PART:0.35|VERB:0.18	pu4	暴_pu4	VERB	morpheme_pinyin_pos
 伺候	伺候_#AMBIGUOUS	ci4 hou5 / si4 hou4	VERB:0.97	ci4 hou5	伺候_ci4 hou5	VERB	single_headword_pos
 伺候	伺候_#AMBIGUOUS	ci4 hou5 / si4 hou4	VERB:0.97	si4 hou4	伺候_si4 hou4	VERB	single_headword_pos
 差事	差事_#AMBIGUOUS	cha4 shi4 / chai1 shi5	NOUN:0.96	cha4 shi4	差事_cha4 shi4	NOUN	single_headword_pos
@@ -1363,6 +1401,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 拚	拚_#AMBIGUOUS	pan4 / pin1	VERB:0.97	pin1	拚_pin1	VERB	single_headword_pos
 松柏	松柏_#AMBIGUOUS	song1 bai3 / song1 bo2	PROPN:0.52|NOUN:0.48	song1 bai3	松柏_song1 bai3	NOUN	fallback_main_pos
 松柏	松柏_#AMBIGUOUS	song1 bai3 / song1 bo2	PROPN:0.52|NOUN:0.48	song1 bo2	松柏_song1 bo2	NOUN	fallback_main_pos
+行会	行会_#AMBIGUOUS	xing2 hui4 / hang2 hui4	NOUN:0.82|AUX:0.13	xing2 hui4	行会_xing2 hui4	NOUN	fallback_main_pos
+行会	行会_#AMBIGUOUS	xing2 hui4 / hang2 hui4	NOUN:0.82|AUX:0.13	hang2 hui4	行会_hang2 hui4	NOUN	fallback_main_pos
 调调	调调_#AMBIGUOUS	diao4 diao5 / tiao2 tiao2	NOUN:0.8|VERB:0.2	diao4 diao5	调调_diao4 diao5	NOUN	fallback_main_pos
 调调	调调_#AMBIGUOUS	diao4 diao5 / tiao2 tiao2	NOUN:0.8|VERB:0.2	tiao2 tiao2	调调_tiao2 tiao2	NOUN	fallback_main_pos
 骤	骤_#AMBIGUOUS	zhou4 / zou4	VERB:0.37|NOUN:0.27|ADV:0.25	zhou4	骤_zhou4	VERB	fallback_main_pos
@@ -1444,6 +1484,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 星宿	星宿_#AMBIGUOUS	xing1 xiu4 / xing1 su5	NOUN:0.66|PROPN:0.3	xing1 su5	星宿_xing1 su5	NOUN	fallback_main_pos
 靓	靓_#AMBIGUOUS	jing4 / liang4	ADJ:0.8|PROPN:0.11	jing4	靓_jing4	ADJ	morpheme_pinyin_pos
 靓	靓_#AMBIGUOUS	jing4 / liang4	ADJ:0.8|PROPN:0.11	liang4	靓_liang4	ADJ	fallback_main_pos
+繁	繁_#AMBIGUOUS	fan2 / po2	ADJ:0.73|PROPN:0.13|PART:0.08	fan2	繁_fan2	ADJ	morpheme_pinyin_pos
+繁	繁_#AMBIGUOUS	fan2 / po2	ADJ:0.73|PROPN:0.13|PART:0.08	po2	繁_po2	NOUN	morpheme_pinyin_pos
 搽	搽_#AMBIGUOUS	cha2 / ca1	VERB:0.92|NOUN:0.07	cha2	搽_cha2	VERB	morpheme_pinyin_pos
 搽	搽_#AMBIGUOUS	cha2 / ca1	VERB:0.92|NOUN:0.07	ca1	搽_ca1	VERB	fallback_main_pos
 肝癌	肝癌_#AMBIGUOUS	gan1 ai2 / gan1 yan2	NOUN:1.0	gan1 ai2	肝癌_gan1 ai2	NOUN	single_headword_pos
@@ -1546,6 +1588,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 苜蓿	苜蓿_#AMBIGUOUS	mu4 xu5 / mu4 su4	NOUN:0.96	mu4 su4	苜蓿_mu4 su4	NOUN	single_headword_pos
 犴	犴_#AMBIGUOUS	an4 / han4	PROPN:0.6|PUNCT:0.11|VERB:0.11|PART:0.07	an4	犴_an4	NOUN	morpheme_pinyin_pos
 犴	犴_#AMBIGUOUS	an4 / han4	PROPN:0.6|PUNCT:0.11|VERB:0.11|PART:0.07	han4	犴_han4	PROPN	fallback_main_pos
+蚌	蚌_#AMBIGUOUS	beng4 / bang4	NOUN:0.69|PROPN:0.16|PART:0.13	beng4	蚌_beng4	NOUN	fallback_main_pos
+蚌	蚌_#AMBIGUOUS	beng4 / bang4	NOUN:0.69|PROPN:0.16|PART:0.13	bang4	蚌_bang4	NOUN	morpheme_pinyin_pos
 公差	公差_#AMBIGUOUS	gong1 cha1 / gong1 chai1	NOUN:0.98	gong1 cha1	公差_gong1 cha1	NOUN	single_headword_pos
 公差	公差_#AMBIGUOUS	gong1 cha1 / gong1 chai1	NOUN:0.98	gong1 chai1	公差_gong1 chai1	NOUN	single_headword_pos
 咖	咖_#AMBIGUOUS	ga1 / ka1	NOUN:0.7|PART:0.27	ga1	咖_ga1	NOUN	fallback_main_pos
@@ -1562,6 +1606,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 锫	锫_#AMBIGUOUS	bei3 / pei2	NOUN:0.95	pei2	锫_pei2	NOUN	single_headword_pos
 拖拽	拖拽_#AMBIGUOUS	tuo1 zhuai4 / tuo1 ye4	VERB:0.72|NOUN:0.28	tuo1 zhuai4	拖拽_tuo1 zhuai4	VERB	fallback_main_pos
 拖拽	拖拽_#AMBIGUOUS	tuo1 zhuai4 / tuo1 ye4	VERB:0.72|NOUN:0.28	tuo1 ye4	拖拽_tuo1 ye4	VERB	fallback_main_pos
+民乐	民乐_#AMBIGUOUS	min2 le4 / min2 yue4	NOUN:0.81|PROPN:0.19	min2 le4	民乐_min2 le4	NOUN	fallback_main_pos
+民乐	民乐_#AMBIGUOUS	min2 le4 / min2 yue4	NOUN:0.81|PROPN:0.19	min2 yue4	民乐_min2 yue4	NOUN	fallback_main_pos
 濒	濒_#AMBIGUOUS	bin1 / pin2	VERB:0.88|ADJ:0.07	bin1	濒_bin1	VERB	morpheme_pinyin_pos
 濒	濒_#AMBIGUOUS	bin1 / pin2	VERB:0.88|ADJ:0.07	pin2	濒_pin2	VERB	fallback_main_pos
 瀑	瀑_#AMBIGUOUS	bao4 / pu4	NOUN:0.58|PART:0.37	bao4	瀑_bao4	NOUN	morpheme_pinyin_pos
@@ -1692,6 +1738,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 重名	重名_#AMBIGUOUS	chong2 ming2 / zhong4 ming2	VERB:0.84|NOUN:0.16	zhong4 ming2	重名_zhong4 ming2	VERB	fallback_main_pos
 乂	乂_#AMBIGUOUS	yi4 / ai4	PROPN:0.87|NOUN:0.1	yi4	乂_yi4	NOUN	morpheme_pinyin_pos
 乂	乂_#AMBIGUOUS	yi4 / ai4	PROPN:0.87|NOUN:0.1	ai4	乂_ai4	VERB	morpheme_pinyin_pos
+佚	佚_#AMBIGUOUS	yi4 / die2	VERB:0.84|PROPN:0.13	yi4	佚_yi4	VERB	morpheme_pinyin_pos
+佚	佚_#AMBIGUOUS	yi4 / die2	VERB:0.84|PROPN:0.13	die2	佚_die2	ADV	morpheme_pinyin_pos
 合著	合著_#AMBIGUOUS	he2 zhe5 / he2 zhu4	VERB:0.94|PART:0.06	he2 zhe5	合著_he2 zhe5	VERB	fallback_main_pos
 合著	合著_#AMBIGUOUS	he2 zhe5 / he2 zhu4	VERB:0.94|PART:0.06	he2 zhu4	合著_he2 zhu4	VERB	fallback_main_pos
 暍	暍_#AMBIGUOUS	he4 / ye4	VERB:0.48|NOUN:0.23|PRON:0.1|ADJ:0.06|AUX:0.06|PART:0.06	he4	暍_he4	VERB	morpheme_pinyin_pos
@@ -1737,12 +1785,17 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 著地	著地_#AMBIGUOUS	zhao2 di4 / zhuo2 de5 / zhuo2 di4	VERB:0.77|PART:0.1|ADJ:0.07	zhuo2 di4	著地_zhuo2 di4	VERB	fallback_main_pos
 血癌	血癌_#AMBIGUOUS	xue4 ai2 / xie3 yan2	NOUN:1.0	xue4 ai2	血癌_xue4 ai2	NOUN	single_headword_pos
 血癌	血癌_#AMBIGUOUS	xue4 ai2 / xie3 yan2	NOUN:1.0	xie3 yan2	血癌_xie3 yan2	NOUN	single_headword_pos
+轧	轧_#AMBIGUOUS	ya4 / ga2 / zha2	VERB:0.8|NOUN:0.13|AUX:0.07	ya4	轧_ya4	VERB	morpheme_pinyin_pos
+轧	轧_#AMBIGUOUS	ya4 / ga2 / zha2	VERB:0.8|NOUN:0.13|AUX:0.07	ga2	轧_ga2	VERB	morpheme_pinyin_pos
+轧	轧_#AMBIGUOUS	ya4 / ga2 / zha2	VERB:0.8|NOUN:0.13|AUX:0.07	zha2	轧_zha2	VERB	morpheme_pinyin_pos
 咳血	咳血_#AMBIGUOUS	ke2 xie3 / ka3 xie3	VERB:0.79|NOUN:0.21	ke2 xie3	咳血_ke2 xie3	VERB	fallback_main_pos
 咳血	咳血_#AMBIGUOUS	ke2 xie3 / ka3 xie3	VERB:0.79|NOUN:0.21	ka3 xie3	咳血_ka3 xie3	VERB	fallback_main_pos
 尬	尬_#AMBIGUOUS	ga4 / jie4	ADJ:0.66|VERB:0.17|PROPN:0.17	ga4	尬_ga4	ADJ	fallback_main_pos
 尬	尬_#AMBIGUOUS	ga4 / jie4	ADJ:0.66|VERB:0.17|PROPN:0.17	jie4	尬_jie4	ADJ	fallback_main_pos
 彊	彊_#AMBIGUOUS	jiang4 / qiang2 / qiang3	NOUN:0.38|PROPN:0.28|PART:0.17|VERB:0.1	jiang4	彊_jiang4	NOUN	fallback_main_pos
 彊	彊_#AMBIGUOUS	jiang4 / qiang2 / qiang3	NOUN:0.38|PROPN:0.28|PART:0.17|VERB:0.1	qiang2 / qiang3	彊_qiang2 / qiang3	NOUN	morpheme_pinyin_pos
+稽	稽_#AMBIGUOUS	ji1 / qi3	VERB:0.55|PROPN:0.21|NOUN:0.1|ADJ:0.1	ji1	稽_ji1	VERB	morpheme_pinyin_pos
+稽	稽_#AMBIGUOUS	ji1 / qi3	VERB:0.55|PROPN:0.21|NOUN:0.1|ADJ:0.1	qi3	稽_qi3	VERB	fallback_main_pos
 综	综_#AMBIGUOUS	zong1 / zeng4 / zong4	PROPN:0.34|NOUN:0.21|ADP:0.17|ADJ:0.1|VERB:0.07	zong1 / zong4	综_zong1 / zong4	NOUN	morpheme_pinyin_pos
 综	综_#AMBIGUOUS	zong1 / zeng4 / zong4	PROPN:0.34|NOUN:0.21|ADP:0.17|ADJ:0.1|VERB:0.07	zeng4	综_zeng4	PROPN	fallback_main_pos
 谐谑	谐谑_#AMBIGUOUS	xie2 xue4 / xie2 nu:e4	NOUN:0.83|ADJ:0.17	xie2 xue4	谐谑_xie2 xue4	NOUN	fallback_main_pos
@@ -2010,6 +2063,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 荼	荼_#AMBIGUOUS	tu2 / shu1	PROPN:0.79|NOUN:0.14|VERB:0.07	shu1	荼_shu1	NOUN	morpheme_pinyin_pos
 行商	行商_#AMBIGUOUS	hang2 shang1 / xing2 shang1	NOUN:0.71|VERB:0.29	hang2 shang1	行商_hang2 shang1	NOUN	fallback_main_pos
 行商	行商_#AMBIGUOUS	hang2 shang1 / xing2 shang1	NOUN:0.71|VERB:0.29	xing2 shang1	行商_xing2 shang1	NOUN	fallback_main_pos
+裨	裨_#AMBIGUOUS	pi2 / bi4	PROPN:0.5|VERB:0.29|NOUN:0.21	pi2	裨_pi2	NOUN	morpheme_pinyin_pos
+裨	裨_#AMBIGUOUS	pi2 / bi4	PROPN:0.5|VERB:0.29|NOUN:0.21	bi4	裨_bi4	VERB	morpheme_pinyin_pos
 褶子	褶子_#AMBIGUOUS	zhe3 zi5 / xue2 zi5 / zhe2 zi5	NOUN:1.0	zhe3 zi5 / zhe2 zi5	褶子_zhe3 zi5 / zhe2 zi5	NOUN	single_headword_pos
 褶子	褶子_#AMBIGUOUS	zhe3 zi5 / xue2 zi5 / zhe2 zi5	NOUN:1.0	xue2 zi5	褶子_xue2 zi5	NOUN	single_headword_pos
 调发	调发_#AMBIGUOUS	diao4 fa1 / tiao2 fa1	VERB:0.86|NOUN:0.14	diao4 fa1	调发_diao4 fa1	VERB	fallback_main_pos
@@ -2026,6 +2081,8 @@ headword	parent_word_id	original_pinyin	headword_pos_distrib	child_pinyin	child_
 弛缓	弛缓_#AMBIGUOUS	chi2 huan3 / shi3 huan3	VERB:0.77|ADJ:0.15|NOUN:0.08	shi3 huan3	弛缓_shi3 huan3	ADJ	fallback_main_pos
 总角	总角_#AMBIGUOUS	zong3 jiao3 / zong3 jue2	NOUN:1.0	zong3 jiao3	总角_zong3 jiao3	NOUN	single_headword_pos
 总角	总角_#AMBIGUOUS	zong3 jiao3 / zong3 jue2	NOUN:1.0	zong3 jue2	总角_zong3 jue2	NOUN	single_headword_pos
+沓	沓_#AMBIGUOUS	ta4 / da2	NOUN:0.92|PROPN:0.08	ta4	沓_ta4	NOUN	morpheme_pinyin_pos
+沓	沓_#AMBIGUOUS	ta4 / da2	NOUN:0.92|PROPN:0.08	da2	沓_da2	NOUN	fallback_main_pos
 燕乐	燕乐_#AMBIGUOUS	yan4 le4 / yan4 yue4	PROPN:0.54|NOUN:0.38|VERB:0.08	yan4 le4	燕乐_yan4 le4	NOUN	fallback_main_pos
 燕乐	燕乐_#AMBIGUOUS	yan4 le4 / yan4 yue4	PROPN:0.54|NOUN:0.38|VERB:0.08	yan4 yue4	燕乐_yan4 yue4	NOUN	fallback_main_pos
 纤	纤_#AMBIGUOUS	qian4 / xian1	PROPN:0.38|NOUN:0.38|PART:0.15|ADJ:0.08	qian4	纤_qian4	NOUN	morpheme_pinyin_pos

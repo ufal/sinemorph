@@ -49,6 +49,10 @@ def accept_headword(headword, short_signature, long_signature, entries):
               return False
     # pokles na 171875
 
+    # Filter out syntactic phrases ending with question particle 吗 / 嗎 (e.g. 不是吗, 不香吗, 约吗)
+    if len(headword) > 1 and (headword.endswith("吗") or headword.endswith("嗎")) and headword not in ("干吗", "幹嗎"):
+        return False
+
     return True
 
 

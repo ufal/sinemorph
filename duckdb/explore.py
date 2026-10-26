@@ -53,7 +53,7 @@ def _(mo):
     | Table | What it is |
     |---|---|
     | `word` | one row per Sinemorph headword (`word_id`, `headword`, `pinyin`, `freq_ppm`, `main_pos`, `pos_distrib`, `ambiguous_construction`) |
-    | `morpheme` | character (or 2-char cranberry) morphemes (`morpheme_id`, `morph`, `pinyin`, `is_bound`, `is_cranberry`, `char_length`) |
+    | `morpheme` | character (or 2-char multi-character) morphemes (`morpheme_id`, `morph`, `pinyin`, `is_bound`, `char_length`) |
     | `contains_morph` | `word → morpheme`, with `position` and `morpheme_type` (`root`/`prefix`/`suffix`/`infix`/`bound_root`) |
     | `derived_from` | `word → word` (compound → base), affix-formed derivations: `affix`, `affix_type`, `branching` |
     | `compound_of` | `word → word` (compound → base), root/bound-root/cranberry compounds: `attached_morpheme`, `branching`, `rule_reason` |

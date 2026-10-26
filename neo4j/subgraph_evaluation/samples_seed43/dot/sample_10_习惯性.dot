@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_习惯性" [label="习惯性\nxi2 guan4 xing4 ADJ", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "word_习惯" [label="习惯\nxi2 guan4 VERB", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "morph_习" [label="习\nxi2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_惯" [label="惯\nguan4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_性" [label="性\nxing4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_习惯性" -> "word_习惯" [label="derived_from (性, suffix)", color="#1565C0", style="solid"];
+    "word_习惯性" -> "morph_习" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_习惯性" -> "morph_惯" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_习惯性" -> "morph_性" [label="pos:2 [suffix]", color="#78909C", style="dashed"];
+    "word_习惯" -> "morph_习" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_习惯" -> "morph_惯" [label="pos:1 [root]", color="#78909C", style="dashed"];
+}

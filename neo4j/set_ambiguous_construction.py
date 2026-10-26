@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Set 'ambiguous construction' Attribute on :word Nodes in Neo4j
+Set ambiguous_construction Attribute on :word Nodes in Neo4j
 --------------------------------------------------------------
 Implements constituency construction ambiguity classification on words:
 1. Length 1 and 2:
@@ -12,9 +12,8 @@ Implements constituency construction ambiguity classification on words:
 3. Length 4 and 5:
    - ambiguous_construction = true (multi-character compound constructions pending higher-order constituency disambiguation).
 
-Sets both:
+Sets:
   - w.ambiguous_construction (standard snake_case property)
-  - w.`ambiguous construction` (exact space-separated property requested)
 
 Outputs:
   - neo4j/output/word_ambiguous_construction.tsv
@@ -64,7 +63,7 @@ DEFAULT_OUTPUT_TSV = os.path.join(SCRIPT_DIR, "output", "word_ambiguous_construc
 
 def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Set 'ambiguous construction' attribute on :word nodes in Neo4j."
+        description="Set ambiguous_construction attribute on :word nodes in Neo4j."
     )
     parser.add_argument(
         "--sinemorph-tsv",
@@ -247,12 +246,11 @@ def update_neo4j(
     records: List[Dict[str, Any]],
     batch_size: int
 ):
-    """Sets ambiguous_construction and `ambiguous construction` properties on :word nodes."""
+    """Sets ambiguous_construction property on :word nodes."""
     cypher_update = """
     UNWIND $batch AS item
     MATCH (w:word {headword: item.headword})
-    SET w.ambiguous_construction = item.ambiguous_construction,
-        w.`ambiguous construction` = item.ambiguous_construction
+    SET w.ambiguous_construction = item.ambiguous_construction
     """
 
     total = len(records)
@@ -286,16 +284,6 @@ def verify_neo4j_nodes(driver: Driver, database: str):
         print("Attribute: w.ambiguous_construction")
         for r in res:
             print(f"  ambiguous_construction = {str(r['ambig']):<5}: {r['cnt']:,} nodes")
-
-        res_space = session.run("""
-            MATCH (w:word)
-            WHERE w.`ambiguous construction` IS NOT NULL
-            RETURN w.`ambiguous construction` AS ambig, count(w) AS cnt
-            ORDER BY ambig DESC
-        """)
-        print("\nAttribute: w.`ambiguous construction`")
-        for r in res_space:
-            print(f"  `ambiguous construction` = {str(r['ambig']):<5}: {r['cnt']:,} nodes")
 
 
 def main():

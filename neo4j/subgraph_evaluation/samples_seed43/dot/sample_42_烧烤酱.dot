@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_烧烤" [label="烧烤\nshao1 kao3 VERB", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "word_烧烤酱" [label="烧烤酱\nshao1 kao3 jiang4 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_烧" [label="烧\nshao1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_烤" [label="烤\nkao3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_酱" [label="酱\njiang4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_烧烤酱" -> "word_烧烤" [label="compound_of (酱, root)", color="#00796B", style="solid"];
+    "word_烧烤" -> "morph_烧" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_烧烤" -> "morph_烤" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_烧烤酱" -> "morph_烧" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_烧烤酱" -> "morph_烤" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_烧烤酱" -> "morph_酱" [label="pos:2 [root]", color="#78909C", style="dashed"];
+}

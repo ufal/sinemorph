@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_二愣子" [label="二愣子\ner4 leng4 zi5 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "word_二愣" [label="二愣\ner4 leng5 PROPN", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "morph_二" [label="二\ner4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_愣" [label="愣\nleng4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_子" [label="子\nzi5", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_二愣子" -> "word_二愣" [label="derived_from (子, suffix)", color="#1565C0", style="solid"];
+    "word_二愣子" -> "morph_二" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_二愣子" -> "morph_愣" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_二愣子" -> "morph_子" [label="pos:2 [suffix]", color="#78909C", style="dashed"];
+    "word_二愣" -> "morph_二" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_二愣" -> "morph_愣" [label="pos:1 [root]", color="#78909C", style="dashed"];
+}

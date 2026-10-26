@@ -54,12 +54,14 @@ except ImportError:
     sys.exit(1)
 
 
-# Linguistic Affix inventories
-PREFIXES: Set[str] = {"第", "啊"}
-INFIXES: Set[str] = {"得", "不"}
-DERIVATIONAL_SUFFIXES: Set[str] = {"子", "儿", "头", "巴", "化", "性", "者"}
-GRAMMATICAL_SUFFIXES: Set[str] = {"了", "着", "过", "们", "們"}
-ALL_SUFFIXES: Set[str] = DERIVATIONAL_SUFFIXES | GRAMMATICAL_SUFFIXES
+# Linguistic Affix inventories (centralized in affix_config, configurable via .env)
+try:
+    from affix_config import PREFIXES, INFIXES, DERIVATIONAL_SUFFIXES, GRAMMATICAL_SUFFIXES, ALL_SUFFIXES
+except ImportError:
+    _neo4j_dir = os.path.dirname(os.path.abspath(__file__))
+    if _neo4j_dir not in sys.path:
+        sys.path.insert(0, _neo4j_dir)
+    from affix_config import PREFIXES, INFIXES, DERIVATIONAL_SUFFIXES, GRAMMATICAL_SUFFIXES, ALL_SUFFIXES
 
 
 def get_default_tsv_path() -> str:
@@ -143,6 +145,9 @@ def classify_morpheme_positions(headword: str) -> List[str]:
          stopping before index 0 (Safeguard: index 0 is NEVER a suffix, ensuring every
          word retains at least one root).
       4. Infixes ('得', '不'): if occurring between index 1 and len-2 and not yet marked as affix.
+         Special restrictions for '不':
+         - '不' is only an infix within 3-character words (in 4+ char words it is a root).
+         - In 3-character words, if '不' is followed by '是' (.不是), it is a root, not an infix.
     """
     L = len(headword)
     if L <= 1:
@@ -168,6 +173,12 @@ def classify_morpheme_positions(headword: str) -> List[str]:
     # 3. Infix detection (strictly between position 1 and L-2)
     for i in range(1, L - 1):
         if types[i] == "root" and headword[i] in INFIXES:
+            # '不' is only an infix within 3-character words (in 4+ char words it is a root)
+            if headword[i] == "不" and L != 3:
+                continue
+            # In 3-character words, if '不' is followed by '是' (.不是), '不' is a root, not an infix
+            if headword[i] == "不" and i + 1 < L and headword[i + 1] == "是":
+                continue
             types[i] = "infix"
 
     return types

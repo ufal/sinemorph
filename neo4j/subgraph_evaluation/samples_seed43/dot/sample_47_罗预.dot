@@ -1,0 +1,14 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_罗预" [label="罗预\nluo2 yu4 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_罗预" [label="罗预\nluo2 yu4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_罗" [label="罗\nluo2", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_预" [label="预\nyu4", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_罗预" -> "morph_罗预" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "morph_罗" -> "morph_罗预" [label="combines_into (pos 0)", color="#78909C", style="solid"];
+    "morph_预" -> "morph_罗预" [label="combines_into (pos 1)", color="#78909C", style="solid"];
+}

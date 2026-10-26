@@ -1,0 +1,18 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_吃喝儿" [label="吃喝儿\nchi1 he1 r5 NOUN", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "word_吃喝" [label="吃喝\nchi1 he1 VERB", fillcolor="#E1F5FE", color="#0288D1", penwidth=1.5];
+    "morph_吃" [label="吃\nchi1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_喝" [label="喝\nhe1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_儿" [label="儿\nr5", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_吃喝儿" -> "word_吃喝" [label="derived_from (儿, suffix)", color="#1565C0", style="solid"];
+    "word_吃喝儿" -> "morph_吃" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_吃喝儿" -> "morph_喝" [label="pos:1 [root]", color="#78909C", style="dashed"];
+    "word_吃喝儿" -> "morph_儿" [label="pos:2 [suffix]", color="#78909C", style="dashed"];
+    "word_吃喝" -> "morph_吃" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "word_吃喝" -> "morph_喝" [label="pos:1 [root]", color="#78909C", style="dashed"];
+}

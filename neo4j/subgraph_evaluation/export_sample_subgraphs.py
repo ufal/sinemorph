@@ -63,12 +63,15 @@ except ImportError:
     NEO4J_DIR = os.path.dirname(CURRENT_DIR) if os.path.basename(CURRENT_DIR) == "subgraph_evaluation" else CURRENT_DIR
     REPO_ROOT = os.path.dirname(NEO4J_DIR) if os.path.basename(CURRENT_DIR) == "subgraph_evaluation" else os.path.dirname(CURRENT_DIR)
 
-# Linguistic Affix inventories
-PREFIXES: Set[str] = {"第", "啊"}
-INFIXES: Set[str] = {"得", "不"}
-DERIVATIONAL_SUFFIXES: Set[str] = {"子", "儿", "头", "巴", "化", "性", "者"}
-GRAMMATICAL_SUFFIXES: Set[str] = {"了", "着", "过", "们", "們"}
-ALL_SUFFIXES: Set[str] = DERIVATIONAL_SUFFIXES | GRAMMATICAL_SUFFIXES
+# Linguistic Affix inventories (centralized in affix_config, configurable via .env)
+try:
+    from affix_config import PREFIXES, INFIXES, DERIVATIONAL_SUFFIXES, GRAMMATICAL_SUFFIXES, ALL_SUFFIXES
+except ImportError:
+    _cur = os.path.dirname(os.path.abspath(__file__))
+    _neo_dir = os.path.dirname(_cur) if os.path.basename(_cur) == "subgraph_evaluation" else _cur
+    if _neo_dir not in sys.path:
+        sys.path.insert(0, _neo_dir)
+    from affix_config import PREFIXES, INFIXES, DERIVATIONAL_SUFFIXES, GRAMMATICAL_SUFFIXES, ALL_SUFFIXES
 
 
 # ============================================================================
@@ -84,9 +87,9 @@ class NodeData:
     pos: Optional[str] = None
     freq_ppm: Optional[float] = None
     is_seed: bool = False
-    role: str = "word"  # 'seed', 'ancestor', 'descendant', 'morpheme', 'cranberry'
+    role: str = "word"  # 'seed', 'ancestor', 'descendant', 'morpheme'
     is_ambiguous: bool = False
-    is_cranberry: bool = False
+    is_bound: bool = False
     char_length: int = 1
     extra: Dict[str, Any] = field(default_factory=dict)
 
@@ -121,7 +124,12 @@ class SubgraphData:
 # ============================================================================
 
 def classify_morpheme_positions(headword: str) -> List[str]:
-    """Classifies each character position into root, prefix, suffix, infix."""
+    """Classifies each character position into root, prefix, suffix, infix.
+    
+    Special restrictions for '不':
+    - '不' is only an infix within 3-character words (in 4+ char words it is a root).
+    - In 3-character words, if '不' is followed by '是' (.不是), it is a root, not an infix.
+    """
     L = len(headword)
     if L <= 1:
         return ["root"] * L
@@ -144,6 +152,12 @@ def classify_morpheme_positions(headword: str) -> List[str]:
     # Infix strictly inside
     for i in range(1, L - 1):
         if types[i] == "root" and headword[i] in INFIXES:
+            # '不' is only an infix within 3-character words (in 4+ char words it is a root)
+            if headword[i] == "不" and L != 3:
+                continue
+            # In 3-character words, if '不' is followed by '是' (.不是), '不' is a root, not an infix
+            if headword[i] == "不" and i + 1 < L and headword[i + 1] == "是":
+                continue
             types[i] = "infix"
 
     return types
@@ -372,15 +386,15 @@ class LocalGraphExtractor:
                         node_type="morpheme",
                         label_text=hw,
                         pinyin=cran_info.get("pinyin", ""),
-                        role="cranberry",
-                        is_cranberry=True,
+                        role="morpheme",
+                        is_bound=True,
                         char_length=len(hw)
                     )
                 edges.append(EdgeData(
                     source_id=word_node_id,
                     target_id=cran_morph_id,
                     rel_type="contains_morph",
-                    label="pos:0 [cranberry_root]",
+                    label="pos:0 [root]",
                     position=0,
                     morpheme_type="root"
                 ))
@@ -390,12 +404,16 @@ class LocalGraphExtractor:
                 if c1:
                     m1_id = f"morph_{c1}"
                     if m1_id not in nodes:
-                        nodes[m1_id] = NodeData(id=m1_id, node_type="morpheme", label_text=c1, pinyin=p1, role="morpheme", char_length=1)
+                        nodes[m1_id] = NodeData(id=m1_id, node_type="morpheme", label_text=c1, pinyin=p1, role="morpheme", is_bound=True, char_length=1)
+                    else:
+                        nodes[m1_id].is_bound = True
                     edges.append(EdgeData(source_id=m1_id, target_id=cran_morph_id, rel_type="combines_into", label="combines_into (pos 0)"))
                 if c2:
                     m2_id = f"morph_{c2}"
                     if m2_id not in nodes:
-                        nodes[m2_id] = NodeData(id=m2_id, node_type="morpheme", label_text=c2, pinyin=p2, role="morpheme", char_length=1)
+                        nodes[m2_id] = NodeData(id=m2_id, node_type="morpheme", label_text=c2, pinyin=p2, role="morpheme", is_bound=True, char_length=1)
+                    else:
+                        nodes[m2_id].is_bound = True
                     edges.append(EdgeData(source_id=m2_id, target_id=cran_morph_id, rel_type="combines_into", label="combines_into (pos 1)"))
             else:
                 pos_types = classify_morpheme_positions(hw)
@@ -513,7 +531,8 @@ class Neo4jGraphExtractor:
                  morph_id: m.morpheme_id,
                  morph: m.morph,
                  pinyin: m.pinyin,
-                 is_cranberry: m.is_cranberry,
+                 is_bound: m.is_bound,
+                 char_length: m.char_length,
                  props: properties(r)
              }) AS morph_records
 
@@ -567,8 +586,9 @@ class Neo4jGraphExtractor:
                             node_type="morpheme",
                             label_text=mr["morph"],
                             pinyin=mr.get("pinyin", ""),
-                            is_cranberry=mr.get("is_cranberry", False),
-                            role="cranberry" if mr.get("is_cranberry") else "morpheme"
+                            is_bound=bool(mr.get("is_bound", False)),
+                            char_length=mr.get("char_length", len(mr["morph"])),
+                            role="morpheme"
                         )
                     edges.append(EdgeData(
                         source_id=f"word_{mr['word']}",
@@ -781,12 +801,12 @@ class SubgraphRenderer:
                 title_badge = "[DESC] "
                 title_color = "#4A148C"
                 lw = 1.6
-            elif n.is_cranberry:
-                # Cranberry morpheme: Emerald
+            elif n.char_length > 1:
+                # Multi-character bound morpheme (连绵词): Emerald
                 bg_color = "#E8F5E9"
                 border_color = "#2E7D32"
                 w, h = 1.5, 0.75
-                title_badge = "[CRAN] "
+                title_badge = "[BOUND] "
                 title_color = "#1B5E20"
                 lw = 1.8
             else:

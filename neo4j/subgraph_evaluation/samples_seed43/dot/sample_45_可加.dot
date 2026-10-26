@@ -1,0 +1,14 @@
+digraph SineMorphSubgraph {
+    rankdir=BT;
+    node [fontname="Microsoft YaHei, SimSun", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Microsoft YaHei, SimSun", fontsize=8];
+
+    "word_可加" [label="可加\nke3 jia1 VERB", fillcolor="#FFF8E1", color="#F57F17", penwidth=1.5];
+    "morph_可加" [label="可加\nke3 jia1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_可" [label="可\nke3", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+    "morph_加" [label="加\njia1", fillcolor="#F1F8E9", color="#558B2F", penwidth=1.5];
+
+    "word_可加" -> "morph_可加" [label="pos:0 [root]", color="#78909C", style="dashed"];
+    "morph_可" -> "morph_可加" [label="combines_into (pos 0)", color="#78909C", style="solid"];
+    "morph_加" -> "morph_可加" [label="combines_into (pos 1)", color="#78909C", style="solid"];
+}

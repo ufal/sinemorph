@@ -92,7 +92,7 @@ The diagrams use a hierarchical tier layout with CJK font support (`Microsoft Ya
 | **Ancestor Word** | Rounded box, solid border | `#E1F5FE` (Soft Blue) | `[BASE] {headword}`<br>`{pinyin} \| {pos}` |
 | **Descendant Word**| Rounded box, solid border | `#F3E5F5` (Soft Purple) | `[DESC] {headword}`<br>`{pinyin} \| {pos}` |
 | **Morpheme Node** | Rounded pill | `#F1F8E9` (Mint Green) | `{morph}`<br>`{pinyin}` |
-| **Cranberry Node** | Rounded box | `#E8F5E9` (Emerald) | `[CRAN] {morph}`<br>`{pinyin}` |
+| **Multi-Char Morpheme** | Rounded box | `#E8F5E9` (Emerald) | `[BOUND] {morph}`<br>`{pinyin}` |
 | **`[:derived_from]`** | Solid blue arrow | `#1565C0` | `derived_from ({affix}, {affix_type})` |
 | **`[:compound_of]`** | Solid teal arrow | `#00796B` | `compound_of ({attached_morph}, {type})` |
 | **`[:contains_morph]`**| Dashed gray arrow | `#78909C` | `pos:{idx} [{morpheme_type}]` |
