@@ -227,8 +227,8 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
             cran.pinyin = item.word_pinyin,
             cran.is_ambiguous = false,
             cran.char_length = 2,
-            cran.is_bound = true,
-            cran.bound_type = 'strictly_bound'
+            cran.is_bound = false
+        REMOVE cran.bound_type
 
         WITH item, cran
 
@@ -243,7 +243,8 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
             CALL (item, cran, existing_m1) {
                 WITH item, cran, existing_m1
                 WHERE existing_m1 IS NOT NULL
-                SET existing_m1.is_bound = true
+                SET existing_m1.is_bound = true,
+                    existing_m1.bound_type = 'bound_form'
                 MERGE (existing_m1)-[:combines_into {position: 0, word: item.word_trad}]->(cran)
                 RETURN count(*) AS c1_e
             }
@@ -251,7 +252,7 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
                 WITH item, cran, existing_m1
                 WHERE existing_m1 IS NULL
                 MERGE (new_m1:morpheme {morpheme_id: item.char1_trad + '_' + item.pinyin1})
-                ON CREATE SET new_m1.morph = item.char1_trad, new_m1.pinyin = item.pinyin1, new_m1.is_ambiguous = false, new_m1.is_bound = true
+                ON CREATE SET new_m1.morph = item.char1_trad, new_m1.pinyin = item.pinyin1, new_m1.is_ambiguous = false, new_m1.is_bound = true, new_m1.bound_type = 'bound_form'
                 MERGE (new_m1)-[:combines_into {position: 0, word: item.word_trad}]->(cran)
                 RETURN count(*) AS c1_n
             }
@@ -269,7 +270,8 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
             CALL (item, cran, existing_m2) {
                 WITH item, cran, existing_m2
                 WHERE existing_m2 IS NOT NULL
-                SET existing_m2.is_bound = true
+                SET existing_m2.is_bound = true,
+                    existing_m2.bound_type = 'bound_form'
                 MERGE (existing_m2)-[:combines_into {position: 1, word: item.word_trad}]->(cran)
                 RETURN count(*) AS c2_e
             }
@@ -277,7 +279,7 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
                 WITH item, cran, existing_m2
                 WHERE existing_m2 IS NULL
                 MERGE (new_m2:morpheme {morpheme_id: item.char2_trad + '_' + item.pinyin2})
-                ON CREATE SET new_m2.morph = item.char2_trad, new_m2.pinyin = item.pinyin2, new_m2.is_ambiguous = false, new_m2.is_bound = true
+                ON CREATE SET new_m2.morph = item.char2_trad, new_m2.pinyin = item.pinyin2, new_m2.is_ambiguous = false, new_m2.is_bound = true, new_m2.bound_type = 'bound_form'
                 MERGE (new_m2)-[:combines_into {position: 1, word: item.word_trad}]->(cran)
                 RETURN count(*) AS c2_n
             }
@@ -339,14 +341,87 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
         }
 
         MERGE (w)-[r:contains_morph {position: 0}]->(cran)
-        SET r.morpheme_type = 'bound_root',
-            r.is_bound = true
+        SET r.morpheme_type = 'root'
+        REMOVE r.is_bound
 
         RETURN count(w) AS cnt
         """
         res_wc = session.run(cypher_word_cran, batch=cranberry_pairs)
         word_cran_cnt = res_wc.single()["cnt"]
         print(f"  Connected {word_cran_cnt:,} :word nodes to their 2-character cranberry morphemes.")
+
+        # Step 3c: Update compound/derived words containing 2-character cranberry morphemes
+        print("\nStep 3c/4: Connecting compound words to 2-character cranberry morphemes...")
+        cypher_compound_cran_query = """
+        UNWIND $batch AS item
+        MATCH (w:word)
+        WHERE (w.headword CONTAINS item.word_trad OR w.headword CONTAINS item.word_simp)
+          AND size(w.headword) > size(item.word_trad)
+        MATCH (w)-[r1:contains_morph]->(m1:morpheme)
+        WHERE (m1.morph = item.char1_trad OR m1.morph = item.char1_simp)
+        MATCH (w)-[r2:contains_morph]->(m2:morpheme)
+        WHERE (m2.morph = item.char2_trad OR m2.morph = item.char2_simp)
+          AND r2.position = r1.position + 1
+        RETURN DISTINCT w.word_id AS word_id, item.cranberry_morpheme_id AS cran_mid,
+               r1.position AS pos1, r2.position AS pos2
+        """
+        matches = list(session.run(cypher_compound_cran_query, batch=cranberry_pairs))
+        if matches:
+            words_to_update = {m["word_id"]: m for m in matches}
+            all_wids = list(words_to_update.keys())
+            res_morphs = session.run("""
+                UNWIND $word_ids AS wid
+                MATCH (w:word {word_id: wid})-[r:contains_morph]->(m:morpheme)
+                RETURN w.word_id AS word_id, r.position AS position,
+                       r.morpheme_type AS morpheme_type, m.morpheme_id AS morpheme_id
+                ORDER BY w.word_id, r.position
+            """, word_ids=all_wids)
+            word_morphs = defaultdict(list)
+            for r in res_morphs:
+                word_morphs[r["word_id"]].append({
+                    "position": r["position"],
+                    "morpheme_type": r["morpheme_type"],
+                    "morpheme_id": r["morpheme_id"]
+                })
+            updates = []
+            for wid, match_info in words_to_update.items():
+                morphs = word_morphs.get(wid, [])
+                pos1, pos2 = match_info["pos1"], match_info["pos2"]
+                cran_mid = match_info["cran_mid"]
+                new_morphs = []
+                for m in morphs:
+                    if m["position"] == pos1:
+                        new_morphs.append({"morpheme_id": cran_mid, "morpheme_type": "root"})
+                    elif m["position"] == pos2:
+                        continue
+                    else:
+                        new_morphs.append(m)
+                for idx, nm in enumerate(new_morphs):
+                    nm["new_position"] = idx
+                updates.append({"word_id": wid, "new_morphs": new_morphs})
+
+            b_size = 200
+            compound_updated_cnt = 0
+            for i in range(0, len(updates), b_size):
+                b = updates[i:i + b_size]
+                r = session.run("""
+                    UNWIND $batch AS item
+                    MATCH (w:word {word_id: item.word_id})
+                    WITH w, item
+                    MATCH (w)-[r:contains_morph]->()
+                    DELETE r
+                    WITH w, item
+                    UNWIND item.new_morphs AS nm
+                    MATCH (m:morpheme {morpheme_id: nm.morpheme_id})
+                    MERGE (w)-[new_r:contains_morph {position: nm.new_position}]->(m)
+                    SET new_r.morpheme_type = nm.morpheme_type
+                    REMOVE new_r.is_bound
+                    RETURN count(DISTINCT w) AS cnt
+                """, batch=b)
+                compound_updated_cnt += r.single()["cnt"]
+            print(f"  Connected {compound_updated_cnt:,} compound/derived words to their 2-character cranberry morphemes.")
+        else:
+            print("  No compound/derived words needed cranberry morpheme collapse.")
 
         # Step 4: Create [:abbreviation_of] relationships between :word nodes
         print("\nStep 4/4: Creating [:abbreviation_of] relationships between :word nodes...")

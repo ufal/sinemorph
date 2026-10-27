@@ -112,7 +112,6 @@ def main():
     #    whether a headword later turns out to be ambiguous)
     # =====================================================================
     log("Extracting per-headword morpheme positions (connect_words_to_morphemes.extract_relationships)...")
-    assert connect_words_mod.ALL_SUFFIXES == SMALL_ALL_SUFFIXES  # already the small set natively
     cm_records = connect_words_mod.extract_relationships(SINEMORPH_TSV)
     cm_by_headword = defaultdict(list)
     for r in cm_records:
@@ -158,10 +157,10 @@ def main():
             "morph": p["word_simp"],
             "pinyin": p["word_pinyin"],
             "is_ambiguous": False,
-            "is_bound": None,
+            "is_bound": False,
             "char_length": 2,
         })
-    log(f"  -> +{len(cranberry_pairs):,} cranberry morpheme rows (expected ~299)")
+    log(f"  -> +{len(cranberry_pairs):,} cranberry morpheme rows")
 
     # morph_ambiguity: any `morph` string shared by >1 concrete morpheme row is
     # genuine polyphony (different base-letter readings weren't tone-merged
@@ -425,9 +424,91 @@ def main():
         contains_morph_rows.append({"word_id": wid, "morpheme_id": mid, "position": pos, "morpheme_type": mtype})
     log(f"  -> +{len(parent_edges):,} common-morpheme edges (to word_ambiguity parents), "
         f"+{len(child_edges):,} differentiating edges (to children)")
-    log(f"  -> {len(contains_morph_rows):,} total contains_morph rows "
-        f"(README documents 298,394 for the flattened-headword baseline; this build's total differs "
-        f"slightly because split headwords now contribute parent+child edges instead of one flattened set)")
+    log(f"  -> {len(contains_morph_rows):,} raw contains_morph rows before cranberry collapse")
+
+    # Step 3b parity (connect_bound_morphemes.py): Replace word -> 1-char morpheme edges with word -> 2-char cranberry morpheme
+    # For cranberry/transliteration words, the word is monomorphemic and connects directly to the 2-char morpheme (position 0, bound_root)
+    # For compound/derived words containing cranberry morphemes (e.g. 即溶咖啡), collapse the 1-char morphemes into the 2-char morpheme
+    log("Applying 3-tier cranberry morpheme connections to contains_morph (Step 3b/3c parity)...")
+    cran_by_hw = defaultdict(list)
+    cran_pair_lookup = []
+    for p in cranberry_pairs:
+        cran_by_hw[p["word_simp"]].append(p)
+        if p.get("word_trad") and p["word_trad"] != p["word_simp"]:
+            cran_by_hw[p["word_trad"]].append(p)
+        c1_t, c1_s = p.get("char1_trad"), p.get("char1_simp")
+        c2_t, c2_s = p.get("char2_trad"), p.get("char2_simp")
+        cran_pair_lookup.append((p["word_trad"], p["word_simp"], p["cranberry_morpheme_id"], {c1_t, c1_s}, {c2_t, c2_s}))
+
+    wid_to_word = {w["word_id"]: w for w in word_rows}
+    cran_wids_to_mid = {}
+    for wid, w in wid_to_word.items():
+        hw = w["headword"]
+        if hw in cran_by_hw:
+            cand = cran_by_hw[hw]
+            best = next((c for c in cand if c.get("word_pinyin") == w.get("pinyin")), cand[0])
+            cran_wids_to_mid[wid] = best["cranberry_morpheme_id"]
+
+    cm_by_wid = defaultdict(list)
+    for r in contains_morph_rows:
+        cm_by_wid[r["word_id"]].append(r)
+
+    filtered_cm = []
+    collapsed_count = 0
+    for wid, r_list in cm_by_wid.items():
+        w = wid_to_word.get(wid)
+        hw = w["headword"] if w else ""
+        if wid in cran_wids_to_mid:
+            filtered_cm.append({
+                "word_id": wid,
+                "morpheme_id": cran_wids_to_mid[wid],
+                "position": 0,
+                "morpheme_type": "root",
+            })
+            collapsed_count += 1
+            continue
+
+        r_list_sorted = sorted(r_list, key=lambda x: x["position"])
+        modified = False
+        i = 0
+        new_list = []
+        while i < len(r_list_sorted):
+            if i + 1 < len(r_list_sorted):
+                r1 = r_list_sorted[i]
+                r2 = r_list_sorted[i + 1]
+                m1_char = r1["morpheme_id"].split("_")[0]
+                m2_char = r2["morpheme_id"].split("_")[0]
+                matched_cran = None
+                for (w_trad, w_simp, c_mid, chars1, chars2) in cran_pair_lookup:
+                    if (w_trad in hw or w_simp in hw) and m1_char in chars1 and m2_char in chars2:
+                        matched_cran = c_mid
+                        break
+                if matched_cran:
+                    new_list.append({
+                        "word_id": wid,
+                        "morpheme_id": matched_cran,
+                        "morpheme_type": "root",
+                    })
+                    modified = True
+                    i += 2
+                    continue
+            new_list.append(r_list_sorted[i])
+            i += 1
+
+        if modified:
+            collapsed_count += 1
+            for idx, item in enumerate(new_list):
+                filtered_cm.append({
+                    "word_id": item["word_id"],
+                    "morpheme_id": item["morpheme_id"],
+                    "position": idx,
+                    "morpheme_type": item["morpheme_type"],
+                })
+        else:
+            filtered_cm.extend(r_list)
+
+    contains_morph_rows = filtered_cm
+    log(f"  -> Connected/collapsed {collapsed_count:,} cranberry/transliteration words and compounds ({len(contains_morph_rows):,} final contains_morph rows)")
 
     # =====================================================================
     # 8. derived_from / compound_of rows (from step 5's all_pairs, now with

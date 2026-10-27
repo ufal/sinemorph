@@ -459,7 +459,7 @@ def _(con, mo, neighborhood_hops, neighborhood_word, nx, show_subgraph):
             if not word_ids:
                 break
             for _, row in words_df.iterrows():
-                G.add_node(row["word_id"], label=row["headword"], kind="word")
+                G.add_node(f"w:{row['word_id']}", label=row["headword"], kind="word")
             ph2 = ",".join(["?"] * len(word_ids))
             cm_df = con.execute(
                 f"""
@@ -469,9 +469,27 @@ def _(con, mo, neighborhood_hops, neighborhood_word, nx, show_subgraph):
                 """,
                 word_ids,
             ).fetchdf()
+            morpheme_ids = set()
             for _, row in cm_df.iterrows():
-                G.add_node(row["morpheme_id"], label=row["morph"], kind="morpheme")
-                G.add_edge(row["word_id"], row["morpheme_id"], rel=row["morpheme_type"])
+                G.add_node(f"m:{row['morpheme_id']}", label=row["morph"], kind="morpheme")
+                G.add_edge(f"w:{row['word_id']}", f"m:{row['morpheme_id']}", rel=row["morpheme_type"])
+                morpheme_ids.add(row["morpheme_id"])
+
+            # Check combines_into for constituent components of any multi-char morphemes
+            if morpheme_ids:
+                ph_m = ",".join(["?"] * len(morpheme_ids))
+                cb_df = con.execute(
+                    f"""
+                    SELECT cb.component_morpheme_id, cb.cranberry_morpheme_id, cb.position, m.morph
+                    FROM combines_into cb JOIN morpheme m ON cb.component_morpheme_id = m.morpheme_id
+                    WHERE cb.cranberry_morpheme_id IN ({ph_m})
+                    """,
+                    list(morpheme_ids),
+                ).fetchdf()
+                for _, row in cb_df.iterrows():
+                    G.add_node(f"m:{row['component_morpheme_id']}", label=row["morph"], kind="morpheme")
+                    G.add_edge(f"m:{row['component_morpheme_id']}", f"m:{row['cranberry_morpheme_id']}", rel="combines_into")
+
             # Both directions: words this frontier is a BASE for (compounds
             # built on top of it), and the base(s) this frontier derives from.
             rel_df = con.execute(
@@ -497,10 +515,10 @@ def _(con, mo, neighborhood_hops, neighborhood_word, nx, show_subgraph):
             for _, row in rel_df.iterrows():
                 for wid in (row["compound_word_id"], row["base_word_id"]):
                     label = other_labels.get(wid, wid)
-                    G.add_node(wid, label=label, kind="word")
+                    G.add_node(f"w:{wid}", label=label, kind="word")
                     if label not in seen:
                         next_frontier.add(label)
-                G.add_edge(row["compound_word_id"], row["base_word_id"], rel=row["rel"])
+                G.add_edge(f"w:{row['compound_word_id']}", f"w:{row['base_word_id']}", rel=row["rel"])
             frontier = next_frontier
         return G
 
