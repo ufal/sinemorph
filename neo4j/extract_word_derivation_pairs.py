@@ -70,6 +70,20 @@ def get_base_letters(pinyin_str: str) -> str:
     return ' '.join(re.sub(r'[1-5]', '', w).lower() for w in pinyin_str.split())
 
 
+def is_valid_suffix(char: str, syll: str) -> bool:
+    """
+    Validates whether a character behaves as a derivational/grammatical suffix,
+    enforcing tone constraints.
+    - '子' is only an affix when pronounced with neutral tone ('zi5' or ending in 5).
+      Tone 3 ('zi3') indicates a free root / compounding morpheme (e.g. 一分子, 阳电子).
+    """
+    if char not in ALL_AFFIX_SUFFIXES:
+        return False
+    if char == '子':
+        return syll == 'zi5' or syll.endswith('5')
+    return True
+
+
 def load_lexicon() -> Dict[str, Dict[str, Any]]:
     """Loads Sinemorph 0.6 lexicon entries indexed by headword."""
     print("Loading Sinemorph lexicon...")
@@ -220,7 +234,7 @@ def process_word(
                     "target_pinyin": pyn,
                     "is_parent_umbrella": is_parent,
                     "attached_morpheme": c3,
-                    "morpheme_type": "suffix" if c3 in ALL_AFFIX_SUFFIXES else ("bound_root" if c3 in strictly_bound else "root"),
+                    "morpheme_type": "suffix" if is_valid_suffix(c3, sylls[2]) else ("bound_root" if c3 in strictly_bound else "root"),
                     "branching": "left",
                     "rule_reason": "multichar_protection_left"
                 })
@@ -248,7 +262,7 @@ def process_word(
                 return results, None
 
         # Case 2: Suffix Affix on c3 (e.g. 人性化 -> [人性] + 化)
-        if in_ab and c3 in ALL_AFFIX_SUFFIXES and not in_bc:
+        if in_ab and is_valid_suffix(c3, sylls[2]) and not in_bc:
             node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, umbrella_parents)
             if node_id:
                 results.append({
@@ -289,8 +303,13 @@ def process_word(
 
         # Case 4: BOTH [ab] and [bc] are in lexicon! (Ambiguity)
         if in_ab and in_bc:
-            c3_is_suffix = c3 in ALL_AFFIX_SUFFIXES
+            c3_is_suffix = is_valid_suffix(c3, sylls[2])
             c1_is_prefix = c1 in PREFIXES
+
+            # Solution 1, Step 2: Detect suffixed BC words
+            # If c3 is '子' or '头' and BC is in lexicon, do not blindly peel c3 to force [AB] + c3
+            if c3 in ('子', '头'):
+                c3_is_suffix = False
 
             # Suffix priority vs Prefix
             if c3_is_suffix and not c1_is_prefix:
@@ -343,7 +362,7 @@ def process_word(
 
         # Case 5: Only [ab] is in lexicon
         if in_ab and not in_bc:
-            is_affix = c3 in ALL_AFFIX_SUFFIXES
+            is_affix = is_valid_suffix(c3, sylls[2])
             node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, umbrella_parents)
             if node_id:
                 results.append({
@@ -391,8 +410,18 @@ def process_word(
         stem_left = hw[:-1]   # e.g. 半导体 in 半导体化
         stem_right = hw[1:]   # e.g. 十三届 in 第十三届
 
+        # Solution 2, Step 1: Check 2+2 compound structure before 3+1 suffix peeling
+        w1, w2 = hw[:2], hw[2:]
+        is_2plus2 = (w1 in lexicon and w2 in lexicon)
+        
+        # Guard: If w1 and w2 exist in lexicon, or if w2 is an established suffixed noun ending in '子'/'头',
+        # block 3+1 suffix peeling for nominal affixes ('子', '头')
+        allow_suffix_peeling = is_valid_suffix(c4, sylls[-1]) and stem_left in lexicon
+        if (is_2plus2 or (w2 in lexicon and c4 in ('子', '头'))) and c4 in ('子', '头'):
+            allow_suffix_peeling = False
+
         # Suffix peeling on 4-char word
-        if c4 in ALL_AFFIX_SUFFIXES and stem_left in lexicon:
+        if allow_suffix_peeling:
             sub_p = ' '.join(sylls[:-1])
             node_id, pyn, is_parent = match_base_node(stem_left, sub_p, lexicon, umbrella_parents)
             if node_id:
