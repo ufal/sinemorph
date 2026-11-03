@@ -306,45 +306,24 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
         UNWIND $batch AS item
         MATCH (cran:morpheme {morpheme_id: item.cranberry_morpheme_id})
 
-        CALL (item) {
-            OPTIONAL MATCH (w_found:word)
-            WHERE (w_found.headword = item.word_trad OR w_found.headword = item.word_simp)
-              AND (w_found.is_ambiguous IS NULL OR w_found.is_ambiguous = false)
-            WITH item, w_found
-            ORDER BY (CASE WHEN w_found.pinyin = item.word_pinyin THEN 1 ELSE 2 END)
-            LIMIT 1
+        // 1. Clean up stale 1-char contains_morph edges on all matching word nodes
+        OPTIONAL MATCH (w_all:word)
+        WHERE (w_all.headword = item.word_trad OR w_all.headword = item.word_simp)
+        OPTIONAL MATCH (w_all)-[r_old:contains_morph]->(old_m:morpheme)
+        WHERE old_m.char_length IS NULL OR old_m.char_length = 1
+        DELETE r_old
 
-            CALL (item, w_found) {
-                WITH item, w_found
-                WHERE w_found IS NOT NULL
-                RETURN w_found AS w
-                UNION
-                WITH item, w_found
-                WHERE w_found IS NULL
-                MERGE (w_new:word {word_id: item.word_trad + '_' + item.word_pinyin})
-                ON CREATE SET w_new.headword = item.word_trad,
-                              w_new.headword_simp = item.word_simp,
-                              w_new.pinyin = item.word_pinyin,
-                              w_new.is_ambiguous = false
-                RETURN w_new AS w
-            }
-            RETURN w
-        }
-
-        WITH item, cran, w
-
-        CALL (w) {
-            OPTIONAL MATCH (w)-[r_old:contains_morph]->(old_m:morpheme)
-            WHERE old_m.char_length IS NULL OR old_m.char_length = 1
-            DELETE r_old
-            RETURN count(r_old) AS del_cnt
-        }
+        // 2. Connect all non-ambiguous word nodes to the 2-character cranberry morpheme
+        WITH item, cran
+        MATCH (w:word)
+        WHERE (w.headword = item.word_trad OR w.headword = item.word_simp)
+          AND (w.is_ambiguous IS NULL OR w.is_ambiguous = false)
 
         MERGE (w)-[r:contains_morph {position: 0}]->(cran)
         SET r.morpheme_type = 'root'
         REMOVE r.is_bound
 
-        RETURN count(w) AS cnt
+        RETURN count(DISTINCT w) AS cnt
         """
         res_wc = session.run(cypher_word_cran, batch=cranberry_pairs)
         word_cran_cnt = res_wc.single()["cnt"]

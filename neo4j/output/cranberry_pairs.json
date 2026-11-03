@@ -12628,5 +12628,20 @@
     "pinyin2": "te4",
     "base2": "te",
     "sources": "cedict"
+  },
+  {
+    "word_trad": "蘋果",
+    "word_simp": "苹果",
+    "word_pinyin": "ping2 guo3",
+    "cranberry_morpheme_id": "苹果_ping2 guo3",
+    "char1_trad": "蘋",
+    "char1_simp": "苹",
+    "pinyin1": "ping2",
+    "base1": "ping",
+    "char2_trad": "果",
+    "char2_simp": "果",
+    "pinyin2": "guo3",
+    "base2": "guo",
+    "sources": "cedict|moedict"
   }
 ]
