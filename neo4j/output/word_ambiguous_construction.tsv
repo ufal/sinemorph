@@ -40699,7 +40699,7 @@ headword	char_length	ambiguous_construction	reason
 花押	2	False	two_character_word
 苍翠	2	False	two_character_word
 苦乐	2	False	two_character_word
-苹果汁	3	True	tied_candidates_both_exist
+苹果汁	3	False	resolved_base_derivation
 范文	2	False	two_character_word
 茶农	2	False	two_character_word
 荃	1	False	single_character_root
@@ -52286,7 +52286,7 @@ headword	char_length	ambiguous_construction	reason
 苇	1	False	single_character_root
 若使	2	False	two_character_word
 若夫	2	False	two_character_word
-苹果酒	3	True	tied_candidates_both_exist
+苹果酒	3	False	resolved_base_derivation
 苾刍	2	False	two_character_word
 茶市	2	False	two_character_word
 茶桌	2	False	two_character_word
@@ -60260,7 +60260,7 @@ headword	char_length	ambiguous_construction	reason
 苦境	2	False	two_character_word
 苦熬	2	False	two_character_word
 苯二氮䓬	4	True	four_character_compound
-苹果酱	3	True	tied_candidates_both_exist
+苹果酱	3	False	resolved_base_derivation
 茄冬	2	False	two_character_word
 茅棚	2	False	two_character_word
 茏	1	False	single_character_root
@@ -63516,7 +63516,7 @@ headword	char_length	ambiguous_construction	reason
 苦行僧	3	False	resolved_base_derivation
 苦辛	2	False	two_character_word
 苯甲酸钠	4	True	four_character_compound
-苹果酸	3	True	tied_candidates_both_exist
+苹果酸	3	False	resolved_base_derivation
 茎秆	2	False	two_character_word
 茗	1	False	single_character_root
 茶叶蛋	3	False	resolved_base_derivation
@@ -67953,7 +67953,7 @@ headword	char_length	ambiguous_construction	reason
 苦夏	2	False	two_character_word
 苦苣	2	False	two_character_word
 苯甲醛	3	False	resolved_base_derivation
-苹果核	3	True	tied_candidates_both_exist
+苹果核	3	False	resolved_base_derivation
 苹果梨	3	False	resolved_base_derivation
 苹果派	3	False	resolved_base_derivation
 茀	1	False	single_character_root
@@ -113385,7 +113385,7 @@ headword	char_length	ambiguous_construction	reason
 苲草	2	False	two_character_word
 苴麻	2	False	two_character_word
 苹果子姜尼	5	True	five_character_compound
-苹果泥	3	True	tied_candidates_both_exist
+苹果泥	3	False	resolved_base_derivation
 苹果绿	3	False	resolved_base_derivation
 苹果脸	3	False	resolved_base_derivation
 苹果蠹蛾	4	True	four_character_compound

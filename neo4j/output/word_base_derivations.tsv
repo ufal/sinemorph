@@ -663,6 +663,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 看不出	看不出_kan4 bu5 chu1	kan4 bu5 chu1	compound_of	不出	不出_#AMBIGUOUS	#AMBIGUOUS	True	看	root	right	only_bc_word
 眼巴巴	眼巴巴_#AMBIGUOUS	yan3 ba1 ba1	compound_of	巴巴	巴巴_#AMBIGUOUS	#AMBIGUOUS	True	眼	bound_root	right	only_bc_word
 石敢当	石敢当_#AMBIGUOUS	shi2 gan3 dang1	compound_of	敢当	敢当_#AMBIGUOUS	#AMBIGUOUS	True	石	bound_root	right	only_bc_word
+苹果汁	苹果汁_ping2 guo3 zhi1	ping2 guo3 zhi1	compound_of	苹果	苹果_#AMBIGUOUS	#AMBIGUOUS	True	汁	root	left	multichar_protection_left
 蓝胡子	蓝胡子_#AMBIGUOUS	lan2 hu2 zi5	compound_of	胡子	胡子_hu2 zi5	hu2 zi5	False	蓝	root	right	only_bc_word
 装样子	装样子_#AMBIGUOUS	zhuang1 yang4 zi5	compound_of	样子	样子_yang4 zi5	yang4 zi5	False	装	root	right	only_bc_word
 讨人厌	讨人厌_#AMBIGUOUS	tao3 ren2 yan4	compound_of	讨人	讨人_tao3 ren2	tao3 ren2	False	厌	bound_root	left	only_ab_word
@@ -1353,6 +1354,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 胃肠道	胃肠道_wei4 chang2 dao4	wei4 chang2 dao4	compound_of	肠道	肠道_chang2 dao4	chang2 dao4	False	胃	root	right	only_bc_word
 胆结石	胆结石_#AMBIGUOUS	dan3 jie2 shi2	compound_of	结石	结石_#AMBIGUOUS	#AMBIGUOUS	True	胆	root	right	only_bc_word
 舍利塔	舍利塔_#AMBIGUOUS	she4 li4 ta3	compound_of	舍利	舍利_#AMBIGUOUS	#AMBIGUOUS	True	塔	root	left	multichar_protection_left
+苹果酒	苹果酒_ping2 guo3 jiu3	ping2 guo3 jiu3	compound_of	苹果	苹果_#AMBIGUOUS	#AMBIGUOUS	True	酒	root	left	multichar_protection_left
 菟丝子	菟丝子_tu4 si1 zi3	tu4 si1 zi3	compound_of	菟丝	菟丝_#AMBIGUOUS	#AMBIGUOUS	True	子	bound_root	left	only_ab_word
 跑龙套	跑龙套_#AMBIGUOUS	pao3 long2 tao4	compound_of	龙套	龙套_long2 tao4	long2 tao4	False	跑	root	right	only_bc_word
 软硬件	软硬件_ruan3 ying4 jian4	ruan3 ying4 jian4	compound_of	硬件	硬件_ying4 jian4	ying4 jian4	False	软	root	right	only_bc_word
@@ -2017,6 +2019,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 臭皮匠	臭皮匠_chou4 pi2 jiang4	chou4 pi2 jiang4	compound_of	皮匠	皮匠_pi2 jiang5	pi2 jiang5	False	臭	root	right	only_bc_word
 艺文志	艺文志_yi4 wen2 zhi4	yi4 wen2 zhi4	compound_of	艺文	艺文_yi4 wen2	yi4 wen2	False	志	bound_root	left	only_ab_word
 苦哈哈	苦哈哈_ku3 ha1 ha1	ku3 ha1 ha1	compound_of	哈哈	哈哈_#AMBIGUOUS	#AMBIGUOUS	True	苦	root	right	only_bc_word
+苹果酱	苹果酱_ping2 guo3 jiang4	ping2 guo3 jiang4	compound_of	苹果	苹果_#AMBIGUOUS	#AMBIGUOUS	True	酱	root	left	multichar_protection_left
 营养品	营养品_ying2 yang3 pin3	ying2 yang3 pin3	compound_of	营养	营养_ying2 yang3	ying2 yang3	False	品	bound_root	left	only_ab_word
 薄荷油	薄荷油_bo4 he5 you2	bo4 he5 you2	compound_of	薄荷	薄荷_#AMBIGUOUS	#AMBIGUOUS	True	油	root	left	multichar_protection_left
 藏红花	藏红花_#AMBIGUOUS	zang4 hong2 hua1	compound_of	红花	红花_#AMBIGUOUS	#AMBIGUOUS	True	藏	bound_root	right	only_bc_word
@@ -2380,6 +2383,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 花架子	花架子_hua1 jia4 zi5	hua1 jia4 zi5	compound_of	架子	架子_jia4 zi5	jia4 zi5	False	花	bound_root	right	only_bc_word
 花青素	花青素_hua1 qing1 su4	hua1 qing1 su4	compound_of	花青	花青_hua1 qing1	hua1 qing1	False	素	bound_root	left	only_ab_word
 苦行僧	苦行僧_ku3 xing2 seng1	ku3 xing2 seng1	compound_of	苦行	苦行_#AMBIGUOUS	#AMBIGUOUS	True	僧	bound_root	left	only_ab_word
+苹果酸	苹果酸_ping2 guo3 suan1	ping2 guo3 suan1	compound_of	苹果	苹果_#AMBIGUOUS	#AMBIGUOUS	True	酸	root	left	multichar_protection_left
 茶叶蛋	茶叶蛋_cha2 ye4 dan4	cha2 ye4 dan4	compound_of	茶叶	茶叶_cha2 ye4	cha2 ye4	False	蛋	bound_root	left	only_ab_word
 荷包蛋	荷包蛋_he2 bao1 dan4	he2 bao1 dan4	compound_of	荷包	荷包_#AMBIGUOUS	#AMBIGUOUS	True	蛋	bound_root	left	only_ab_word
 萝卜干	萝卜干_luo2 bo5 gan1	luo2 bo5 gan1	compound_of	萝卜	萝卜_luo2 bo5	luo2 bo5	False	干	bound_root	left	multichar_protection_left
@@ -2973,8 +2977,9 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 花生酱	花生酱_hua1 sheng1 jiang4	hua1 sheng1 jiang4	compound_of	花生	花生_hua1 sheng1	hua1 sheng1	False	酱	root	left	only_ab_word
 花脸鸭	花脸鸭_hua1 lian3 ya1	hua1 lian3 ya1	compound_of	花脸	花脸_#AMBIGUOUS	#AMBIGUOUS	True	鸭	root	left	only_ab_word
 苯甲醛	苯甲醛_ben3 jia3 quan2	ben3 jia3 quan2	compound_of	甲醛	甲醛_jia3 quan2	jia3 quan2	False	苯	root	right	only_bc_word
-苹果梨	苹果梨_ping2 guo3 li2	ping2 guo3 li2	compound_of	苹果	苹果_#AMBIGUOUS	#AMBIGUOUS	True	梨	root	left	only_ab_word
-苹果派	苹果派_ping2 guo3 pai4	ping2 guo3 pai4	compound_of	苹果	苹果_#AMBIGUOUS	#AMBIGUOUS	True	派	bound_root	left	only_ab_word
+苹果核	苹果核_ping2 guo3 he2	ping2 guo3 he2	compound_of	苹果	苹果_#AMBIGUOUS	#AMBIGUOUS	True	核	root	left	multichar_protection_left
+苹果梨	苹果梨_ping2 guo3 li2	ping2 guo3 li2	compound_of	苹果	苹果_#AMBIGUOUS	#AMBIGUOUS	True	梨	root	left	multichar_protection_left
+苹果派	苹果派_ping2 guo3 pai4	ping2 guo3 pai4	compound_of	苹果	苹果_#AMBIGUOUS	#AMBIGUOUS	True	派	bound_root	left	multichar_protection_left
 药剂师	药剂师_yao4 ji4 shi1	yao4 ji4 shi1	compound_of	药剂	药剂_yao4 ji4	yao4 ji4	False	师	bound_root	left	only_ab_word
 莱姆病	莱姆病_lai2 mu3 bing4	lai2 mu3 bing4	compound_of	莱姆	莱姆_#AMBIGUOUS	#AMBIGUOUS	True	病	root	left	multichar_protection_left
 莲蓬头	莲蓬头_lian2 peng2 tou2 / lian2 peng5 tou2	lian2 peng2 tou2	derived_from	莲蓬	莲蓬_lian2 peng2	lian2 peng2	False	头	suffix	left	affix_suffix
@@ -14772,8 +14777,9 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 苯氧基	苯氧基_ben3 yang3 ji1	ben3 yang3 ji1	compound_of	氧基	氧基_yang3 ji1	yang3 ji1	False	苯	root	right	only_bc_word
 英雄式	英雄式_ying1 xiong2 shi4	ying1 xiong2 shi4	compound_of	英雄	英雄_ying1 xiong2	ying1 xiong2	False	式	bound_root	left	only_ab_word
 英雄树	英雄树_ying1 xiong2 shu4	ying1 xiong2 shu4	compound_of	英雄	英雄_ying1 xiong2	ying1 xiong2	False	树	root	left	only_ab_word
-苹果绿	苹果绿_ping2 guo3 lu:4	ping2 guo3 lu:4	compound_of	苹果	苹果_#AMBIGUOUS	#AMBIGUOUS	True	绿	root	left	only_ab_word
-苹果脸	苹果脸_ping2 guo3 lian3	ping2 guo3 lian3	compound_of	苹果	苹果_#AMBIGUOUS	#AMBIGUOUS	True	脸	root	left	only_ab_word
+苹果泥	苹果泥_ping2 guo3 ni2	ping2 guo3 ni2	compound_of	苹果	苹果_#AMBIGUOUS	#AMBIGUOUS	True	泥	bound_root	left	multichar_protection_left
+苹果绿	苹果绿_ping2 guo3 lu:4	ping2 guo3 lu:4	compound_of	苹果	苹果_#AMBIGUOUS	#AMBIGUOUS	True	绿	root	left	multichar_protection_left
+苹果脸	苹果脸_ping2 guo3 lian3	ping2 guo3 lian3	compound_of	苹果	苹果_#AMBIGUOUS	#AMBIGUOUS	True	脸	root	left	multichar_protection_left
 茄克衫	茄克衫_jia1 ke4 shan1	jia1 ke4 shan1	compound_of	茄克	茄克_#AMBIGUOUS	#AMBIGUOUS	True	衫	root	left	multichar_protection_left
 茄红素	茄红素_qie2 hong2 su4	qie2 hong2 su4	compound_of	红素	红素_hong2 su4	hong2 su4	False	茄	bound_root	right	only_bc_word
 茧纤维	茧纤维_jian3 xian1 wei2	jian3 xian1 wei2	compound_of	纤维	纤维_xian1 wei2	xian1 wei2	False	茧	root	right	only_bc_word

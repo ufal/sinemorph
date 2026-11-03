@@ -9296,6 +9296,20 @@
     "rule_reason": "only_bc_word"
   },
   {
+    "compound_headword": "苹果汁",
+    "compound_word_id": "苹果汁_ping2 guo3 zhi1",
+    "compound_pinyin": "ping2 guo3 zhi1",
+    "relationship": "compound_of",
+    "base_headword": "苹果",
+    "target_base_word_id": "苹果_#AMBIGUOUS",
+    "target_pinyin": "#AMBIGUOUS",
+    "is_parent_umbrella": true,
+    "attached_morpheme": "汁",
+    "morpheme_type": "root",
+    "branching": "left",
+    "rule_reason": "multichar_protection_left"
+  },
+  {
     "compound_headword": "蓝胡子",
     "compound_word_id": "蓝胡子_#AMBIGUOUS",
     "compound_pinyin": "lan2 hu2 zi5",
@@ -18956,6 +18970,20 @@
     "rule_reason": "multichar_protection_left"
   },
   {
+    "compound_headword": "苹果酒",
+    "compound_word_id": "苹果酒_ping2 guo3 jiu3",
+    "compound_pinyin": "ping2 guo3 jiu3",
+    "relationship": "compound_of",
+    "base_headword": "苹果",
+    "target_base_word_id": "苹果_#AMBIGUOUS",
+    "target_pinyin": "#AMBIGUOUS",
+    "is_parent_umbrella": true,
+    "attached_morpheme": "酒",
+    "morpheme_type": "root",
+    "branching": "left",
+    "rule_reason": "multichar_protection_left"
+  },
+  {
     "compound_headword": "菟丝子",
     "compound_word_id": "菟丝子_tu4 si1 zi3",
     "compound_pinyin": "tu4 si1 zi3",
@@ -28252,6 +28280,20 @@
     "rule_reason": "only_bc_word"
   },
   {
+    "compound_headword": "苹果酱",
+    "compound_word_id": "苹果酱_ping2 guo3 jiang4",
+    "compound_pinyin": "ping2 guo3 jiang4",
+    "relationship": "compound_of",
+    "base_headword": "苹果",
+    "target_base_word_id": "苹果_#AMBIGUOUS",
+    "target_pinyin": "#AMBIGUOUS",
+    "is_parent_umbrella": true,
+    "attached_morpheme": "酱",
+    "morpheme_type": "root",
+    "branching": "left",
+    "rule_reason": "multichar_protection_left"
+  },
+  {
     "compound_headword": "营养品",
     "compound_word_id": "营养品_ying2 yang3 pin3",
     "compound_pinyin": "ying2 yang3 pin3",
@@ -33332,6 +33374,20 @@
     "morpheme_type": "bound_root",
     "branching": "left",
     "rule_reason": "only_ab_word"
+  },
+  {
+    "compound_headword": "苹果酸",
+    "compound_word_id": "苹果酸_ping2 guo3 suan1",
+    "compound_pinyin": "ping2 guo3 suan1",
+    "relationship": "compound_of",
+    "base_headword": "苹果",
+    "target_base_word_id": "苹果_#AMBIGUOUS",
+    "target_pinyin": "#AMBIGUOUS",
+    "is_parent_umbrella": true,
+    "attached_morpheme": "酸",
+    "morpheme_type": "root",
+    "branching": "left",
+    "rule_reason": "multichar_protection_left"
   },
   {
     "compound_headword": "茶叶蛋",
@@ -41636,6 +41692,20 @@
     "rule_reason": "only_bc_word"
   },
   {
+    "compound_headword": "苹果核",
+    "compound_word_id": "苹果核_ping2 guo3 he2",
+    "compound_pinyin": "ping2 guo3 he2",
+    "relationship": "compound_of",
+    "base_headword": "苹果",
+    "target_base_word_id": "苹果_#AMBIGUOUS",
+    "target_pinyin": "#AMBIGUOUS",
+    "is_parent_umbrella": true,
+    "attached_morpheme": "核",
+    "morpheme_type": "root",
+    "branching": "left",
+    "rule_reason": "multichar_protection_left"
+  },
+  {
     "compound_headword": "苹果梨",
     "compound_word_id": "苹果梨_ping2 guo3 li2",
     "compound_pinyin": "ping2 guo3 li2",
@@ -41647,7 +41717,7 @@
     "attached_morpheme": "梨",
     "morpheme_type": "root",
     "branching": "left",
-    "rule_reason": "only_ab_word"
+    "rule_reason": "multichar_protection_left"
   },
   {
     "compound_headword": "苹果派",
@@ -41661,7 +41731,7 @@
     "attached_morpheme": "派",
     "morpheme_type": "bound_root",
     "branching": "left",
-    "rule_reason": "only_ab_word"
+    "rule_reason": "multichar_protection_left"
   },
   {
     "compound_headword": "药剂师",
@@ -206822,6 +206892,20 @@
     "rule_reason": "only_ab_word"
   },
   {
+    "compound_headword": "苹果泥",
+    "compound_word_id": "苹果泥_ping2 guo3 ni2",
+    "compound_pinyin": "ping2 guo3 ni2",
+    "relationship": "compound_of",
+    "base_headword": "苹果",
+    "target_base_word_id": "苹果_#AMBIGUOUS",
+    "target_pinyin": "#AMBIGUOUS",
+    "is_parent_umbrella": true,
+    "attached_morpheme": "泥",
+    "morpheme_type": "bound_root",
+    "branching": "left",
+    "rule_reason": "multichar_protection_left"
+  },
+  {
     "compound_headword": "苹果绿",
     "compound_word_id": "苹果绿_ping2 guo3 lu:4",
     "compound_pinyin": "ping2 guo3 lu:4",
@@ -206833,7 +206917,7 @@
     "attached_morpheme": "绿",
     "morpheme_type": "root",
     "branching": "left",
-    "rule_reason": "only_ab_word"
+    "rule_reason": "multichar_protection_left"
   },
   {
     "compound_headword": "苹果脸",
@@ -206847,7 +206931,7 @@
     "attached_morpheme": "脸",
     "morpheme_type": "root",
     "branching": "left",
-    "rule_reason": "only_ab_word"
+    "rule_reason": "multichar_protection_left"
   },
   {
     "compound_headword": "茄克衫",
