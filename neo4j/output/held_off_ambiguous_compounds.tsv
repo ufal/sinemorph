@@ -845,7 +845,6 @@ headword	pinyin	ab_candidate	bc_candidate	reason
 大法师	da4 fa3 shi1	大法	法师	both_valid_words_tied
 大盐湖	da4 yan2 hu2	大盐	盐湖	both_valid_words_tied
 大礼帽	da4 li3 mao4	大礼	礼帽	both_valid_words_tied
-头一回	tou2 yi1 hui2	头一	一回	both_valid_words_tied
 孺子婴	ru2 zi3 ying1	孺子	子婴	both_valid_words_tied
 宗主权	zong1 zhu3 quan2	宗主	主权	both_valid_words_tied
 实数值	shi2 shu4 zhi2	实数	数值	both_valid_words_tied
@@ -1021,7 +1020,6 @@ headword	pinyin	ab_candidate	bc_candidate	reason
 变电站	bian4 dian4 zhan4	变电	电站	both_valid_words_tied
 口风琴	kou3 feng1 qin2	口风	风琴	both_valid_words_tied
 古时候	gu3 shi2 hou5	古时	时候	both_valid_words_tied
-另一半	ling4 yi1 ban4	另一	一半	both_valid_words_tied
 司法权	si1 fa3 quan2	司法	法权	both_valid_words_tied
 合气道	he2 qi4 dao4	合气	气道	both_valid_words_tied
 同居人	tong2 ju1 ren2	同居	居人	both_valid_words_tied
@@ -1532,7 +1530,6 @@ headword	pinyin	ab_candidate	bc_candidate	reason
 代数量	dai4 shu4 liang4	代数	数量	both_valid_words_tied
 代用品	dai4 yong4 pin3	代用	用品	both_valid_words_tied
 仰卧式	yang3 wo4 shi4	仰卧	卧式	both_valid_words_tied
-任一个	ren4 yi1 ge5	任一	一个	both_valid_words_tied
 份子钱	fen4 zi5 qian2	份子	子钱	both_valid_words_tied
 仿制品	fang3 zhi4 pin3	仿制	制品	both_valid_words_tied
 仿制药	fang3 zhi4 yao4	仿制	制药	both_valid_words_tied
@@ -1837,7 +1834,6 @@ headword	pinyin	ab_candidate	bc_candidate	reason
 史前人	shi3 qian2 ren2	史前	前人	both_valid_words_tied
 号筒子	hao4 tong3 zi5	号筒	筒子	both_valid_words_tied
 吃口令	ji2 kou3 ling4	吃口	口令	both_valid_words_tied
-吃得来	chi1 de5 lai2	吃得	得来	both_valid_words_tied
 吃水线	chi1 shui3 xian4	吃水	水线	both_valid_words_tied
 吃苦头	chi1 ku3 tou5	吃苦	苦头	both_valid_words_tied
 合成器	he2 cheng2 qi4	合成	成器	both_valid_words_tied
@@ -2761,7 +2757,6 @@ headword	pinyin	ab_candidate	bc_candidate	reason
 男人家	nan2 ren2 jia5	男人	人家	both_valid_words_tied
 男同胞	nan2 tong2 bao1	男同	同胞	both_valid_words_tied
 男孩子	nan2 hai2 zi5	男孩	孩子	both_valid_words_tied
-画一字	hua4 yi1 zi4	画一	一字	both_valid_words_tied
 番麦粒	fan1 mai4 li4	番麦	麦粒	both_valid_words_tied
 疑心病	yi2 xin1 bing4	疑心	心病	both_valid_words_tied
 疑问号	yi2 wen4 hao4	疑问	问号	both_valid_words_tied

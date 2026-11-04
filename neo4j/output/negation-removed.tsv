@@ -185,6 +185,7 @@ headword	pronunc	length	main_pos	freq_ppm	filter_rule
 困惑不解	kun4 huo4 bu4 jie3	4	VERB	0.0	bu4_4char_central
 土到不行	tu3 dao4 bu4 xing2	4	ADJ	0.0	bu4_4char_central
 在所不计	zai4 suo3 bu4 ji4	4	VERB	0.0	bu4_4char_central
+多得是	duo1 de5 shi4	3	NOUN	0.0	duo1de5shi4_phrase_exception
 夜不成眠	ye4 bu4 cheng2 mian2	4	VERB	0.0	bu4_4char_central
 大不列蹀	da4 bu5 lie1 die1	4	NOUN	0.0	bu4_4char_central
 大不相同	da4 bu4 xiang1 tong2	4	ADJ	0.0	bu4_4char_central

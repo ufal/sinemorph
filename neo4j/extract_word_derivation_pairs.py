@@ -193,7 +193,7 @@ def process_word(
 ) -> Tuple[List[Dict[str, Any]], Optional[Dict[str, Any]]]:
     """Evaluates Signal 1 decomposition for a single multi-character word."""
     L = len(hw)
-    if L < 3:
+    if L < 2:
         return [], None
 
     primary_pinyin = entry['primary_reading']
@@ -203,6 +203,34 @@ def process_word(
 
     results = []
     compound_word_id = f"{hw}_#AMBIGUOUS" if hw in umbrella_parents else f"{hw}_{entry['pronunc']}"
+
+    # =========================================================================
+    # A0. 2-Character Words: Intermediate Potential Stems (V得 -> V)
+    # =========================================================================
+    if L == 2:
+        if hw[1] == '得':
+            v = hw[0]
+            if v in lexicon:
+                has_de5 = any(len(r.split()) == 2 and ('de5' in r.split()[1] or r.split()[1] == 'de') for r in entry['readings'])
+                if has_de5:
+                    node_id, pyn, is_parent = match_base_node(v, sylls[0], lexicon, umbrella_parents)
+                    if node_id:
+                        results.append({
+                            "compound_headword": hw,
+                            "compound_word_id": compound_word_id,
+                            "compound_pinyin": primary_pinyin,
+                            "relationship": "derived_from",
+                            "base_headword": v,
+                            "target_base_word_id": node_id,
+                            "target_pinyin": pyn,
+                            "is_parent_umbrella": is_parent,
+                            "attached_morpheme": "得",
+                            "morpheme_type": "infix",
+                            "branching": "left",
+                            "rule_reason": "potential_infix"
+                        })
+                        return results, None
+        return [], None
 
     # =========================================================================
     # A. 3-Character Words (Trigrams: ABC)
@@ -215,6 +243,33 @@ def process_word(
 
         in_ab = ab in lexicon
         in_bc = bc in lexicon
+
+        # Solution 3: Potential Complement Pattern (V + 得_de5 + C -> V得)
+        is_potential_de = (
+            c2 == '得' and
+            any(len(r.split()) == 3 and ('de5' in r.split()[1] or r.split()[1] == 'de') for r in entry['readings'])
+        )
+        if is_potential_de:
+            # Invalidate false BC matches (e.g. 得过, 得起, 得出, 得来, 得了)
+            in_bc = False
+            if in_ab:
+                node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, umbrella_parents)
+                if node_id:
+                    results.append({
+                        "compound_headword": hw,
+                        "compound_word_id": compound_word_id,
+                        "compound_pinyin": primary_pinyin,
+                        "relationship": "derived_from",
+                        "base_headword": ab,
+                        "target_base_word_id": node_id,
+                        "target_pinyin": pyn,
+                        "is_parent_umbrella": is_parent,
+                        "attached_morpheme": c3,
+                        "morpheme_type": "complement",
+                        "branching": "left",
+                        "rule_reason": "potential_complement"
+                    })
+                    return results, None
 
         ab_is_multichar = ab in cranberry_words
         bc_is_multichar = bc in cranberry_words

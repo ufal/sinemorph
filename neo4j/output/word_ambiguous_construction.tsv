@@ -13555,7 +13555,6 @@ headword	char_length	ambiguous_construction	reason
 铸	1	False	single_character_root
 链子	2	False	two_character_word
 长颈鹿	3	True	unlisted_base_neither_exists
-静一静	3	True	unlisted_base_neither_exists
 音讯	2	False	two_character_word
 乐迷	2	False	two_character_word
 亲笔	2	False	two_character_word
@@ -22998,7 +22997,6 @@ headword	char_length	ambiguous_construction	reason
 矿床	2	False	two_character_word
 神兵	2	False	two_character_word
 穞	1	False	single_character_root
-等一等	3	False	resolved_base_derivation
 算来	2	False	two_character_word
 索罗	2	False	two_character_word
 纤维素	3	False	resolved_base_derivation
@@ -27549,7 +27547,6 @@ headword	char_length	ambiguous_construction	reason
 秘	1	False	single_character_root
 穴位	2	False	two_character_word
 窝点	2	False	two_character_word
-等一下	3	False	resolved_base_derivation
 粉刺	2	False	two_character_word
 红烧	2	False	two_character_word
 纯熟	2	False	two_character_word
@@ -36304,7 +36301,6 @@ headword	char_length	ambiguous_construction	reason
 借道	2	False	two_character_word
 偕老	2	False	two_character_word
 做伴	2	False	two_character_word
-停一停	3	True	unlisted_base_neither_exists
 停笔	2	False	two_character_word
 催产	2	False	two_character_word
 傲人	2	False	two_character_word
@@ -39028,7 +39024,6 @@ headword	char_length	ambiguous_construction	reason
 恤衫	2	False	two_character_word
 恰似	2	False	two_character_word
 恶整	2	False	two_character_word
-想一想	3	True	unlisted_base_neither_exists
 慈心	2	False	two_character_word
 慎行	2	False	two_character_word
 戊申	2	False	two_character_word
@@ -40190,7 +40185,6 @@ headword	char_length	ambiguous_construction	reason
 国戚	2	False	two_character_word
 国片	2	False	two_character_word
 圆月	2	False	two_character_word
-在一起	3	False	resolved_base_derivation
 地积	2	False	two_character_word
 地穴	2	False	two_character_word
 均一	2	False	two_character_word
@@ -41156,7 +41150,6 @@ headword	char_length	ambiguous_construction	reason
 盗汗	2	False	two_character_word
 盘剥	2	False	two_character_word
 盯牢	2	False	two_character_word
-看一看	3	True	unlisted_base_neither_exists
 看门人	3	True	tied_candidates_both_exist
 真个	2	False	two_character_word
 真珠	2	False	two_character_word
@@ -42279,7 +42272,6 @@ headword	char_length	ambiguous_construction	reason
 后园	2	False	two_character_word
 后市	2	False	two_character_word
 向好	2	False	two_character_word
-吓一跳	3	True	unlisted_base_neither_exists
 吝惜	2	False	two_character_word
 吸湿	2	False	two_character_word
 吹打	2	False	two_character_word
@@ -42791,7 +42783,6 @@ headword	char_length	ambiguous_construction	reason
 诉请	2	False	two_character_word
 诏旨	2	False	two_character_word
 译著	2	False	two_character_word
-试一试	3	False	resolved_base_derivation
 话头	2	False	two_character_word
 诰命	2	False	two_character_word
 说破	2	False	two_character_word
@@ -45960,7 +45951,6 @@ headword	char_length	ambiguous_construction	reason
 深恐	2	False	two_character_word
 混一	2	False	two_character_word
 混日子	3	False	resolved_base_derivation
-清一色	3	False	resolved_base_derivation
 渔父	2	False	two_character_word
 温良	2	False	two_character_word
 湖沼	2	False	two_character_word
@@ -48341,7 +48331,6 @@ headword	char_length	ambiguous_construction	reason
 躬行	2	False	two_character_word
 躲不了	3	False	resolved_base_derivation
 躺倒	2	False	two_character_word
-转一转	3	True	unlisted_base_neither_exists
 转变成	3	True	tied_candidates_both_exist
 转码	2	False	two_character_word
 转置	2	False	two_character_word
@@ -52285,7 +52274,6 @@ headword	char_length	ambiguous_construction	reason
 震感	2	False	two_character_word
 震骇	2	False	two_character_word
 霉气	2	False	two_character_word
-露一手	3	False	resolved_base_derivation
 青檀	2	False	two_character_word
 青皮	2	False	two_character_word
 靠不住	3	False	resolved_base_derivation
@@ -52609,7 +52597,6 @@ headword	char_length	ambiguous_construction	reason
 原煤	2	False	two_character_word
 原鸽	2	False	two_character_word
 县侯	2	False	two_character_word
-又一次	3	False	resolved_base_derivation
 双喜	2	False	two_character_word
 反舌鸟	3	True	unlisted_base_neither_exists
 反问句	3	False	resolved_base_derivation
@@ -59864,7 +59851,6 @@ headword	char_length	ambiguous_construction	reason
 羡煞	2	False	two_character_word
 羲皇	2	False	two_character_word
 翰墨	2	False	two_character_word
-老一套	3	False	resolved_base_derivation
 老丈人	3	True	tied_candidates_both_exist
 老儿	2	False	two_character_word
 老妇人	3	True	tied_candidates_both_exist
@@ -60261,7 +60247,6 @@ headword	char_length	ambiguous_construction	reason
 追怀	2	False	two_character_word
 追歼	2	False	two_character_word
 追还	2	False	two_character_word
-退一步	3	False	resolved_base_derivation
 退件	2	False	two_character_word
 送亲	2	False	two_character_word
 送神	2	False	two_character_word
@@ -62654,7 +62639,7 @@ headword	char_length	ambiguous_construction	reason
 生苔	2	False	two_character_word
 生角	2	False	two_character_word
 生齿	2	False	two_character_word
-用得上	3	True	unlisted_base_neither_exists
+用得上	3	False	resolved_base_derivation
 用项	2	False	two_character_word
 用饭	2	False	two_character_word
 田园诗	3	False	resolved_base_derivation
@@ -65142,7 +65127,6 @@ headword	char_length	ambiguous_construction	reason
 失检	2	False	two_character_word
 失脚	2	False	two_character_word
 失语症	3	False	resolved_base_derivation
-头一回	3	True	tied_candidates_both_exist
 头板	2	False	two_character_word
 头油	2	False	two_character_word
 头胸部	3	False	resolved_base_derivation
@@ -68873,8 +68857,6 @@ headword	char_length	ambiguous_construction	reason
 上边儿	3	False	resolved_base_derivation
 上钟	2	False	two_character_word
 上颌骨	3	False	resolved_base_derivation
-下一代	3	False	resolved_base_derivation
-下一次	3	False	resolved_base_derivation
 下乘	2	False	two_character_word
 下乳	2	False	two_character_word
 下哨	2	False	two_character_word
@@ -70059,7 +70041,6 @@ headword	char_length	ambiguous_construction	reason
 古生物	3	False	resolved_base_derivation
 古生物学	4	True	four_character_compound
 句格	2	False	two_character_word
-另一半	3	True	tied_candidates_both_exist
 另码事	3	True	unlisted_base_neither_exists
 叨唠	2	False	two_character_word
 只读	2	False	two_character_word
@@ -71725,7 +71706,6 @@ headword	char_length	ambiguous_construction	reason
 把斋	2	False	two_character_word
 把牢	2	False	two_character_word
 抑制剂	3	True	tied_candidates_both_exist
-抓一把	3	False	resolved_base_derivation
 抓周	2	False	two_character_word
 抓哏	2	False	two_character_word
 投师	2	False	two_character_word
@@ -72402,7 +72382,6 @@ headword	char_length	ambiguous_construction	reason
 月终	2	False	two_character_word
 月给	2	False	two_character_word
 月龄	2	False	two_character_word
-有一些	3	False	resolved_base_derivation
 有产阶级	4	True	four_character_compound
 有价值	3	False	resolved_base_derivation
 有利于	3	True	tied_candidates_both_exist
@@ -72734,7 +72713,6 @@ headword	char_length	ambiguous_construction	reason
 檫	1	False	single_character_root
 櫆	1	False	single_character_root
 櫌	1	False	single_character_root
-次一个	3	False	resolved_base_derivation
 次妻	2	False	two_character_word
 次贫	2	False	two_character_word
 欢客	2	False	two_character_word
@@ -72809,7 +72787,6 @@ headword	char_length	ambiguous_construction	reason
 毒理学	3	True	unlisted_base_neither_exists
 毒砂	2	False	two_character_word
 毒谋	2	False	two_character_word
-比一比	3	True	unlisted_base_neither_exists
 比例尺	3	False	resolved_base_derivation
 比岁	2	False	two_character_word
 比并	2	False	two_character_word
@@ -73732,7 +73709,6 @@ headword	char_length	ambiguous_construction	reason
 界内球	3	True	unlisted_base_neither_exists
 界尺	2	False	two_character_word
 界画	2	False	two_character_word
-留一手	3	False	resolved_base_derivation
 留尾巴	3	False	resolved_base_derivation
 留底	2	False	two_character_word
 留班	2	False	two_character_word
@@ -74171,7 +74147,7 @@ headword	char_length	ambiguous_construction	reason
 积物	2	False	two_character_word
 积肥	2	False	two_character_word
 称庆	2	False	two_character_word
-称得上	3	True	unlisted_base_neither_exists
+称得上	3	False	resolved_base_derivation
 移用	2	False	two_character_word
 程序法	3	False	resolved_base_derivation
 程序猿	3	False	resolved_base_derivation
@@ -74607,7 +74583,6 @@ headword	char_length	ambiguous_construction	reason
 翕动	2	False	two_character_word
 翘足	2	False	two_character_word
 翛然	2	False	two_character_word
-翻一番	3	False	resolved_base_derivation
 翻刻本	3	True	tied_candidates_both_exist
 翻然悔悟	4	True	four_character_compound
 翻砂	2	False	two_character_word
@@ -76184,7 +76159,7 @@ headword	char_length	ambiguous_construction	reason
 锻工	2	False	two_character_word
 镇南关	3	True	unlisted_base_neither_exists
 镇妖	2	False	two_character_word
-镇得住	3	True	unlisted_base_neither_exists
+镇得住	3	False	resolved_base_derivation
 镇慑	2	False	two_character_word
 镇海县	3	True	unlisted_base_neither_exists
 镇静剂	3	False	resolved_base_derivation
@@ -77549,9 +77524,6 @@ headword	char_length	ambiguous_construction	reason
 三项式	3	False	resolved_base_derivation
 三驾马车	4	True	four_character_compound
 三魂	2	False	two_character_word
-上一个	3	False	resolved_base_derivation
-上一号	3	False	resolved_base_derivation
-上一页	3	True	unlisted_base_neither_exists
 上丁	2	False	two_character_word
 上上之策	4	True	four_character_compound
 上下文菜单	5	True	five_character_compound
@@ -77634,10 +77606,6 @@ headword	char_length	ambiguous_construction	reason
 上馆子	3	False	resolved_base_derivation
 上马石	3	False	resolved_base_derivation
 上鬟	2	False	two_character_word
-下一个	3	False	resolved_base_derivation
-下一步	3	False	resolved_base_derivation
-下一站	3	True	unlisted_base_neither_exists
-下一页	3	True	unlisted_base_neither_exists
 下三滥	3	True	unlisted_base_neither_exists
 下三烂	3	True	unlisted_base_neither_exists
 下个星期	4	True	four_character_compound
@@ -79840,7 +79808,6 @@ headword	char_length	ambiguous_construction	reason
 价值量	3	False	resolved_base_derivation
 价格战	3	False	resolved_base_derivation
 价格标签	4	True	four_character_compound
-任一个	3	True	tied_candidates_both_exist
 任免权	3	False	resolved_base_derivation
 任务栏	3	False	resolved_base_derivation
 任务管理器	5	True	five_character_compound
@@ -80738,7 +80705,6 @@ headword	char_length	ambiguous_construction	reason
 倚声	2	False	two_character_word
 倚恃	2	False	two_character_word
 倚赖性	3	False	resolved_base_derivation
-借一步	3	False	resolved_base_derivation
 借书单	3	True	unlisted_base_neither_exists
 借位	2	False	two_character_word
 借债人	3	False	resolved_base_derivation
@@ -81374,7 +81340,7 @@ headword	char_length	ambiguous_construction	reason
 兜剿	2	False	two_character_word
 兜卖	2	False	two_character_word
 兜嘴	2	False	two_character_word
-兜得转	3	True	unlisted_base_neither_exists
+兜得转	3	False	resolved_base_derivation
 兜抄	2	False	two_character_word
 兜捕	2	False	two_character_word
 兜率天	3	True	unlisted_base_neither_exists
@@ -82052,7 +82018,6 @@ headword	char_length	ambiguous_construction	reason
 冋	1	False	single_character_root
 册历	2	False	two_character_word
 册叶	2	False	two_character_word
-再一次	3	False	resolved_base_derivation
 再不然	3	True	tied_candidates_both_exist
 再制盐	3	False	resolved_base_derivation
 再制纸	3	False	resolved_base_derivation
@@ -83130,8 +83095,6 @@ headword	char_length	ambiguous_construction	reason
 削肩	2	False	two_character_word
 削铅笔机	4	True	four_character_compound
 剌口子	3	False	resolved_base_derivation
-前一向	3	False	resolved_base_derivation
-前一天	3	False	resolved_base_derivation
 前七子	3	True	unlisted_base_neither_exists
 前三甲	3	False	resolved_base_derivation
 前不久	3	False	resolved_base_derivation
@@ -85621,7 +85584,7 @@ headword	char_length	ambiguous_construction	reason
 吃干醋	3	True	unlisted_base_neither_exists
 吃床腿	3	True	unlisted_base_neither_exists
 吃得住	3	False	resolved_base_derivation
-吃得来	3	True	tied_candidates_both_exist
+吃得来	3	False	resolved_base_derivation
 吃得消	3	False	resolved_base_derivation
 吃拜拜	3	False	resolved_base_derivation
 吃排头	3	False	resolved_base_derivation
@@ -85685,7 +85648,7 @@ headword	char_length	ambiguous_construction	reason
 合宪性	3	True	unlisted_base_neither_exists
 合并症	3	False	resolved_base_derivation
 合弓纲	3	True	unlisted_base_neither_exists
-合得著	3	True	unlisted_base_neither_exists
+合得著	3	False	resolved_base_derivation
 合成乳	3	False	resolved_base_derivation
 合成代谢	4	True	four_character_compound
 合成器	3	True	tied_candidates_both_exist
@@ -85766,7 +85729,6 @@ headword	char_length	ambiguous_construction	reason
 吊诡矜奇	4	True	four_character_compound
 吊钟花	3	True	unlisted_base_neither_exists
 吊钢丝	3	False	resolved_base_derivation
-同一挂	3	False	resolved_base_derivation
 同业公会	4	True	four_character_compound
 同业拆借	4	True	four_character_compound
 同义反复	4	True	four_character_compound
@@ -86030,8 +85992,8 @@ headword	char_length	ambiguous_construction	reason
 听壁脚	3	True	unlisted_base_neither_exists
 听头	2	False	two_character_word
 听审会	3	False	resolved_base_derivation
-听得懂	3	True	unlisted_base_neither_exists
-听得见	3	True	unlisted_base_neither_exists
+听得懂	3	False	resolved_base_derivation
+听得见	3	False	resolved_base_derivation
 听房	2	False	two_character_word
 听狱	2	False	two_character_word
 听窗	2	False	two_character_word
@@ -86445,7 +86407,6 @@ headword	char_length	ambiguous_construction	reason
 哨箭	2	False	two_character_word
 哩噜	2	False	two_character_word
 哩溜歪斜	4	True	four_character_compound
-哪一个	3	False	resolved_base_derivation
 哪儿的话	4	True	four_character_compound
 哭丧棒	3	True	tied_candidates_both_exist
 哭丧着脸	4	True	four_character_compound
@@ -87823,7 +87784,7 @@ headword	char_length	ambiguous_construction	reason
 堵丧	2	False	two_character_word
 堵塞费	3	False	resolved_base_derivation
 堵床上	3	True	unlisted_base_neither_exists
-堵得慌	3	True	unlisted_base_neither_exists
+堵得慌	3	False	resolved_base_derivation
 堵心	2	False	two_character_word
 堵门儿	3	True	unlisted_base_neither_exists
 堼	1	False	single_character_root
@@ -88251,7 +88212,6 @@ headword	char_length	ambiguous_construction	reason
 多年生作物	5	True	five_character_compound
 多年生植物	5	True	five_character_compound
 多式综合语	5	True	five_character_compound
-多得是	3	False	resolved_base_derivation
 多拿滋	3	True	unlisted_base_neither_exists
 多指症	3	True	unlisted_base_neither_exists
 多数党	3	False	resolved_base_derivation
@@ -88359,7 +88319,7 @@ headword	char_length	ambiguous_construction	reason
 够交情	3	False	resolved_base_derivation
 够分量	3	False	resolved_base_derivation
 够受的	3	False	resolved_base_derivation
-够得上	3	True	unlisted_base_neither_exists
+够得上	3	False	resolved_base_derivation
 够得着	3	False	resolved_base_derivation
 够情调	3	False	resolved_base_derivation
 够朋友	3	False	resolved_base_derivation
@@ -89335,7 +89295,6 @@ headword	char_length	ambiguous_construction	reason
 奸官	2	False	two_character_word
 奸通	2	False	two_character_word
 她经济	3	False	resolved_base_derivation
-好一阵	3	False	resolved_base_derivation
 好买卖	3	False	resolved_base_derivation
 好事者	3	False	resolved_base_derivation
 好人家	3	True	tied_candidates_both_exist
@@ -91481,14 +91440,13 @@ headword	char_length	ambiguous_construction	reason
 巨量转移	4	True	four_character_compound
 巨防	2	False	two_character_word
 巫蛊之祸	4	True	four_character_compound
-差一点	3	False	resolved_base_derivation
 差一点儿	4	True	four_character_compound
 差分方程	4	True	four_character_compound
 差动齿轮	4	True	four_character_compound
 差可	2	False	two_character_word
 差声儿	3	True	unlisted_base_neither_exists
 差异法	3	False	resolved_base_derivation
-差得多	3	True	unlisted_base_neither_exists
+差得多	3	False	resolved_base_derivation
 差旅费	3	True	tied_candidates_both_exist
 差生文具多	5	True	five_character_compound
 差讹	2	False	two_character_word
@@ -93024,7 +92982,7 @@ headword	char_length	ambiguous_construction	reason
 忌嘴	2	False	two_character_word
 忌烟	2	False	two_character_word
 忌羡	2	False	two_character_word
-忍得住	3	True	unlisted_base_neither_exists
+忍得住	3	False	resolved_base_derivation
 忍痛割爱	4	True	four_character_compound
 忍辱含垢	4	True	four_character_compound
 忍辱求全	4	True	four_character_compound
@@ -93620,8 +93578,8 @@ headword	char_length	ambiguous_construction	reason
 想当然	3	False	resolved_base_derivation
 想当然尔	4	True	four_character_compound
 想当然耳	4	True	four_character_compound
-想得开	3	True	unlisted_base_neither_exists
-想得美	3	True	unlisted_base_neither_exists
+想得开	3	False	resolved_base_derivation
+想得美	3	False	resolved_base_derivation
 想想看	3	True	unlisted_base_neither_exists
 想碴儿	3	False	resolved_base_derivation
 惴耎	2	False	two_character_word
@@ -93934,7 +93892,7 @@ headword	char_length	ambiguous_construction	reason
 戳刺感	3	True	unlisted_base_neither_exists
 戳咕	2	False	two_character_word
 戳壁脚	3	True	unlisted_base_neither_exists
-戳得住	3	True	unlisted_base_neither_exists
+戳得住	3	False	resolved_base_derivation
 戳搭	2	False	two_character_word
 戳痛点	3	False	resolved_base_derivation
 戳祸	2	False	two_character_word
@@ -95329,8 +95287,6 @@ headword	char_length	ambiguous_construction	reason
 拾翻	2	False	two_character_word
 拾遗记	3	False	resolved_base_derivation
 拾零	2	False	two_character_word
-拿一把	3	False	resolved_base_derivation
-拿一血	3	False	resolved_base_derivation
 拿不了	3	False	resolved_base_derivation
 拿不准	3	False	resolved_base_derivation
 拿不动	3	False	resolved_base_derivation
@@ -95338,7 +95294,7 @@ headword	char_length	ambiguous_construction	reason
 拿主意	3	False	resolved_base_derivation
 拿事	2	False	two_character_word
 拿大顶	3	False	resolved_base_derivation
-拿得住	3	True	unlisted_base_neither_exists
+拿得住	3	False	resolved_base_derivation
 拿得起	3	False	resolved_base_derivation
 拿手菜	3	False	resolved_base_derivation
 拿摩温	3	True	unlisted_base_neither_exists
@@ -95623,8 +95579,6 @@ headword	char_length	ambiguous_construction	reason
 捕鲸船	3	False	resolved_base_derivation
 捗	1	False	single_character_root
 捙	1	False	single_character_root
-捞一把	3	False	resolved_base_derivation
-捞一票	3	False	resolved_base_derivation
 捞儿	2	False	two_character_word
 捞外快	3	False	resolved_base_derivation
 捞油水	3	False	resolved_base_derivation
@@ -95970,7 +95924,6 @@ headword	char_length	ambiguous_construction	reason
 提起精神	4	True	four_character_compound
 提述	2	False	two_character_word
 提醒物	3	False	resolved_base_derivation
-插一脚	3	False	resolved_base_derivation
 插入因子	4	True	four_character_compound
 插入语	3	False	resolved_base_derivation
 插关儿	3	True	unlisted_base_neither_exists
@@ -96047,7 +96000,7 @@ headword	char_length	ambiguous_construction	reason
 搀放	2	False	two_character_word
 搁不下	3	False	resolved_base_derivation
 搁不住	3	False	resolved_base_derivation
-搁得住	3	True	unlisted_base_neither_exists
+搁得住	3	False	resolved_base_derivation
 搁稻	2	False	two_character_word
 搁脚板	3	False	resolved_base_derivation
 搁脚物	3	True	unlisted_base_neither_exists
@@ -96282,7 +96235,7 @@ headword	char_length	ambiguous_construction	reason
 撑场面	3	False	resolved_base_derivation
 撑家	2	False	two_character_word
 撑市面	3	False	resolved_base_derivation
-撑得住	3	True	unlisted_base_neither_exists
+撑得住	3	False	resolved_base_derivation
 撑拒	2	False	two_character_word
 撑旱船	3	False	resolved_base_derivation
 撑杆跳高	4	True	four_character_compound
@@ -96524,7 +96477,6 @@ headword	char_length	ambiguous_construction	reason
 攻篮	2	False	two_character_word
 攻踢	2	False	two_character_word
 攻队	2	False	two_character_word
-放一马	3	True	unlisted_base_neither_exists
 放下包袱	4	True	four_character_compound
 放下身段	4	True	four_character_compound
 放任政策	4	True	four_character_compound
@@ -96572,7 +96524,7 @@ headword	char_length	ambiguous_construction	reason
 放屁虫	3	False	resolved_base_derivation
 放山鸡	3	False	resolved_base_derivation
 放影机	3	True	unlisted_base_neither_exists
-放得下	3	True	unlisted_base_neither_exists
+放得下	3	False	resolved_base_derivation
 放情	2	False	two_character_word
 放慢脚步	4	True	four_character_compound
 放慢速度	4	True	four_character_compound
@@ -96825,7 +96777,7 @@ headword	char_length	ambiguous_construction	reason
 数学模型	4	True	four_character_compound
 数学物理	4	True	four_character_compound
 数学物理学	5	True	five_character_compound
-数得上	3	True	unlisted_base_neither_exists
+数得上	3	False	resolved_base_derivation
 数得着	3	False	resolved_base_derivation
 数念	2	False	two_character_word
 数据中心	4	True	four_character_compound
@@ -96905,7 +96857,6 @@ headword	char_length	ambiguous_construction	reason
 敷盖物	3	True	unlisted_base_neither_exists
 敷贴	2	False	two_character_word
 敹	1	False	single_character_root
-敹一针	3	True	unlisted_base_neither_exists
 敽	1	False	single_character_root
 敿	1	False	single_character_root
 文书处理	4	True	four_character_compound
@@ -97136,7 +97087,6 @@ headword	char_length	ambiguous_construction	reason
 斯事体大	4	True	four_character_compound
 斯多噶学派	5	True	five_character_compound
 斯巴达教育	5	True	five_character_compound
-新一代	3	False	resolved_base_derivation
 新世纪	3	False	resolved_base_derivation
 新中横	3	True	unlisted_base_neither_exists
 新京报	3	True	unlisted_base_neither_exists
@@ -98151,13 +98101,7 @@ headword	char_length	ambiguous_construction	reason
 月鳢	2	False	two_character_word
 月黑天	3	True	tied_candidates_both_exist
 月黑头	3	True	tied_candidates_both_exist
-有一套	3	False	resolved_base_derivation
-有一手	3	False	resolved_base_derivation
-有一拼	3	True	unlisted_base_neither_exists
-有一次	3	False	resolved_base_derivation
-有一点	3	False	resolved_base_derivation
 有一点儿	4	True	four_character_compound
-有一腿	3	True	unlisted_base_neither_exists
 有一说一	4	True	four_character_compound
 有丝分裂	4	True	four_character_compound
 有两下子	4	True	four_character_compound
@@ -103366,7 +103310,7 @@ headword	char_length	ambiguous_construction	reason
 热带气旋	4	True	four_character_compound
 热带雨林	4	True	four_character_compound
 热平衡	3	False	resolved_base_derivation
-热得快	3	True	unlisted_base_neither_exists
+热得快	3	False	resolved_base_derivation
 热情款待	4	True	four_character_compound
 热成层	3	False	resolved_base_derivation
 热插拔	3	True	unlisted_base_neither_exists
@@ -103939,9 +103883,9 @@ headword	char_length	ambiguous_construction	reason
 犬瘟热	3	True	unlisted_base_neither_exists
 犯刺儿	3	False	resolved_base_derivation
 犯劲	2	False	two_character_word
-犯得上	3	True	unlisted_base_neither_exists
+犯得上	3	False	resolved_base_derivation
 犯得着	3	False	resolved_base_derivation
-犯得著	3	True	unlisted_base_neither_exists
+犯得著	3	False	resolved_base_derivation
 犯忌讳	3	True	tied_candidates_both_exist
 犯怵	2	False	two_character_word
 犯憷	2	False	two_character_word
@@ -104086,7 +104030,6 @@ headword	char_length	ambiguous_construction	reason
 猖披	2	False	two_character_word
 猖猖狂狂	4	True	four_character_compound
 猗傩	2	False	two_character_word
-猛一看	3	True	unlisted_base_neither_exists
 猛不防	3	False	resolved_base_derivation
 猛个劲	3	True	unlisted_base_neither_exists
 猛乍	2	False	two_character_word
@@ -104097,7 +104040,7 @@ headword	char_length	ambiguous_construction	reason
 猛饮	2	False	two_character_word
 猛鸮	2	False	two_character_word
 猜哑谜	3	False	resolved_base_derivation
-猜得透	3	True	unlisted_base_neither_exists
+猜得透	3	False	resolved_base_derivation
 猜着	2	False	two_character_word
 猜调	2	False	two_character_word
 猜谜儿	3	False	resolved_base_derivation
@@ -104265,7 +104208,7 @@ headword	char_length	ambiguous_construction	reason
 玩具厂	3	False	resolved_base_derivation
 玩家角色	4	True	four_character_compound
 玩弄词藻	4	True	four_character_compound
-玩得转	3	True	unlisted_base_neither_exists
+玩得转	3	False	resolved_base_derivation
 玩手腕	3	False	resolved_base_derivation
 玩把戏	3	False	resolved_base_derivation
 玩狎	2	False	two_character_word
@@ -105143,7 +105086,6 @@ headword	char_length	ambiguous_construction	reason
 男配角	3	False	resolved_base_derivation
 男高	2	False	two_character_word
 甹	1	False	single_character_root
-画一字	3	True	tied_candidates_both_exist
 画供	2	False	two_character_word
 画像砖	3	False	resolved_base_derivation
 画十字	3	False	resolved_base_derivation
@@ -105383,7 +105325,7 @@ headword	char_length	ambiguous_construction	reason
 痿痹	2	False	two_character_word
 瘃	1	False	single_character_root
 瘅疟	2	False	two_character_word
-瘆得慌	3	True	unlisted_base_neither_exists
+瘆得慌	3	False	resolved_base_derivation
 瘈疭	2	False	two_character_word
 瘊	1	False	single_character_root
 瘌	1	False	single_character_root
@@ -105752,7 +105694,6 @@ headword	char_length	ambiguous_construction	reason
 白鼻子	3	False	resolved_base_derivation
 白鼻心	3	True	unlisted_base_neither_exists
 白龙堆	3	True	unlisted_base_neither_exists
-百一诗	3	True	unlisted_base_neither_exists
 百万位	3	True	tied_candidates_both_exist
 百万吨	3	False	resolved_base_derivation
 百万富翁	4	True	four_character_compound
@@ -106244,8 +106185,8 @@ headword	char_length	ambiguous_construction	reason
 看席	2	False	two_character_word
 看得中	3	False	resolved_base_derivation
 看得出	3	False	resolved_base_derivation
-看得开	3	True	unlisted_base_neither_exists
-看得见	3	True	unlisted_base_neither_exists
+看得开	3	False	resolved_base_derivation
+看得见	3	False	resolved_base_derivation
 看得起	3	False	resolved_base_derivation
 看得过	3	False	resolved_base_derivation
 看得过儿	4	True	four_character_compound
@@ -106421,7 +106362,6 @@ headword	char_length	ambiguous_construction	reason
 睾丸素	3	False	resolved_base_derivation
 睾丸酮	3	False	resolved_base_derivation
 睾甾酮	3	False	resolved_base_derivation
-瞄一眼	3	False	resolved_base_derivation
 瞅不得	3	False	resolved_base_derivation
 瞅不见	3	False	resolved_base_derivation
 瞅不起	3	False	resolved_base_derivation
@@ -106902,7 +106842,7 @@ headword	char_length	ambiguous_construction	reason
 碗足儿	3	True	unlisted_base_neither_exists
 碘伏	2	False	two_character_word
 碘酸	2	False	two_character_word
-碜得慌	3	True	unlisted_base_neither_exists
+碜得慌	3	False	resolved_base_derivation
 碟影机	3	True	unlisted_base_neither_exists
 碟影片	3	False	resolved_base_derivation
 碧云寺	3	False	resolved_base_derivation
@@ -107014,7 +106954,7 @@ headword	char_length	ambiguous_construction	reason
 磨嘴皮	3	False	resolved_base_derivation
 磨头	2	False	two_character_word
 磨官	2	False	two_character_word
-磨得开	3	True	unlisted_base_neither_exists
+磨得开	3	False	resolved_base_derivation
 磨担	2	False	two_character_word
 磨拖	2	False	two_character_word
 磨损率	3	False	resolved_base_derivation
@@ -107247,7 +107187,7 @@ headword	char_length	ambiguous_construction	reason
 禁制品	3	True	tied_candidates_both_exist
 禁土	2	False	two_character_word
 禁夜	2	False	two_character_word
-禁得住	3	True	unlisted_base_neither_exists
+禁得住	3	False	resolved_base_derivation
 禁忌语	3	False	resolved_base_derivation
 禁欲主义	4	True	four_character_compound
 禁止令行	4	True	four_character_compound
@@ -107854,7 +107794,7 @@ headword	char_length	ambiguous_construction	reason
 站军姿	3	True	unlisted_base_neither_exists
 站台票	3	False	resolved_base_derivation
 站堂	2	False	two_character_word
-站得住	3	True	unlisted_base_neither_exists
+站得住	3	False	resolved_base_derivation
 站班	2	False	two_character_word
 竞业条款	4	True	four_character_compound
 竞争产品	4	True	four_character_compound
@@ -108100,7 +108040,6 @@ headword	char_length	ambiguous_construction	reason
 筅帚	2	False	two_character_word
 筇	1	False	single_character_root
 等一下儿	4	True	four_character_compound
-等一会	3	False	resolved_base_derivation
 等一会儿	4	True	four_character_compound
 等价交换	4	True	four_character_compound
 等价关系	4	True	four_character_compound
@@ -109318,7 +109257,6 @@ headword	char_length	ambiguous_construction	reason
 结膜炎	3	True	tied_candidates_both_exist
 结记	2	False	two_character_word
 结连理	3	True	tied_candidates_both_exist
-绕一圈	3	True	unlisted_base_neither_exists
 绕嘴	2	False	two_character_word
 绕圈子	3	False	resolved_base_derivation
 绕弯儿	3	False	resolved_base_derivation
@@ -109664,7 +109602,6 @@ headword	char_length	ambiguous_construction	reason
 缴销	2	False	two_character_word
 缸儿	2	False	two_character_word
 缸面酒	3	True	unlisted_base_neither_exists
-缺一脚	3	False	resolved_base_derivation
 缺乏症	3	False	resolved_base_derivation
 缺嘴	2	False	two_character_word
 缺德事	3	False	resolved_base_derivation
@@ -109823,7 +109760,7 @@ headword	char_length	ambiguous_construction	reason
 罢教	2	False	two_character_word
 罨	1	False	single_character_root
 罩不住	3	False	resolved_base_derivation
-罩得住	3	True	unlisted_base_neither_exists
+罩得住	3	False	resolved_base_derivation
 罩漆	2	False	two_character_word
 罩褂	2	False	two_character_word
 罪己诏	3	False	resolved_base_derivation
@@ -110065,7 +110002,6 @@ headword	char_length	ambiguous_construction	reason
 翼瓣	2	False	two_character_word
 翼装	2	False	two_character_word
 耀州窑	3	True	unlisted_base_neither_exists
-老一辈	3	False	resolved_base_derivation
 老三篇	3	True	unlisted_base_neither_exists
 老三色	3	True	unlisted_base_neither_exists
 老不死	3	False	resolved_base_derivation
@@ -113454,7 +113390,7 @@ headword	char_length	ambiguous_construction	reason
 行将结束	4	True	four_character_compound
 行市	2	False	two_character_word
 行库	2	False	two_character_word
-行得通	3	True	unlisted_base_neither_exists
+行得通	3	False	resolved_base_derivation
 行戏	2	False	two_character_word
 行拘	2	False	two_character_word
 行政公署	4	True	four_character_compound
@@ -114288,7 +114224,6 @@ headword	char_length	ambiguous_construction	reason
 讨论区	3	False	resolved_base_derivation
 讨论班	3	False	resolved_base_derivation
 讨贱	2	False	two_character_word
-让一步	3	False	resolved_base_derivation
 让人羡慕	4	True	four_character_compound
 让价	2	False	two_character_word
 让烟	2	False	two_character_word
@@ -114598,7 +114533,7 @@ headword	char_length	ambiguous_construction	reason
 说头儿	3	False	resolved_base_derivation
 说岔	2	False	two_character_word
 说废话	3	False	resolved_base_derivation
-说得上	3	True	unlisted_base_neither_exists
+说得上	3	False	resolved_base_derivation
 说得来	3	False	resolved_base_derivation
 说得过去	4	True	four_character_compound
 说明书	3	False	resolved_base_derivation
@@ -114722,7 +114657,7 @@ headword	char_length	ambiguous_construction	reason
 谈判地	3	False	resolved_base_derivation
 谈判地位	4	True	four_character_compound
 谈天房	3	False	resolved_base_derivation
-谈得拢	3	True	unlisted_base_neither_exists
+谈得拢	3	False	resolved_base_derivation
 谈得来	3	False	resolved_base_derivation
 谈性色变	4	True	four_character_compound
 谈星	2	False	two_character_word
@@ -115360,7 +115295,7 @@ headword	char_length	ambiguous_construction	reason
 走弯路	3	False	resolved_base_derivation
 走形儿	3	False	resolved_base_derivation
 走形式	3	True	tied_candidates_both_exist
-走得开	3	True	unlisted_base_neither_exists
+走得开	3	False	resolved_base_derivation
 走扁带	3	True	unlisted_base_neither_exists
 走扇	2	False	two_character_word
 走春	2	False	two_character_word
@@ -115414,7 +115349,7 @@ headword	char_length	ambiguous_construction	reason
 赶嘴	2	False	two_character_word
 赶场子	3	True	tied_candidates_both_exist
 赶市	2	False	two_character_word
-赶得及	3	True	unlisted_base_neither_exists
+赶得及	3	False	resolved_base_derivation
 赶情儿	3	False	resolved_base_derivation
 赶时间	3	False	resolved_base_derivation
 赶时髦	3	False	resolved_base_derivation
@@ -115973,7 +115908,6 @@ headword	char_length	ambiguous_construction	reason
 车道线	3	False	resolved_base_derivation
 车顶架	3	False	resolved_base_derivation
 车马费	3	False	resolved_base_derivation
-轧一脚	3	False	resolved_base_derivation
 轧场	2	False	two_character_word
 轧头寸	3	False	resolved_base_derivation
 轧支票	3	False	resolved_base_derivation
@@ -116004,7 +115938,6 @@ headword	char_length	ambiguous_construction	reason
 轩槛	2	False	two_character_word
 轩豁	2	False	two_character_word
 轩轩自得	4	True	four_character_compound
-转一趟	3	True	unlisted_base_neither_exists
 转义字符	4	True	four_character_compound
 转义序列	4	True	four_character_compound
 转会费	3	True	tied_candidates_both_exist
@@ -116529,7 +116462,6 @@ headword	char_length	ambiguous_construction	reason
 这疙瘩	3	False	resolved_base_derivation
 这还了得	4	True	four_character_compound
 这阵儿	3	True	unlisted_base_neither_exists
-进一步	3	False	resolved_base_derivation
 进位法	3	False	resolved_base_derivation
 进口加签权	5	True	five_character_compound
 进口商	3	False	resolved_base_derivation
@@ -119604,7 +119536,7 @@ headword	char_length	ambiguous_construction	reason
 非音	2	False	two_character_word
 非预谋	3	False	resolved_base_derivation
 非高峰	3	False	resolved_base_derivation
-靠得住	3	True	unlisted_base_neither_exists
+靠得住	3	False	resolved_base_derivation
 靠把	2	False	two_character_word
 靠杯	2	False	two_character_word
 靠窗座位	4	True	four_character_compound
@@ -122112,3 +122044,51 @@ headword	char_length	ambiguous_construction	reason
 𱉵𬸩	2	False	two_character_word
 𱌶	1	False	single_character_root
 𱌶𱌹	2	False	two_character_word
+经	1	False	single_character_root
+过	1	False	single_character_root
+合得	2	False	two_character_word
+用得	2	False	two_character_word
+称得	2	False	two_character_word
+镇得	2	False	two_character_word
+信得	2	False	two_character_word
+兜得	2	False	two_character_word
+划得	2	False	two_character_word
+受得	2	False	two_character_word
+听得	2	False	two_character_word
+和得	2	False	two_character_word
+堵得	2	False	two_character_word
+够得	2	False	two_character_word
+对得	2	False	two_character_word
+差得	2	False	two_character_word
+干得	2	False	two_character_word
+忍得	2	False	two_character_word
+想得	2	False	two_character_word
+戳得	2	False	two_character_word
+拿得	2	False	two_character_word
+搁得	2	False	two_character_word
+摸得	2	False	two_character_word
+撑得	2	False	two_character_word
+放得	2	False	two_character_word
+数得	2	False	two_character_word
+热得	2	False	two_character_word
+犯得	2	False	two_character_word
+猜得	2	False	two_character_word
+玩得	2	False	two_character_word
+瘆得	2	False	two_character_word
+看得	2	False	two_character_word
+睡得	2	False	two_character_word
+瞧得	2	False	two_character_word
+碜得	2	False	two_character_word
+磨得	2	False	two_character_word
+禁得	2	False	two_character_word
+站得	2	False	two_character_word
+管得	2	False	two_character_word
+经得	2	False	two_character_word
+罩得	2	False	two_character_word
+行得	2	False	two_character_word
+说得	2	False	two_character_word
+谈得	2	False	two_character_word
+走得	2	False	two_character_word
+赶得	2	False	two_character_word
+输得	2	False	two_character_word
+靠得	2	False	two_character_word

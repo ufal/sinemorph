@@ -13555,7 +13555,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 铸	zhu4	2.42	VERB	VERB:0.57|PROPN:0.39
 链子	lian4 zi5	2.42	NOUN	NOUN:0.99
 长颈鹿	chang2 jing3 lu4	2.42	NOUN	NOUN:1.0
-静一静	jing4 yi1 jing4	2.42	ADJ	ADJ:0.53|VERB:0.43
 音讯	yin1 xun4	2.42	NOUN	NOUN:1.0
 乐迷	yue4 mi2	2.41	NOUN	NOUN:0.99
 亲笔	qin1 bi3	2.41	ADV	ADV:0.39|NOUN:0.3|ADJ:0.24|VERB:0.07
@@ -22998,7 +22997,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 矿床	kuang4 chuang2	0.88	NOUN	NOUN:1.0
 神兵	shen2 bing1	0.88	NOUN	NOUN:1.0
 穞	lu:3	0.88	PUNCT	PUNCT:0.3|PROPN:0.28|NOUN:0.18|PART:0.15|VERB:0.06
-等一等	deng3 yi1 deng3	0.88	NOUN	NOUN:0.56|VERB:0.44
 算来	suan4 lai2	0.88	VERB	VERB:0.99
 索罗	suo3 luo2	0.88	PROPN	PROPN:1.0
 纤维素	xian1 wei2 su4	0.88	NOUN	NOUN:1.0
@@ -27549,7 +27547,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 秘	mi4 / bi4	0.59	NOUN	NOUN:0.47|PROPN:0.33|ADJ:0.07|VERB:0.05
 穴位	xue2 wei4	0.59	NOUN	NOUN:1.0
 窝点	wo1 dian3	0.59	NOUN	NOUN:0.93
-等一下	deng3 yi1 xia4	0.59	VERB	VERB:0.91
 粉刺	fen3 ci4	0.59	NOUN	NOUN:0.89|VERB:0.07
 红烧	hong2 shao1	0.59	NOUN	NOUN:0.89|VERB:0.09
 纯熟	chun2 shu2	0.59	ADJ	ADJ:0.93
@@ -36304,7 +36301,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 借道	jie4 dao4	0.29	VERB	VERB:1.0
 偕老	xie2 lao3	0.29	VERB	VERB:1.0
 做伴	zuo4 ban4	0.29	VERB	VERB:1.0
-停一停	ting2 yi1 ting2	0.29	VERB	VERB:1.0
 停笔	ting2 bi3	0.29	VERB	VERB:0.96
 催产	cui1 chan3	0.29	VERB	VERB:0.96
 傲人	ao4 ren2	0.29	ADJ	ADJ:1.0
@@ -39028,7 +39024,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 恤衫	xu4 shan1	0.24	NOUN	NOUN:1.0
 恰似	qia4 si4	0.24	VERB	ADV:0.55|VERB:0.45
 恶整	e4 zheng3	0.24	VERB	VERB:1.0
-想一想	xiang3 yi1 xiang3	0.24	VERB	VERB:1.0
 慈心	ci2 xin1	0.24	NOUN	NOUN:0.59|ADJ:0.41
 慎行	shen4 xing4	0.24	VERB	VERB:0.59|PROPN:0.27|ADJ:0.09
 戊申	wu4 shen1	0.24	PROPN	PROPN:0.55|NOUN:0.45
@@ -40190,7 +40185,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 国戚	guo2 qi1	0.22	NOUN	NOUN:1.0
 国片	guo2 pian4	0.22	NOUN	NOUN:1.0
 圆月	yuan2 yue4	0.22	NOUN	NOUN:0.75|PROPN:0.2|ADJ:0.05
-在一起	zai4 yi1 qi3	0.22	VERB	VERB:1.0
 地积	di4 ji1	0.22	NOUN	NOUN:0.95|VERB:0.05
 地穴	di4 xue2	0.22	NOUN	NOUN:1.0
 均一	jun1 yi1	0.22	ADJ	ADJ:0.9|NOUN:0.05|PROPN:0.05
@@ -41156,7 +41150,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 盗汗	dao4 han4	0.2	VERB	VERB:1.0
 盘剥	pan2 bo1	0.2	VERB	VERB:0.68|NOUN:0.26|PROPN:0.05
 盯牢	ding1 lao2	0.2	VERB	VERB:1.0
-看一看	kan4 yi1 kan4	0.2	VERB	VERB:1.0
 看门人	kan1 men2 ren2	0.2	NOUN	NOUN:0.95|VERB:0.05
 真个	zhen1 ge4	0.2	ADV	ADJ:0.37|ADV:0.26|NOUN:0.16|DET:0.11|PROPN:0.05|AUX:0.05
 真珠	zhen1 zhu1	0.2	NOUN	NOUN:0.89|PROPN:0.11
@@ -42279,7 +42272,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 后园	hou4 yuan2	0.18	NOUN	NOUN:1.0
 后市	hou4 shi4	0.18	NOUN	NOUN:1.0
 向好	xiang4 hao3	0.18	VERB	ADJ:0.59|ADP:0.18|VERB:0.18|NOUN:0.06
-吓一跳	xia4 yi1 tiao4	0.18	VERB	VERB:1.0
 吝惜	lin4 xi1 / lin4 xi2	0.18	VERB	VERB:0.88|ADJ:0.12
 吸湿	xi1 shi1	0.18	VERB	VERB:0.94|NOUN:0.06
 吹打	chui1 da3	0.18	VERB	VERB:0.71|NOUN:0.29
@@ -42791,7 +42783,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 诉请	su4 qing3	0.18	VERB	VERB:0.82|NOUN:0.18
 诏旨	zhao4 zhi3	0.18	NOUN	NOUN:1.0
 译著	yi4 zhu4	0.18	NOUN	NOUN:0.88|VERB:0.12
-试一试	shi4 yi1 shi4	0.18	VERB	VERB:1.0
 话头	hua4 tou2	0.18	NOUN	NOUN:1.0
 诰命	gao4 ming4	0.18	NOUN	NOUN:0.88|VERB:0.12
 说破	shuo1 po4	0.18	VERB	VERB:1.0
@@ -45960,7 +45951,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 深恐	shen1 kong3	0.14	VERB	VERB:1.0
 混一	hun4 yi1	0.14	VERB	VERB:0.69|ADJ:0.23|NOUN:0.08
 混日子	hun4 ri4 zi5	0.14	VERB	VERB:0.54|NOUN:0.38|ADJ:0.08
-清一色	qing1 yi1 se4	0.14	ADJ	ADJ:0.54|NOUN:0.23|PROPN:0.15|PART:0.08
 渔父	yu2 fu3	0.14	NOUN	NOUN:1.0
 温良	wen1 liang2	0.14	ADJ	ADJ:0.69|PROPN:0.23|NOUN:0.08
 湖沼	hu2 zhao3	0.14	NOUN	NOUN:1.0
@@ -48341,7 +48331,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 躬行	gong1 xing2	0.12	VERB	VERB:1.0
 躲不了	duo3 bu5 liao3	0.12	VERB	VERB:1.0
 躺倒	tang3 dao3	0.12	VERB	VERB:1.0
-转一转	zhuan4 yi1 zhuan4	0.12	VERB	VERB:1.0
 转变成	zhuan3 bian4 cheng2	0.12	VERB	VERB:1.0
 转码	zhuan3 ma3	0.12	VERB	VERB:0.55|NOUN:0.45
 转置	zhuan4 zhi4	0.12	VERB	NOUN:0.73|VERB:0.27
@@ -52285,7 +52274,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 震感	zhen4 gan3	0.09	NOUN	NOUN:0.75|VERB:0.25
 震骇	zhen4 hai4	0.09	VERB	VERB:0.88|ADJ:0.12
 霉气	mei2 qi4	0.09	NOUN	NOUN:1.0
-露一手	lou4 yi1 shou3	0.09	VERB	VERB:0.88|NOUN:0.12
 青檀	qing1 tan2	0.09	NOUN	NOUN:1.0
 青皮	qing1 pi2	0.09	NOUN	NOUN:1.0
 靠不住	kao4 bu5 zhu4 / kao4 bu4 zhu4	0.09	ADJ	VERB:0.75|ADJ:0.25
@@ -52609,7 +52597,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 原煤	yuan2 mei2	0.08	NOUN	NOUN:1.0
 原鸽	yuan2 ge1	0.08	NOUN	NOUN:1.0
 县侯	xian4 hou2	0.08	NOUN	NOUN:1.0
-又一次	you4 yi1 ci4	0.08	CCONJ	CCONJ:1.0
 双喜	shuang1 xi3	0.08	PROPN	PROPN:1.0
 反舌鸟	fan3 she2 niao3	0.08	NOUN	NOUN:1.0
 反问句	fan3 wen4 ju4	0.08	VERB	VERB:1.0
@@ -59864,7 +59851,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 羡煞	xian4 sha4	0.04	VERB	VERB:0.75|ADJ:0.25
 羲皇	xi1 huang2	0.04	NOUN	NOUN:1.0
 翰墨	han4 mo4	0.04	NOUN	NOUN:0.5|PROPN:0.5
-老一套	lao3 yi1 tao4	0.04	ADJ	ADJ:1.0
 老丈人	lao3 zhang4 ren5	0.04	NOUN	NOUN:0.75|PART:0.25
 老儿	lao3 er2	0.04	NOUN	NOUN:1.0
 老妇人	lao3 fu4 ren2	0.04	NOUN	NOUN:1.0
@@ -60261,7 +60247,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 追怀	zhui1 huai2	0.04	VERB	VERB:0.5|AUX:0.5
 追歼	zhui1 jian1	0.04	VERB	VERB:1.0
 追还	zhui1 huan2	0.04	VERB	VERB:1.0
-退一步	tui4 yi1 bu4	0.04	VERB	VERB:1.0
 退件	tui4 jian4	0.04	VERB	VERB:0.75|NOUN:0.25
 送亲	song4 qin1	0.04	VERB	VERB:0.5|NOUN:0.5
 送神	song4 shen2	0.04	VERB	VERB:1.0
@@ -65142,7 +65127,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 失检	shi1 jian3	0.02	VERB	VERB:1.0
 失脚	shi1 jiao3	0.02	VERB	VERB:1.0
 失语症	shi1 yu3 zheng4	0.02	NOUN	PART:0.5|NOUN:0.5
-头一回	tou2 yi1 hui2	0.02	NOUN	NOUN:1.0
 头板	tou2 ban3	0.02	NOUN	PART:0.5|NOUN:0.5
 头油	tou2 you2	0.02	NOUN	NOUN:1.0
 头胸部	tou2 xiong1 bu4	0.02	NOUN	NOUN:1.0
@@ -68873,8 +68857,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 上边儿	shang4 bian5 r5	0.01	NOUN	NOUN:1.0
 上钟	shang4 zhong1	0.01	VERB	VERB:1.0
 上颌骨	shang4 he2 gu3	0.01	NOUN	NOUN:1.0
-下一代	xia4 yi1 dai4	0.01	NOUN	NOUN:1.0
-下一次	xia4 yi1 ci4	0.01	DET	DET:1.0
 下乘	xia4 sheng4	0.01	VERB	VERB:1.0
 下乳	xia4 ru3	0.01	VERB	VERB:1.0
 下哨	xia4 shao4	0.01	VERB	VERB:1.0
@@ -70059,7 +70041,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 古生物	gu3 sheng1 wu4	0.01	NOUN	NOUN:1.0
 古生物学	gu3 sheng1 wu4 xue2	0.01	NOUN	NOUN:1.0
 句格	ju4 ge2	0.01	NOUN	NOUN:1.0
-另一半	ling4 yi1 ban4	0.01	NOUN	NOUN:1.0
 另码事	ling4 ma3 shi4	0.01	ADJ	ADJ:1.0
 叨唠	dao1 lao5	0.01	VERB	VERB:1.0
 只读	zhi3 du2	0.01	VERB	VERB:1.0
@@ -71725,7 +71706,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 把斋	ba3 zhai1	0.01	NOUN	NOUN:1.0
 把牢	ba3 lao2	0.01	VERB	VERB:1.0
 抑制剂	yi4 zhi4 ji4	0.01	VERB	VERB:1.0
-抓一把	zhua1 yi1 ba3	0.01	VERB	VERB:1.0
 抓周	zhua1 zhou1	0.01	PROPN	PROPN:1.0
 抓哏	zhua1 gen2	0.01	VERB	VERB:1.0
 投师	tou2 shi1	0.01	VERB	VERB:1.0
@@ -72402,7 +72382,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 月终	yue4 zhong1	0.01	NOUN	NOUN:1.0
 月给	yue4 ji3	0.01	NOUN	NOUN:1.0
 月龄	yue4 ling2	0.01	NOUN	NOUN:1.0
-有一些	you3 yi1 xie1	0.01	VERB	VERB:1.0
 有产阶级	you3 chan3 jie1 ji2	0.01	NOUN	NOUN:1.0
 有价值	you3 jia4 zhi2	0.01	VERB	VERB:1.0
 有利于	you3 li4 yu2	0.01	VERB	VERB:1.0
@@ -72734,7 +72713,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 檫	cha2	0.01	NOUN	NOUN:1.0
 櫆	kui2	0.01	PROPN	PROPN:1.0
 櫌	you1	0.01	NOUN	NOUN:1.0
-次一个	ci4 yi1 ge4	0.01	NOUN	NOUN:1.0
 次妻	ci4 qi1	0.01	NOUN	NOUN:1.0
 次贫	ci4 pin2	0.01	NOUN	NOUN:1.0
 欢客	huan1 ke4	0.01	NOUN	NOUN:1.0
@@ -72809,7 +72787,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 毒理学	du2 li3 xue2	0.01	NOUN	NOUN:1.0
 毒砂	du2 sha1	0.01	NOUN	NOUN:1.0
 毒谋	du2 mou2	0.01	PROPN	PROPN:1.0
-比一比	bi3 yi5 bi3	0.01	VERB	VERB:1.0
 比例尺	bi3 li4 chi3	0.01	NOUN	NOUN:1.0
 比岁	bi4 sui4	0.01	NOUN	NOUN:1.0
 比并	bi3 bing4	0.01	VERB	VERB:1.0
@@ -73732,7 +73709,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 界内球	jie4 nei4 qiu2	0.01	NOUN	NOUN:1.0
 界尺	jie4 chi3	0.01	NOUN	NOUN:1.0
 界画	jie4 hua4	0.01	NOUN	NOUN:1.0
-留一手	liu2 yi1 shou3	0.01	NOUN	NOUN:1.0
 留尾巴	liu2 wei3 ba5	0.01	NOUN	NOUN:1.0
 留底	liu2 di3	0.01	VERB	VERB:1.0
 留班	liu2 ban1	0.01	VERB	VERB:1.0
@@ -74607,7 +74583,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 翕动	xi1 dong4 / xi4 dong4	0.01	NOUN	NOUN:1.0
 翘足	qiao2 zu2	0.01	VERB	VERB:1.0
 翛然	xiao1 ran2	0.01	VERB	VERB:1.0
-翻一番	fan1 yi1 fan1	0.01	VERB	VERB:1.0
 翻刻本	fan1 ke1 ben3	0.01	VERB	VERB:1.0
 翻然悔悟	fan1 ran2 hui3 wu4	0.01	VERB	VERB:1.0
 翻砂	fan1 sha1	0.01	VERB	VERB:1.0
@@ -77549,9 +77524,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 三项式	san1 xiang4 shi4	0.0	NOUN	
 三驾马车	san1 jia4 ma3 che1	0.0	NOUN	
 三魂	san1 hun2	0.0	NOUN	
-上一个	shang4 yi1 ge5	0.0	ADJ	
-上一号	shang4 yi1 hao4	0.0	VERB	
-上一页	shang4 yi1 ye4	0.0	NOUN	
 上丁	shang4 ding1	0.0	PROPN	
 上上之策	shang4 shang4 zhi1 ce4	0.0	NOUN	
 上下文菜单	shang4 xia4 wen2 cai4 dan1	0.0	NOUN	
@@ -77634,10 +77606,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 上馆子	shang4 guan3 zi5	0.0	VERB	
 上马石	shang4 ma3 shi2	0.0	NOUN	
 上鬟	shang4 huan2	0.0	NOUN	
-下一个	xia4 yi1 ge5	0.0	NOUN	
-下一步	xia4 yi1 bu4	0.0	NOUN	
-下一站	xia4 yi1 zhan4	0.0	NOUN	
-下一页	xia4 yi1 ye4	0.0	NOUN	
 下三滥	xia4 san1 lan4	0.0	ADJ	
 下三烂	xia4 san1 lan4	0.0	ADJ	
 下个星期	xia4 ge4 xing1 qi1	0.0	NOUN	
@@ -79840,7 +79808,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 价值量	jia4 zhi2 liang4	0.0	NOUN	
 价格战	jia4 ge2 zhan4	0.0	NOUN	
 价格标签	jia4 ge2 biao1 qian1	0.0	NOUN	
-任一个	ren4 yi1 ge5	0.0	NUM	
 任免权	ren4 mian3 quan2	0.0	NOUN	
 任务栏	ren4 wu5 lan2	0.0	NOUN	
 任务管理器	ren4 wu5 guan3 li3 qi4	0.0	NOUN	
@@ -80738,7 +80705,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 倚声	yi3 sheng1	0.0	NOUN	
 倚恃	yi3 shi4	0.0	VERB	
 倚赖性	yi3 lai4 xing4	0.0	NOUN	
-借一步	jie4 yi1 bu4	0.0	VERB	
 借书单	jie4 shu1 dan1	0.0	NOUN	
 借位	jie4 wei4	0.0	VERB	
 借债人	jie4 zhai4 ren2	0.0	NOUN	
@@ -82052,7 +82018,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 冋	jiong1	0.0	NOUN	
 册历	ce4 li4	0.0	NOUN	
 册叶	ce4 ye4	0.0	NOUN	
-再一次	zai4 yi1 ci4	0.0	ADV	
 再不然	zai4 bu5 ran2	0.0	CCONJ	
 再制盐	zai4 zhi4 yan2	0.0	NOUN	
 再制纸	zai4 zhi4 zhi3	0.0	NOUN	
@@ -83130,8 +83095,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 削肩	xue4 jian1	0.0	NOUN	
 削铅笔机	xiao1 qian1 bi3 ji1	0.0	NOUN	
 剌口子	la2 kou3 zi5	0.0	NOUN	
-前一向	qian2 yi1 xiang4	0.0	ADV	
-前一天	qian2 yi1 tian1	0.0	NOUN	
 前七子	qian2 qi1 zi3	0.0	NOUN	
 前三甲	qian2 san1 jia3	0.0	ADJ	
 前不久	qian2 bu4 jiu3	0.0	ADV	
@@ -85766,7 +85729,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 吊诡矜奇	diao4 gui3 jin1 qi2	0.0	ADJ	
 吊钟花	diao4 zhong1 hua1	0.0	NOUN	
 吊钢丝	diao4 gang1 si1	0.0	VERB	
-同一挂	tong2 yi1 gua4	0.0	VERB	
 同业公会	tong2 ye4 gong1 hui4	0.0	NOUN	
 同业拆借	tong2 ye4 chai1 jie4	0.0	NOUN	
 同义反复	tong2 yi4 fan3 fu4	0.0	NOUN	
@@ -86445,7 +86407,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 哨箭	shao4 jian4	0.0	NOUN	
 哩噜	li1 lu1	0.0	ADV	
 哩溜歪斜	li1 liu1 wai1 xie2	0.0	NOUN	
-哪一个	na3 yi1 ge5	0.0	PRON	
 哪儿的话	na3 r5 de5 hua4	0.0	ADV	
 哭丧棒	ku1 sang1 bang4	0.0	NOUN	
 哭丧着脸	ku1 sang5 zhe5 lian3	0.0	VERB	
@@ -88251,7 +88212,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 多年生作物	duo1 nian2 sheng1 zuo4 wu4	0.0	NOUN	
 多年生植物	duo1 nian2 sheng1 zhi2 wu4	0.0	NOUN	
 多式综合语	duo1 shi4 zong4 he2 yu3	0.0	NOUN	
-多得是	duo1 de5 shi4	0.0	NOUN	
 多拿滋	duo1 na2 zi1	0.0	NOUN	
 多指症	duo1 zhi3 zheng4	0.0	NOUN	
 多数党	duo1 shu4 dang3	0.0	NOUN	
@@ -89335,7 +89295,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 奸官	jian1 guan1	0.0	NOUN	
 奸通	jian1 tong1	0.0	VERB	
 她经济	ta1 jing1 ji4	0.0	NOUN	
-好一阵	hao3 yi1 zhen4	0.0	ADV	
 好买卖	hao3 mai3 mai4	0.0	NOUN	
 好事者	hao4 shi4 zhe3	0.0	NOUN	
 好人家	hao3 ren2 jia1	0.0	NOUN	
@@ -91481,7 +91440,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 巨量转移	ju4 liang4 zhuan3 yi2	0.0	NOUN	
 巨防	ju4 fang2	0.0	NOUN	
 巫蛊之祸	wu1 gu3 zhi1 huo4	0.0	NOUN	
-差一点	cha4 yi1 dian3	0.0	ADV	
 差一点儿	cha4 yi1 dian3 r5	0.0	ADV	
 差分方程	cha1 fen1 fang1 cheng2	0.0	NOUN	
 差动齿轮	cha1 dong4 chi3 lun2	0.0	NOUN	
@@ -95329,8 +95287,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 拾翻	shi1 fan5	0.0	NOUN	
 拾遗记	shi2 yi2 ji4	0.0	NOUN	
 拾零	shi2 ling2	0.0	NOUN	
-拿一把	na2 yi1 ba3	0.0	VERB	
-拿一血	na2 yi1 xue4	0.0	VERB	
 拿不了	na2 bu4 liao3	0.0	VERB	
 拿不准	na2 bu4 zhun3	0.0	VERB	
 拿不动	na2 bu5 dong4	0.0	VERB	
@@ -95623,8 +95579,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 捕鲸船	bu3 jing1 chuan2	0.0	NOUN	
 捗	bu4	0.0	NOUN	
 捙	ye4	0.0	NOUN	
-捞一把	lao1 yi1 ba3	0.0	VERB	
-捞一票	lao1 yi1 piao4	0.0	NOUN	
 捞儿	lao1 r5	0.0	NOUN	
 捞外快	lao1 wai4 kuai4	0.0	VERB	
 捞油水	lao1 you2 shui3 / lao1 you2 shui5	0.0	VERB	
@@ -95970,7 +95924,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 提起精神	ti2 qi3 jing1 shen5	0.0	VERB	
 提述	ti2 shu4	0.0	VERB	
 提醒物	ti2 xing3 wu4	0.0	NOUN	
-插一脚	cha1 yi1 jiao3	0.0	VERB	
 插入因子	cha1 ru4 yin1 zi3	0.0	NOUN	
 插入语	cha1 ru4 yu3	0.0	NOUN	
 插关儿	cha1 guan1 r5	0.0	NOUN	
@@ -96524,7 +96477,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 攻篮	gong1 lan2	0.0	NOUN	
 攻踢	gong1 ti1	0.0	VERB	
 攻队	gong1 dui4	0.0	NOUN	
-放一马	fang4 yi1 ma3	0.0	VERB	
 放下包袱	fang4 xia5 bao1 fu5	0.0	VERB	
 放下身段	fang4 xia4 shen1 duan4	0.0	VERB	
 放任政策	fang4 ren4 zheng4 ce4	0.0	NOUN	
@@ -96905,7 +96857,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 敷盖物	fu1 gai4 wu4	0.0	NOUN	
 敷贴	fu1 tie1	0.0	VERB	
 敹	liao2	0.0	VERB	
-敹一针	liao2 yi1 zhen1	0.0	VERB	
 敽	jiao3	0.0	NOUN	
 敿	jiao3	0.0	NOUN	
 文书处理	wen2 shu1 chu3 li3	0.0	NOUN	
@@ -97136,7 +97087,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 斯事体大	si1 shi4 ti3 da4	0.0	NOUN	
 斯多噶学派	si1 duo1 ge2 xue2 pai4	0.0	NOUN	
 斯巴达教育	si1 ba1 da2 jiao4 yu4	0.0	NOUN	
-新一代	xin1 yi1 dai4	0.0	NOUN	
 新世纪	xin1 shi4 ji4	0.0	NOUN	
 新中横	xin1 zhong1 heng2	0.0	PROPN	
 新京报	xin1 jing1 bao4	0.0	NOUN	
@@ -98151,13 +98101,7 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 月鳢	yue4 li3	0.0	NOUN	
 月黑天	yue4 hei1 tian1	0.0	NOUN	
 月黑头	yue4 hei1 tou2	0.0	NOUN	
-有一套	you3 yi1 tao4	0.0	VERB	
-有一手	you3 yi1 shou3	0.0	VERB	
-有一拼	you3 yi1 pin1	0.0	NOUN	
-有一次	you3 yi1 ci4	0.0	ADV	
-有一点	you3 yi1 dian3	0.0	ADV	
 有一点儿	you3 yi1 dian3 r5	0.0	NOUN	
-有一腿	you3 yi1 tui3	0.0	VERB	
 有一说一	you3 yi1 shuo1 yi1	0.0	VERB	
 有丝分裂	you3 si1 fen1 lie4	0.0	NOUN	
 有两下子	you3 liang3 xia4 zi5	0.0	VERB	
@@ -104086,7 +104030,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 猖披	chang1 pi1	0.0	ADJ	
 猖猖狂狂	chang1 chang1 kuang2 kuang2	0.0	NOUN	
 猗傩	e3 nuo2	0.0	ADJ	
-猛一看	meng3 yi1 kan4	0.0	NOUN	
 猛不防	meng3 bu4 fang2 / meng3 bu5 fang2	0.0	ADV	
 猛个劲	meng3 ge4 jin4	0.0	ADV	
 猛乍	meng3 zha4	0.0	ADV	
@@ -105143,7 +105086,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 男配角	nan2 pei4 jiao3	0.0	NOUN	
 男高	nan2 gao1	0.0	NOUN	
 甹	ping1	0.0	NOUN	
-画一字	hua4 yi1 zi4	0.0	NOUN	
 画供	hua4 gong1	0.0	VERB	
 画像砖	hua4 xiang4 zhuan1	0.0	NOUN	
 画十字	hua4 shi2 zi4	0.0	VERB	
@@ -105752,7 +105694,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 白鼻子	bai2 bi2 zi5	0.0	NOUN	
 白鼻心	bai2 bi2 xin1	0.0	NOUN	
 白龙堆	bai2 long2 dui1	0.0	PROPN	
-百一诗	bai3 yi1 shi1	0.0	PROPN	
 百万位	bai3 wan4 wei4	0.0	NOUN	
 百万吨	bai3 wan4 dun1	0.0	NOUN	
 百万富翁	bai3 wan4 fu4 weng1	0.0	NOUN	
@@ -106421,7 +106362,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 睾丸素	gao1 wan2 su4	0.0	NOUN	
 睾丸酮	gao1 wan2 tong2	0.0	NOUN	
 睾甾酮	gao1 zai1 tong2	0.0	NOUN	
-瞄一眼	miao2 yi1 yan3	0.0	VERB	
 瞅不得	chou3 bu5 de1	0.0	VERB	
 瞅不见	chou3 bu5 jian4	0.0	VERB	
 瞅不起	chou3 bu5 qi3	0.0	VERB	
@@ -108100,7 +108040,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 筅帚	xian3 zhou3	0.0	NOUN	
 筇	qiong2	0.0	NOUN	
 等一下儿	deng3 yi1 xia4 r5	0.0	VERB	
-等一会	deng3 yi1 hui4	0.0	NOUN	
 等一会儿	deng3 yi1 hui4 r5 / deng3 yi1 hui3 r5	0.0	NOUN	
 等价交换	deng3 jia4 jiao1 huan4	0.0	NOUN	
 等价关系	deng3 jia4 guan1 xi4	0.0	NOUN	
@@ -109318,7 +109257,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 结膜炎	jie2 mo2 yan2 / jie2 mo4 yan2	0.0	NOUN	
 结记	jie2 ji4	0.0	VERB	
 结连理	jie2 lian2 li3	0.0	VERB	
-绕一圈	rao4 yi1 quan1	0.0	VERB	
 绕嘴	rao4 zui3	0.0	ADJ	
 绕圈子	rao4 quan1 zi5	0.0	VERB	
 绕弯儿	rao4 wan1 r5	0.0	VERB	
@@ -109664,7 +109602,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 缴销	jiao3 xiao1	0.0	VERB	
 缸儿	gang1 r5	0.0	NOUN	
 缸面酒	gang1 mian4 jiu3	0.0	NOUN	
-缺一脚	que1 yi1 jiao3	0.0	VERB	
 缺乏症	que1 fa2 zheng4	0.0	NOUN	
 缺嘴	que1 zui3	0.0	NOUN	
 缺德事	que1 de2 shi4	0.0	NOUN	
@@ -110065,7 +110002,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 翼瓣	yi4 ban4	0.0	NOUN	
 翼装	yi4 zhuang1	0.0	NOUN	
 耀州窑	yao4 zhou1 yao2	0.0	PROPN	
-老一辈	lao3 yi1 bei4	0.0	NOUN	
 老三篇	lao3 san1 pian1	0.0	VERB	
 老三色	lao3 san1 se4	0.0	ADJ	
 老不死	lao3 bu4 si3	0.0	ADJ	
@@ -114288,7 +114224,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 讨论区	tao3 lun4 qu1	0.0	NOUN	
 讨论班	tao3 lun4 ban1	0.0	NOUN	
 讨贱	tao3 jian4	0.0	VERB	
-让一步	rang4 yi1 bu4	0.0	VERB	
 让人羡慕	rang4 ren2 xian4 mu4	0.0	VERB	
 让价	rang4 jia4	0.0	NOUN	
 让烟	rang4 yan1	0.0	VERB	
@@ -115973,7 +115908,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 车道线	che1 dao4 xian4	0.0	NOUN	
 车顶架	che1 ding3 jia4	0.0	NOUN	
 车马费	che1 ma3 fei4	0.0	NOUN	
-轧一脚	ga2 yi1 jiao3	0.0	VERB	
 轧场	ya4 chang2	0.0	VERB	
 轧头寸	ga2 tou2 cun4	0.0	VERB	
 轧支票	ga2 zhi1 piao4	0.0	NOUN	
@@ -116004,7 +115938,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 轩槛	xuan1 jian4	0.0	NOUN	
 轩豁	xuan1 huo4	0.0	ADJ	
 轩轩自得	xuan1 xuan1 zi4 de2	0.0	VERB	
-转一趟	zhuan4 yi1 tang4	0.0	VERB	
 转义字符	zhuan3 yi4 zi4 fu2	0.0	NOUN	
 转义序列	zhuan3 yi4 xu4 lie4	0.0	NOUN	
 转会费	zhuan3 hui4 fei4	0.0	NOUN	
@@ -116529,7 +116462,6 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 这疙瘩	zhei4 ga1 da5	0.0	NOUN	
 这还了得	zhe4 hai2 liao3 de2	0.0	INTJ	
 这阵儿	zhe4 zhen4 r5	0.0	ADV	
-进一步	jin4 yi1 bu4	0.0	ADV	
 进位法	jin4 wei4 fa3	0.0	ADJ	
 进口加签权	jin4 kou3 jia1 qian1 quan2	0.0	NOUN	
 进口商	jin4 kou3 shang1	0.0	NOUN	
@@ -122112,3 +122044,51 @@ headword	pronunc	freq_ppm	main_pos	pos_distrib
 𱉵𬸩	lai2 ao3	0.0	NOUN	
 𱌶	zou1	0.0	NOUN	
 𱌶𱌹	zou1 yu2	0.0	NOUN	
+经	jing1	500.0	VERB	VERB:1.0
+过	guo4	500.0	VERB	VERB:1.0
+合得	he2 de5	0.0	VERB	VERB:1.0
+用得	yong4 de5	0.0	VERB	VERB:1.0
+称得	cheng1 de5	0.0	VERB	VERB:1.0
+镇得	zhen4 de5	0.0	VERB	VERB:1.0
+信得	xin4 de5	0.0	VERB	VERB:1.0
+兜得	dou1 de5	0.0	VERB	VERB:1.0
+划得	hua2 de5	0.0	VERB	VERB:1.0
+受得	shou4 de5	0.0	VERB	VERB:1.0
+听得	ting1 de5	0.0	VERB	VERB:1.0
+和得	he2 de5	0.0	VERB	VERB:1.0
+堵得	du3 de5	0.0	VERB	VERB:1.0
+够得	gou4 de5	0.0	VERB	VERB:1.0
+对得	dui4 de5	0.0	VERB	VERB:1.0
+差得	cha4 de5	0.0	VERB	VERB:1.0
+干得	gan4 de5	0.0	VERB	VERB:1.0
+忍得	ren3 de5	0.0	VERB	VERB:1.0
+想得	xiang3 de5	0.0	VERB	VERB:1.0
+戳得	chuo1 de5	0.0	VERB	VERB:1.0
+拿得	na2 de5	0.0	VERB	VERB:1.0
+搁得	ge1 de5	0.0	VERB	VERB:1.0
+摸得	mo1 de5	0.0	VERB	VERB:1.0
+撑得	cheng1 de5	0.0	VERB	VERB:1.0
+放得	fang4 de5	0.0	VERB	VERB:1.0
+数得	shu3 de5	0.0	VERB	VERB:1.0
+热得	re4 de5	0.0	VERB	VERB:1.0
+犯得	fan4 de5	0.0	VERB	VERB:1.0
+猜得	cai1 de5	0.0	VERB	VERB:1.0
+玩得	wan2 de5	0.0	VERB	VERB:1.0
+瘆得	shen4 de5	0.0	VERB	VERB:1.0
+看得	kan4 de5	0.0	VERB	VERB:1.0
+睡得	shui4 de5	0.0	VERB	VERB:1.0
+瞧得	qiao2 de5	0.0	VERB	VERB:1.0
+碜得	chen3 de5	0.0	VERB	VERB:1.0
+磨得	mo4 de5	0.0	VERB	VERB:1.0
+禁得	jin1 de5	0.0	VERB	VERB:1.0
+站得	zhan4 de5	0.0	VERB	VERB:1.0
+管得	guan3 de5	0.0	VERB	VERB:1.0
+经得	jing1 de5	0.0	VERB	VERB:1.0
+罩得	zhao4 de5	0.0	VERB	VERB:1.0
+行得	xing2 de5	0.0	VERB	VERB:1.0
+说得	shuo1 de5	0.0	VERB	VERB:1.0
+谈得	tan2 de5	0.0	VERB	VERB:1.0
+走得	zou3 de5	0.0	VERB	VERB:1.0
+赶得	gan3 de5	0.0	VERB	VERB:1.0
+输得	shu1 de5	0.0	VERB	VERB:1.0
+靠得	kao4 de5	0.0	VERB	VERB:1.0

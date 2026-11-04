@@ -1,13 +1,23 @@
 compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	target_base_word_id	target_pinyin	is_parent_umbrella	attached_morpheme	morpheme_type	branching	rule_reason
+觉得	觉得_#AMBIGUOUS	jue2 de5	derived_from	觉	觉_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+记得	记得_ji4 de5	ji4 de5	derived_from	记	记_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 怎么样	怎么样_#AMBIGUOUS	zen3 me5 yang4	compound_of	怎么	怎么_#AMBIGUOUS	#AMBIGUOUS	True	样	bound_root	left	only_ab_word
 对不起	对不起_#AMBIGUOUS	dui4 bu5 qi3	compound_of	不起	不起_#AMBIGUOUS	#AMBIGUOUS	True	对	root	right	only_bc_word
+使得	使得_shi3 de5	shi3 de5	derived_from	使	使_shi3	shi3	False	得	infix	left	potential_infix
+变得	变得_bian4 de5	bian4 de5	derived_from	变	变_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+值得	值得_#AMBIGUOUS	zhi2 de5	derived_from	值	值_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 什么样	什么样_shen2 me5 yang4	shen2 me5 yang4	compound_of	什么	什么_shen2 me5	shen2 me5	False	样	bound_root	left	only_ab_word
 没什么	没什么_#AMBIGUOUS	mei2 shen2 me5	compound_of	什么	什么_shen2 me5	shen2 me5	False	没	root	right	only_bc_word
 俱乐部	俱乐部_ju4 le4 bu4	ju4 le4 bu4	compound_of	乐部	乐部_#AMBIGUOUS	#AMBIGUOUS	True	俱	root	right	only_bc_word
 没关系	没关系_#AMBIGUOUS	mei2 guan1 xi5	compound_of	关系	关系_guan1 xi5 / guan1 xi4	guan1 xi5 / guan1 xi4	False	没	root	right	only_bc_word
+长得	长得_#AMBIGUOUS	zhang3 de5	derived_from	长	长_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+晓得	晓得_xiao3 de5	xiao3 de5	derived_from	晓	晓_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+显得	显得_#AMBIGUOUS	xian3 de5	derived_from	显	显_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+懂得	懂得_dong3 de5	dong3 de5	derived_from	懂	懂_dong3	dong3	False	得	infix	left	potential_infix
 是不是	是不是_#AMBIGUOUS	shi4 bu5 shi4	compound_of	不是	不是_#AMBIGUOUS	#AMBIGUOUS	True	是	root	right	only_bc_word
 事实上	事实上_shi4 shi2 shang4	shi4 shi2 shang4	compound_of	事实	事实_shi4 shi2	shi4 shi2	False	上	bound_root	left	only_ab_word
 不需要	不需要_#AMBIGUOUS	bu4 xu1 yao4	compound_of	需要	需要_#AMBIGUOUS	#AMBIGUOUS	True	不	root	right	only_bc_word
+认得	认得_ren4 de5	ren4 de5	derived_from	认	认_ren4	ren4	False	得	infix	left	potential_infix
 大不了	大不了_da4 bu5 liao3 / da4 bu4 liao3	da4 bu5 liao3	compound_of	不了	不了_#AMBIGUOUS	#AMBIGUOUS	True	大	bound_root	right	only_bc_word
 宝贝儿	宝贝儿_#AMBIGUOUS	bao3 bei4 r5	derived_from	宝贝	宝贝_bao3 bei4	bao3 bei4	False	儿	suffix	left	affix_suffix
 听上去	听上去_ting1 shang4 qu5	ting1 shang4 qu5	compound_of	上去	上去_shang4 qu4 / shang4 qu5	shang4 qu4 / shang4 qu5	False	听	root	right	only_bc_word
@@ -16,6 +26,8 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 之所以	之所以_#AMBIGUOUS	zhi1 suo3 yi3	compound_of	所以	所以_suo3 yi3	suo3 yi3	False	之	root	right	only_bc_word
 冰淇淋	冰淇淋_bing1 qi2 lin2	bing1 qi2 lin2	compound_of	淇淋	淇淋_qi2 lin2	qi2 lin2	False	冰	bound_root	right	multichar_protection_right
 玩意儿	玩意儿_wan2 yi4 r5	wan2 yi4 r5	derived_from	玩意	玩意_wan2 yi4	wan2 yi4	False	儿	suffix	left	affix_suffix
+免得	免得_#AMBIGUOUS	mian3 de5	derived_from	免	免_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+没得	没得_#AMBIGUOUS	mei2 de5	derived_from	没	没_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 说实话	说实话_shuo1 shi2 hua4	shuo1 shi2 hua4	compound_of	实话	实话_shi2 hua4	shi2 hua4	False	说	root	right	only_bc_word
 说真的	说真的_#AMBIGUOUS	shuo1 zhen1 de5	compound_of	真的	真的_#AMBIGUOUS	#AMBIGUOUS	True	说	root	right	only_bc_word
 说不定	说不定_#AMBIGUOUS	shuo1 bu5 ding4	compound_of	不定	不定_#AMBIGUOUS	#AMBIGUOUS	True	说	root	right	only_bc_word
@@ -26,6 +38,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 干什么	干什么_gan4 shen2 me5	gan4 shen2 me5	compound_of	什么	什么_shen2 me5	shen2 me5	False	干	bound_root	right	only_bc_word
 突然间	突然间_#AMBIGUOUS	tu1 ran2 jian1	compound_of	突然	突然_#AMBIGUOUS	#AMBIGUOUS	True	间	bound_root	left	only_ab_word
 洗手间	洗手间_#AMBIGUOUS	xi3 shou3 jian1	compound_of	洗手	洗手_#AMBIGUOUS	#AMBIGUOUS	True	间	bound_root	left	only_ab_word
+来得	来得_#AMBIGUOUS	lai2 de5	derived_from	来	来_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 一点点	一点点_#AMBIGUOUS	yi1 dian3 dian3	compound_of	一点	一点_#AMBIGUOUS	#AMBIGUOUS	True	点	root	left	only_ab_word
 同位素	同位素_tong2 wei4 su4	tong2 wei4 su4	compound_of	同位	同位_tong2 wei4	tong2 wei4	False	素	bound_root	left	only_ab_word
 第十三	第十三_di4 shi2 san1	di4 shi2 san1	derived_from	十三	十三_shi2 san1	shi2 san1	False	第	prefix	right	affix_prefix_over_word
@@ -50,6 +63,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 半导体	半导体_ban4 dao3 ti3	ban4 dao3 ti3	compound_of	导体	导体_dao3 ti3	dao3 ti3	False	半	bound_root	right	only_bc_word
 模特儿	模特儿_mo2 te4 r5	mo2 te4 r5	compound_of	模特	模特_mo2 te4	mo2 te4	False	儿	suffix	left	multichar_protection_left
 冒出来	冒出来_mao4 chu1 lai2	mao4 chu1 lai2	compound_of	出来	出来_chu1 lai2 / chu5 lai5	chu1 lai2 / chu5 lai5	False	冒	bound_root	right	only_bc_word
+害得	害得_#AMBIGUOUS	hai4 de5	derived_from	害	害_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 舍不得	舍不得_#AMBIGUOUS	she3 bu5 de5	compound_of	不得	不得_#AMBIGUOUS	#AMBIGUOUS	True	舍	bound_root	right	only_bc_word
 暴风雪	暴风雪_bao4 feng1 xue3	bao4 feng1 xue3	compound_of	暴风	暴风_bao4 feng1	bao4 feng1	False	雪	root	left	only_ab_word
 国务卿	国务卿_guo2 wu4 qing1	guo2 wu4 qing1	compound_of	国务	国务_guo2 wu4	guo2 wu4	False	卿	bound_root	left	only_ab_word
@@ -68,7 +82,9 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 未婚夫	未婚夫_wei4 hun1 fu1	wei4 hun1 fu1	compound_of	未婚	未婚_#AMBIGUOUS	#AMBIGUOUS	True	夫	bound_root	left	only_ab_word
 类固醇	类固醇_lei4 gu4 chun2	lei4 gu4 chun2	compound_of	固醇	固醇_gu4 chun2	gu4 chun2	False	类	root	right	only_bc_word
 下星期	下星期_xia4 xing1 qi1	xia4 xing1 qi1	compound_of	星期	星期_xing1 qi1 / xing1 qi2	xing1 qi1 / xing1 qi2	False	下	root	right	only_bc_word
+吃得	吃得_#AMBIGUOUS	chi1 de5	derived_from	吃	吃_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 到头来	到头来_#AMBIGUOUS	dao4 tou2 lai2	compound_of	到头	到头_dao4 tou2	dao4 tou2	False	来	root	left	only_ab_word
+落得	落得_#AMBIGUOUS	luo4 de5	derived_from	落	落_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 反过来	反过来_fan3 guo5 lai2	fan3 guo5 lai2	compound_of	过来	过来_guo4 lai2 / guo4 lai5	guo4 lai2 / guo4 lai5	False	反	bound_root	right	only_bc_word
 教职员	教职员_jiao4 zhi2 yuan2	jiao4 zhi2 yuan2	compound_of	职员	职员_zhi2 yuan2	zhi2 yuan2	False	教	root	right	only_bc_word
 配不上	配不上_pei4 bu5 shang4	pei4 bu5 shang4	compound_of	不上	不上_bu4 shang4	bu4 shang4	False	配	bound_root	right	only_bc_word
@@ -84,6 +100,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 有可能	有可能_#AMBIGUOUS	you3 ke3 neng2	compound_of	可能	可能_#AMBIGUOUS	#AMBIGUOUS	True	有	root	right	only_bc_word
 意识到	意识到_yi4 shi2 dao4	yi4 shi2 dao4	compound_of	意识	意识_#AMBIGUOUS	#AMBIGUOUS	True	到	root	left	only_ab_word
 出问题	出问题_#AMBIGUOUS	chu1 wen4 ti2	compound_of	问题	问题_wen4 ti2	wen4 ti2	False	出	root	right	only_bc_word
+省得	省得_#AMBIGUOUS	sheng3 de5	derived_from	省	省_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 胆固醇	胆固醇_dan3 gu4 chun2	dan3 gu4 chun2	compound_of	固醇	固醇_gu4 chun2	gu4 chun2	False	胆	root	right	only_bc_word
 黑匣子	黑匣子_hei1 xia2 zi5	hei1 xia2 zi5	compound_of	匣子	匣子_xia2 zi5	xia2 zi5	False	黑	bound_root	right	only_bc_word
 鼻涕虫	鼻涕虫_bi2 ti4 chong2	bi2 ti4 chong2	compound_of	鼻涕	鼻涕_bi2 ti4	bi2 ti4	False	虫	root	left	only_ab_word
@@ -95,6 +112,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 咖啡因	咖啡因_ka1 fei1 yin1	ka1 fei1 yin1	compound_of	咖啡	咖啡_ka1 fei1	ka1 fei1	False	因	bound_root	left	multichar_protection_left
 未婚妻	未婚妻_wei4 hun1 qi1	wei4 hun1 qi1	compound_of	未婚	未婚_#AMBIGUOUS	#AMBIGUOUS	True	妻	bound_root	left	only_ab_word
 没多少	没多少_#AMBIGUOUS	mei2 duo1 shao3	compound_of	多少	多少_duo1 shao3 / duo1 shao5	duo1 shao3 / duo1 shao5	False	没	root	right	only_bc_word
+舍得	舍得_#AMBIGUOUS	she3 de5	derived_from	舍	舍_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 杜松子	杜松子_du4 song1 zi3	du4 song1 zi3	compound_of	松子	松子_#AMBIGUOUS	#AMBIGUOUS	True	杜	root	right	only_bc_word
 狗崽子	狗崽子_gou3 zai3 zi5	gou3 zai3 zi5	compound_of	崽子	崽子_zai3 zi5 / zai3 zi3	zai3 zi5 / zai3 zi3	False	狗	root	right	only_bc_word
 替罪羊	替罪羊_#AMBIGUOUS	ti4 zui4 yang2	compound_of	替罪	替罪_ti4 zui4	ti4 zui4	False	羊	root	left	only_ab_word
@@ -151,10 +169,11 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 古柯碱	古柯碱_#AMBIGUOUS	gu3 ke1 jian3	compound_of	古柯	古柯_#AMBIGUOUS	#AMBIGUOUS	True	碱	root	left	only_ab_word
 没门儿	没门儿_#AMBIGUOUS	mei2 men2 r5	derived_from	没门	没门_#AMBIGUOUS	#AMBIGUOUS	True	儿	suffix	left	affix_suffix
 一对一	一对一_#AMBIGUOUS	yi1 dui4 yi1	compound_of	一对	一对_#AMBIGUOUS	#AMBIGUOUS	True	一	root	left	only_ab_word
+下得	下得_#AMBIGUOUS	xia4 de5	derived_from	下	下_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 维生素	维生素_wei2 sheng1 su4	wei2 sheng1 su4	compound_of	维生	维生_#AMBIGUOUS	#AMBIGUOUS	True	素	bound_root	left	only_ab_word
 零部件	零部件_ling2 bu4 jian4	ling2 bu4 jian4	compound_of	部件	部件_bu4 jian4	bu4 jian4	False	零	root	right	only_bc_word
-等一等	等一等_#AMBIGUOUS	deng3 yi1 deng3	compound_of	一等	一等_yi1 deng3	yi1 deng3	False	等	root	right	only_bc_word
 纤维素	纤维素_xian1 wei2 su4	xian1 wei2 su4	compound_of	纤维	纤维_xian1 wei2	xian1 wei2	False	素	bound_root	left	only_ab_word
+懒得	懒得_#AMBIGUOUS	lan3 de5	derived_from	懒	懒_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 差不多	差不多_#AMBIGUOUS	cha4 bu5 duo1	compound_of	不多	不多_#AMBIGUOUS	#AMBIGUOUS	True	差	bound_root	right	only_bc_word
 马戏团	马戏团_ma3 xi4 tuan2	ma3 xi4 tuan2	compound_of	马戏	马戏_ma3 xi4	ma3 xi4	False	团	root	left	only_ab_word
 高中生	高中生_gao1 zhong1 sheng1	gao1 zhong1 sheng1	compound_of	高中	高中_gao1 zhong1 / gao1 zhong4	gao1 zhong1 / gao1 zhong4	False	生	root	left	only_ab_word
@@ -173,20 +192,21 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 操你妈	操你妈_#AMBIGUOUS	cao4 ni3 ma1	compound_of	你妈	你妈_#AMBIGUOUS	#AMBIGUOUS	True	操	root	right	only_bc_word
 柠檬酸	柠檬酸_ning2 meng2 suan1	ning2 meng2 suan1	compound_of	柠檬	柠檬_ning2 meng2	ning2 meng2	False	酸	root	left	multichar_protection_left
 槲寄生	槲寄生_#AMBIGUOUS	hu2 ji4 sheng1	compound_of	寄生	寄生_#AMBIGUOUS	#AMBIGUOUS	True	槲	root	right	only_bc_word
+做得	做得_#AMBIGUOUS	zuo4 de5	derived_from	做	做_zuo4	zuo4	False	得	infix	left	potential_infix
 增长率	增长率_#AMBIGUOUS	zeng1 zhang3 lu:4	compound_of	增长	增长_#AMBIGUOUS	#AMBIGUOUS	True	率	root	left	only_ab_word
 白内障	白内障_#AMBIGUOUS	bai2 nei4 zhang4	compound_of	内障	内障_nei4 zhang4	nei4 zhang4	False	白	root	right	only_bc_word
 难不成	难不成_nan2 bu4 cheng2	nan2 bu4 cheng2	compound_of	不成	不成_#AMBIGUOUS	#AMBIGUOUS	True	难	root	right	only_bc_word
 鹦鹉螺	鹦鹉螺_ying1 wu3 luo2	ying1 wu3 luo2	compound_of	鹦鹉	鹦鹉_ying1 wu3	ying1 wu3	False	螺	root	left	multichar_protection_left
 同情心	同情心_tong2 qing2 xin1	tong2 qing2 xin1	compound_of	同情	同情_#AMBIGUOUS	#AMBIGUOUS	True	心	root	left	only_ab_word
 容不下	容不下_rong2 bu5 xia4	rong2 bu5 xia4	compound_of	不下	不下_#AMBIGUOUS	#AMBIGUOUS	True	容	bound_root	right	only_bc_word
-来得及	来得及_lai2 de5 ji2	lai2 de5 ji2	compound_of	来得	来得_#AMBIGUOUS	#AMBIGUOUS	True	及	root	left	only_ab_word
+来得及	来得及_lai2 de5 ji2	lai2 de5 ji2	derived_from	来得	来得_#AMBIGUOUS	#AMBIGUOUS	True	及	complement	left	potential_complement
 核苷酸	核苷酸_he2 gan1 suan1	he2 gan1 suan1	compound_of	核苷	核苷_he2 gan1	he2 gan1	False	酸	root	left	only_ab_word
 流鼻血	流鼻血_#AMBIGUOUS	liu2 bi2 xie3	compound_of	鼻血	鼻血_bi2 xie3	bi2 xie3	False	流	root	right	only_bc_word
 笔记本	笔记本_bi3 ji4 ben3	bi3 ji4 ben3	compound_of	笔记	笔记_#AMBIGUOUS	#AMBIGUOUS	True	本	bound_root	left	only_ab_word
 老头儿	老头儿_#AMBIGUOUS	lao3 tou2 r5	derived_from	老头	老头_lao3 tou2	lao3 tou2	False	儿	suffix	left	affix_suffix_over_word
 黑名单	黑名单_hei1 ming2 dan1	hei1 ming2 dan1	compound_of	名单	名单_ming2 dan1	ming2 dan1	False	黑	bound_root	right	only_bc_word
 蓝宝石	蓝宝石_lan2 bao3 shi2	lan2 bao3 shi2	compound_of	宝石	宝石_bao3 shi2	bao3 shi2	False	蓝	root	right	only_bc_word
-合得来	合得来_#AMBIGUOUS	he2 de5 lai2	compound_of	得来	得来_#AMBIGUOUS	#AMBIGUOUS	True	合	bound_root	right	only_bc_word
+合得来	合得来_#AMBIGUOUS	he2 de5 lai2	derived_from	合得	合得_he2 de5	he2 de5	False	来	complement	left	potential_complement
 行不通	行不通_#AMBIGUOUS	xing2 bu5 tong1	compound_of	不通	不通_#AMBIGUOUS	#AMBIGUOUS	True	行	bound_root	right	only_bc_word
 摇头丸	摇头丸_#AMBIGUOUS	yao2 tou2 wan2	compound_of	摇头	摇头_#AMBIGUOUS	#AMBIGUOUS	True	丸	root	left	only_ab_word
 不敌众	不敌众_#AMBIGUOUS	bu4 di2 zhong4	compound_of	不敌	不敌_bu4 di2	bu4 di2	False	众	bound_root	left	only_ab_word
@@ -226,7 +246,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 查克拉	查克拉_#AMBIGUOUS	cha2 ke4 la1	compound_of	克拉	克拉_#AMBIGUOUS	#AMBIGUOUS	True	查	root	right	multichar_protection_right
 止不住	止不住_#AMBIGUOUS	zhi3 bu4 zhu4	compound_of	不住	不住_#AMBIGUOUS	#AMBIGUOUS	True	止	bound_root	right	only_bc_word
 甲骨文	甲骨文_#AMBIGUOUS	jia3 gu3 wen2	compound_of	甲骨	甲骨_#AMBIGUOUS	#AMBIGUOUS	True	文	bound_root	left	only_ab_word
-等一下	等一下_deng3 yi1 xia4	deng3 yi1 xia4	compound_of	一下	一下_#AMBIGUOUS	#AMBIGUOUS	True	等	root	right	only_bc_word
 于是乎	于是乎_yu2 shi4 hu1	yu2 shi4 hu1	compound_of	于是	于是_yu2 shi4	yu2 shi4	False	乎	bound_root	left	only_ab_word
 保不住	保不住_bao3 bu5 zhu4 / bao3 bu4 zhu4	bao3 bu5 zhu4	compound_of	不住	不住_#AMBIGUOUS	#AMBIGUOUS	True	保	root	right	only_bc_word
 大白鲨	大白鲨_da4 bai2 sha1	da4 bai2 sha1	compound_of	大白	大白_#AMBIGUOUS	#AMBIGUOUS	True	鲨	bound_root	left	only_ab_word
@@ -235,6 +254,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 男子汉	男子汉_nan2 zi3 han4	nan2 zi3 han4	compound_of	男子	男子_nan2 zi3	nan2 zi3	False	汉	bound_root	left	only_ab_word
 大体上	大体上_da4 ti3 shang4	da4 ti3 shang4	compound_of	大体	大体_da4 ti3	da4 ti3	False	上	bound_root	left	only_ab_word
 朱比特	朱比特_zhu1 bi3 te4	zhu1 bi3 te4	compound_of	比特	比特_#AMBIGUOUS	#AMBIGUOUS	True	朱	bound_root	right	multichar_protection_right
+了得	了得_#AMBIGUOUS	liao3 de5	derived_from	了	了_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 无穷大	无穷大_wu2 qiong2 da4	wu2 qiong2 da4	compound_of	无穷	无穷_wu2 qiong2	wu2 qiong2	False	大	bound_root	left	only_ab_word
 全家福	全家福_#AMBIGUOUS	quan2 jia1 fu2	compound_of	全家	全家_quan2 jia1	quan2 jia1	False	福	bound_root	left	only_ab_word
 天晓得	天晓得_#AMBIGUOUS	tian1 xiao3 de5	compound_of	晓得	晓得_xiao3 de5	xiao3 de5	False	天	root	right	only_bc_word
@@ -452,6 +472,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 青春期	青春期_qing1 chun1 qi1 / qing1 chun1 qi2	qing1 chun1 qi1	compound_of	青春	青春_qing1 chun1	qing1 chun1	False	期	bound_root	left	only_ab_word
 不足为	不足为_#AMBIGUOUS	bu4 zu2 wei2	compound_of	不足	不足_#AMBIGUOUS	#AMBIGUOUS	True	为	bound_root	left	only_ab_word
 价电子	价电子_jia4 dian4 zi3	jia4 dian4 zi3	compound_of	电子	电子_dian4 zi3	dian4 zi3	False	价	root	right	only_bc_word
+去得	去得_#AMBIGUOUS	qu4 de5	derived_from	去	去_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 受欢迎	受欢迎_#AMBIGUOUS	shou4 huan1 ying2	compound_of	欢迎	欢迎_huan1 ying2	huan1 ying2	False	受	root	right	only_bc_word
 吉祥物	吉祥物_#AMBIGUOUS	ji2 xiang2 wu4	compound_of	吉祥	吉祥_#AMBIGUOUS	#AMBIGUOUS	True	物	bound_root	left	only_ab_word
 呆会儿	呆会儿_#AMBIGUOUS	dai1 hui4 r5	compound_of	会儿	会儿_hui4 r5 / hui3 r5	hui4 r5 / hui3 r5	False	呆	root	right	only_bc_word
@@ -640,7 +661,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 凤梨酥	凤梨酥_#AMBIGUOUS	feng4 li2 su1	compound_of	凤梨	凤梨_#AMBIGUOUS	#AMBIGUOUS	True	酥	root	left	only_ab_word
 出岔子	出岔子_#AMBIGUOUS	chu1 cha4 zi5	compound_of	岔子	岔子_cha4 zi5	cha4 zi5	False	出	root	right	only_bc_word
 咖啡豆	咖啡豆_ka1 fei1 dou4	ka1 fei1 dou4	compound_of	咖啡	咖啡_ka1 fei1	ka1 fei1	False	豆	root	left	multichar_protection_left
-在一起	在一起_zai4 yi1 qi3	zai4 yi1 qi3	compound_of	一起	一起_#AMBIGUOUS	#AMBIGUOUS	True	在	root	right	only_bc_word
 大熊猫	大熊猫_#AMBIGUOUS	da4 xiong2 mao1	compound_of	熊猫	熊猫_xiong2 mao1	xiong2 mao1	False	大	bound_root	right	only_bc_word
 大胡子	大胡子_#AMBIGUOUS	da4 hu2 zi5	compound_of	胡子	胡子_hu2 zi5	hu2 zi5	False	大	bound_root	right	only_bc_word
 寄回来	寄回来_ji4 hui2 lai5	ji4 hui2 lai5	compound_of	回来	回来_hui2 lai5	hui2 lai5	False	寄	root	right	only_bc_word
@@ -707,6 +727,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 血吸虫	血吸虫_#AMBIGUOUS	xue4 xi1 chong2	compound_of	吸虫	吸虫_#AMBIGUOUS	#AMBIGUOUS	True	血	root	right	only_bc_word
 西葫芦	西葫芦_#AMBIGUOUS	xi1 hu2 lu5	compound_of	葫芦	葫芦_#AMBIGUOUS	#AMBIGUOUS	True	西	root	right	only_bc_word
 设计师	设计师_#AMBIGUOUS	she4 ji4 shi1	compound_of	设计	设计_#AMBIGUOUS	#AMBIGUOUS	True	师	bound_root	left	only_ab_word
+识得	识得_#AMBIGUOUS	shi2 de5	derived_from	识	识_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 调出来	调出来_diao4 chu1 lai2	diao4 chu1 lai2	compound_of	出来	出来_chu1 lai2 / chu5 lai5	chu1 lai2 / chu5 lai5	False	调	root	right	only_bc_word
 过山车	过山车_#AMBIGUOUS	guo4 shan1 che1	compound_of	过山	过山_guo4 shan1	guo4 shan1	False	车	root	left	only_ab_word
 雪橇犬	雪橇犬_xue3 qiao1 quan3	xue3 qiao1 quan3	compound_of	雪橇	雪橇_xue3 qiao1	xue3 qiao1	False	犬	root	left	only_ab_word
@@ -779,7 +800,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 硬生生	硬生生_#AMBIGUOUS	ying4 sheng1 sheng1	compound_of	生生	生生_#AMBIGUOUS	#AMBIGUOUS	True	硬	root	right	only_bc_word
 等不及	等不及_deng3 bu4 ji2	deng3 bu4 ji2	compound_of	不及	不及_#AMBIGUOUS	#AMBIGUOUS	True	等	root	right	only_bc_word
 类星体	类星体_lei4 xing1 ti3	lei4 xing1 ti3	compound_of	星体	星体_xing1 ti3	xing1 ti3	False	类	root	right	only_bc_word
-试一试	试一试_shi4 yi1 shi4	shi4 yi1 shi4	compound_of	一试	一试_#AMBIGUOUS	#AMBIGUOUS	True	试	root	right	only_bc_word
+要得	要得_yao4 de2 / yao4 de5	yao4 de2	derived_from	要	要_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 财政部	财政部_cai2 zheng4 bu4	cai2 zheng4 bu4	compound_of	财政	财政_cai2 zheng4	cai2 zheng4	False	部	root	left	only_ab_word
 跑过去	跑过去_pao3 guo4 qu4	pao3 guo4 qu4	compound_of	过去	过去_#AMBIGUOUS	#AMBIGUOUS	True	跑	root	right	only_bc_word
 针叶林	针叶林_#AMBIGUOUS	zhen1 ye4 lin2	compound_of	针叶	针叶_zhen1 ye4	zhen1 ye4	False	林	bound_root	left	only_ab_word
@@ -876,6 +897,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 麻黄碱	麻黄碱_ma2 huang2 jian3	ma2 huang2 jian3	compound_of	麻黄	麻黄_ma2 huang2	ma2 huang2	False	碱	root	left	only_ab_word
 黑屋子	黑屋子_#AMBIGUOUS	hei1 wu1 zi5	compound_of	屋子	屋子_wu1 zi5	wu1 zi5	False	黑	bound_root	right	only_bc_word
 中提琴	中提琴_zhong1 ti2 qin2	zhong1 ti2 qin2	compound_of	提琴	提琴_ti2 qin2	ti2 qin2	False	中	bound_root	right	only_bc_word
+亏得	亏得_#AMBIGUOUS	kui1 de5	derived_from	亏	亏_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 传过去	传过去_chuan2 guo4 qu4	chuan2 guo4 qu4	compound_of	过去	过去_#AMBIGUOUS	#AMBIGUOUS	True	传	root	right	only_bc_word
 倒回去	倒回去_dao4 hui2 qu5	dao4 hui2 qu5	compound_of	回去	回去_hui2 qu5	hui2 qu5	False	倒	root	right	only_bc_word
 免疫力	免疫力_mian3 yi4 li4	mian3 yi4 li4	compound_of	免疫	免疫_#AMBIGUOUS	#AMBIGUOUS	True	力	bound_root	left	only_ab_word
@@ -968,7 +990,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 档案室	档案室_dang3 an4 shi4	dang3 an4 shi4	compound_of	档案	档案_dang4 an4 / dang3 an4	dang4 an4 / dang3 an4	False	室	bound_root	left	only_ab_word
 母夜叉	母夜叉_#AMBIGUOUS	mu3 ye4 cha1	compound_of	夜叉	夜叉_#AMBIGUOUS	#AMBIGUOUS	True	母	bound_root	right	multichar_protection_right
 混日子	混日子_#AMBIGUOUS	hun4 ri4 zi5	compound_of	日子	日子_ri4 zi5 / ri4 zi3	ri4 zi5 / ri4 zi3	False	混	bound_root	right	only_bc_word
-清一色	清一色_#AMBIGUOUS	qing1 yi1 se4	compound_of	一色	一色_#AMBIGUOUS	#AMBIGUOUS	True	清	root	right	only_bc_word
 满堂红	满堂红_#AMBIGUOUS	man3 tang2 hong2	compound_of	满堂	满堂_#AMBIGUOUS	#AMBIGUOUS	True	红	bound_root	left	only_ab_word
 灰蒙蒙	灰蒙蒙_hui1 meng1 meng1 / hui1 meng2 meng2	hui1 meng1 meng1	compound_of	蒙蒙	蒙蒙_meng2 meng2	meng2 meng2	False	灰	root	right	only_bc_word
 照过来	照过来_zhao4 guo4 lai2	zhao4 guo4 lai2	compound_of	过来	过来_guo4 lai2 / guo4 lai5	guo4 lai2 / guo4 lai5	False	照	bound_root	right	only_bc_word
@@ -1280,7 +1301,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 说不清	说不清_#AMBIGUOUS	shuo1 bu5 qing1	compound_of	不清	不清_#AMBIGUOUS	#AMBIGUOUS	True	说	root	right	only_bc_word
 说服力	说服力_#AMBIGUOUS	shuo1 fu2 li4	compound_of	说服	说服_#AMBIGUOUS	#AMBIGUOUS	True	力	bound_root	left	only_ab_word
 载客量	载客量_#AMBIGUOUS	zai4 ke4 liang4	compound_of	载客	载客_#AMBIGUOUS	#AMBIGUOUS	True	量	bound_root	left	only_ab_word
-过得去	过得去_#AMBIGUOUS	guo4 de2 qu4	compound_of	过得	过得_guo4 de2	guo4 de2	False	去	root	left	only_ab_word
+过得去	过得去_#AMBIGUOUS	guo4 de2 qu4	derived_from	过得	过得_guo4 de2	guo4 de2	False	去	complement	left	potential_complement
 部落格	部落格_bu4 luo4 ge2	bu4 luo4 ge2	compound_of	部落	部落_bu4 luo4	bu4 luo4	False	格	bound_root	left	only_ab_word
 金字塔	金字塔_#AMBIGUOUS	jin1 zi4 ta3	compound_of	金字	金字_#AMBIGUOUS	#AMBIGUOUS	True	塔	root	left	only_ab_word
 门外汉	门外汉_#AMBIGUOUS	men2 wai4 han4	compound_of	门外	门外_men2 wai4	men2 wai4	False	汉	bound_root	left	only_ab_word
@@ -1358,7 +1379,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 长春花	长春花_chang2 chun1 hua1	chang2 chun1 hua1	compound_of	春花	春花_#AMBIGUOUS	#AMBIGUOUS	True	长	root	right	only_bc_word
 阴离子	阴离子_yin1 li2 zi3	yin1 li2 zi3	compound_of	离子	离子_li2 zi3	li2 zi3	False	阴	bound_root	right	only_bc_word
 雾蒙蒙	雾蒙蒙_wu4 meng2 meng2	wu4 meng2 meng2	compound_of	蒙蒙	蒙蒙_meng2 meng2	meng2 meng2	False	雾	root	right	only_bc_word
-露一手	露一手_#AMBIGUOUS	lou4 yi1 shou3	compound_of	一手	一手_#AMBIGUOUS	#AMBIGUOUS	True	露	root	right	only_bc_word
 靠不住	靠不住_#AMBIGUOUS	kao4 bu5 zhu4	compound_of	不住	不住_#AMBIGUOUS	#AMBIGUOUS	True	靠	root	right	only_bc_word
 面包屑	面包屑_mian4 bao1 xie4	mian4 bao1 xie4	compound_of	面包	面包_#AMBIGUOUS	#AMBIGUOUS	True	屑	root	left	only_ab_word
 顺风耳	顺风耳_#AMBIGUOUS	shun4 feng1 er3	compound_of	顺风	顺风_#AMBIGUOUS	#AMBIGUOUS	True	耳	root	left	only_ab_word
@@ -1393,7 +1413,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 半身像	半身像_ban4 shen1 xiang4	ban4 shen1 xiang4	compound_of	半身	半身_ban4 shen1	ban4 shen1	False	像	root	left	only_ab_word
 危险品	危险品_wei1 xian3 pin3	wei1 xian3 pin3	compound_of	危险	危险_#AMBIGUOUS	#AMBIGUOUS	True	品	bound_root	left	only_ab_word
 危险性	危险性_wei2 xian3 xing4	wei2 xian3 xing4	derived_from	危险	危险_#AMBIGUOUS	#AMBIGUOUS	True	性	suffix	left	affix_suffix
-又一次	又一次_you4 yi1 ci4	you4 yi1 ci4	compound_of	一次	一次_#AMBIGUOUS	#AMBIGUOUS	True	又	root	right	only_bc_word
 反问句	反问句_fan3 wen4 ju4	fan3 wen4 ju4	compound_of	反问	反问_#AMBIGUOUS	#AMBIGUOUS	True	句	bound_root	left	only_ab_word
 叮当响	叮当响_#AMBIGUOUS	ding1 dang1 xiang3	compound_of	叮当	叮当_#AMBIGUOUS	#AMBIGUOUS	True	响	root	left	only_ab_word
 合胃口	合胃口_#AMBIGUOUS	he2 wei4 kou3	compound_of	胃口	胃口_wei4 kou3	wei4 kou3	False	合	bound_root	right	only_bc_word
@@ -1414,6 +1433,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 广藿香	广藿香_#AMBIGUOUS	guang3 huo4 xiang1	compound_of	藿香	藿香_huo4 xiang1	huo4 xiang1	False	广	root	right	only_bc_word
 怀疑论	怀疑论_#AMBIGUOUS	huai2 yi2 lun4	compound_of	怀疑	怀疑_#AMBIGUOUS	#AMBIGUOUS	True	论	bound_root	left	only_ab_word
 想不通	想不通_xiang3 bu5 tong1 / xiang3 bu4 tong1	xiang3 bu5 tong1	compound_of	不通	不通_#AMBIGUOUS	#AMBIGUOUS	True	想	root	right	only_bc_word
+慌得	慌得_#AMBIGUOUS	huang1 de5	derived_from	慌	慌_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 抵押品	抵押品_di3 ya1 pin3	di3 ya1 pin3	compound_of	抵押	抵押_#AMBIGUOUS	#AMBIGUOUS	True	品	bound_root	left	only_ab_word
 招风耳	招风耳_#AMBIGUOUS	zhao1 feng1 er3	compound_of	招风	招风_#AMBIGUOUS	#AMBIGUOUS	True	耳	root	left	only_ab_word
 收视率	收视率_shou1 shi4 lu:4	shou1 shi4 lu:4	compound_of	收视	收视_#AMBIGUOUS	#AMBIGUOUS	True	率	root	left	only_ab_word
@@ -1999,7 +2019,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 缺心眼	缺心眼_#AMBIGUOUS	que1 xin1 yan3	compound_of	心眼	心眼_xin1 yan3	xin1 yan3	False	缺	root	right	only_bc_word
 罗望子	罗望子_#AMBIGUOUS	luo2 wang4 zi3	compound_of	望子	望子_#AMBIGUOUS	#AMBIGUOUS	True	罗	bound_root	right	only_bc_word
 罗汉松	罗汉松_#AMBIGUOUS	luo2 han4 song1	compound_of	罗汉	罗汉_#AMBIGUOUS	#AMBIGUOUS	True	松	root	left	only_ab_word
-老一套	老一套_lao3 yi1 tao4	lao3 yi1 tao4	compound_of	一套	一套_#AMBIGUOUS	#AMBIGUOUS	True	老	root	right	only_bc_word
 老花眼	老花眼_#AMBIGUOUS	lao3 hua1 yan3	compound_of	老花	老花_#AMBIGUOUS	#AMBIGUOUS	True	眼	bound_root	left	only_ab_word
 老鼠洞	老鼠洞_#AMBIGUOUS	lao3 shu3 dong4	compound_of	老鼠	老鼠_lao3 shu3	lao3 shu3	False	洞	bound_root	left	only_ab_word
 耍脾气	耍脾气_shua3 pi2 qi4 / shua3 pi2 qi5	shua3 pi2 qi4	compound_of	脾气	脾气_pi2 qi5	pi2 qi5	False	耍	root	right	only_bc_word
@@ -2034,7 +2053,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 运动鞋	运动鞋_#AMBIGUOUS	yun4 dong4 xie2	compound_of	运动	运动_#AMBIGUOUS	#AMBIGUOUS	True	鞋	bound_root	left	only_ab_word
 这会儿	这会儿_zhe4 hui4 r5 / zhe4 hui3 r5	zhe4 hui4 r5	compound_of	会儿	会儿_hui4 r5 / hui3 r5	hui4 r5 / hui3 r5	False	这	root	right	only_bc_word
 远距离	远距离_yuan3 ju4 li2	yuan3 ju4 li2	compound_of	距离	距离_#AMBIGUOUS	#AMBIGUOUS	True	远	root	right	only_bc_word
-退一步	退一步_tui4 yi1 bu4	tui4 yi1 bu4	compound_of	一步	一步_#AMBIGUOUS	#AMBIGUOUS	True	退	root	right	only_bc_word
 酪蛋白	酪蛋白_#AMBIGUOUS	lao4 dan4 bai2	compound_of	蛋白	蛋白_dan4 bai2	dan4 bai2	False	酪	root	right	only_bc_word
 酸中毒	酸中毒_#AMBIGUOUS	suan1 zhong4 du2	compound_of	中毒	中毒_#AMBIGUOUS	#AMBIGUOUS	True	酸	root	right	only_bc_word
 酸溜溜	酸溜溜_suan1 liu1 liu1	suan1 liu1 liu1	compound_of	溜溜	溜溜_#AMBIGUOUS	#AMBIGUOUS	True	酸	root	right	only_bc_word
@@ -2307,6 +2325,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 玻璃心	玻璃心_bo1 li5 xin1	bo1 li5 xin1	compound_of	玻璃	玻璃_bo1 li5	bo1 li5	False	心	root	left	multichar_protection_left
 理发师	理发师_#AMBIGUOUS	li3 fa4 shi1	compound_of	理发	理发_#AMBIGUOUS	#AMBIGUOUS	True	师	bound_root	left	only_ab_word
 生活圈	生活圈_sheng1 huo2 quan1	sheng1 huo2 quan1	compound_of	生活	生活_#AMBIGUOUS	#AMBIGUOUS	True	圈	bound_root	left	only_ab_word
+用得上	用得上_#AMBIGUOUS	yong4 de5 shang4	derived_from	用得	用得_yong4 de5	yong4 de5	False	上	complement	left	potential_complement
 田园诗	田园诗_#AMBIGUOUS	tian2 yuan2 shi1	compound_of	田园	田园_#AMBIGUOUS	#AMBIGUOUS	True	诗	root	left	only_ab_word
 画画儿	画画儿_hua4 hua4 r5	hua4 hua4 r5	derived_from	画画	画画_#AMBIGUOUS	#AMBIGUOUS	True	儿	suffix	left	affix_suffix_over_word
 留余地	留余地_#AMBIGUOUS	liu2 yu2 di4	compound_of	余地	余地_yu2 di4	yu2 di4	False	留	root	right	only_bc_word
@@ -3119,8 +3138,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 上将军	上将军_shang4 jiang4 jun1	shang4 jiang4 jun1	compound_of	上将	上将_#AMBIGUOUS	#AMBIGUOUS	True	军	root	left	only_ab_word
 上边儿	上边儿_shang4 bian5 r5	shang4 bian5 r5	derived_from	上边	上边_shang4 bian5	shang4 bian5	False	儿	suffix	left	affix_suffix_over_word
 上颌骨	上颌骨_shang4 he2 gu3	shang4 he2 gu3	compound_of	上颌	上颌_shang4 he2	shang4 he2	False	骨	bound_root	left	only_ab_word
-下一代	下一代_xia4 yi1 dai4	xia4 yi1 dai4	compound_of	一代	一代_yi1 dai4	yi1 dai4	False	下	root	right	only_bc_word
-下一次	下一次_xia4 yi1 ci4	xia4 yi1 ci4	compound_of	一次	一次_#AMBIGUOUS	#AMBIGUOUS	True	下	root	right	only_bc_word
 下巴颏	下巴颏_xia4 ba5 ke1	xia4 ba5 ke1	compound_of	下巴	下巴_xia4 ba5	xia4 ba5	False	颏	bound_root	left	only_ab_word
 下订单	下订单_xia4 ding4 dan1	xia4 ding4 dan1	compound_of	订单	订单_ding4 dan1	ding4 dan1	False	下	root	right	only_bc_word
 下颌骨	下颌骨_xia4 he2 gu3	xia4 he2 gu3	compound_of	下颌	下颌_xia4 he2	xia4 he2	False	骨	bound_root	left	only_ab_word
@@ -3381,7 +3398,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 台风尾	台风尾_tai2 feng1 wei3	tai2 feng1 wei3	compound_of	台风	台风_tai2 feng1	tai2 feng1	False	尾	root	left	multichar_protection_left
 司令员	司令员_si1 ling4 yuan2	si1 ling4 yuan2	compound_of	司令	司令_si1 ling4	si1 ling4	False	员	bound_root	left	only_ab_word
 吃不上	吃不上_chi1 bu5 shang4	chi1 bu5 shang4	compound_of	不上	不上_bu4 shang4	bu4 shang4	False	吃	root	right	only_bc_word
-吃得开	吃得开_chi1 de5 kai1	chi1 de5 kai1	compound_of	吃得	吃得_#AMBIGUOUS	#AMBIGUOUS	True	开	root	left	only_ab_word
+吃得开	吃得开_chi1 de5 kai1	chi1 de5 kai1	derived_from	吃得	吃得_#AMBIGUOUS	#AMBIGUOUS	True	开	complement	left	potential_complement
 吃派饭	吃派饭_chi1 pai4 fan4	chi1 pai4 fan4	compound_of	派饭	派饭_#AMBIGUOUS	#AMBIGUOUS	True	吃	root	right	only_bc_word
 吃火锅	吃火锅_chi1 huo3 guo1	chi1 huo3 guo1	compound_of	火锅	火锅_huo3 guo1	huo3 guo1	False	吃	root	right	only_bc_word
 吃皇粮	吃皇粮_chi1 huang2 liang2	chi1 huang2 liang2	compound_of	皇粮	皇粮_huang2 liang2	huang2 liang2	False	吃	root	right	only_bc_word
@@ -3686,7 +3703,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 承重墙	承重墙_cheng2 zhong4 qiang2	cheng2 zhong4 qiang2	compound_of	承重	承重_#AMBIGUOUS	#AMBIGUOUS	True	墙	root	left	only_ab_word
 技术性	技术性_ji4 shu4 xing4	ji4 shu4 xing4	derived_from	技术	技术_ji4 shu4	ji4 shu4	False	性	suffix	left	affix_suffix
 抄小路	抄小路_chao1 xiao3 lu4	chao1 xiao3 lu4	compound_of	小路	小路_xiao3 lu4	xiao3 lu4	False	抄	root	right	only_bc_word
-抓一把	抓一把_zhua1 yi1 ba3	zhua1 yi1 ba3	compound_of	一把	一把_#AMBIGUOUS	#AMBIGUOUS	True	抓	bound_root	right	only_bc_word
 投资家	投资家_tou2 zi1 jia1	tou2 zi1 jia1	compound_of	投资	投资_#AMBIGUOUS	#AMBIGUOUS	True	家	bound_root	left	only_ab_word
 抖空竹	抖空竹_dou3 kong1 zhu2	dou3 kong1 zhu2	compound_of	空竹	空竹_#AMBIGUOUS	#AMBIGUOUS	True	抖	root	right	only_bc_word
 抗菌药	抗菌药_kang4 jun1 yao4	kang4 jun1 yao4	compound_of	抗菌	抗菌_#AMBIGUOUS	#AMBIGUOUS	True	药	root	left	only_ab_word
@@ -3799,7 +3815,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 暗物质	暗物质_an4 wu4 zhi4	an4 wu4 zhi4	compound_of	物质	物质_wu4 zhi4 / wu4 zhi2	wu4 zhi4 / wu4 zhi2	False	暗	root	right	only_bc_word
 曹国舅	曹国舅_cao2 guo2 jiu4	cao2 guo2 jiu4	compound_of	国舅	国舅_#AMBIGUOUS	#AMBIGUOUS	True	曹	root	right	only_bc_word
 月牙形	月牙形_yue4 ya2 xing2	yue4 ya2 xing2	compound_of	月牙	月牙_#AMBIGUOUS	#AMBIGUOUS	True	形	bound_root	left	only_ab_word
-有一些	有一些_you3 yi1 xie1	you3 yi1 xie1	compound_of	一些	一些_yi1 xie1	yi1 xie1	False	有	root	right	only_bc_word
 有价值	有价值_you3 jia4 zhi2	you3 jia4 zhi2	compound_of	价值	价值_jia4 zhi2	jia4 zhi2	False	有	root	right	only_bc_word
 有效期	有效期_you3 xiao4 qi1 / you3 xiao4 qi2	you3 xiao4 qi1	compound_of	有效	有效_#AMBIGUOUS	#AMBIGUOUS	True	期	bound_root	left	only_ab_word
 有机酸	有机酸_you3 ji1 suan1	you3 ji1 suan1	compound_of	有机	有机_#AMBIGUOUS	#AMBIGUOUS	True	酸	root	left	only_ab_word
@@ -3860,7 +3875,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 橄榄石	橄榄石_gan3 lan3 shi2	gan3 lan3 shi2	compound_of	橄榄	橄榄_gan3 lan3	gan3 lan3	False	石	bound_root	left	multichar_protection_left
 橄榄绿	橄榄绿_gan3 lan3 lu:4	gan3 lan3 lu:4	compound_of	橄榄	橄榄_gan3 lan3	gan3 lan3	False	绿	root	left	multichar_protection_left
 橡皮圈	橡皮圈_xiang4 pi2 quan1	xiang4 pi2 quan1	compound_of	橡皮	橡皮_xiang4 pi2	xiang4 pi2	False	圈	bound_root	left	only_ab_word
-次一个	次一个_ci4 yi1 ge4	ci4 yi1 ge4	compound_of	一个	一个_#AMBIGUOUS	#AMBIGUOUS	True	次	bound_root	right	only_bc_word
 欢送会	欢送会_huan1 song4 hui4	huan1 song4 hui4	compound_of	欢送	欢送_#AMBIGUOUS	#AMBIGUOUS	True	会	bound_root	left	only_ab_word
 歌舞片	歌舞片_ge1 wu3 pian4	ge1 wu3 pian4	compound_of	歌舞	歌舞_#AMBIGUOUS	#AMBIGUOUS	True	片	root	left	only_ab_word
 正整数	正整数_zheng4 zheng3 shu4	zheng4 zheng3 shu4	compound_of	整数	整数_zheng3 shu4	zheng3 shu4	False	正	bound_root	right	only_bc_word
@@ -4054,7 +4068,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 电话线	电话线_dian4 hua4 xian4	dian4 hua4 xian4	compound_of	电话	电话_dian4 hua4	dian4 hua4	False	线	root	left	only_ab_word
 男傧相	男傧相_nan2 bin1 xiang4	nan2 bin1 xiang4	compound_of	傧相	傧相_bin1 xiang4	bin1 xiang4	False	男	bound_root	right	only_bc_word
 男孩儿	男孩儿_nan2 hai2 r5	nan2 hai2 r5	derived_from	男孩	男孩_nan2 hai2	nan2 hai2	False	儿	suffix	left	affix_suffix_over_word
-留一手	留一手_liu2 yi1 shou3	liu2 yi1 shou3	compound_of	一手	一手_#AMBIGUOUS	#AMBIGUOUS	True	留	root	right	only_bc_word
 留尾巴	留尾巴_liu2 wei3 ba5	liu2 wei3 ba5	compound_of	尾巴	尾巴_wei3 ba5	wei3 ba5	False	留	root	right	only_bc_word
 番荔枝	番荔枝_fan1 li4 zhi1	fan1 li4 zhi1	compound_of	荔枝	荔枝_#AMBIGUOUS	#AMBIGUOUS	True	番	bound_root	right	only_bc_word
 疑病症	疑病症_yi2 bing4 zheng4	yi2 bing4 zheng4	compound_of	病症	病症_bing4 zheng4	bing4 zheng4	False	疑	bound_root	right	only_bc_word
@@ -4127,6 +4140,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 科举制	科举制_ke1 ju3 zhi4	ke1 ju3 zhi4	compound_of	科举	科举_#AMBIGUOUS	#AMBIGUOUS	True	制	bound_root	left	only_ab_word
 科学史	科学史_ke1 xue2 shi3	ke1 xue2 shi3	compound_of	科学	科学_ke1 xue2	ke1 xue2	False	史	bound_root	left	only_ab_word
 秘书监	秘书监_mi4 shu1 jian4	mi4 shu1 jian4	compound_of	秘书	秘书_mi4 shu1	mi4 shu1	False	监	bound_root	left	only_ab_word
+称得上	称得上_cheng1 de5 shang4	cheng1 de5 shang4	derived_from	称得	称得_cheng1 de5	cheng1 de5	False	上	complement	left	potential_complement
 程序法	程序法_cheng2 xu4 fa3	cheng2 xu4 fa3	compound_of	程序	程序_cheng2 xu4	cheng2 xu4	False	法	bound_root	left	only_ab_word
 程序猿	程序猿_cheng2 xu4 yuan2	cheng2 xu4 yuan2	compound_of	程序	程序_cheng2 xu4	cheng2 xu4	False	猿	root	left	only_ab_word
 稳定度	稳定度_wen3 ding4 du4	wen3 ding4 du4	compound_of	稳定	稳定_#AMBIGUOUS	#AMBIGUOUS	True	度	bound_root	left	only_ab_word
@@ -4203,7 +4217,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 美食街	美食街_mei3 shi2 jie1	mei3 shi2 jie1	compound_of	美食	美食_mei3 shi2	mei3 shi2	False	街	root	left	only_ab_word
 羧基酸	羧基酸_suo1 ji1 suan1	suo1 ji1 suan1	compound_of	羧基	羧基_suo1 ji1	suo1 ji1	False	酸	root	left	only_ab_word
 羽量级	羽量级_yu3 liang4 ji2	yu3 liang4 ji2	compound_of	量级	量级_#AMBIGUOUS	#AMBIGUOUS	True	羽	bound_root	right	only_bc_word
-翻一番	翻一番_fan1 yi1 fan1	fan1 yi1 fan1	compound_of	一番	一番_#AMBIGUOUS	#AMBIGUOUS	True	翻	root	right	only_bc_word
 翻篇儿	翻篇儿_fan1 pian1 r5	fan1 pian1 r5	compound_of	篇儿	篇儿_pian1 r5	pian1 r5	False	翻	root	right	only_bc_word
 老古板	老古板_lao3 gu3 ban3	lao3 gu3 ban3	compound_of	古板	古板_#AMBIGUOUS	#AMBIGUOUS	True	老	root	right	only_bc_word
 老同学	老同学_lao3 tong2 xue2	lao3 tong2 xue2	compound_of	同学	同学_tong2 xue2	tong2 xue2	False	老	root	right	only_bc_word
@@ -4453,6 +4466,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 错别字	错别字_cuo4 bie2 zi4	cuo4 bie2 zi4	compound_of	别字	别字_bie2 zi4	bie2 zi4	False	错	root	right	only_bc_word
 锦标赛	锦标赛_jin3 biao1 sai4	jin3 biao1 sai4	compound_of	锦标	锦标_jin3 biao1	jin3 biao1	False	赛	bound_root	left	only_ab_word
 锰结核	锰结核_meng3 jie2 he2	meng3 jie2 he2	compound_of	结核	结核_#AMBIGUOUS	#AMBIGUOUS	True	锰	root	right	only_bc_word
+镇得住	镇得住_zhen4 de5 zhu4	zhen4 de5 zhu4	derived_from	镇得	镇得_zhen4 de5	zhen4 de5	False	住	complement	left	potential_complement
 镇静剂	镇静剂_zhen4 jing4 ji4	zhen4 jing4 ji4	compound_of	镇静	镇静_#AMBIGUOUS	#AMBIGUOUS	True	剂	bound_root	left	only_ab_word
 镇静药	镇静药_zhen4 jing4 yao4	zhen4 jing4 yao4	compound_of	镇静	镇静_#AMBIGUOUS	#AMBIGUOUS	True	药	root	left	only_ab_word
 镉中毒	镉中毒_ge2 zhong4 du2	ge2 zhong4 du2	compound_of	中毒	中毒_#AMBIGUOUS	#AMBIGUOUS	True	镉	root	right	only_bc_word
@@ -4732,8 +4746,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 三鞠躬	三鞠躬_san1 ju2 gong1	san1 ju2 gong1	compound_of	鞠躬	鞠躬_ju1 gong1 / ju2 gong1	ju1 gong1 / ju2 gong1	False	三	root	right	only_bc_word
 三音度	三音度_san1 yin1 du4	san1 yin1 du4	compound_of	三音	三音_san1 yin1	san1 yin1	False	度	bound_root	left	only_ab_word
 三项式	三项式_san1 xiang4 shi4	san1 xiang4 shi4	compound_of	三项	三项_san1 xiang4	san1 xiang4	False	式	bound_root	left	only_ab_word
-上一个	上一个_shang4 yi1 ge5	shang4 yi1 ge5	compound_of	一个	一个_#AMBIGUOUS	#AMBIGUOUS	True	上	bound_root	right	only_bc_word
-上一号	上一号_shang4 yi1 hao4	shang4 yi1 hao4	compound_of	一号	一号_yi1 hao4	yi1 hao4	False	上	bound_root	right	only_bc_word
 上人儿	上人儿_shang4 ren2 r5	shang4 ren2 r5	derived_from	上人	上人_#AMBIGUOUS	#AMBIGUOUS	True	儿	suffix	left	affix_suffix_over_word
 上位词	上位词_shang4 wei4 ci2	shang4 wei4 ci2	compound_of	上位	上位_#AMBIGUOUS	#AMBIGUOUS	True	词	root	left	only_ab_word
 上半叶	上半叶_shang4 ban4 ye4	shang4 ban4 ye4	compound_of	上半	上半_#AMBIGUOUS	#AMBIGUOUS	True	叶	root	left	only_ab_word
@@ -4759,8 +4771,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 上门费	上门费_shang4 men2 fei4	shang4 men2 fei4	compound_of	上门	上门_#AMBIGUOUS	#AMBIGUOUS	True	费	root	left	only_ab_word
 上馆子	上馆子_shang4 guan3 zi5	shang4 guan3 zi5	compound_of	馆子	馆子_#AMBIGUOUS	#AMBIGUOUS	True	上	bound_root	right	only_bc_word
 上马石	上马石_shang4 ma3 shi2	shang4 ma3 shi2	compound_of	上马	上马_#AMBIGUOUS	#AMBIGUOUS	True	石	bound_root	left	only_ab_word
-下一个	下一个_xia4 yi1 ge5	xia4 yi1 ge5	compound_of	一个	一个_#AMBIGUOUS	#AMBIGUOUS	True	下	root	right	only_bc_word
-下一步	下一步_xia4 yi1 bu4	xia4 yi1 bu4	compound_of	一步	一步_#AMBIGUOUS	#AMBIGUOUS	True	下	root	right	only_bc_word
 下个月	下个月_xia4 ge4 yue4	xia4 ge4 yue4	compound_of	下个	下个_#AMBIGUOUS	#AMBIGUOUS	True	月	root	left	only_ab_word
 下九流	下九流_xia4 jiu3 liu2	xia4 jiu3 liu2	compound_of	九流	九流_#AMBIGUOUS	#AMBIGUOUS	True	下	root	right	only_bc_word
 下位词	下位词_xia4 wei4 ci2	xia4 wei4 ci2	compound_of	下位	下位_#AMBIGUOUS	#AMBIGUOUS	True	词	root	left	only_ab_word
@@ -5133,7 +5143,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 乳腺炎	乳腺炎_ru3 xian4 yan2	ru3 xian4 yan2	compound_of	乳腺	乳腺_ru3 xian4	ru3 xian4	False	炎	bound_root	left	only_ab_word
 乳黄色	乳黄色_ru3 huang2 se4	ru3 huang2 se4	compound_of	黄色	黄色_huang2 se4	huang2 se4	False	乳	bound_root	right	only_bc_word
 了不得	了不得_liao3 bu5 de5	liao3 bu5 de5	compound_of	不得	不得_#AMBIGUOUS	#AMBIGUOUS	True	了	bound_root	right	only_bc_word
-了得了	了得了_liao3 de5 liao3	liao3 de5 liao3	derived_from	了得	了得_#AMBIGUOUS	#AMBIGUOUS	True	了	suffix	left	affix_suffix_over_word
+了得了	了得了_liao3 de5 liao3	liao3 de5 liao3	derived_from	了得	了得_#AMBIGUOUS	#AMBIGUOUS	True	了	complement	left	potential_complement
 争上游	争上游_zheng1 shang4 you2	zheng1 shang4 you2	compound_of	上游	上游_#AMBIGUOUS	#AMBIGUOUS	True	争	root	right	only_bc_word
 争四角	争四角_zheng1 si4 jiao3	zheng1 si4 jiao3	compound_of	四角	四角_#AMBIGUOUS	#AMBIGUOUS	True	争	root	right	only_bc_word
 争夺战	争夺战_zheng1 duo2 zhan4	zheng1 duo2 zhan4	compound_of	争夺	争夺_#AMBIGUOUS	#AMBIGUOUS	True	战	bound_root	left	only_ab_word
@@ -5384,6 +5394,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 伙食费	伙食费_huo3 shi2 fei4	huo3 shi2 fei4	compound_of	伙食	伙食_#AMBIGUOUS	#AMBIGUOUS	True	费	root	left	only_ab_word
 会厌炎	会厌炎_hui4 yan4 yan2	hui4 yan4 yan2	compound_of	会厌	会厌_#AMBIGUOUS	#AMBIGUOUS	True	炎	bound_root	left	only_ab_word
 会合处	会合处_hui4 he2 chu4	hui4 he2 chu4	compound_of	会合	会合_#AMBIGUOUS	#AMBIGUOUS	True	处	bound_root	left	only_ab_word
+会得	会得_hui4 de5	hui4 de5	derived_from	会	会_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
 会意字	会意字_hui4 yi4 zi4	hui4 yi4 zi4	compound_of	会意	会意_#AMBIGUOUS	#AMBIGUOUS	True	字	root	left	only_ab_word
 会稽山	会稽山_gui4 ji1 shan1	gui4 ji1 shan1	compound_of	会稽	会稽_#AMBIGUOUS	#AMBIGUOUS	True	山	root	left	multichar_protection_left
 会计学	会计学_kuai4 ji4 xue2	kuai4 ji4 xue2	compound_of	会计	会计_kuai4 ji4	kuai4 ji4	False	学	root	left	only_ab_word
@@ -5588,7 +5599,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 信号弹	信号弹_xin4 hao4 dan4	xin4 hao4 dan4	compound_of	信号	信号_xin4 hao4	xin4 hao4	False	弹	bound_root	left	only_ab_word
 信号机	信号机_xin4 hao4 ji1	xin4 hao4 ji1	compound_of	信号	信号_xin4 hao4	xin4 hao4	False	机	bound_root	left	only_ab_word
 信号枪	信号枪_xin4 hao4 qiang1	xin4 hao4 qiang1	compound_of	信号	信号_xin4 hao4	xin4 hao4	False	枪	bound_root	left	only_ab_word
-信得过	信得过_xin4 de5 guo4	xin4 de5 guo4	compound_of	得过	得过_#AMBIGUOUS	#AMBIGUOUS	True	信	root	right	only_bc_word
+信得过	信得过_xin4 de5 guo4	xin4 de5 guo4	derived_from	信得	信得_xin4 de5	xin4 de5	False	过	complement	left	potential_complement
 信息图	信息图_xin4 xi1 tu2	xin4 xi1 tu2	compound_of	信息	信息_xin4 xi1 / xin4 xi2	xin4 xi1 / xin4 xi2	False	图	bound_root	left	only_ab_word
 信息学	信息学_xin4 xi1 xue2	xin4 xi1 xue2	compound_of	信息	信息_xin4 xi1 / xin4 xi2	xin4 xi1 / xin4 xi2	False	学	root	left	only_ab_word
 信息差	信息差_xin4 xi1 cha1	xin4 xi1 cha1	compound_of	信息	信息_xin4 xi1 / xin4 xi2	xin4 xi1 / xin4 xi2	False	差	bound_root	left	only_ab_word
@@ -5630,7 +5641,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 候车亭	候车亭_hou4 che1 ting2	hou4 che1 ting2	compound_of	候车	候车_#AMBIGUOUS	#AMBIGUOUS	True	亭	bound_root	left	only_ab_word
 候车室	候车室_hou4 che1 shi4	hou4 che1 shi4	compound_of	候车	候车_#AMBIGUOUS	#AMBIGUOUS	True	室	bound_root	left	only_ab_word
 倚赖性	倚赖性_yi3 lai4 xing4	yi3 lai4 xing4	derived_from	倚赖	倚赖_yi3 lai4	yi3 lai4	False	性	suffix	left	affix_suffix
-借一步	借一步_jie4 yi1 bu4	jie4 yi1 bu4	compound_of	一步	一步_#AMBIGUOUS	#AMBIGUOUS	True	借	root	right	only_bc_word
 借债人	借债人_jie4 zhai4 ren2	jie4 zhai4 ren2	compound_of	借债	借债_#AMBIGUOUS	#AMBIGUOUS	True	人	root	left	only_ab_word
 借单儿	借单儿_jie4 dan1 r5	jie4 dan1 r5	derived_from	借单	借单_jie4 dan1	jie4 dan1	False	儿	suffix	left	affix_suffix
 借字儿	借字儿_jie4 zi4 r5	jie4 zi4 r5	derived_from	借字	借字_jie4 zi4	jie4 zi4	False	儿	suffix	left	affix_suffix
@@ -5680,7 +5690,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 做屏风	做屏风_zuo4 ping2 feng1	zuo4 ping2 feng1	compound_of	屏风	屏风_ping2 feng1	ping2 feng1	False	做	root	right	only_bc_word
 做幌子	做幌子_zuo4 huang3 zi5	zuo4 huang3 zi5	compound_of	幌子	幌子_huang3 zi5	huang3 zi5	False	做	root	right	only_bc_word
 做广告	做广告_zuo4 guang3 gao4	zuo4 guang3 gao4	compound_of	广告	广告_#AMBIGUOUS	#AMBIGUOUS	True	做	root	right	only_bc_word
-做得了	做得了_#AMBIGUOUS	zuo4 de2 le5	derived_from	做得	做得_#AMBIGUOUS	#AMBIGUOUS	True	了	suffix	left	affix_suffix_over_word
+做得了	做得了_#AMBIGUOUS	zuo4 de2 le5	derived_from	做得	做得_#AMBIGUOUS	#AMBIGUOUS	True	了	complement	left	potential_complement
 做文章	做文章_zuo4 wen2 zhang1	zuo4 wen2 zhang1	compound_of	文章	文章_wen2 zhang1	wen2 zhang1	False	做	root	right	only_bc_word
 做春梦	做春梦_zuo4 chun1 meng4	zuo4 chun1 meng4	compound_of	春梦	春梦_chun1 meng4	chun1 meng4	False	做	root	right	only_bc_word
 做活儿	做活儿_zuo4 huo2 r5	zuo4 huo2 r5	derived_from	做活	做活_zuo4 huo2	zuo4 huo2	False	儿	suffix	left	affix_suffix_over_word
@@ -5829,6 +5839,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 党八股	党八股_dang3 ba1 gu3	dang3 ba1 gu3	compound_of	八股	八股_ba1 gu3	ba1 gu3	False	党	root	right	only_bc_word
 党政军	党政军_dang3 zheng4 jun1	dang3 zheng4 jun1	compound_of	党政	党政_dang3 zheng4	dang3 zheng4	False	军	root	left	only_ab_word
 党籍碑	党籍碑_dang3 ji2 bei1	dang3 ji2 bei1	compound_of	党籍	党籍_dang3 ji2	dang3 ji2	False	碑	root	left	only_ab_word
+兜得转	兜得转_dou1 de5 zhuan3	dou1 de5 zhuan3	derived_from	兜得	兜得_dou1 de5	dou1 de5	False	转	complement	left	potential_complement
 兜老底	兜老底_dou1 lao3 di3	dou1 lao3 di3	compound_of	老底	老底_lao3 di3	lao3 di3	False	兜	root	right	only_bc_word
 入伍生	入伍生_ru4 wu3 sheng1	ru4 wu3 sheng1	compound_of	入伍	入伍_ru4 wu3	ru4 wu3	False	生	root	left	only_ab_word
 入关学	入关学_ru4 guan1 xue2	ru4 guan1 xue2	compound_of	入关	入关_ru4 guan1	ru4 guan1	False	学	root	left	only_ab_word
@@ -6032,7 +6043,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 内陆河	内陆河_nei4 lu4 he2	nei4 lu4 he2	compound_of	内陆	内陆_nei4 lu4	nei4 lu4	False	河	root	left	only_ab_word
 内陆湖	内陆湖_nei4 lu4 hu2	nei4 lu4 hu2	compound_of	内陆	内陆_nei4 lu4	nei4 lu4	False	湖	root	left	only_ab_word
 内飞地	内飞地_nei4 fei1 di4	nei4 fei1 di4	compound_of	飞地	飞地_#AMBIGUOUS	#AMBIGUOUS	True	内	root	right	only_bc_word
-再一次	再一次_zai4 yi1 ci4	zai4 yi1 ci4	compound_of	一次	一次_#AMBIGUOUS	#AMBIGUOUS	True	再	root	right	only_bc_word
 再制盐	再制盐_zai4 zhi4 yan2	zai4 zhi4 yan2	compound_of	再制	再制_zai4 zhi4	zai4 zhi4	False	盐	root	left	only_ab_word
 再制纸	再制纸_zai4 zhi4 zhi3	zai4 zhi4 zhi3	compound_of	再制	再制_zai4 zhi4	zai4 zhi4	False	纸	root	left	only_ab_word
 再处理	再处理_zai4 chu3 li3	zai4 chu3 li3	compound_of	处理	处理_#AMBIGUOUS	#AMBIGUOUS	True	再	root	right	only_bc_word
@@ -6280,7 +6290,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 刑警队	刑警队_xing2 jing3 dui4	xing2 jing3 dui4	compound_of	刑警	刑警_xing2 jing3	xing2 jing3	False	队	root	left	only_ab_word
 划十字	划十字_hua4 shi2 zi4	hua4 shi2 zi4	compound_of	十字	十字_#AMBIGUOUS	#AMBIGUOUS	True	划	root	right	only_bc_word
 划座位	划座位_hua4 zuo4 wei4	hua4 zuo4 wei4	compound_of	座位	座位_zuo4 wei4	zuo4 wei4	False	划	root	right	only_bc_word
-划得来	划得来_hua2 de5 lai2	hua2 de5 lai2	compound_of	得来	得来_#AMBIGUOUS	#AMBIGUOUS	True	划	root	right	only_bc_word
+划得来	划得来_hua2 de5 lai2	hua2 de5 lai2	derived_from	划得	划得_hua2 de5	hua2 de5	False	来	complement	left	potential_complement
 划等号	划等号_hua4 deng3 hao4	hua4 deng3 hao4	compound_of	等号	等号_deng3 hao4	deng3 hao4	False	划	root	right	only_bc_word
 划线板	划线板_hua4 xian4 ban3	hua4 xian4 ban3	compound_of	划线	划线_#AMBIGUOUS	#AMBIGUOUS	True	板	bound_root	left	only_ab_word
 划船机	划船机_hua2 chuan2 ji1	hua2 chuan2 ji1	compound_of	划船	划船_#AMBIGUOUS	#AMBIGUOUS	True	机	bound_root	left	only_ab_word
@@ -6366,8 +6376,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 剃头匠	剃头匠_ti4 tou2 jiang4	ti4 tou2 jiang4	compound_of	剃头	剃头_#AMBIGUOUS	#AMBIGUOUS	True	匠	root	left	only_ab_word
 剃头店	剃头店_ti4 tou2 dian4	ti4 tou2 dian4	compound_of	剃头	剃头_#AMBIGUOUS	#AMBIGUOUS	True	店	bound_root	left	only_ab_word
 剌口子	剌口子_la2 kou3 zi5	la2 kou3 zi5	compound_of	口子	口子_kou3 zi5	kou3 zi5	False	剌	root	right	only_bc_word
-前一向	前一向_qian2 yi1 xiang4	qian2 yi1 xiang4	compound_of	一向	一向_yi1 xiang4	yi1 xiang4	False	前	root	right	only_bc_word
-前一天	前一天_qian2 yi1 tian1	qian2 yi1 tian1	compound_of	一天	一天_yi1 tian1	yi1 tian1	False	前	root	right	only_bc_word
 前三甲	前三甲_qian2 san1 jia3	qian2 san1 jia3	compound_of	三甲	三甲_#AMBIGUOUS	#AMBIGUOUS	True	前	root	right	only_bc_word
 前不久	前不久_qian2 bu4 jiu3	qian2 bu4 jiu3	compound_of	不久	不久_bu4 jiu3	bu4 jiu3	False	前	root	right	only_bc_word
 前儿个	前儿个_qian2 r5 ge5	qian2 r5 ge5	compound_of	前儿	前儿_qian2 r5	qian2 r5	False	个	bound_root	left	only_ab_word
@@ -7014,7 +7022,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 受保人	受保人_shou4 bao3 ren2	shou4 bao3 ren2	compound_of	保人	保人_#AMBIGUOUS	#AMBIGUOUS	True	受	root	right	only_bc_word
 受冷落	受冷落_shou4 leng3 luo4	shou4 leng3 luo4	compound_of	冷落	冷落_#AMBIGUOUS	#AMBIGUOUS	True	受	root	right	only_bc_word
 受害者	受害者_shou4 hai4 zhe3	shou4 hai4 zhe3	derived_from	受害	受害_shou4 hai4	shou4 hai4	False	者	suffix	left	affix_suffix
-受得了	受得了_shou4 de5 liao3	shou4 de5 liao3	compound_of	得了	得了_#AMBIGUOUS	#AMBIGUOUS	True	受	root	right	only_bc_word
+受得了	受得了_shou4 de5 liao3	shou4 de5 liao3	derived_from	受得	受得_shou4 de5	shou4 de5	False	了	complement	left	potential_complement
 受托人	受托人_shou4 tuo1 ren2	shou4 tuo1 ren2	compound_of	受托	受托_#AMBIGUOUS	#AMBIGUOUS	True	人	root	left	only_ab_word
 受托者	受托者_shou4 tuo1 zhe3	shou4 tuo1 zhe3	derived_from	受托	受托_#AMBIGUOUS	#AMBIGUOUS	True	者	suffix	left	affix_suffix
 受支配	受支配_shou4 zhi1 pei4	shou4 zhi1 pei4	compound_of	支配	支配_#AMBIGUOUS	#AMBIGUOUS	True	受	root	right	only_bc_word
@@ -7188,8 +7196,9 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 吃大户	吃大户_chi1 da4 hu4	chi1 da4 hu4	compound_of	大户	大户_da4 hu4	da4 hu4	False	吃	root	right	only_bc_word
 吃大项	吃大项_chi1 da4 xiang4	chi1 da4 xiang4	compound_of	大项	大项_da4 xiang4	da4 xiang4	False	吃	root	right	only_bc_word
 吃小灶	吃小灶_chi1 xiao3 zao4	chi1 xiao3 zao4	compound_of	小灶	小灶_#AMBIGUOUS	#AMBIGUOUS	True	吃	root	right	only_bc_word
-吃得住	吃得住_chi1 de5 zhu4	chi1 de5 zhu4	compound_of	吃得	吃得_#AMBIGUOUS	#AMBIGUOUS	True	住	root	left	only_ab_word
-吃得消	吃得消_chi1 de5 xiao1	chi1 de5 xiao1	compound_of	吃得	吃得_#AMBIGUOUS	#AMBIGUOUS	True	消	root	left	only_ab_word
+吃得住	吃得住_chi1 de5 zhu4	chi1 de5 zhu4	derived_from	吃得	吃得_#AMBIGUOUS	#AMBIGUOUS	True	住	complement	left	potential_complement
+吃得来	吃得来_chi1 de5 lai2	chi1 de5 lai2	derived_from	吃得	吃得_#AMBIGUOUS	#AMBIGUOUS	True	来	complement	left	potential_complement
+吃得消	吃得消_chi1 de5 xiao1	chi1 de5 xiao1	derived_from	吃得	吃得_#AMBIGUOUS	#AMBIGUOUS	True	消	complement	left	potential_complement
 吃拜拜	吃拜拜_chi1 bai4 bai4	chi1 bai4 bai4	compound_of	拜拜	拜拜_bai2 bai2 / bai4 bai5	bai2 bai2 / bai4 bai5	False	吃	root	right	multichar_protection_right
 吃排头	吃排头_chi1 pai2 tou5	chi1 pai2 tou5	compound_of	排头	排头_#AMBIGUOUS	#AMBIGUOUS	True	吃	root	right	only_bc_word
 吃烧饼	吃烧饼_chi1 shao1 bing3	chi1 shao1 bing3	compound_of	烧饼	烧饼_#AMBIGUOUS	#AMBIGUOUS	True	吃	root	right	only_bc_word
@@ -7215,6 +7224,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 合同法	合同法_he2 tong5 fa3	he2 tong5 fa3	compound_of	合同	合同_he2 tong5	he2 tong5	False	法	bound_root	left	only_ab_word
 合子饼	合子饼_he2 zi5 bing3	he2 zi5 bing3	compound_of	合子	合子_#AMBIGUOUS	#AMBIGUOUS	True	饼	root	left	only_ab_word
 合并症	合并症_he2 bing4 zheng4	he2 bing4 zheng4	compound_of	合并	合并_#AMBIGUOUS	#AMBIGUOUS	True	症	bound_root	left	only_ab_word
+合得著	合得著_he2 de5 zhao2	he2 de5 zhao2	derived_from	合得	合得_he2 de5	he2 de5	False	著	complement	left	potential_complement
 合成乳	合成乳_he2 cheng2 ru3	he2 cheng2 ru3	compound_of	合成	合成_#AMBIGUOUS	#AMBIGUOUS	True	乳	bound_root	left	only_ab_word
 合成物	合成物_he2 cheng2 wu4	he2 cheng2 wu4	compound_of	合成	合成_#AMBIGUOUS	#AMBIGUOUS	True	物	bound_root	left	only_ab_word
 合成皮	合成皮_he2 cheng2 pi2	he2 cheng2 pi2	compound_of	合成	合成_#AMBIGUOUS	#AMBIGUOUS	True	皮	bound_root	left	only_ab_word
@@ -7245,7 +7255,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 吊衣架	吊衣架_diao4 yi1 jia4	diao4 yi1 jia4	compound_of	衣架	衣架_yi1 jia4	yi1 jia4	False	吊	root	right	only_bc_word
 吊袜带	吊袜带_diao4 wa4 dai4	diao4 wa4 dai4	compound_of	袜带	袜带_wa4 dai4	wa4 dai4	False	吊	root	right	only_bc_word
 吊钢丝	吊钢丝_diao4 gang1 si1	diao4 gang1 si1	compound_of	钢丝	钢丝_gang1 si1	gang1 si1	False	吊	root	right	only_bc_word
-同一挂	同一挂_tong2 yi1 gua4	tong2 yi1 gua4	compound_of	同一	同一_tong2 yi1	tong2 yi1	False	挂	root	left	only_ab_word
 同义字	同义字_tong2 yi4 zi4	tong2 yi4 zi4	compound_of	同义	同义_#AMBIGUOUS	#AMBIGUOUS	True	字	root	left	only_ab_word
 同位角	同位角_tong2 wei4 jiao3	tong2 wei4 jiao3	compound_of	同位	同位_tong2 wei4	tong2 wei4	False	角	bound_root	left	only_ab_word
 同余式	同余式_tong2 yu2 shi4	tong2 yu2 shi4	compound_of	同余	同余_#AMBIGUOUS	#AMBIGUOUS	True	式	bound_root	left	only_ab_word
@@ -7312,6 +7321,8 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 听墙根	听墙根_ting1 qiang2 gen1	ting1 qiang2 gen1	compound_of	墙根	墙根_qiang2 gen1	qiang2 gen1	False	听	root	right	only_bc_word
 听墙根儿	听墙根儿_ting1 qiang2 gen1 r5	ting1 qiang2 gen1 r5	derived_from	听墙根	听墙根_ting1 qiang2 gen1	ting1 qiang2 gen1	False	儿	suffix	left	affix_suffix_len4
 听审会	听审会_ting1 shen3 hui4	ting1 shen3 hui4	compound_of	听审	听审_#AMBIGUOUS	#AMBIGUOUS	True	会	bound_root	left	only_ab_word
+听得懂	听得懂_ting1 de5 dong3	ting1 de5 dong3	derived_from	听得	听得_ting1 de5	ting1 de5	False	懂	complement	left	potential_complement
+听得见	听得见_ting1 de5 jian4	ting1 de5 jian4	derived_from	听得	听得_ting1 de5	ting1 de5	False	见	complement	left	potential_complement
 听诊器	听诊器_ting1 zhen3 qi4	ting1 zhen3 qi4	compound_of	听诊	听诊_ting1 zhen3	ting1 zhen3	False	器	bound_root	left	only_ab_word
 听骨链	听骨链_ting1 gu3 lian4	ting1 gu3 lian4	compound_of	听骨	听骨_ting1 gu3	ting1 gu3	False	链	root	left	only_ab_word
 启动区	启动区_qi3 dong4 qu1	qi3 dong4 qu1	compound_of	启动	启动_#AMBIGUOUS	#AMBIGUOUS	True	区	root	left	only_ab_word
@@ -7375,7 +7386,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 咀嚼肌	咀嚼肌_ju3 jue2 ji1	ju3 jue2 ji1	compound_of	咀嚼	咀嚼_#AMBIGUOUS	#AMBIGUOUS	True	肌	bound_root	left	only_ab_word
 和合僧	和合僧_he2 he2 seng1	he2 he2 seng1	compound_of	和合	和合_#AMBIGUOUS	#AMBIGUOUS	True	僧	bound_root	left	only_ab_word
 和平鸟	和平鸟_he2 ping2 niao3	he2 ping2 niao3	compound_of	和平	和平_#AMBIGUOUS	#AMBIGUOUS	True	鸟	root	left	only_ab_word
-和得来	和得来_he2 de5 lai2	he2 de5 lai2	compound_of	得来	得来_#AMBIGUOUS	#AMBIGUOUS	True	和	bound_root	right	only_bc_word
+和得来	和得来_he2 de5 lai2	he2 de5 lai2	derived_from	和得	和得_he2 de5	he2 de5	False	来	complement	left	potential_complement
 和稀泥	和稀泥_huo4 xi1 ni2	huo4 xi1 ni2	compound_of	稀泥	稀泥_#AMBIGUOUS	#AMBIGUOUS	True	和	bound_root	right	only_bc_word
 和解费	和解费_he2 jie3 fei4	he2 jie3 fei4	compound_of	和解	和解_#AMBIGUOUS	#AMBIGUOUS	True	费	root	left	only_ab_word
 和谐性	和谐性_he2 xie2 xing4	he2 xie2 xing4	derived_from	和谐	和谐_#AMBIGUOUS	#AMBIGUOUS	True	性	suffix	left	affix_suffix
@@ -7418,7 +7429,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 哥俩好	哥俩好_ge1 lia3 hao3	ge1 lia3 hao3	compound_of	哥俩	哥俩_ge1 lia3	ge1 lia3	False	好	root	left	only_ab_word
 哥儿俩	哥儿俩_ge1 r5 lia3	ge1 r5 lia3	compound_of	哥儿	哥儿_ge1 r5	ge1 r5	False	俩	bound_root	left	only_ab_word
 哨子声	哨子声_shao4 zi5 sheng1	shao4 zi5 sheng1	compound_of	哨子	哨子_shao4 zi5	shao4 zi5	False	声	bound_root	left	only_ab_word
-哪一个	哪一个_na3 yi1 ge5	na3 yi1 ge5	compound_of	一个	一个_#AMBIGUOUS	#AMBIGUOUS	True	哪	bound_root	right	only_bc_word
 哭秋风	哭秋风_ku1 qiu1 feng1	ku1 qiu1 feng1	compound_of	秋风	秋风_#AMBIGUOUS	#AMBIGUOUS	True	哭	root	right	only_bc_word
 哮喘病	哮喘病_xiao4 chuan3 bing4	xiao4 chuan3 bing4	compound_of	哮喘	哮喘_#AMBIGUOUS	#AMBIGUOUS	True	病	root	left	only_ab_word
 哲人石	哲人石_zhe2 ren2 shi2	zhe2 ren2 shi2	compound_of	哲人	哲人_zhe2 ren2	zhe2 ren2	False	石	bound_root	left	only_ab_word
@@ -7729,6 +7739,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 堑壕战	堑壕战_qian4 hao2 zhan4	qian4 hao2 zhan4	compound_of	堑壕	堑壕_qian4 hao2	qian4 hao2	False	战	bound_root	left	only_ab_word
 堡垒机	堡垒机_bao3 lei3 ji1	bao3 lei3 ji1	compound_of	堡垒	堡垒_bao3 lei3	bao3 lei3	False	机	bound_root	left	only_ab_word
 堵塞费	堵塞费_du3 se4 fei4	du3 se4 fei4	compound_of	堵塞	堵塞_#AMBIGUOUS	#AMBIGUOUS	True	费	root	left	only_ab_word
+堵得慌	堵得慌_du3 de5 huang1	du3 de5 huang1	derived_from	堵得	堵得_du3 de5	du3 de5	False	慌	complement	left	potential_complement
 塑料王	塑料王_su4 liao4 wang2	su4 liao4 wang2	compound_of	塑料	塑料_su4 liao4	su4 liao4	False	王	bound_root	left	only_ab_word
 塑胶袋	塑胶袋_su4 jiao1 dai4	su4 jiao1 dai4	compound_of	塑胶	塑胶_su4 jiao1	su4 jiao1	False	袋	root	left	only_ab_word
 塑胶车	塑胶车_su4 jiao1 che1	su4 jiao1 che1	compound_of	塑胶	塑胶_su4 jiao1	su4 jiao1	False	车	root	left	only_ab_word
@@ -7860,7 +7871,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 多工器	多工器_duo1 gong1 qi4	duo1 gong1 qi4	compound_of	多工	多工_#AMBIGUOUS	#AMBIGUOUS	True	器	bound_root	left	only_ab_word
 多平台	多平台_duo1 ping2 tai2	duo1 ping2 tai2	compound_of	平台	平台_ping2 tai2	ping2 tai2	False	多	root	right	only_bc_word
 多年生	多年生_duo1 nian2 sheng1	duo1 nian2 sheng1	compound_of	多年	多年_duo1 nian2	duo1 nian2	False	生	root	left	only_ab_word
-多得是	多得是_duo1 de5 shi4	duo1 de5 shi4	compound_of	多得	多得_#AMBIGUOUS	#AMBIGUOUS	True	是	root	left	only_ab_word
 多数党	多数党_duo1 shu4 dang3	duo1 shu4 dang3	compound_of	多数	多数_#AMBIGUOUS	#AMBIGUOUS	True	党	root	left	only_ab_word
 多数决	多数决_duo1 shu4 jue2	duo1 shu4 jue2	compound_of	多数	多数_#AMBIGUOUS	#AMBIGUOUS	True	决	bound_root	left	only_ab_word
 多早晚	多早晚_duo1 zao3 wan3	duo1 zao3 wan3	compound_of	早晚	早晚_#AMBIGUOUS	#AMBIGUOUS	True	多	root	right	only_bc_word
@@ -7901,7 +7911,8 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 够交情	够交情_gou4 jiao1 qing2	gou4 jiao1 qing2	compound_of	交情	交情_#AMBIGUOUS	#AMBIGUOUS	True	够	root	right	only_bc_word
 够分量	够分量_gou4 fen4 liang4	gou4 fen4 liang4	compound_of	分量	分量_fen1 liang4 / fen4 liang4 / fen4 liang5	fen1 liang4 / fen4 liang4 / fen4 liang5	False	够	root	right	only_bc_word
 够受的	够受的_gou4 shou4 de5	gou4 shou4 de5	compound_of	够受	够受_gou4 shou4	gou4 shou4	False	的	bound_root	left	only_ab_word
-够得着	够得着_gou4 de5 zhao2	gou4 de5 zhao2	compound_of	得着	得着_de2 zhao2	de2 zhao2	False	够	root	right	only_bc_word
+够得上	够得上_gou4 de5 shang4	gou4 de5 shang4	derived_from	够得	够得_gou4 de5	gou4 de5	False	上	complement	left	potential_complement
+够得着	够得着_gou4 de5 zhao2	gou4 de5 zhao2	derived_from	够得	够得_gou4 de5	gou4 de5	False	着	complement	left	potential_complement
 够情调	够情调_gou4 qing2 diao4	gou4 qing2 diao4	compound_of	情调	情调_qing2 diao4	qing2 diao4	False	够	root	right	only_bc_word
 够朋友	够朋友_gou4 peng2 you5	gou4 peng2 you5	compound_of	朋友	朋友_peng2 you5 / peng2 you3	peng2 you5 / peng2 you3	False	够	root	right	only_bc_word
 够过儿	够过儿_gou4 guo4 r5	gou4 guo4 r5	compound_of	过儿	过儿_guo4 r5	guo4 r5	False	够	root	right	only_bc_word
@@ -8233,7 +8244,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 奶膀子	奶膀子_nai3 pang1 zi5	nai3 pang1 zi5	compound_of	膀子	膀子_bang3 zi5	bang3 zi5	False	奶	bound_root	right	only_bc_word
 奶黄包	奶黄包_nai3 huang2 bao1	nai3 huang2 bao1	compound_of	奶黄	奶黄_nai3 huang2	nai3 huang2	False	包	root	left	only_ab_word
 她经济	她经济_ta1 jing1 ji4	ta1 jing1 ji4	compound_of	经济	经济_jing1 ji4	jing1 ji4	False	她	root	right	only_bc_word
-好一阵	好一阵_hao3 yi1 zhen4	hao3 yi1 zhen4	compound_of	一阵	一阵_#AMBIGUOUS	#AMBIGUOUS	True	好	root	right	only_bc_word
 好买卖	好买卖_hao3 mai3 mai4	hao3 mai3 mai4	compound_of	买卖	买卖_#AMBIGUOUS	#AMBIGUOUS	True	好	root	right	only_bc_word
 好事者	好事者_hao4 shi4 zhe3	hao4 shi4 zhe3	derived_from	好事	好事_hao3 shi4 / hao4 shi4	hao3 shi4 / hao4 shi4	False	者	suffix	left	affix_suffix
 好兄弟	好兄弟_hao3 xiong1 di4	hao3 xiong1 di4	compound_of	兄弟	兄弟_xiong1 di4	xiong1 di4	False	好	root	right	only_bc_word
@@ -8540,7 +8550,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 对对胡	对对胡_dui4 dui4 hu2	dui4 dui4 hu2	compound_of	对对	对对_#AMBIGUOUS	#AMBIGUOUS	True	胡	bound_root	left	only_ab_word
 对工儿	对工儿_dui4 gong1 r5	dui4 gong1 r5	derived_from	对工	对工_dui4 gong1	dui4 gong1	False	儿	suffix	left	affix_suffix
 对应词	对应词_dui4 ying4 ci2	dui4 ying4 ci2	compound_of	对应	对应_#AMBIGUOUS	#AMBIGUOUS	True	词	root	left	only_ab_word
-对得起	对得起_dui4 de5 qi3	dui4 de5 qi3	compound_of	得起	得起_#AMBIGUOUS	#AMBIGUOUS	True	对	root	right	only_bc_word
+对得起	对得起_dui4 de5 qi3	dui4 de5 qi3	derived_from	对得	对得_dui4 de5	dui4 de5	False	起	complement	left	potential_complement
 对心儿	对心儿_dui4 xin1 r5	dui4 xin1 r5	derived_from	对心	对心_#AMBIGUOUS	#AMBIGUOUS	True	儿	suffix	left	affix_suffix
 对抗者	对抗者_dui4 kang4 zhe3	dui4 kang4 zhe3	derived_from	对抗	对抗_#AMBIGUOUS	#AMBIGUOUS	True	者	suffix	left	affix_suffix
 对抗赛	对抗赛_dui4 kang4 sai4	dui4 kang4 sai4	compound_of	对抗	对抗_#AMBIGUOUS	#AMBIGUOUS	True	赛	bound_root	left	only_ab_word
@@ -8856,9 +8866,8 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 巧当儿	巧当儿_qiao3 dang1 r5	qiao3 dang1 r5	compound_of	当儿	当儿_#AMBIGUOUS	#AMBIGUOUS	True	巧	root	right	only_bc_word
 巨人症	巨人症_ju4 ren2 zheng4	ju4 ren2 zheng4	compound_of	巨人	巨人_#AMBIGUOUS	#AMBIGUOUS	True	症	bound_root	left	only_ab_word
 巨人观	巨人观_ju4 ren2 guan1	ju4 ren2 guan1	compound_of	巨人	巨人_#AMBIGUOUS	#AMBIGUOUS	True	观	bound_root	left	only_ab_word
-差一点	差一点_cha4 yi1 dian3	cha4 yi1 dian3	compound_of	一点	一点_#AMBIGUOUS	#AMBIGUOUS	True	差	bound_root	right	only_bc_word
-差一点儿	差一点儿_cha4 yi1 dian3 r5	cha4 yi1 dian3 r5	derived_from	差一点	差一点_cha4 yi1 dian3	cha4 yi1 dian3	False	儿	suffix	left	affix_suffix_len4
 差异法	差异法_cha1 yi4 fa3	cha1 yi4 fa3	compound_of	差异	差异_cha1 yi4	cha1 yi4	False	法	bound_root	left	only_ab_word
+差得多	差得多_cha4 de5 duo1	cha4 de5 duo1	derived_from	差得	差得_cha4 de5	cha4 de5	False	多	complement	left	potential_complement
 已成形	已成形_yi3 cheng2 xing2	yi3 cheng2 xing2	compound_of	成形	成形_#AMBIGUOUS	#AMBIGUOUS	True	已	root	right	only_bc_word
 已知数	已知数_yi3 zhi1 shu4	yi3 zhi1 shu4	compound_of	已知	已知_#AMBIGUOUS	#AMBIGUOUS	True	数	bound_root	left	only_ab_word
 巴哥犬	巴哥犬_ba1 ge1 quan3	ba1 ge1 quan3	compound_of	巴哥	巴哥_ba1 ge1	ba1 ge1	False	犬	root	left	only_ab_word
@@ -8915,8 +8924,8 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 干事长	干事长_gan4 shi5 zhang3	gan4 shi5 zhang3	compound_of	干事	干事_#AMBIGUOUS	#AMBIGUOUS	True	长	root	left	only_ab_word
 干刻版	干刻版_gan1 ke4 ban3	gan1 ke4 ban3	compound_of	刻版	刻版_#AMBIGUOUS	#AMBIGUOUS	True	干	bound_root	right	only_bc_word
 干妹妹	干妹妹_gan1 mei4 mei5	gan1 mei4 mei5	compound_of	妹妹	妹妹_mei4 mei5	mei4 mei5	False	干	bound_root	right	only_bc_word
-干得了	干得了_gan4 de5 liao3	gan4 de5 liao3	compound_of	得了	得了_#AMBIGUOUS	#AMBIGUOUS	True	干	bound_root	right	only_bc_word
-干得来	干得来_gan4 de5 lai2	gan4 de5 lai2	compound_of	得来	得来_#AMBIGUOUS	#AMBIGUOUS	True	干	bound_root	right	only_bc_word
+干得了	干得了_gan4 de5 liao3	gan4 de5 liao3	derived_from	干得	干得_gan4 de5	gan4 de5	False	了	complement	left	potential_complement
+干得来	干得来_gan4 de5 lai2	gan4 de5 lai2	derived_from	干得	干得_gan4 de5	gan4 de5	False	来	complement	left	potential_complement
 干打雷	干打雷_gan1 da3 lei2	gan1 da3 lei2	compound_of	打雷	打雷_#AMBIGUOUS	#AMBIGUOUS	True	干	bound_root	right	only_bc_word
 干旱土	干旱土_gan1 han4 tu3	gan1 han4 tu3	compound_of	干旱	干旱_#AMBIGUOUS	#AMBIGUOUS	True	土	root	left	only_ab_word
 干涉仪	干涉仪_gan1 she4 yi2	gan1 she4 yi2	compound_of	干涉	干涉_#AMBIGUOUS	#AMBIGUOUS	True	仪	bound_root	left	only_ab_word
@@ -9233,6 +9242,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 心音图	心音图_xin1 yin1 tu2	xin1 yin1 tu2	compound_of	心音	心音_xin1 yin1	xin1 yin1	False	图	bound_root	left	only_ab_word
 必修科	必修科_bi4 xiu1 ke1	bi4 xiu1 ke1	compound_of	必修	必修_#AMBIGUOUS	#AMBIGUOUS	True	科	bound_root	left	only_ab_word
 必要性	必要性_bi4 yao4 xing4	bi4 yao4 xing4	derived_from	必要	必要_#AMBIGUOUS	#AMBIGUOUS	True	性	suffix	left	affix_suffix
+忍得住	忍得住_ren3 de5 zhu4	ren3 de5 zhu4	derived_from	忍得	忍得_ren3 de5	ren3 de5	False	住	complement	left	potential_complement
 志愿书	志愿书_zhi4 yuan4 shu1	zhi4 yuan4 shu1	compound_of	志愿	志愿_#AMBIGUOUS	#AMBIGUOUS	True	书	bound_root	left	only_ab_word
 志愿兵	志愿兵_zhi4 yuan4 bing1	zhi4 yuan4 bing1	compound_of	志愿	志愿_#AMBIGUOUS	#AMBIGUOUS	True	兵	bound_root	left	only_ab_word
 志愿军	志愿军_zhi4 yuan4 jun1	zhi4 yuan4 jun1	compound_of	志愿	志愿_#AMBIGUOUS	#AMBIGUOUS	True	军	root	left	only_ab_word
@@ -9375,6 +9385,8 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 惩罚性	惩罚性_cheng2 fa2 xing4	cheng2 fa2 xing4	derived_from	惩罚	惩罚_#AMBIGUOUS	#AMBIGUOUS	True	性	suffix	left	affix_suffix
 惯性系	惯性系_guan4 xing4 xi4	guan4 xing4 xi4	compound_of	惯性	惯性_guan4 xing4	guan4 xing4	False	系	bound_root	left	only_ab_word
 想当然	想当然_xiang3 dang1 ran2	xiang3 dang1 ran2	compound_of	当然	当然_#AMBIGUOUS	#AMBIGUOUS	True	想	root	right	only_bc_word
+想得开	想得开_xiang3 de5 kai1	xiang3 de5 kai1	derived_from	想得	想得_xiang3 de5	xiang3 de5	False	开	complement	left	potential_complement
+想得美	想得美_xiang3 de5 mei3	xiang3 de5 mei3	derived_from	想得	想得_xiang3 de5	xiang3 de5	False	美	complement	left	potential_complement
 想碴儿	想碴儿_xiang3 cha2 r5	xiang3 cha2 r5	compound_of	碴儿	碴儿_cha2 r5	cha2 r5	False	想	root	right	only_bc_word
 惹乱子	惹乱子_re3 luan4 zi5	re3 luan4 zi5	compound_of	乱子	乱子_luan4 zi5	luan4 zi5	False	惹	root	right	only_bc_word
 惹人厌	惹人厌_re3 ren2 yan4	re3 ren2 yan4	compound_of	惹人	惹人_#AMBIGUOUS	#AMBIGUOUS	True	厌	bound_root	left	only_ab_word
@@ -9460,6 +9472,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 戳不住	戳不住_chuo1 bu5 zhu4	chuo1 bu5 zhu4	compound_of	不住	不住_#AMBIGUOUS	#AMBIGUOUS	True	戳	root	right	only_bc_word
 戳个儿	戳个儿_chuo1 ge4 r5	chuo1 ge4 r5	compound_of	个儿	个儿_ge4 r5	ge4 r5	False	戳	root	right	only_bc_word
 戳份儿	戳份儿_chuo1 fen4 r5	chuo1 fen4 r5	compound_of	份儿	份儿_fen4 r5	fen4 r5	False	戳	root	right	only_bc_word
+戳得住	戳得住_chuo1 de5 zhu4	chuo1 de5 zhu4	derived_from	戳得	戳得_chuo1 de5	chuo1 de5	False	住	complement	left	potential_complement
 戳痛点	戳痛点_chuo1 tong4 dian3	chuo1 tong4 dian3	compound_of	痛点	痛点_#AMBIGUOUS	#AMBIGUOUS	True	戳	root	right	only_bc_word
 戳脊梁	戳脊梁_chuo1 ji3 liang5	chuo1 ji3 liang5	compound_of	脊梁	脊梁_ji3 liang2 / ji3 liang5	ji3 liang2 / ji3 liang5	False	戳	root	right	only_bc_word
 戴菊鸟	戴菊鸟_dai4 ju2 niao3	dai4 ju2 niao3	compound_of	戴菊	戴菊_dai4 ju2	dai4 ju2	False	鸟	root	left	only_ab_word
@@ -9958,15 +9971,14 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 拼起来	拼起来_pin1 qi5 lai5	pin1 qi5 lai5	compound_of	起来	起来_qi3 lai5 / qi5 lai5 / qi3 lai2	qi3 lai5 / qi5 lai5 / qi3 lai2	False	拼	root	right	only_bc_word
 拾破烂	拾破烂_shi2 po4 lan4	shi2 po4 lan4	compound_of	破烂	破烂_#AMBIGUOUS	#AMBIGUOUS	True	拾	bound_root	right	only_bc_word
 拾遗记	拾遗记_shi2 yi2 ji4	shi2 yi2 ji4	compound_of	拾遗	拾遗_#AMBIGUOUS	#AMBIGUOUS	True	记	bound_root	left	only_ab_word
-拿一把	拿一把_na2 yi1 ba3	na2 yi1 ba3	compound_of	一把	一把_#AMBIGUOUS	#AMBIGUOUS	True	拿	root	right	only_bc_word
-拿一血	拿一血_na2 yi1 xue4	na2 yi1 xue4	compound_of	一血	一血_yi1 xue4	yi1 xue4	False	拿	root	right	only_bc_word
 拿不了	拿不了_na2 bu4 liao3	na2 bu4 liao3	compound_of	不了	不了_#AMBIGUOUS	#AMBIGUOUS	True	拿	root	right	only_bc_word
 拿不准	拿不准_na2 bu4 zhun3	na2 bu4 zhun3	compound_of	不准	不准_#AMBIGUOUS	#AMBIGUOUS	True	拿	root	right	only_bc_word
 拿不动	拿不动_na2 bu5 dong4	na2 bu5 dong4	compound_of	不动	不动_#AMBIGUOUS	#AMBIGUOUS	True	拿	root	right	only_bc_word
 拿不定	拿不定_na2 bu4 ding4	na2 bu4 ding4	compound_of	不定	不定_#AMBIGUOUS	#AMBIGUOUS	True	拿	root	right	only_bc_word
 拿主意	拿主意_na2 zhu3 yi5	na2 zhu3 yi5	compound_of	主意	主意_zhu3 yi5 / zhu3 yi4	zhu3 yi5 / zhu3 yi4	False	拿	root	right	only_bc_word
 拿大顶	拿大顶_na2 da4 ding3	na2 da4 ding3	compound_of	拿大	拿大_#AMBIGUOUS	#AMBIGUOUS	True	顶	root	left	only_ab_word
-拿得起	拿得起_na2 de5 qi3	na2 de5 qi3	compound_of	得起	得起_#AMBIGUOUS	#AMBIGUOUS	True	拿	root	right	only_bc_word
+拿得住	拿得住_na2 de5 zhu4	na2 de5 zhu4	derived_from	拿得	拿得_na2 de5	na2 de5	False	住	complement	left	potential_complement
+拿得起	拿得起_na2 de5 qi3	na2 de5 qi3	derived_from	拿得	拿得_na2 de5	na2 de5	False	起	complement	left	potential_complement
 拿手菜	拿手菜_na2 shou3 cai4	na2 shou3 cai4	compound_of	拿手	拿手_#AMBIGUOUS	#AMBIGUOUS	True	菜	root	left	only_ab_word
 拿枪杆	拿枪杆_na2 qiang1 gan3	na2 qiang1 gan3	compound_of	枪杆	枪杆_qiang1 gan3	qiang1 gan3	False	拿	root	right	only_bc_word
 拿架子	拿架子_na2 jia4 zi5	na2 jia4 zi5	compound_of	架子	架子_jia4 zi5	jia4 zi5	False	拿	root	right	only_bc_word
@@ -10057,8 +10069,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 捐血者	捐血者_juan1 xue4 zhe3	juan1 xue4 zhe3	derived_from	捐血	捐血_#AMBIGUOUS	#AMBIGUOUS	True	者	suffix	left	affix_suffix
 捕鱼权	捕鱼权_bu3 yu2 quan2	bu3 yu2 quan2	compound_of	捕鱼	捕鱼_#AMBIGUOUS	#AMBIGUOUS	True	权	bound_root	left	only_ab_word
 捕鲸船	捕鲸船_bu3 jing1 chuan2	bu3 jing1 chuan2	compound_of	捕鲸	捕鲸_#AMBIGUOUS	#AMBIGUOUS	True	船	root	left	only_ab_word
-捞一把	捞一把_lao1 yi1 ba3	lao1 yi1 ba3	compound_of	一把	一把_#AMBIGUOUS	#AMBIGUOUS	True	捞	bound_root	right	only_bc_word
-捞一票	捞一票_lao1 yi1 piao4	lao1 yi1 piao4	compound_of	一票	一票_#AMBIGUOUS	#AMBIGUOUS	True	捞	bound_root	right	only_bc_word
 捞外快	捞外快_lao1 wai4 kuai4	lao1 wai4 kuai4	compound_of	外快	外快_#AMBIGUOUS	#AMBIGUOUS	True	捞	bound_root	right	only_bc_word
 捞油水	捞油水_lao1 you2 shui3 / lao1 you2 shui5	lao1 you2 shui3	compound_of	油水	油水_you2 shui3	you2 shui3	False	捞	bound_root	right	only_bc_word
 捞稻草	捞稻草_lao1 dao4 cao3	lao1 dao4 cao3	compound_of	稻草	稻草_#AMBIGUOUS	#AMBIGUOUS	True	捞	bound_root	right	only_bc_word
@@ -10173,7 +10183,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 提词器	提词器_ti2 ci2 qi4	ti2 ci2 qi4	compound_of	提词	提词_ti2 ci2	ti2 ci2	False	器	bound_root	left	only_ab_word
 提货单	提货单_ti2 huo4 dan1	ti2 huo4 dan1	compound_of	提货	提货_#AMBIGUOUS	#AMBIGUOUS	True	单	bound_root	left	only_ab_word
 提醒物	提醒物_ti2 xing3 wu4	ti2 xing3 wu4	compound_of	提醒	提醒_ti2 xing3	ti2 xing3	False	物	bound_root	left	only_ab_word
-插一脚	插一脚_cha1 yi1 jiao3	cha1 yi1 jiao3	compound_of	一脚	一脚_#AMBIGUOUS	#AMBIGUOUS	True	插	root	right	only_bc_word
 插入语	插入语_cha1 ru4 yu3	cha1 ru4 yu3	compound_of	插入	插入_#AMBIGUOUS	#AMBIGUOUS	True	语	bound_root	left	only_ab_word
 插卡式	插卡式_cha1 ka3 shi4	cha1 ka3 shi4	compound_of	卡式	卡式_ka3 shi4	ka3 shi4	False	插	root	right	multichar_protection_right
 插座板	插座板_cha1 zuo4 ban3	cha1 zuo4 ban3	compound_of	插座	插座_#AMBIGUOUS	#AMBIGUOUS	True	板	bound_root	left	only_ab_word
@@ -10197,6 +10206,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 搀扶婆	搀扶婆_chan1 fu2 po2	chan1 fu2 po2	compound_of	搀扶	搀扶_#AMBIGUOUS	#AMBIGUOUS	True	婆	bound_root	left	only_ab_word
 搁不下	搁不下_ge1 bu4 xia4	ge1 bu4 xia4	compound_of	不下	不下_#AMBIGUOUS	#AMBIGUOUS	True	搁	root	right	only_bc_word
 搁不住	搁不住_ge1 bu4 zhu4	ge1 bu4 zhu4	compound_of	不住	不住_#AMBIGUOUS	#AMBIGUOUS	True	搁	root	right	only_bc_word
+搁得住	搁得住_ge1 de5 zhu4	ge1 de5 zhu4	derived_from	搁得	搁得_ge1 de5	ge1 de5	False	住	complement	left	potential_complement
 搁脚板	搁脚板_ge1 jiao3 ban3	ge1 jiao3 ban3	compound_of	脚板	脚板_jiao3 ban3	jiao3 ban3	False	搁	root	right	only_bc_word
 搂包儿	搂包儿_lou1 bao1 r5	lou1 bao1 r5	compound_of	包儿	包儿_#AMBIGUOUS	#AMBIGUOUS	True	搂	root	right	only_bc_word
 搂衣裳	搂衣裳_lou1 yi1 shang5	lou1 yi1 shang5	compound_of	衣裳	衣裳_yi1 shang5	yi1 shang5	False	搂	root	right	multichar_protection_right
@@ -10271,7 +10281,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 摩诃罗	摩诃罗_mo2 he1 luo2	mo2 he1 luo2	compound_of	摩诃	摩诃_mo2 he1	mo2 he1	False	罗	bound_root	left	multichar_protection_left
 摸不清	摸不清_mo1 bu4 qing1	mo1 bu4 qing1	compound_of	不清	不清_#AMBIGUOUS	#AMBIGUOUS	True	摸	root	right	only_bc_word
 摸不着	摸不着_mo1 bu5 zhao2	mo1 bu5 zhao2	compound_of	不着	不着_#AMBIGUOUS	#AMBIGUOUS	True	摸	root	right	only_bc_word
-摸得着	摸得着_mo1 de5 zhao2	mo1 de5 zhao2	compound_of	得着	得着_de2 zhao2	de2 zhao2	False	摸	root	right	only_bc_word
+摸得着	摸得着_mo1 de5 zhao2	mo1 de5 zhao2	derived_from	摸得	摸得_mo1 de5	mo1 de5	False	着	complement	left	potential_complement
 摸气候	摸气候_mo1 qi4 hou4	mo1 qi4 hou4	compound_of	气候	气候_qi4 hou4	qi4 hou4	False	摸	root	right	only_bc_word
 摸鱼公	摸鱼公_mo1 yu2 gong1	mo1 yu2 gong1	compound_of	摸鱼	摸鱼_#AMBIGUOUS	#AMBIGUOUS	True	公	bound_root	left	only_ab_word
 撂地帮	撂地帮_liao4 di4 bang1	liao4 di4 bang1	compound_of	撂地	撂地_#AMBIGUOUS	#AMBIGUOUS	True	帮	root	left	only_ab_word
@@ -10279,6 +10289,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 撇油儿	撇油儿_pie1 you2 r5	pie1 you2 r5	derived_from	撇油	撇油_pie1 you2	pie1 you2	False	儿	suffix	left	affix_suffix
 撑场面	撑场面_cheng1 chang3 mian4 / cheng1 chang2 mian4	cheng1 chang3 mian4	compound_of	场面	场面_chang3 mian4 / chang2 mian4	chang3 mian4 / chang2 mian4	False	撑	root	right	only_bc_word
 撑市面	撑市面_cheng1 shi4 mian4	cheng1 shi4 mian4	compound_of	市面	市面_shi4 mian4	shi4 mian4	False	撑	root	right	only_bc_word
+撑得住	撑得住_cheng1 de5 zhu4	cheng1 de5 zhu4	derived_from	撑得	撑得_cheng1 de5	cheng1 de5	False	住	complement	left	potential_complement
 撑旱船	撑旱船_cheng1 han4 chuan2	cheng1 han4 chuan2	compound_of	旱船	旱船_han4 chuan2	han4 chuan2	False	撑	root	right	only_bc_word
 撑门面	撑门面_cheng1 men2 mian4	cheng1 men2 mian4	compound_of	门面	门面_men2 mian5 / men2 mian4	men2 mian5 / men2 mian4	False	撑	root	right	only_bc_word
 撒巴掌	撒巴掌_sa1 ba1 zhang3	sa1 ba1 zhang3	compound_of	巴掌	巴掌_ba1 zhang5	ba1 zhang5	False	撒	root	right	only_bc_word
@@ -10366,6 +10377,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 放射虫	放射虫_fang4 she4 chong2	fang4 she4 chong2	compound_of	放射	放射_#AMBIGUOUS	#AMBIGUOUS	True	虫	root	left	only_ab_word
 放屁虫	放屁虫_fang4 pi4 chong2	fang4 pi4 chong2	compound_of	放屁	放屁_fang4 pi4	fang4 pi4	False	虫	root	left	only_ab_word
 放山鸡	放山鸡_fang4 shan1 ji1	fang4 shan1 ji1	compound_of	山鸡	山鸡_shan1 ji1	shan1 ji1	False	放	root	right	only_bc_word
+放得下	放得下_fang4 de5 xia4	fang4 de5 xia4	derived_from	放得	放得_fang4 de5	fang4 de5	False	下	complement	left	potential_complement
 放映室	放映室_fang4 ying4 shi4	fang4 ying4 shi4	compound_of	放映	放映_#AMBIGUOUS	#AMBIGUOUS	True	室	bound_root	left	only_ab_word
 放映机	放映机_fang4 ying4 ji1	fang4 ying4 ji1	compound_of	放映	放映_#AMBIGUOUS	#AMBIGUOUS	True	机	bound_root	left	only_ab_word
 放水屁	放水屁_fang4 shui3 pi4	fang4 shui3 pi4	compound_of	放水	放水_fang4 shui3	fang4 shui3	False	屁	root	left	only_ab_word
@@ -10455,7 +10467,8 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 数字网	数字网_shu4 zi4 wang3	shu4 zi4 wang3	compound_of	数字	数字_shu4 zi4	shu4 zi4	False	网	root	left	only_ab_word
 数字钟	数字钟_shu4 zi4 zhong1	shu4 zi4 zhong1	compound_of	数字	数字_shu4 zi4	shu4 zi4	False	钟	root	left	only_ab_word
 数学家	数学家_shu4 xue2 jia1	shu4 xue2 jia1	compound_of	数学	数学_shu4 xue2	shu4 xue2	False	家	bound_root	left	only_ab_word
-数得着	数得着_shu3 de5 zhao2	shu3 de5 zhao2	compound_of	得着	得着_de2 zhao2	de2 zhao2	False	数	bound_root	right	only_bc_word
+数得上	数得上_shu3 de5 shang4	shu3 de5 shang4	derived_from	数得	数得_shu3 de5	shu3 de5	False	上	complement	left	potential_complement
+数得着	数得着_shu3 de5 zhao2	shu3 de5 zhao2	derived_from	数得	数得_shu3 de5	shu3 de5	False	着	complement	left	potential_complement
 数据段	数据段_shu4 ju4 duan4	shu4 ju4 duan4	compound_of	数据	数据_shu4 ju4	shu4 ju4	False	段	root	left	only_ab_word
 数据流	数据流_shu4 ju4 liu2	shu4 ju4 liu2	compound_of	数据	数据_shu4 ju4	shu4 ju4	False	流	root	left	only_ab_word
 数据线	数据线_shu4 ju4 xian4	shu4 ju4 xian4	compound_of	数据	数据_shu4 ju4	shu4 ju4	False	线	root	left	only_ab_word
@@ -10542,7 +10555,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 断肠花	断肠花_duan4 chang2 hua1	duan4 chang2 hua1	compound_of	断肠	断肠_#AMBIGUOUS	#AMBIGUOUS	True	花	bound_root	left	only_ab_word
 断肠草	断肠草_duan4 chang2 cao3	duan4 chang2 cao3	compound_of	断肠	断肠_#AMBIGUOUS	#AMBIGUOUS	True	草	root	left	only_ab_word
 断魂椒	断魂椒_duan4 hun2 jiao1	duan4 hun2 jiao1	compound_of	断魂	断魂_#AMBIGUOUS	#AMBIGUOUS	True	椒	bound_root	left	only_ab_word
-新一代	新一代_xin1 yi1 dai4	xin1 yi1 dai4	compound_of	一代	一代_yi1 dai4	yi1 dai4	False	新	root	right	only_bc_word
 新世纪	新世纪_xin1 shi4 ji4	xin1 shi4 ji4	compound_of	世纪	世纪_shi4 ji4	shi4 ji4	False	新	root	right	only_bc_word
 新兴国	新兴国_xin1 xing1 guo2	xin1 xing1 guo2	compound_of	新兴	新兴_#AMBIGUOUS	#AMBIGUOUS	True	国	bound_root	left	only_ab_word
 新出炉	新出炉_xin1 chu1 lu2	xin1 chu1 lu2	compound_of	出炉	出炉_chu1 lu2	chu1 lu2	False	新	root	right	only_bc_word
@@ -10814,11 +10826,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 月球车	月球车_yue4 qiu2 che1	yue4 qiu2 che1	compound_of	月球	月球_yue4 qiu2	yue4 qiu2	False	车	root	left	only_ab_word
 月经垫	月经垫_yue4 jing1 dian4	yue4 jing1 dian4	compound_of	月经	月经_#AMBIGUOUS	#AMBIGUOUS	True	垫	root	left	only_ab_word
 月经带	月经带_yue4 jing1 dai4	yue4 jing1 dai4	compound_of	月经	月经_#AMBIGUOUS	#AMBIGUOUS	True	带	root	left	only_ab_word
-有一套	有一套_you3 yi1 tao4	you3 yi1 tao4	compound_of	一套	一套_#AMBIGUOUS	#AMBIGUOUS	True	有	root	right	only_bc_word
-有一手	有一手_you3 yi1 shou3	you3 yi1 shou3	compound_of	一手	一手_#AMBIGUOUS	#AMBIGUOUS	True	有	root	right	only_bc_word
-有一次	有一次_you3 yi1 ci4	you3 yi1 ci4	compound_of	一次	一次_#AMBIGUOUS	#AMBIGUOUS	True	有	root	right	only_bc_word
-有一点	有一点_you3 yi1 dian3	you3 yi1 dian3	compound_of	一点	一点_#AMBIGUOUS	#AMBIGUOUS	True	有	root	right	only_bc_word
-有一点儿	有一点儿_you3 yi1 dian3 r5	you3 yi1 dian3 r5	derived_from	有一点	有一点_you3 yi1 dian3	you3 yi1 dian3	False	儿	suffix	left	affix_suffix_len4
 有主见	有主见_you3 zhu3 jian4	you3 zhu3 jian4	compound_of	主见	主见_#AMBIGUOUS	#AMBIGUOUS	True	有	root	right	only_bc_word
 有了胎	有了胎_you3 le5 tai1	you3 le5 tai1	compound_of	有了	有了_you3 le5	you3 le5	False	胎	root	left	only_ab_word
 有些人	有些人_you3 xie1 ren2	you3 xie1 ren2	compound_of	有些	有些_#AMBIGUOUS	#AMBIGUOUS	True	人	root	left	only_ab_word
@@ -11658,8 +11665,8 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 没好气	没好气_mei2 hao3 qi4	mei2 hao3 qi4	compound_of	好气	好气_#AMBIGUOUS	#AMBIGUOUS	True	没	root	right	only_bc_word
 没子儿	没子儿_mei2 zi3 r5	mei2 zi3 r5	compound_of	子儿	子儿_zi3 r5	zi3 r5	False	没	root	right	only_bc_word
 没尺寸	没尺寸_mei2 chi3 cun4	mei2 chi3 cun4	compound_of	尺寸	尺寸_chi3 cun5 / chi2 cun5	chi3 cun5 / chi2 cun5	False	没	root	right	only_bc_word
-没得养	没得养_mei2 de5 yang3	mei2 de5 yang3	compound_of	没得	没得_#AMBIGUOUS	#AMBIGUOUS	True	养	root	left	only_ab_word
-没得说	没得说_mei2 de5 shuo1	mei2 de5 shuo1	compound_of	没得	没得_#AMBIGUOUS	#AMBIGUOUS	True	说	root	left	only_ab_word
+没得养	没得养_mei2 de5 yang3	mei2 de5 yang3	derived_from	没得	没得_#AMBIGUOUS	#AMBIGUOUS	True	养	complement	left	potential_complement
+没得说	没得说_mei2 de5 shuo1	mei2 de5 shuo1	derived_from	没得	没得_#AMBIGUOUS	#AMBIGUOUS	True	说	complement	left	potential_complement
 没德行	没德行_mei2 de2 xing5	mei2 de2 xing5	compound_of	德行	德行_de2 xing2 / de2 xing5 / de2 xing4	de2 xing2 / de2 xing5 / de2 xing4	False	没	root	right	only_bc_word
 没指望	没指望_mei2 zhi3 wang5	mei2 zhi3 wang5	compound_of	指望	指望_zhi3 wang4	zhi3 wang4	False	没	root	right	only_bc_word
 没搞头	没搞头_mei2 gao3 tou5	mei2 gao3 tou5	compound_of	搞头	搞头_gao3 tou5	gao3 tou5	False	没	root	right	only_bc_word
@@ -12351,6 +12358,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 热导率	热导率_re4 dao3 lu:4	re4 dao3 lu:4	compound_of	热导	热导_#AMBIGUOUS	#AMBIGUOUS	True	率	root	left	only_ab_word
 热工学	热工学_re4 gong1 xue2	re4 gong1 xue2	compound_of	工学	工学_gong1 xue2	gong1 xue2	False	热	root	right	only_bc_word
 热平衡	热平衡_re4 ping2 heng2	re4 ping2 heng2	compound_of	平衡	平衡_#AMBIGUOUS	#AMBIGUOUS	True	热	root	right	only_bc_word
+热得快	热得快_re4 de5 kuai4	re4 de5 kuai4	derived_from	热得	热得_re4 de5	re4 de5	False	快	complement	left	potential_complement
 热成层	热成层_re4 cheng2 ceng2	re4 cheng2 ceng2	compound_of	成层	成层_cheng2 ceng2	cheng2 ceng2	False	热	root	right	only_bc_word
 热播剧	热播剧_re4 bo1 ju4	re4 bo1 ju4	compound_of	热播	热播_#AMBIGUOUS	#AMBIGUOUS	True	剧	bound_root	left	only_ab_word
 热敏性	热敏性_re4 min3 xing4	re4 min3 xing4	derived_from	热敏	热敏_#AMBIGUOUS	#AMBIGUOUS	True	性	suffix	left	affix_suffix
@@ -12523,7 +12531,9 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 牺牲者	牺牲者_xi1 sheng1 zhe3	xi1 sheng1 zhe3	derived_from	牺牲	牺牲_#AMBIGUOUS	#AMBIGUOUS	True	者	suffix	left	affix_suffix
 犟劲儿	犟劲儿_jiang4 jin4 r5	jiang4 jin4 r5	derived_from	犟劲	犟劲_jiang4 jin4	jiang4 jin4	False	儿	suffix	left	affix_suffix_over_word
 犯刺儿	犯刺儿_fan4 ci4 r5	fan4 ci4 r5	compound_of	刺儿	刺儿_#AMBIGUOUS	#AMBIGUOUS	True	犯	root	right	only_bc_word
-犯得着	犯得着_fan4 de5 zhao2	fan4 de5 zhao2	compound_of	得着	得着_de2 zhao2	de2 zhao2	False	犯	root	right	only_bc_word
+犯得上	犯得上_fan4 de5 shang4	fan4 de5 shang4	derived_from	犯得	犯得_fan4 de5	fan4 de5	False	上	complement	left	potential_complement
+犯得着	犯得着_fan4 de5 zhao2	fan4 de5 zhao2	derived_from	犯得	犯得_fan4 de5	fan4 de5	False	着	complement	left	potential_complement
+犯得著	犯得著_fan4 de5 zhao2	fan4 de5 zhao2	derived_from	犯得	犯得_fan4 de5	fan4 de5	False	著	complement	left	potential_complement
 犯牛劲	犯牛劲_fan4 niu2 jin4	fan4 niu2 jin4	compound_of	牛劲	牛劲_#AMBIGUOUS	#AMBIGUOUS	True	犯	root	right	only_bc_word
 犯脾气	犯脾气_fan4 pi2 qi5	fan4 pi2 qi5	compound_of	脾气	脾气_pi2 qi5	pi2 qi5	False	犯	root	right	only_bc_word
 犯节气	犯节气_fan4 jie2 qi5	fan4 jie2 qi5	compound_of	节气	节气_jie2 qi5 / jie2 qi4	jie2 qi5 / jie2 qi4	False	犯	root	right	only_bc_word
@@ -12561,6 +12571,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 猛不防	猛不防_meng3 bu4 fang2 / meng3 bu5 fang2	meng3 bu4 fang2	compound_of	不防	不防_bu4 fang2	bu4 fang2	False	猛	root	right	only_bc_word
 猛劲儿	猛劲儿_meng3 jin4 r5	meng3 jin4 r5	compound_of	劲儿	劲儿_#AMBIGUOUS	#AMBIGUOUS	True	猛	root	right	only_bc_word
 猜哑谜	猜哑谜_cai1 ya3 mi2	cai1 ya3 mi2	compound_of	哑谜	哑谜_ya3 mi2	ya3 mi2	False	猜	root	right	only_bc_word
+猜得透	猜得透_cai1 de5 tou4	cai1 de5 tou4	derived_from	猜得	猜得_cai1 de5	cai1 de5	False	透	complement	left	potential_complement
 猜谜儿	猜谜儿_cai1 mi2 r5	cai1 mi2 r5	derived_from	猜谜	猜谜_#AMBIGUOUS	#AMBIGUOUS	True	儿	suffix	left	affix_suffix_over_word
 猞猁孙	猞猁孙_she4 li4 sun1	she4 li4 sun1	compound_of	猞猁	猞猁_she1 li4	she1 li4	False	孙	root	left	multichar_protection_left
 猩猩木	猩猩木_xing1 xing1 mu4	xing1 xing1 mu4	compound_of	猩猩	猩猩_xing1 xing5	xing1 xing5	False	木	bound_root	left	only_ab_word
@@ -12596,6 +12607,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 玩儿完	玩儿完_wan2 r5 wan2	wan2 r5 wan2	compound_of	玩儿	玩儿_#AMBIGUOUS	#AMBIGUOUS	True	完	bound_root	left	only_ab_word
 玩儿票	玩儿票_wan2 r5 piao4	wan2 r5 piao4	compound_of	玩儿	玩儿_#AMBIGUOUS	#AMBIGUOUS	True	票	root	left	only_ab_word
 玩具厂	玩具厂_wan2 ju4 chang3	wan2 ju4 chang3	compound_of	玩具	玩具_wan2 ju4	wan2 ju4	False	厂	bound_root	left	only_ab_word
+玩得转	玩得转_wan2 de5 zhuan4	wan2 de5 zhuan4	derived_from	玩得	玩得_wan2 de5	wan2 de5	False	转	complement	left	potential_complement
 玩手腕	玩手腕_wan2 shou3 wan4	wan2 shou3 wan4	compound_of	手腕	手腕_shou3 wan4	shou3 wan4	False	玩	root	right	only_bc_word
 玩把戏	玩把戏_wan2 ba3 xi4	wan2 ba3 xi4	compound_of	把戏	把戏_#AMBIGUOUS	#AMBIGUOUS	True	玩	root	right	only_bc_word
 玩笑旦	玩笑旦_wan2 xiao4 dan4	wan2 xiao4 dan4	compound_of	玩笑	玩笑_wan2 xiao4	wan2 xiao4	False	旦	root	left	only_ab_word
@@ -12751,7 +12763,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 生长点	生长点_sheng1 zhang3 dian3	sheng1 zhang3 dian3	compound_of	生长	生长_#AMBIGUOUS	#AMBIGUOUS	True	点	root	left	only_ab_word
 生长轮	生长轮_sheng1 zhang3 lun2	sheng1 zhang3 lun2	compound_of	生长	生长_#AMBIGUOUS	#AMBIGUOUS	True	轮	root	left	only_ab_word
 生闷气	生闷气_sheng1 men4 qi4	sheng1 men4 qi4	compound_of	闷气	闷气_#AMBIGUOUS	#AMBIGUOUS	True	生	root	right	only_bc_word
-用得着	用得着_yong4 de5 zhao2	yong4 de5 zhao2	compound_of	得着	得着_de2 zhao2	de2 zhao2	False	用	root	right	only_bc_word
+用得着	用得着_yong4 de5 zhao2	yong4 de5 zhao2	derived_from	用得	用得_yong4 de5	yong4 de5	False	着	complement	left	potential_complement
 甩包袱	甩包袱_shuai3 bao1 fu5	shuai3 bao1 fu5	compound_of	包袱	包袱_bao1 fu5 / bao1 fu2	bao1 fu5 / bao1 fu2	False	甩	root	right	only_bc_word
 甩脸子	甩脸子_shuai3 lian3 zi5	shuai3 lian3 zi5	compound_of	脸子	脸子_lian3 zi5	lian3 zi5	False	甩	root	right	only_bc_word
 甩袖子	甩袖子_shuai3 xiu4 zi5	shuai3 xiu4 zi5	compound_of	袖子	袖子_xiu4 zi5	xiu4 zi5	False	甩	root	right	only_bc_word
@@ -12898,6 +12910,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 痰盂儿	痰盂儿_tan2 yu2 r5	tan2 yu2 r5	derived_from	痰盂	痰盂_tan2 yu2	tan2 yu2	False	儿	suffix	left	affix_suffix
 痱子粉	痱子粉_fei4 zi5 fen3	fei4 zi5 fen3	compound_of	痱子	痱子_fei4 zi5	fei4 zi5	False	粉	root	left	only_ab_word
 痴呆症	痴呆症_chi1 dai1 zheng4	chi1 dai1 zheng4	compound_of	痴呆	痴呆_#AMBIGUOUS	#AMBIGUOUS	True	症	bound_root	left	only_ab_word
+瘆得慌	瘆得慌_shen4 de5 huang1	shen4 de5 huang1	derived_from	瘆得	瘆得_shen4 de5	shen4 de5	False	慌	complement	left	potential_complement
 瘙痒病	瘙痒病_sao4 yang3 bing4	sao4 yang3 bing4	compound_of	瘙痒	瘙痒_#AMBIGUOUS	#AMBIGUOUS	True	病	root	left	only_ab_word
 瘙痒症	瘙痒症_sao4 yang3 zheng4	sao4 yang3 zheng4	compound_of	瘙痒	瘙痒_#AMBIGUOUS	#AMBIGUOUS	True	症	bound_root	left	only_ab_word
 瘦伶仃	瘦伶仃_shou4 ling2 ding1	shou4 ling2 ding1	compound_of	伶仃	伶仃_#AMBIGUOUS	#AMBIGUOUS	True	瘦	root	right	multichar_protection_right
@@ -13145,10 +13158,12 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 看中了	看中了_kan4 zhong4 le5	kan4 zhong4 le5	derived_from	看中	看中_kan4 zhong4	kan4 zhong4	False	了	suffix	left	affix_suffix
 看医生	看医生_kan4 yi1 sheng1	kan4 yi1 sheng1	compound_of	医生	医生_yi1 sheng1	yi1 sheng1	False	看	root	right	only_bc_word
 看家戏	看家戏_kan1 jia1 xi4	kan1 jia1 xi4	compound_of	看家	看家_#AMBIGUOUS	#AMBIGUOUS	True	戏	bound_root	left	only_ab_word
-看得中	看得中_kan4 de5 zhong4	kan4 de5 zhong4	compound_of	得中	得中_#AMBIGUOUS	#AMBIGUOUS	True	看	root	right	only_bc_word
-看得出	看得出_kan4 de5 chu1	kan4 de5 chu1	compound_of	得出	得出_de2 chu1	de2 chu1	False	看	root	right	only_bc_word
-看得起	看得起_kan4 de5 qi3	kan4 de5 qi3	compound_of	得起	得起_#AMBIGUOUS	#AMBIGUOUS	True	看	root	right	only_bc_word
-看得过	看得过_kan4 de5 guo4	kan4 de5 guo4	compound_of	得过	得过_#AMBIGUOUS	#AMBIGUOUS	True	看	root	right	only_bc_word
+看得中	看得中_kan4 de5 zhong4	kan4 de5 zhong4	derived_from	看得	看得_kan4 de5	kan4 de5	False	中	complement	left	potential_complement
+看得出	看得出_kan4 de5 chu1	kan4 de5 chu1	derived_from	看得	看得_kan4 de5	kan4 de5	False	出	complement	left	potential_complement
+看得开	看得开_kan4 de5 kai1	kan4 de5 kai1	derived_from	看得	看得_kan4 de5	kan4 de5	False	开	complement	left	potential_complement
+看得见	看得见_kan4 de5 jian4	kan4 de5 jian4	derived_from	看得	看得_kan4 de5	kan4 de5	False	见	complement	left	potential_complement
+看得起	看得起_kan4 de5 qi3	kan4 de5 qi3	derived_from	看得	看得_kan4 de5	kan4 de5	False	起	complement	left	potential_complement
+看得过	看得过_kan4 de5 guo4	kan4 de5 guo4	derived_from	看得	看得_kan4 de5	kan4 de5	False	过	complement	left	potential_complement
 看得过儿	看得过儿_kan4 de5 guo4 r5	kan4 de5 guo4 r5	derived_from	看得过	看得过_kan4 de5 guo4	kan4 de5 guo4	False	儿	suffix	left	affix_suffix_len4
 看情形	看情形_kan4 qing2 xing2	kan4 qing2 xing2	compound_of	情形	情形_qing2 xing5 / qing2 xing2	qing2 xing5 / qing2 xing2	False	看	root	right	only_bc_word
 看把戏	看把戏_kan4 ba3 xi4	kan4 ba3 xi4	compound_of	把戏	把戏_#AMBIGUOUS	#AMBIGUOUS	True	看	root	right	only_bc_word
@@ -13192,7 +13207,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 睁眼瞎	睁眼瞎_zheng1 yan3 xia1	zheng1 yan3 xia1	compound_of	睁眼	睁眼_zheng1 yan3	zheng1 yan3	False	瞎	root	left	only_ab_word
 睡不著	睡不著_shui4 bu5 zhao1	shui4 bu5 zhao1	compound_of	不著	不著_#AMBIGUOUS	#AMBIGUOUS	True	睡	root	right	only_bc_word
 睡午觉	睡午觉_shui4 wu3 jiao4	shui4 wu3 jiao4	compound_of	午觉	午觉_wu3 jiao4	wu3 jiao4	False	睡	root	right	only_bc_word
-睡得着	睡得着_shui4 de5 zhao2	shui4 de5 zhao2	compound_of	得着	得着_de2 zhao2	de2 zhao2	False	睡	root	right	only_bc_word
+睡得着	睡得着_shui4 de5 zhao2	shui4 de5 zhao2	derived_from	睡得	睡得_shui4 de5	shui4 de5	False	着	complement	left	potential_complement
 睡眠虫	睡眠虫_shui4 mian2 chong2	shui4 mian2 chong2	compound_of	睡眠	睡眠_#AMBIGUOUS	#AMBIGUOUS	True	虫	root	left	only_ab_word
 睡虎子	睡虎子_shui4 hu3 zi5	shui4 hu3 zi5	compound_of	虎子	虎子_#AMBIGUOUS	#AMBIGUOUS	True	睡	root	right	only_bc_word
 睡衣裤	睡衣裤_shui4 yi1 ku4	shui4 yi1 ku4	compound_of	睡衣	睡衣_shui4 yi1	shui4 yi1	False	裤	bound_root	left	only_ab_word
@@ -13201,7 +13216,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 睾丸素	睾丸素_gao1 wan2 su4	gao1 wan2 su4	compound_of	睾丸	睾丸_gao1 wan2	gao1 wan2	False	素	bound_root	left	only_ab_word
 睾丸酮	睾丸酮_gao1 wan2 tong2	gao1 wan2 tong2	compound_of	睾丸	睾丸_gao1 wan2	gao1 wan2	False	酮	root	left	only_ab_word
 睾甾酮	睾甾酮_gao1 zai1 tong2	gao1 zai1 tong2	compound_of	甾酮	甾酮_zai1 tong2	zai1 tong2	False	睾	root	right	only_bc_word
-瞄一眼	瞄一眼_miao2 yi1 yan3	miao2 yi1 yan3	compound_of	一眼	一眼_#AMBIGUOUS	#AMBIGUOUS	True	瞄	root	right	only_bc_word
 瞅不得	瞅不得_chou3 bu5 de1	chou3 bu5 de1	compound_of	不得	不得_#AMBIGUOUS	#AMBIGUOUS	True	瞅	root	right	only_bc_word
 瞅不见	瞅不见_chou3 bu5 jian4	chou3 bu5 jian4	compound_of	不见	不见_bu4 jian4	bu4 jian4	False	瞅	root	right	only_bc_word
 瞅不起	瞅不起_chou3 bu5 qi3	chou3 bu5 qi3	compound_of	不起	不起_#AMBIGUOUS	#AMBIGUOUS	True	瞅	root	right	only_bc_word
@@ -13213,7 +13227,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 瞧不惯	瞧不惯_qiao2 bu4 guan4	qiao2 bu4 guan4	compound_of	不惯	不惯_#AMBIGUOUS	#AMBIGUOUS	True	瞧	root	right	only_bc_word
 瞧不过	瞧不过_qiao2 bu4 guo4	qiao2 bu4 guo4	compound_of	不过	不过_bu4 guo4	bu4 guo4	False	瞧	root	right	only_bc_word
 瞧头儿	瞧头儿_qiao2 tou2 r5	qiao2 tou2 r5	compound_of	头儿	头儿_tou2 r5	tou2 r5	False	瞧	root	right	only_bc_word
-瞧得起	瞧得起_qiao2 de5 qi3	qiao2 de5 qi3	compound_of	得起	得起_#AMBIGUOUS	#AMBIGUOUS	True	瞧	root	right	only_bc_word
+瞧得起	瞧得起_qiao2 de5 qi3	qiao2 de5 qi3	derived_from	瞧得	瞧得_qiao2 de5	qiao2 de5	False	起	complement	left	potential_complement
 瞧热闹	瞧热闹_qiao2 re4 nao5	qiao2 re4 nao5	compound_of	热闹	热闹_#AMBIGUOUS	#AMBIGUOUS	True	瞧	root	right	only_bc_word
 瞭望台	瞭望台_liao4 wang4 tai2	liao4 wang4 tai2	compound_of	瞭望	瞭望_#AMBIGUOUS	#AMBIGUOUS	True	台	bound_root	left	only_ab_word
 瞭望山	瞭望山_liao4 wang4 shan1	liao4 wang4 shan1	compound_of	瞭望	瞭望_#AMBIGUOUS	#AMBIGUOUS	True	山	root	left	only_ab_word
@@ -13349,6 +13363,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 碎步儿	碎步儿_sui4 bu4 r5	sui4 bu4 r5	derived_from	碎步	碎步_sui4 bu4	sui4 bu4	False	儿	suffix	left	affix_suffix
 碎纷纷	碎纷纷_sui4 fen1 fen1	sui4 fen1 fen1	compound_of	纷纷	纷纷_#AMBIGUOUS	#AMBIGUOUS	True	碎	root	right	only_bc_word
 碑座儿	碑座儿_bei1 zuo4 r5	bei1 zuo4 r5	derived_from	碑座	碑座_bei1 zuo4	bei1 zuo4	False	儿	suffix	left	affix_suffix_over_word
+碜得慌	碜得慌_chen3 de5 huang5	chen3 de5 huang5	derived_from	碜得	碜得_chen3 de5	chen3 de5	False	慌	complement	left	potential_complement
 碟影片	碟影片_die2 ying3 pian4	die2 ying3 pian4	compound_of	影片	影片_ying3 pian4	ying3 pian4	False	碟	root	right	only_bc_word
 碧云寺	碧云寺_bi4 yun2 si4	bi4 yun2 si4	compound_of	碧云	碧云_#AMBIGUOUS	#AMBIGUOUS	True	寺	root	left	only_ab_word
 碧凤蝶	碧凤蝶_bi4 feng4 die2	bi4 feng4 die2	compound_of	凤蝶	凤蝶_#AMBIGUOUS	#AMBIGUOUS	True	碧	root	right	only_bc_word
@@ -13393,6 +13408,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 磨功夫	磨功夫_mo2 gong1 fu5	mo2 gong1 fu5	compound_of	功夫	功夫_gong1 fu5	gong1 fu5	False	磨	root	right	only_bc_word
 磨劲儿	磨劲儿_mo2 jin4 r5	mo2 jin4 r5	compound_of	劲儿	劲儿_#AMBIGUOUS	#AMBIGUOUS	True	磨	root	right	only_bc_word
 磨嘴皮	磨嘴皮_mo2 zui3 pi2	mo2 zui3 pi2	compound_of	磨嘴	磨嘴_#AMBIGUOUS	#AMBIGUOUS	True	皮	bound_root	left	only_ab_word
+磨得开	磨得开_mo4 de5 kai1	mo4 de5 kai1	derived_from	磨得	磨得_mo4 de5	mo4 de5	False	开	complement	left	potential_complement
 磨损率	磨损率_mo2 sun3 lu:4	mo2 sun3 lu:4	compound_of	磨损	磨损_#AMBIGUOUS	#AMBIGUOUS	True	率	root	left	only_ab_word
 磨电灯	磨电灯_mo2 dian4 deng1	mo2 dian4 deng1	compound_of	电灯	电灯_dian4 deng1	dian4 deng1	False	磨	root	right	only_bc_word
 磨砂机	磨砂机_mo2 sha1 ji1	mo2 sha1 ji1	compound_of	磨砂	磨砂_#AMBIGUOUS	#AMBIGUOUS	True	机	bound_root	left	only_ab_word
@@ -13439,6 +13455,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 祭王爷	祭王爷_ji4 wang2 ye2	ji4 wang2 ye2	compound_of	王爷	王爷_#AMBIGUOUS	#AMBIGUOUS	True	祭	root	right	only_bc_word
 禁不起	禁不起_jin1 bu5 qi3 / jin1 bu4 qi3	jin1 bu5 qi3	compound_of	不起	不起_#AMBIGUOUS	#AMBIGUOUS	True	禁	bound_root	right	only_bc_word
 禁制令	禁制令_jin4 zhi4 ling4	jin4 zhi4 ling4	compound_of	禁制	禁制_#AMBIGUOUS	#AMBIGUOUS	True	令	bound_root	left	only_ab_word
+禁得住	禁得住_jin1 de5 zhu4	jin1 de5 zhu4	derived_from	禁得	禁得_jin1 de5	jin1 de5	False	住	complement	left	potential_complement
 禁忌语	禁忌语_jin4 ji4 yu3	jin4 ji4 yu3	compound_of	禁忌	禁忌_#AMBIGUOUS	#AMBIGUOUS	True	语	bound_root	left	only_ab_word
 禁治产	禁治产_jin4 zhi4 chan3	jin4 zhi4 chan3	compound_of	治产	治产_zhi4 chan3	zhi4 chan3	False	禁	bound_root	right	only_bc_word
 禁烟节	禁烟节_jin4 yan1 jie2	jin4 yan1 jie2	compound_of	禁烟	禁烟_#AMBIGUOUS	#AMBIGUOUS	True	节	bound_root	left	only_ab_word
@@ -13491,7 +13508,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 积分榜	积分榜_ji1 fen1 bang3	ji1 fen1 bang3	compound_of	积分	积分_#AMBIGUOUS	#AMBIGUOUS	True	榜	bound_root	left	only_ab_word
 积累性	积累性_ji1 lei3 xing4	ji1 lei3 xing4	derived_from	积累	积累_#AMBIGUOUS	#AMBIGUOUS	True	性	suffix	left	affix_suffix
 积雪场	积雪场_ji1 xue3 chang3	ji1 xue3 chang3	compound_of	积雪	积雪_#AMBIGUOUS	#AMBIGUOUS	True	场	bound_root	left	only_ab_word
-称得起	称得起_cheng1 de5 qi3	cheng1 de5 qi3	compound_of	得起	得起_#AMBIGUOUS	#AMBIGUOUS	True	称	root	right	only_bc_word
+称得起	称得起_cheng1 de5 qi3	cheng1 de5 qi3	derived_from	称得	称得_cheng1 de5	cheng1 de5	False	起	complement	left	potential_complement
 称谓录	称谓录_cheng1 wei4 lu4	cheng1 wei4 lu4	compound_of	称谓	称谓_#AMBIGUOUS	#AMBIGUOUS	True	录	bound_root	left	only_ab_word
 移动式	移动式_yi2 dong4 shi4	yi2 dong4 shi4	compound_of	移动	移动_#AMBIGUOUS	#AMBIGUOUS	True	式	bound_root	left	only_ab_word
 移动性	移动性_yi2 dong4 xing4	yi2 dong4 xing4	derived_from	移动	移动_#AMBIGUOUS	#AMBIGUOUS	True	性	suffix	left	affix_suffix
@@ -13589,6 +13606,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 竖灯篙	竖灯篙_shu4 deng1 gao1	shu4 deng1 gao1	compound_of	灯篙	灯篙_deng1 gao1	deng1 gao1	False	竖	root	right	only_bc_word
 竖白旗	竖白旗_shu4 bai2 qi2	shu4 bai2 qi2	compound_of	白旗	白旗_#AMBIGUOUS	#AMBIGUOUS	True	竖	root	right	only_bc_word
 站台票	站台票_zhan4 tai2 piao4	zhan4 tai2 piao4	compound_of	站台	站台_#AMBIGUOUS	#AMBIGUOUS	True	票	root	left	only_ab_word
+站得住	站得住_zhan4 de5 zhu4	zhan4 de5 zhu4	derived_from	站得	站得_zhan4 de5	zhan4 de5	False	住	complement	left	potential_complement
 竞争性	竞争性_jing4 zheng1 xing4	jing4 zheng1 xing4	derived_from	竞争	竞争_#AMBIGUOUS	#AMBIGUOUS	True	性	suffix	left	affix_suffix
 竞争者	竞争者_jing4 zheng1 zhe3	jing4 zheng1 zhe3	derived_from	竞争	竞争_#AMBIGUOUS	#AMBIGUOUS	True	者	suffix	left	affix_suffix
 竞技性	竞技性_jing4 ji4 xing4	jing4 ji4 xing4	derived_from	竞技	竞技_#AMBIGUOUS	#AMBIGUOUS	True	性	suffix	left	affix_suffix
@@ -13661,9 +13679,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 第四审	第四审_di4 si4 shen3	di4 si4 shen3	compound_of	第四	第四_di4 si4	di4 si4	False	审	bound_root	left	only_ab_word
 第四权	第四权_di4 si4 quan2	di4 si4 quan2	compound_of	第四	第四_di4 si4	di4 si4	False	权	bound_root	left	only_ab_word
 第四纪	第四纪_di4 si4 ji4	di4 si4 ji4	compound_of	第四	第四_di4 si4	di4 si4	False	纪	root	left	only_ab_word
-等一下儿	等一下儿_deng3 yi1 xia4 r5	deng3 yi1 xia4 r5	derived_from	等一下	等一下_deng3 yi1 xia4	deng3 yi1 xia4	False	儿	suffix	left	affix_suffix_len4
-等一会	等一会_deng3 yi1 hui4	deng3 yi1 hui4	compound_of	一会	一会_#AMBIGUOUS	#AMBIGUOUS	True	等	root	right	only_bc_word
-等一会儿	等一会儿_deng3 yi1 hui4 r5 / deng3 yi1 hui3 r5	deng3 yi1 hui4 r5	derived_from	等一会	等一会_deng3 yi1 hui4	deng3 yi1 hui4	False	儿	suffix	left	affix_suffix_len4
 等同语	等同语_deng3 tong2 yu3	deng3 tong2 yu3	compound_of	等同	等同_#AMBIGUOUS	#AMBIGUOUS	True	语	bound_root	left	only_ab_word
 等温线	等温线_deng3 wen1 xian4	deng3 wen1 xian4	compound_of	等温	等温_#AMBIGUOUS	#AMBIGUOUS	True	线	root	left	only_ab_word
 筋节儿	筋节儿_jin1 jie2 r5	jin1 jie2 r5	derived_from	筋节	筋节_jin1 jie2	jin1 jie2	False	儿	suffix	left	affix_suffix
@@ -13703,7 +13718,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 箜篌引	箜篌引_kong1 hou2 yin3	kong1 hou2 yin3	compound_of	箜篌	箜篌_#AMBIGUOUS	#AMBIGUOUS	True	引	root	left	multichar_protection_left
 管他的	管他的_guan3 ta1 de5	guan3 ta1 de5	compound_of	管他	管他_#AMBIGUOUS	#AMBIGUOUS	True	的	bound_root	left	only_ab_word
 管夫人	管夫人_guan3 fu1 ren2	guan3 fu1 ren2	compound_of	夫人	夫人_fu1 ren5 / fu1 ren2	fu1 ren5 / fu1 ren2	False	管	root	right	only_bc_word
-管得着	管得着_guan3 de5 zhao2	guan3 de5 zhao2	compound_of	得着	得着_de2 zhao2	de2 zhao2	False	管	root	right	only_bc_word
+管得着	管得着_guan3 de5 zhao2	guan3 de5 zhao2	derived_from	管得	管得_guan3 de5	guan3 de5	False	着	complement	left	potential_complement
 管扳手	管扳手_guan3 ban1 shou3	guan3 ban1 shou3	compound_of	扳手	扳手_#AMBIGUOUS	#AMBIGUOUS	True	管	root	right	only_bc_word
 管接头	管接头_guan3 jie1 tou2	guan3 jie1 tou2	compound_of	接头	接头_#AMBIGUOUS	#AMBIGUOUS	True	管	root	right	only_bc_word
 管理学	管理学_guan3 li3 xue2	guan3 li3 xue2	compound_of	管理	管理_#AMBIGUOUS	#AMBIGUOUS	True	学	root	left	only_ab_word
@@ -13939,7 +13954,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 绊脚石	绊脚石_ban4 jiao3 shi2	ban4 jiao3 shi2	compound_of	绊脚	绊脚_#AMBIGUOUS	#AMBIGUOUS	True	石	bound_root	left	only_ab_word
 经义考	经义考_jing1 yi4 kao3	jing1 yi4 kao3	compound_of	经义	经义_#AMBIGUOUS	#AMBIGUOUS	True	考	root	left	only_ab_word
 经常费	经常费_jing1 chang2 fei4	jing1 chang2 fei4	compound_of	经常	经常_jing1 chang2	jing1 chang2	False	费	root	left	only_ab_word
-经得起	经得起_jing1 de5 qi3	jing1 de5 qi3	compound_of	得起	得起_#AMBIGUOUS	#AMBIGUOUS	True	经	bound_root	right	only_bc_word
+经得起	经得起_jing1 de5 qi3	jing1 de5 qi3	derived_from	经得	经得_jing1 de5	jing1 de5	False	起	complement	left	potential_complement
 经手人	经手人_jing1 shou3 ren2	jing1 shou3 ren2	compound_of	经手	经手_jing1 shou3	jing1 shou3	False	人	root	left	only_ab_word
 经济人	经济人_jing1 ji4 ren2	jing1 ji4 ren2	compound_of	经济	经济_jing1 ji4	jing1 ji4	False	人	root	left	only_ab_word
 经济学者	经济学者_jing1 ji4 xue2 zhe3	jing1 ji4 xue2 zhe3	derived_from	经济学	经济学_jing1 ji4 xue2	jing1 ji4 xue2	False	者	suffix	left	affix_suffix_len4
@@ -14057,7 +14072,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 缭边儿	缭边儿_liao2 bian1 r5	liao2 bian1 r5	compound_of	边儿	边儿_bian1 r5	bian1 r5	False	缭	root	right	only_bc_word
 缴学费	缴学费_jiao3 xue2 fei4	jiao3 xue2 fei4	compound_of	学费	学费_xue2 fei4	xue2 fei4	False	缴	root	right	only_bc_word
 缴白卷	缴白卷_jiao3 bai2 juan4	jiao3 bai2 juan4	compound_of	白卷	白卷_bai2 juan4	bai2 juan4	False	缴	root	right	only_bc_word
-缺一脚	缺一脚_que1 yi1 jiao3	que1 yi1 jiao3	compound_of	一脚	一脚_#AMBIGUOUS	#AMBIGUOUS	True	缺	root	right	only_bc_word
 缺乏症	缺乏症_que1 fa2 zheng4	que1 fa2 zheng4	compound_of	缺乏	缺乏_que1 fa2	que1 fa2	False	症	bound_root	left	only_ab_word
 缺德事	缺德事_que1 de2 shi4	que1 de2 shi4	compound_of	缺德	缺德_#AMBIGUOUS	#AMBIGUOUS	True	事	root	left	only_ab_word
 缺德鬼	缺德鬼_que1 de2 gui3	que1 de2 gui3	compound_of	缺德	缺德_#AMBIGUOUS	#AMBIGUOUS	True	鬼	root	left	only_ab_word
@@ -14095,6 +14109,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 罚半蹲	罚半蹲_fa2 ban4 dun1	fa2 ban4 dun1	compound_of	半蹲	半蹲_ban4 dun1	ban4 dun1	False	罚	bound_root	right	only_bc_word
 罢免权	罢免权_ba4 mian3 quan2	ba4 mian3 quan2	compound_of	罢免	罢免_#AMBIGUOUS	#AMBIGUOUS	True	权	bound_root	left	only_ab_word
 罩不住	罩不住_zhao4 bu5 zhu4	zhao4 bu5 zhu4	compound_of	不住	不住_#AMBIGUOUS	#AMBIGUOUS	True	罩	root	right	only_bc_word
+罩得住	罩得住_zhao4 de5 zhu4	zhao4 de5 zhu4	derived_from	罩得	罩得_zhao4 de5	zhao4 de5	False	住	complement	left	potential_complement
 罪己诏	罪己诏_zui4 ji3 zhao4	zui4 ji3 zhao4	compound_of	罪己	罪己_#AMBIGUOUS	#AMBIGUOUS	True	诏	root	left	only_ab_word
 置信限	置信限_zhi4 xin4 xian4	zhi4 xin4 xian4	compound_of	置信	置信_zhi4 xin4	zhi4 xin4	False	限	root	left	only_ab_word
 置换群	置换群_zhi4 huan4 qun2	zhi4 huan4 qun2	compound_of	置换	置换_#AMBIGUOUS	#AMBIGUOUS	True	群	bound_root	left	only_ab_word
@@ -14161,7 +14176,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 翻译者	翻译者_fan1 yi4 zhe3	fan1 yi4 zhe3	derived_from	翻译	翻译_#AMBIGUOUS	#AMBIGUOUS	True	者	suffix	left	affix_suffix_over_word
 翻身户	翻身户_fan1 shen1 hu4	fan1 shen1 hu4	compound_of	翻身	翻身_fan1 shen1	fan1 shen1	False	户	bound_root	left	only_ab_word
 翻过儿	翻过儿_fan1 guo4 r5	fan1 guo4 r5	derived_from	翻过	翻过_fan1 guo4	fan1 guo4	False	儿	suffix	left	affix_suffix_over_word
-老一辈	老一辈_lao3 yi1 bei4	lao3 yi1 bei4	compound_of	一辈	一辈_#AMBIGUOUS	#AMBIGUOUS	True	老	root	right	only_bc_word
 老不死	老不死_lao3 bu4 si3	lao3 bu4 si3	compound_of	不死	不死_#AMBIGUOUS	#AMBIGUOUS	True	老	root	right	only_bc_word
 老世交	老世交_lao3 shi4 jiao1	lao3 shi4 jiao1	compound_of	世交	世交_#AMBIGUOUS	#AMBIGUOUS	True	老	root	right	only_bc_word
 老两口	老两口_lao3 liang3 kou3	lao3 liang3 kou3	compound_of	两口	两口_liang3 kou3	liang3 kou3	False	老	root	right	only_bc_word
@@ -15086,6 +15100,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 行动剧	行动剧_xing2 dong4 ju4	xing2 dong4 ju4	compound_of	行动	行动_#AMBIGUOUS	#AMBIGUOUS	True	剧	bound_root	left	only_ab_word
 行动派	行动派_xing2 dong4 pai4	xing2 dong4 pai4	compound_of	行动	行动_#AMBIGUOUS	#AMBIGUOUS	True	派	bound_root	left	only_ab_word
 行口商	行口商_hang2 kou3 shang1	hang2 kou3 shang1	compound_of	行口	行口_hang2 kou3	hang2 kou3	False	商	bound_root	left	only_ab_word
+行得通	行得通_xing2 de5 tong1	xing2 de5 tong1	derived_from	行得	行得_xing2 de5	xing2 de5	False	通	complement	left	potential_complement
 行政员	行政员_xing2 zheng4 yuan2	xing2 zheng4 yuan2	compound_of	行政	行政_xing2 zheng4	xing2 zheng4	False	员	bound_root	left	only_ab_word
 行政学	行政学_xing2 zheng4 xue2	xing2 zheng4 xue2	compound_of	行政	行政_xing2 zheng4	xing2 zheng4	False	学	root	left	only_ab_word
 行星仪	行星仪_xing2 xing1 yi2	xing2 xing1 yi2	compound_of	行星	行星_xing2 xing1	xing2 xing1	False	仪	bound_root	left	only_ab_word
@@ -15313,7 +15328,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 讨论会	讨论会_tao3 lun4 hui4	tao3 lun4 hui4	compound_of	讨论	讨论_#AMBIGUOUS	#AMBIGUOUS	True	会	bound_root	left	only_ab_word
 讨论区	讨论区_tao3 lun4 qu1	tao3 lun4 qu1	compound_of	讨论	讨论_#AMBIGUOUS	#AMBIGUOUS	True	区	root	left	only_ab_word
 讨论班	讨论班_tao3 lun4 ban1	tao3 lun4 ban1	compound_of	讨论	讨论_#AMBIGUOUS	#AMBIGUOUS	True	班	root	left	only_ab_word
-让一步	让一步_rang4 yi1 bu4	rang4 yi1 bu4	compound_of	一步	一步_#AMBIGUOUS	#AMBIGUOUS	True	让	root	right	only_bc_word
 训兽术	训兽术_xun4 shou4 shu4	xun4 shou4 shu4	compound_of	兽术	兽术_shou4 shu4	shou4 shu4	False	训	root	right	only_bc_word
 训练者	训练者_xun4 lian4 zhe3	xun4 lian4 zhe3	derived_from	训练	训练_#AMBIGUOUS	#AMBIGUOUS	True	者	suffix	left	affix_suffix
 训诂学	训诂学_xun4 gu3 xue2	xun4 gu3 xue2	compound_of	训诂	训诂_#AMBIGUOUS	#AMBIGUOUS	True	学	root	left	only_ab_word
@@ -15420,7 +15434,8 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 说大话	说大话_shuo1 da4 hua4	shuo1 da4 hua4	compound_of	大话	大话_da4 hua4	da4 hua4	False	说	root	right	only_bc_word
 说头儿	说头儿_shuo1 tou2 r5	shuo1 tou2 r5	compound_of	头儿	头儿_tou2 r5	tou2 r5	False	说	root	right	only_bc_word
 说废话	说废话_shuo1 fei4 hua4	shuo1 fei4 hua4	compound_of	废话	废话_#AMBIGUOUS	#AMBIGUOUS	True	说	root	right	only_bc_word
-说得来	说得来_shuo1 de5 lai2	shuo1 de5 lai2	compound_of	得来	得来_#AMBIGUOUS	#AMBIGUOUS	True	说	root	right	only_bc_word
+说得上	说得上_shuo1 de5 shang4	shuo1 de5 shang4	derived_from	说得	说得_shuo1 de5	shuo1 de5	False	上	complement	left	potential_complement
+说得来	说得来_shuo1 de5 lai2	shuo1 de5 lai2	derived_from	说得	说得_shuo1 de5	shuo1 de5	False	来	complement	left	potential_complement
 说明书	说明书_shuo1 ming2 shu1	shuo1 ming2 shu1	compound_of	说明	说明_#AMBIGUOUS	#AMBIGUOUS	True	书	bound_root	left	only_ab_word
 说明会	说明会_shuo1 ming2 hui4	shuo1 ming2 hui4	compound_of	说明	说明_#AMBIGUOUS	#AMBIGUOUS	True	会	bound_root	left	only_ab_word
 说白了	说白了_shuo1 bai2 le5	shuo1 bai2 le5	derived_from	说白	说白_shuo1 bai2	shuo1 bai2	False	了	suffix	left	affix_suffix
@@ -15470,7 +15485,8 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 谄媚者	谄媚者_chan3 mei4 zhe3	chan3 mei4 zhe3	derived_from	谄媚	谄媚_#AMBIGUOUS	#AMBIGUOUS	True	者	suffix	left	affix_suffix
 谈判地	谈判地_tan2 pan4 di4	tan2 pan4 di4	compound_of	谈判	谈判_#AMBIGUOUS	#AMBIGUOUS	True	地	root	left	only_ab_word
 谈天房	谈天房_tan2 tian1 fang2	tan2 tian1 fang2	compound_of	谈天	谈天_#AMBIGUOUS	#AMBIGUOUS	True	房	bound_root	left	only_ab_word
-谈得来	谈得来_tan2 de5 lai2	tan2 de5 lai2	compound_of	得来	得来_#AMBIGUOUS	#AMBIGUOUS	True	谈	bound_root	right	only_bc_word
+谈得拢	谈得拢_tan2 de2 long3	tan2 de2 long3	compound_of	谈得	谈得_tan2 de5	tan2 de5	False	拢	root	left	only_ab_word
+谈得来	谈得来_tan2 de5 lai2	tan2 de5 lai2	derived_from	谈得	谈得_tan2 de5	tan2 de5	False	来	complement	left	potential_complement
 谈朋友	谈朋友_tan2 peng2 you5	tan2 peng2 you5	compound_of	朋友	朋友_peng2 you5 / peng2 you3	peng2 you5 / peng2 you3	False	谈	bound_root	right	only_bc_word
 谈话会	谈话会_tan2 hua4 hui4	tan2 hua4 hui4	compound_of	谈话	谈话_#AMBIGUOUS	#AMBIGUOUS	True	会	bound_root	left	only_ab_word
 谋杀罪	谋杀罪_mou2 sha1 zui4	mou2 sha1 zui4	compound_of	谋杀	谋杀_#AMBIGUOUS	#AMBIGUOUS	True	罪	root	left	only_ab_word
@@ -15634,6 +15650,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 走娘家	走娘家_zou3 niang2 jia1	zou3 niang2 jia1	compound_of	娘家	娘家_niang2 jia1 / niang2 jia5	niang2 jia1 / niang2 jia5	False	走	root	right	only_bc_word
 走弯路	走弯路_zou3 wan1 lu4	zou3 wan1 lu4	compound_of	弯路	弯路_wan1 lu4	wan1 lu4	False	走	root	right	only_bc_word
 走形儿	走形儿_zou3 xing2 r5	zou3 xing2 r5	derived_from	走形	走形_zou3 xing2	zou3 xing2	False	儿	suffix	left	affix_suffix
+走得开	走得开_zou3 de5 kai1	zou3 de5 kai1	derived_from	走得	走得_zou3 de5	zou3 de5	False	开	complement	left	potential_complement
 走来回	走来回_zou3 lai2 hui2	zou3 lai2 hui2	compound_of	来回	来回_#AMBIGUOUS	#AMBIGUOUS	True	走	root	right	only_bc_word
 走样儿	走样儿_zou3 yang4 r5	zou3 yang4 r5	derived_from	走样	走样_#AMBIGUOUS	#AMBIGUOUS	True	儿	suffix	left	affix_suffix_over_word
 走江湖	走江湖_zou3 jiang1 hu2	zou3 jiang1 hu2	compound_of	江湖	江湖_jiang1 hu2	jiang1 hu2	False	走	root	right	only_bc_word
@@ -15653,6 +15670,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 赵不肖	赵不肖_zhao4 bu4 xiao4	zhao4 bu4 xiao4	compound_of	不肖	不肖_#AMBIGUOUS	#AMBIGUOUS	True	赵	root	right	only_bc_word
 赵飞燕	赵飞燕_zhao4 fei1 yan4	zhao4 fei1 yan4	compound_of	飞燕	飞燕_#AMBIGUOUS	#AMBIGUOUS	True	赵	root	right	only_bc_word
 赶不及	赶不及_gan3 bu4 ji2	gan3 bu4 ji2	compound_of	不及	不及_#AMBIGUOUS	#AMBIGUOUS	True	赶	root	right	only_bc_word
+赶得及	赶得及_gan3 de5 ji2	gan3 de5 ji2	derived_from	赶得	赶得_gan3 de5	gan3 de5	False	及	complement	left	potential_complement
 赶情儿	赶情儿_gan3 qing2 r5	gan3 qing2 r5	compound_of	情儿	情儿_qing2 r5	qing2 r5	False	赶	root	right	only_bc_word
 赶时间	赶时间_gan3 shi2 jian1	gan3 shi2 jian1	compound_of	时间	时间_shi2 jian1	shi2 jian1	False	赶	root	right	only_bc_word
 赶时髦	赶时髦_gan3 shi2 mao2	gan3 shi2 mao2	compound_of	时髦	时髦_#AMBIGUOUS	#AMBIGUOUS	True	赶	root	right	multichar_protection_right
@@ -15800,7 +15818,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 车道线	车道线_che1 dao4 xian4	che1 dao4 xian4	compound_of	车道	车道_che1 dao4	che1 dao4	False	线	root	left	only_ab_word
 车顶架	车顶架_che1 ding3 jia4	che1 ding3 jia4	compound_of	车顶	车顶_che1 ding3	che1 ding3	False	架	root	left	only_ab_word
 车马费	车马费_che1 ma3 fei4	che1 ma3 fei4	compound_of	车马	车马_che1 ma3	che1 ma3	False	费	root	left	only_ab_word
-轧一脚	轧一脚_ga2 yi1 jiao3	ga2 yi1 jiao3	compound_of	一脚	一脚_#AMBIGUOUS	#AMBIGUOUS	True	轧	root	right	only_bc_word
 轧头寸	轧头寸_ga2 tou2 cun4	ga2 tou2 cun4	compound_of	头寸	头寸_tou2 cun4	tou2 cun4	False	轧	root	right	only_bc_word
 轧支票	轧支票_ga2 zhi1 piao4	ga2 zhi1 piao4	compound_of	支票	支票_zhi1 piao4	zhi1 piao4	False	轧	root	right	only_bc_word
 轧染机	轧染机_ya4 ran3 ji1	ya4 ran3 ji1	compound_of	轧染	轧染_ya4 ran3	ya4 ran3	False	机	bound_root	left	only_ab_word
@@ -15897,7 +15914,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 辐射能	辐射能_fu2 she4 neng2	fu2 she4 neng2	compound_of	辐射	辐射_#AMBIGUOUS	#AMBIGUOUS	True	能	root	left	only_ab_word
 辐射计	辐射计_fu2 she4 ji4	fu2 she4 ji4	compound_of	辐射	辐射_#AMBIGUOUS	#AMBIGUOUS	True	计	root	left	only_ab_word
 输出管	输出管_shu1 chu1 guan3	shu1 chu1 guan3	compound_of	输出	输出_#AMBIGUOUS	#AMBIGUOUS	True	管	root	left	only_ab_word
-输得起	输得起_shu1 de5 qi3	shu1 de5 qi3	compound_of	得起	得起_#AMBIGUOUS	#AMBIGUOUS	True	输	root	right	only_bc_word
+输得起	输得起_shu1 de5 qi3	shu1 de5 qi3	derived_from	输得	输得_shu1 de5	shu1 de5	False	起	complement	left	potential_complement
 辘轳格	辘轳格_lu4 lu2 ge2	lu4 lu2 ge2	compound_of	辘轳	辘轳_lu4 lu5 / lu4 lu2	lu4 lu5 / lu4 lu2	False	格	bound_root	left	multichar_protection_left
 辞典学	辞典学_ci2 dian3 xue2	ci2 dian3 xue2	compound_of	辞典	辞典_ci2 dian3	ci2 dian3	False	学	root	left	only_ab_word
 辞典派	辞典派_ci2 dian3 pai4	ci2 dian3 pai4	compound_of	辞典	辞典_ci2 dian3	ci2 dian3	False	派	bound_root	left	only_ab_word
@@ -15935,7 +15952,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 过头话	过头话_guo4 tou2 hua4	guo4 tou2 hua4	compound_of	过头	过头_#AMBIGUOUS	#AMBIGUOUS	True	话	root	left	only_ab_word
 过嫁妆	过嫁妆_guo4 jia4 zhuang5	guo4 jia4 zhuang5	compound_of	嫁妆	嫁妆_#AMBIGUOUS	#AMBIGUOUS	True	过	root	right	only_bc_word
 过年儿	过年儿_guo4 nian2 r5	guo4 nian2 r5	derived_from	过年	过年_#AMBIGUOUS	#AMBIGUOUS	True	儿	suffix	left	affix_suffix
-过得著	过得著_guo4 de5 zhao2	guo4 de5 zhao2	compound_of	过得	过得_guo4 de2	guo4 de2	False	著	bound_root	left	only_ab_word
+过得著	过得著_guo4 de5 zhao2	guo4 de5 zhao2	derived_from	过得	过得_guo4 de2	guo4 de2	False	著	complement	left	potential_complement
 过房书	过房书_guo4 fang2 shu1	guo4 fang2 shu1	compound_of	过房	过房_guo4 fang2	guo4 fang2	False	书	bound_root	left	only_ab_word
 过桥费	过桥费_guo4 qiao2 fei4	guo4 qiao2 fei4	compound_of	过桥	过桥_#AMBIGUOUS	#AMBIGUOUS	True	费	root	left	only_ab_word
 过水面	过水面_guo4 shui3 mian4	guo4 shui3 mian4	compound_of	水面	水面_shui3 mian4	shui3 mian4	False	过	root	right	only_bc_word
@@ -15983,7 +16000,6 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 这早晚儿	这早晚儿_zhe4 zao3 wan3 r5	zhe4 zao3 wan3 r5	derived_from	这早晚	这早晚_zhe4 zao3 wan3	zhe4 zao3 wan3	False	儿	suffix	left	affix_suffix_len4
 这溜儿	这溜儿_zhe4 liu4 r5	zhe4 liu4 r5	compound_of	溜儿	溜儿_liu4 r5	liu4 r5	False	这	root	right	only_bc_word
 这疙瘩	这疙瘩_zhei4 ga1 da5	zhei4 ga1 da5	compound_of	疙瘩	疙瘩_ge1 da5	ge1 da5	False	这	root	right	multichar_protection_right
-进一步	进一步_jin4 yi1 bu4	jin4 yi1 bu4	compound_of	一步	一步_#AMBIGUOUS	#AMBIGUOUS	True	进	root	right	only_bc_word
 进位法	进位法_jin4 wei4 fa3	jin4 wei4 fa3	compound_of	进位	进位_#AMBIGUOUS	#AMBIGUOUS	True	法	bound_root	left	only_ab_word
 进口商	进口商_jin4 kou3 shang1	jin4 kou3 shang1	compound_of	进口	进口_#AMBIGUOUS	#AMBIGUOUS	True	商	bound_root	left	only_ab_word
 进口税	进口税_jin4 kou3 shui4	jin4 kou3 shui4	compound_of	进口	进口_#AMBIGUOUS	#AMBIGUOUS	True	税	root	left	only_ab_word
@@ -16820,6 +16836,7 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 非递推	非递推_fei1 di4 tui1	fei1 di4 tui1	compound_of	递推	递推_#AMBIGUOUS	#AMBIGUOUS	True	非	bound_root	right	only_bc_word
 非预谋	非预谋_fei1 yu4 mou2	fei1 yu4 mou2	compound_of	预谋	预谋_#AMBIGUOUS	#AMBIGUOUS	True	非	bound_root	right	only_bc_word
 非高峰	非高峰_fei1 gao1 feng1	fei1 gao1 feng1	compound_of	高峰	高峰_#AMBIGUOUS	#AMBIGUOUS	True	非	bound_root	right	only_bc_word
+靠得住	靠得住_kao4 de5 zhu4	kao4 de5 zhu4	derived_from	靠得	靠得_kao4 de5	kao4 de5	False	住	complement	left	potential_complement
 靠背椅	靠背椅_kao4 bei4 yi3	kao4 bei4 yi3	compound_of	靠背	靠背_#AMBIGUOUS	#AMBIGUOUS	True	椅	root	left	only_ab_word
 靠走廊	靠走廊_kao4 zou3 lang2	kao4 zou3 lang2	compound_of	走廊	走廊_zou3 lang2	zou3 lang2	False	靠	root	right	only_bc_word
 靠走道	靠走道_kao4 zou3 dao4	kao4 zou3 dao4	compound_of	走道	走道_#AMBIGUOUS	#AMBIGUOUS	True	靠	root	right	only_bc_word
@@ -17355,3 +17372,49 @@ compound_headword	compound_word_id	compound_pinyin	relationship	base_headword	ta
 龟壳花	龟壳花_gui1 ke2 hua1	gui1 ke2 hua1	compound_of	龟壳	龟壳_gui1 ke2	gui1 ke2	False	花	bound_root	left	only_ab_word
 龟山岛	龟山岛_gui1 shan1 dao3	gui1 shan1 dao3	compound_of	龟山	龟山_gui1 shan1	gui1 shan1	False	岛	root	left	only_ab_word
 𪮖过来	𪮖过来_jue1 guo4 lai5	jue1 guo4 lai5	compound_of	过来	过来_guo4 lai2 / guo4 lai5	guo4 lai2 / guo4 lai5	False	𪮖	root	right	only_bc_word
+合得	合得_he2 de5	he2 de5	derived_from	合	合_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+用得	用得_yong4 de5	yong4 de5	derived_from	用	用_yong4	yong4	False	得	infix	left	potential_infix
+称得	称得_cheng1 de5	cheng1 de5	derived_from	称	称_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+镇得	镇得_zhen4 de5	zhen4 de5	derived_from	镇	镇_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+信得	信得_xin4 de5	xin4 de5	derived_from	信	信_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+兜得	兜得_dou1 de5	dou1 de5	derived_from	兜	兜_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+划得	划得_hua2 de5	hua2 de5	derived_from	划	划_hua2 / hua4	hua2 / hua4	False	得	infix	left	potential_infix
+受得	受得_shou4 de5	shou4 de5	derived_from	受	受_shou4	shou4	False	得	infix	left	potential_infix
+听得	听得_ting1 de5	ting1 de5	derived_from	听	听_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+和得	和得_he2 de5	he2 de5	derived_from	和	和_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+堵得	堵得_du3 de5	du3 de5	derived_from	堵	堵_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+够得	够得_gou4 de5	gou4 de5	derived_from	够	够_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+对得	对得_dui4 de5	dui4 de5	derived_from	对	对_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+差得	差得_cha4 de5	cha4 de5	derived_from	差	差_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+干得	干得_gan4 de5	gan4 de5	derived_from	干	干_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+忍得	忍得_ren3 de5	ren3 de5	derived_from	忍	忍_ren3	ren3	False	得	infix	left	potential_infix
+想得	想得_xiang3 de5	xiang3 de5	derived_from	想	想_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+戳得	戳得_chuo1 de5	chuo1 de5	derived_from	戳	戳_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+拿得	拿得_na2 de5	na2 de5	derived_from	拿	拿_na2	na2	False	得	infix	left	potential_infix
+搁得	搁得_ge1 de5	ge1 de5	derived_from	搁	搁_ge2 / ge1	ge2 / ge1	False	得	infix	left	potential_infix
+摸得	摸得_mo1 de5	mo1 de5	derived_from	摸	摸_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+撑得	撑得_cheng1 de5	cheng1 de5	derived_from	撑	撑_cheng1	cheng1	False	得	infix	left	potential_infix
+放得	放得_fang4 de5	fang4 de5	derived_from	放	放_fang4 / fang3	fang4 / fang3	False	得	infix	left	potential_infix
+数得	数得_shu3 de5	shu3 de5	derived_from	数	数_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+热得	热得_re4 de5	re4 de5	derived_from	热	热_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+犯得	犯得_fan4 de5	fan4 de5	derived_from	犯	犯_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+猜得	猜得_cai1 de5	cai1 de5	derived_from	猜	猜_cai1	cai1	False	得	infix	left	potential_infix
+玩得	玩得_wan2 de5	wan2 de5	derived_from	玩	玩_wan2	wan2	False	得	infix	left	potential_infix
+瘆得	瘆得_shen4 de5	shen4 de5	derived_from	瘆	瘆_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+看得	看得_kan4 de5	kan4 de5	derived_from	看	看_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+睡得	睡得_shui4 de5	shui4 de5	derived_from	睡	睡_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+瞧得	瞧得_qiao2 de5	qiao2 de5	derived_from	瞧	瞧_qiao2	qiao2	False	得	infix	left	potential_infix
+碜得	碜得_chen3 de5	chen3 de5	derived_from	碜	碜_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+磨得	磨得_mo4 de5	mo4 de5	derived_from	磨	磨_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+禁得	禁得_jin1 de5	jin1 de5	derived_from	禁	禁_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+站得	站得_zhan4 de5	zhan4 de5	derived_from	站	站_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+管得	管得_guan3 de5	guan3 de5	derived_from	管	管_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+经得	经得_jing1 de5	jing1 de5	derived_from	经	经_jing1	jing1	False	得	infix	left	potential_infix
+罩得	罩得_zhao4 de5	zhao4 de5	derived_from	罩	罩_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+行得	行得_xing2 de5	xing2 de5	derived_from	行	行_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+说得	说得_shuo1 de5	shuo1 de5	derived_from	说	说_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+谈得	谈得_tan2 de5	tan2 de5	derived_from	谈	谈_tan2	tan2	False	得	infix	left	potential_infix
+走得	走得_zou3 de5	zou3 de5	derived_from	走	走_zou3	zou3	False	得	infix	left	potential_infix
+赶得	赶得_gan3 de5	gan3 de5	derived_from	赶	赶_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
+输得	输得_shu1 de5	shu1 de5	derived_from	输	输_shu1	shu1	False	得	infix	left	potential_infix
+靠得	靠得_kao4 de5	kao4 de5	derived_from	靠	靠_#AMBIGUOUS	#AMBIGUOUS	True	得	infix	left	potential_infix
