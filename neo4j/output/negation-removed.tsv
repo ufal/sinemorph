@@ -1,0 +1,397 @@
+headword	pronunc	length	main_pos	freq_ppm	filter_rule
+有没有	you3 mei2 you3	3	VERB	116.42	mei2_3char_middle
+还没有	hai2 mei2 you3	3	VERB	17.31	mei2_3char_middle
+截然不同	jie2 ran2 bu4 tong2	4	ADJ	3.72	bu4_4char_central
+挥之不去	hui1 zhi1 bu4 qu4	4	VERB	1.32	bu4_4char_central
+闷闷不乐	men4 men4 bu4 le4	4	ADJ	1.26	bu4_4char_central
+不折不扣	bu4 zhe2 bu4 kou4	4	ADJ	1.21	bu4_4char_central
+必不可少	bi4 bu4 ke3 shao3	4	ADJ	1.11	bu4_4char_central
+永垂不朽	yong3 chui2 bu4 xiu3	4	VERB	1.09	bu4_4char_central
+没完没了	mei2 wan2 mei2 liao3	4	VERB	1.03	mei2_4char_central
+一去不复返	yi1 qu4 bu4 fu4 fan3	5	VERB	1.0	bu4_5char_central
+无所不能	wu2 suo3 bu4 neng2	4	ADJ	0.84	bu4_4char_central
+无处不在	wu2 chu4 bu4 zai4	4	VERB	0.82	bu4_4char_central
+坚定不移	jian1 ding4 bu4 yi2	4	ADJ	0.81	bu4_4char_central
+痛不欲生	tong4 bu4 yu4 sheng1	4	VERB	0.8	bu4_4char_central
+万劫不复	wan4 jie2 bu4 fu4	4	ADJ	0.7	bu4_4char_central
+不屈不挠	bu4 qu1 bu4 nao2	4	VERB	0.7	bu4_4char_central
+一动不动	yi1 dong4 bu4 dong4	4	VERB	0.65	bu4_4char_central
+形影不离	xing2 ying3 bu4 li2	4	VERB	0.6	bu4_4char_central
+没日没夜	mei2 ri4 mei2 ye4	4	VERB	0.6	mei2_4char_central
+稍安勿躁	shao1 an1 wu4 zao4	4	ADJ	0.55	wu4_4char_phrase
+生生不息	sheng1 sheng1 bu4 xi1 / sheng1 sheng1 bu4 xi2	4	VERB	0.53	bu4_4char_central
+一去不回	yi1 qu4 bu4 hui2	4	VERB	0.52	bu4_4char_central
+过目不忘	guo4 mu4 bu4 wang4	4	ADJ	0.51	bu4_4char_central
+麻木不仁	ma2 mu4 bu4 ren2	4	ADJ	0.51	bu4_4char_central
+入不敷出	ru4 bu4 fu1 chu1	4	VERB	0.5	bu4_4char_central
+没心没肺	mei2 xin1 mei2 fei4	4	VERB	0.47	mei2_4char_central
+居高不下	ju1 gao1 bu4 xia4	4	VERB	0.45	bu4_4char_central
+苦不堪言	ku3 bu4 kan1 yan2	4	ADJ	0.45	bu4_4char_central
+一筹莫展	yi1 chou2 mo4 zhan3	4	VERB	0.43	mo4_4char_idiom
+无所不在	wu2 suo3 bu4 zai4	4	VERB	0.42	bu4_4char_central
+屡试不爽	lu:3 shi4 bu4 shuang3	4	ADJ	0.41	bu4_4char_central
+漠不关心	mo4 bu4 guan1 xin1	4	VERB	0.4	bu4_4char_central
+心照不宣	xin1 zhao4 bu4 xuan1	4	VERB	0.39	bu4_4char_central
+一声不吭	yi1 sheng1 bu4 keng1	4	VERB	0.38	bu4_4char_central
+供不应求	gong1 bu4 ying4 qiu2	4	VERB	0.38	bu4_4char_central
+迥然不同	jiong3 ran2 bu4 tong2	4	ADJ	0.38	bu4_4char_central
+遥不可及	yao2 bu4 ke3 ji2	4	ADJ	0.37	bu4_4char_central
+否觉得	fou3 jue2 de5	3	VERB	0.36	fou3_3char_phrase
+无可厚非	wu2 ke3 hou4 fei1	4	ADJ	0.31	fei1_4char_final
+有的没的	you3 de5 mei2 de5	4	VERB	0.3	mei2_4char_central
+见怪不怪	jian4 guai4 bu4 guai4	4	VERB	0.29	bu4_4char_central
+矢口否认	shi3 kou3 fou3 ren4	4	VERB	0.28	fou3_4char_idiom
+一字不漏	yi1 zi4 bu4 lou4	4	VERB	0.27	bu4_4char_central
+无所不知	wu2 suo3 bu4 zhi1	4	VERB	0.26	bu4_4char_central
+毫不留情	hao2 bu4 liu2 qing2	4	ADJ	0.26	bu4_4char_central
+没大没小	mei2 da4 mei2 xiao3	4	ADJ	0.26	mei2_4char_central
+口不择言	kou3 bu4 ze2 yan2	4	VERB	0.25	bu4_4char_central
+一文不名	yi1 wen2 bu4 ming2	4	ADJ	0.24	bu4_4char_central
+否则是	fou3 ze2 shi4	3	VERB	0.24	fou3_3char_phrase
+漫不经心	man4 bu4 jing1 xin1	4	ADJ	0.23	bu4_4char_central
+大言不惭	da4 yan2 bu4 can2	4	ADJ	0.22	bu4_4char_central
+浑然不觉	hun2 ran2 bu4 jue2	4	ADJ	0.22	bu4_4char_central
+心神不宁	xin1 shen2 bu4 ning2	4	ADJ	0.2	bu4_4char_central
+否认为	fou3 ren4 wei2	3	VERB	0.18	fou3_3char_phrase
+最大化	zui4 da4 hua4	3	VERB	0.18	zui_3char_superlative_adverbial
+惹事生非	re3 shi4 sheng1 fei1	4	VERB	0.16	fei1_4char_final
+活不下去	huo2 bu4 xia4 qu5	4	VERB	0.16	bu4_4char_central
+缄口不言	jian1 kou3 bu4 yan2	4	VERB	0.16	bu4_4char_central
+良莠不齐	liang2 you3 bu4 qi2	4	ADJ	0.16	bu4_4char_central
+阿莫西林	a1 mo4 xi1 lin2	4	NOUN	0.15	mo4_4char_idiom
+最小化	zui4 xiao3 hua4	3	VERB	0.13	zui_3char_superlative_adverbial
+最优化	zui4 you1 hua4	3	ADJ	0.12	zui_3char_superlative_adverbial
+高深莫测	gao1 shen1 mo4 ce4	4	ADJ	0.12	mo4_4char_idiom
+否知道	fou3 zhi1 dao4	3	VERB	0.11	fou3_3char_phrase
+合不拢嘴	he2 bu4 long3 zui3	4	VERB	0.1	bu4_4char_central
+西地那非	xi1 di4 na4 fei1	4	NOUN	0.1	fei1_4char_final
+密不透风	mi4 bu4 tou4 feng1	4	ADJ	0.09	bu4_4char_central
+忿忿不平	fen4 fen4 bu4 ping2	4	ADJ	0.09	bu4_4char_central
+是是非非	shi4 shi4 fei1 fei1	4	NOUN	0.09	fei1_4char_final
+最低谷	zui4 di1 gu3	3	NOUN	0.09	zui_3char_superlative_adverbial
+经久不衰	jing1 jiu3 bu4 shuai1	4	VERB	0.09	bu4_4char_central
+坚忍不拔	jian1 ren3 bu4 ba2	4	ADJ	0.08	bu4_4char_central
+急不可耐	ji2 bu4 ke3 nai4	4	ADJ	0.08	bu4_4char_central
+无所不谈	wu2 suo3 bu4 tan2	4	VERB	0.08	bu4_4char_central
+沉不住气	chen2 bu4 zhu4 qi4 / chen2 bu5 zhu4 qi4	4	ADJ	0.08	bu4_4char_central
+一字不落	yi1 zi4 bu4 la4	4	VERB	0.06	bu4_4char_central
+敬谢不敏	jing4 xie4 bu4 min3	4	VERB	0.06	bu4_4char_central
+最优解	zui4 you1 jie3	3	ADJ	0.06	zui_3char_superlative_adverbial
+毫不犹豫	hao2 bu4 you2 yu4 / hao2 bu5 you2 yu4	4	VERB	0.06	bu4_4char_central
+稍安毋躁	shao1 an1 wu2 zao4	4	VERB	0.06	wu2_4char_idiom
+纤尘不染	xian1 chen2 bu4 ran3	4	ADJ	0.06	bu4_4char_central
+不死不休	bu4 si3 bu4 xiu1	4	VERB	0.05	bu4_4char_central
+长生不死	chang2 sheng1 bu4 si3	4	VERB	0.05	bu4_4char_central
+少安毋躁	shao3 an1 wu2 zao4	4	VERB	0.04	wu2_4char_idiom
+互不相欠	hu4 bu4 xiang1 qian4	4	ADV	0.03	bu4_4char_central
+妙不可言	miao4 bu4 ke3 yan2	4	VERB	0.03	bu4_4char_central
+必不可缺	bi4 bu4 ke3 que1	4	AUX	0.03	bu4_4char_central
+最高等	zui4 gao1 deng3	3	ADJ	0.03	zui_3char_superlative_adverbial
+治标不治本	zhi4 biao1 bu4 zhi4 ben3	5	VERB	0.03	bu4_5char_central
+浑然不知	hun2 ran2 bu4 zhi1	4	VERB	0.03	bu4_4char_central
+莫可奈何	mo4 ke3 nai4 he2	4	VERB	0.03	mo4_4char_idiom
+从来没	cong2 lai2 mei2	3	ADV	0.02	mei2_3char_final
+力所不及	li4 suo3 bu4 ji2	4	VERB	0.02	bu4_4char_central
+半懂不懂	ban4 dong3 bu4 dong3	4	VERB	0.02	bu4_4char_central
+半身不遂	ban4 shen1 bu4 sui2	4	ADJ	0.02	bu4_4char_central
+惊叹不已	jing1 tan4 bu4 yi3	4	ADJ	0.02	bu4_4char_central
+意见不合	yi4 jian4 bu4 he2	4	ADJ	0.02	bu4_4char_central
+扫黄打非	sao3 huang2 da3 fei1	4	VERB	0.02	fei1_4char_final
+昏迷不醒	hun1 mi2 bu4 xing3	4	VERB	0.02	bu4_4char_central
+最低潮	zui4 di1 chao2	3	NOUN	0.02	zui_3char_superlative_adverbial
+最拿手	zui4 na2 shou3	3	ADJ	0.02	zui_3char_superlative_adverbial
+最速件	zui4 su4 jian4	3	ADJ	0.02	zui_3char_superlative_adverbial
+没上没下	mei2 shang4 mei2 xia4	4	VERB	0.02	mei2_4char_central
+相差不多	xiang1 cha4 bu5 duo1	4	ADJ	0.02	bu4_4char_central
+破败不堪	po4 bai4 bu4 kan1	4	ADJ	0.02	bu4_4char_central
+誓死不降	shi4 si3 bu4 xiang2	4	VERB	0.02	bu4_4char_central
+隐忍不发	yin3 ren3 bu4 fa1	4	VERB	0.02	bu4_4char_central
+鸟不生蛋	niao3 bu4 sheng1 dan4	4	NOUN	0.02	bu4_4char_central
+不愠不火	bu4 yun4 bu4 huo3	4	ADJ	0.01	bu4_4char_central
+孤证不立	gu1 zheng4 bu4 li4	4	ADJ	0.01	bu4_4char_central
+心存不满	xin1 cun2 bu4 man3	4	ADJ	0.01	bu4_4char_central
+心神不安	xin1 shen2 bu4 an1	4	NOUN	0.01	bu4_4char_central
+惨遭不幸	can3 zao1 bu4 xing4	4	VERB	0.01	bu4_4char_central
+拥挤不堪	yong1 ji3 bu4 kan1	4	ADJ	0.01	bu4_4char_central
+最佳化	zui4 jia1 hua4	3	ADJ	0.01	zui_3char_superlative_adverbial
+最小值	zui4 xiao3 zhi2	3	ADJ	0.01	zui_3char_superlative_adverbial
+最惠国	zui4 hui4 guo2	3	ADJ	0.01	zui_3char_superlative_adverbial
+最适化	zui4 shi4 hua4	3	ADJ	0.01	zui_3char_superlative_adverbial
+最高音	zui4 gao1 yin1	3	NOUN	0.01	zui_3char_superlative_adverbial
+有怪莫怪	you3 guai4 mo4 guai4	4	VERB	0.01	mo4_4char_idiom
+毫不介意	hao2 bu5 jie4 yi4	4	VERB	0.01	bu4_4char_central
+没羞没臊	mei2 xiu1 mei2 sao4	4	ADJ	0.01	mei2_4char_central
+没脸没皮	mei2 lian3 mei2 pi2	4	ADJ	0.01	mei2_4char_central
+洗手不干	xi3 shou3 bu4 gan4	4	VERB	0.01	bu4_4char_central
+消化不良	xiao1 hua4 bu4 liang2	4	ADJ	0.01	bu4_4char_central
+百思莫解	bai3 si1 mo4 jie3	4	VERB	0.01	mo4_4char_idiom
+自叹不如	zi4 tan4 bu4 ru2	4	VERB	0.01	bu4_4char_central
+莫明其妙	mo4 ming2 qi2 miao4	4	ADJ	0.01	mo4_4char_idiom
+行动不便	xing2 dong4 bu4 bian4	4	ADJ	0.01	bu4_4char_central
+软硬不吃	ruan3 ying4 bu4 chi1	4	ADJ	0.01	bu4_4char_central
+避不见面	bi4 bu4 jian4 mian4	4	VERB	0.01	bu4_4char_central
+颠扑不破	dian1 pu1 bu4 po4	4	ADJ	0.01	bu4_4char_central
+香火不绝	xiang1 huo3 bu4 jue2	4	NOUN	0.01	bu4_4char_central
+一不小心	yi1 bu4 xiao3 xin1 / yi1 bu5 xiao3 xin1	4	ADV	0.0	bu4_4char_central
+一个不小心	yi1 ge5 bu4 xiao3 xin1	5	NOUN	0.0	bu4_5char_central
+一字不识	yi1 zi4 bu4 shi2 / yi1 zi4 bu4 shi4	4	ADJ	0.0	bu4_4char_central
+不喜勿喷	bu4 xi3 wu4 pen1	4	VERB	0.0	wu4_4char_phrase
+两面不是人	liang3 mian4 bu4 shi4 ren2	5	NOUN	0.0	bu4_5char_central
+中看不中用	zhong1 kan4 bu4 zhong1 yong4	5	ADJ	0.0	bu4_5char_central
+临死不怯	lin2 si3 bu4 qie4 / lin2 si3 bu4 que4	4	VERB	0.0	bu4_4char_central
+久攻不下	jiu3 gong1 bu4 xia4	4	VERB	0.0	bu4_4char_central
+久旱不雨	jiu3 han4 bu4 yu3	4	NOUN	0.0	bu4_4char_central
+乐此不倦	le4 ci3 bu4 juan4	4	NOUN	0.0	bu4_4char_central
+书写不能症	shu1 xie3 bu4 neng2 zheng4	5	NOUN	0.0	bu4_5char_central
+乳糖不耐症	ru3 tang2 bu4 nai4 zheng4	5	NOUN	0.0	bu4_5char_central
+争执不下	zheng1 zhi2 bu4 xia4	4	VERB	0.0	bu4_4char_central
+二话没说	er4 hua4 mei2 shuo1	4	NOUN	0.0	mei2_4char_central
+互不侵犯	hu4 bu4 qin1 fan4	4	NOUN	0.0	bu4_4char_central
+亹亹不倦	wei3 wei3 bu4 juan4	4	ADJ	0.0	bu4_4char_central
+人事不知	ren2 shi4 bu4 zhi1	4	VERB	0.0	bu4_4char_central
+从来没有	cong2 lai2 mei2 you3	4	VERB	0.0	mei2_4char_central
+令人不快	ling4 ren2 bu4 kuai4	4	ADJ	0.0	bu4_4char_central
+以备不测	yi3 bei4 bu4 ce4	4	VERB	0.0	bu4_4char_central
+佛说不可说	fo2 shuo1 bu4 ke3 shuo1	5	NOUN	0.0	bu4_5char_central
+作者不详	zuo4 zhe3 bu4 xiang2	4	ADJ	0.0	bu4_4char_central
+傲慢不逊	ao4 man4 bu4 xun4	4	NOUN	0.0	bu4_4char_central
+傻不愣登	sha3 bu4 leng4 deng1	4	ADJ	0.0	bu4_4char_central
+八风吹不倒	ba1 feng1 chui1 bu4 dao3	5	VERB	0.0	bu4_5char_central
+共轭不尽根	gong4 e4 bu4 jin4 gen1	5	NOUN	0.0	bu4_5char_central
+其乐不穷	qi2 le4 bu4 qiong2	4	NOUN	0.0	bu4_4char_central
+再好不过	zai4 hao3 bu4 guo4	4	ADJ	0.0	bu4_4char_central
+决而不行	jue2 er2 bu4 xing2	4	NOUN	0.0	bu4_4char_central
+出没无常	chu1 mo4 wu2 chang2	4	VERB	0.0	mei2_4char_central
+划一不二	hua4 yi1 bu4 er4	4	VERB	0.0	bu4_4char_central
+刺刺不休	ci4 ci4 bu4 xiu1	4	VERB	0.0	bu4_4char_central
+动弹不得	dong4 tan5 bu5 de2 / dong4 tan5 bu4 de2	4	VERB	0.0	bu4_4char_central
+勿忘国耻	wu4 wang4 guo2 chi3	4	NOUN	0.0	wu4_4char_phrase
+勿求人	wu4 qiu2 ren2	3	NOUN	0.0	wu4_3char_phrase
+十年九不遇	shi2 nian2 jiu3 bu4 yu4	5	ADJ	0.0	bu4_5char_central
+半明不灭	ban4 ming2 bu4 mie4	4	NOUN	0.0	bu4_4char_central
+半间不界	ban4 gan1 bu4 ga4 / ban4 jian4 bu4 jie4	4	NOUN	0.0	bu4_4char_central
+卢医不自医	lu2 yi1 bu4 zi4 yi1	5	NOUN	0.0	bu4_5char_central
+却之不恭	que4 zhi1 bu4 gong1	4	VERB	0.0	bu4_4char_central
+去向不明	qu4 xiang4 bu4 ming2	4	VERB	0.0	bu4_4char_central
+变不出花样	bian4 bu4 chu1 hua1 yang4	5	VERB	0.0	bu4_5char_central
+口不应心	kou3 bu4 ying4 xin1	4	VERB	0.0	bu4_4char_central
+吃顺不吃抢	chi1 shun4 bu4 chi1 qiang3	5	VERB	0.0	bu4_5char_central
+各不相同	ge4 bu4 xiang1 tong2	4	VERB	0.0	bu4_4char_central
+后悔不迭	hou4 hui3 bu4 die2	4	NOUN	0.0	bu4_4char_central
+含糊不清	han2 hu2 bu4 qing1	4	ADJ	0.0	bu4_4char_central
+听不进去	ting1 bu4 jin4 qu5	4	VERB	0.0	bu4_4char_central
+周转不开	zhou1 zhuan3 bu4 kai1	4	VERB	0.0	bu4_4char_central
+周转不灵	zhou1 zhuan3 bu4 ling2	4	VERB	0.0	bu4_4char_central
+困惑不解	kun4 huo4 bu4 jie3	4	VERB	0.0	bu4_4char_central
+土到不行	tu3 dao4 bu4 xing2	4	ADJ	0.0	bu4_4char_central
+在所不计	zai4 suo3 bu4 ji4	4	VERB	0.0	bu4_4char_central
+夜不成眠	ye4 bu4 cheng2 mian2	4	VERB	0.0	bu4_4char_central
+大不列蹀	da4 bu5 lie1 die1	4	NOUN	0.0	bu4_4char_central
+大不相同	da4 bu4 xiang1 tong2	4	ADJ	0.0	bu4_4char_central
+大恩不言谢	da4 en1 bu4 yan2 xie4	5	NOUN	0.0	bu4_5char_central
+大难不死	da4 nan4 bu4 si3	4	VERB	0.0	bu4_4char_central
+头齐脚不齐	tou2 qi2 jiao3 bu4 qi2	5	ADJ	0.0	bu4_5char_central
+好不容易	hao3 bu4 rong2 yi4	4	ADJ	0.0	bu4_4char_central
+好久不见	hao3 jiu3 bu5 jian4	4	INTJ	0.0	bu4_4char_central
+好饭不怕晚	hao3 fan4 bu4 pa4 wan3	5	VERB	0.0	bu4_5char_central
+委靡不振	wei3 mi3 bu4 zhen4	4	NOUN	0.0	bu4_4char_central
+威武不屈	wei1 wu3 bu4 qu1	4	VERB	0.0	bu4_4char_central
+守正不阿	shou3 zheng4 bu4 e1	4	VERB	0.0	bu4_4char_central
+官清吏不清	guan1 qing1 li4 bu4 qing1	5	X	0.0	bu4_5char_central
+富贵不能淫	fu4 gui4 bu4 neng2 yin2	5	NOUN	0.0	bu4_5char_central
+寿命不长	shou4 ming4 bu4 chang2	4	ADJ	0.0	bu4_4char_central
+局促不安	ju2 cu4 bu4 an1	4	NOUN	0.0	bu4_4char_central
+差不多的	cha4 bu5 duo1 de5	4	NOUN	0.0	bu4_4char_central
+差不离儿	cha4 bu4 li2 r5	4	VERB	0.0	bu4_4char_central
+巴不能够	ba1 bu4 neng2 gou4	4	VERB	0.0	bu4_4char_central
+并不在乎	bing4 bu4 zai4 hu5	4	VERB	0.0	bu4_4char_central
+开普不列敦	kai1 pu3 bu4 lie4 dun1	5	PROPN	0.0	bu4_5char_central
+彻夜不眠	che4 ye4 bu4 mian2	4	VERB	0.0	bu4_4char_central
+心律不整	xin1 lu:4 bu4 zheng3	4	NOUN	0.0	bu4_4char_central
+心律不齐	xin1 lu:4 bu4 qi2	4	NOUN	0.0	bu4_4char_central
+心神不属	xin1 shen2 bu4 zhu3	4	NOUN	0.0	bu4_4char_central
+心绪不佳	xin1 xu4 bu4 jia1	4	NOUN	0.0	bu4_4char_central
+心绪不宁	xin1 xu4 bu4 ning2	4	NOUN	0.0	bu4_4char_central
+忙不过来	mang2 bu4 guo4 lai2	4	VERB	0.0	bu4_4char_central
+忽忽不乐	hu1 hu1 bu4 le4	4	ADJ	0.0	bu4_4char_central
+忽略不计	hu1 lu:e4 bu4 ji4	4	VERB	0.0	bu4_4char_central
+性格不合	xing4 ge2 bu4 he2	4	NOUN	0.0	bu4_4char_central
+怪诞不经	guai4 dan4 bu4 jing1	4	ADJ	0.0	bu4_4char_central
+悄不声儿的	qiao3 bu5 sheng1 r5 de5	5	ADV	0.0	bu4_5char_central
+情不可却	qing2 bu4 ke3 que4	4	NOUN	0.0	bu4_4char_central
+惠而不费	hui4 er2 bu4 fei4	4	NOUN	0.0	bu4_4char_central
+想也没想	xiang3 ye3 mei2 xiang3	4	NOUN	0.0	mei2_4char_central
+惹是非	re3 shi4 fei1	3	VERB	0.0	fei1_3char_phrase
+愧不敢当	kui4 bu4 gan3 dang1	4	NOUN	0.0	bu4_4char_central
+成不了气候	cheng2 bu5 liao3 qi4 hou4	5	ADJ	0.0	bu4_5char_central
+成骨不全症	cheng2 gu3 bu4 quan2 zheng4	5	NOUN	0.0	bu4_5char_central
+所言不虚	suo3 yan2 bu4 xu1	4	NOUN	0.0	bu4_4char_central
+手脚不干净	shou3 jiao3 bu4 gan1 jing4	5	VERB	0.0	bu4_5char_central
+扳不倒儿	ban1 bu4 dao3 r5	4	NOUN	0.0	bu4_4char_central
+找不自在	zhao3 bu4 zi4 zai5	4	VERB	0.0	bu4_4char_central
+拒不接受	ju4 bu4 jie1 shou4	4	VERB	0.0	bu4_4char_central
+拟于不伦	ni3 yu2 bu4 lun2	4	VERB	0.0	bu4_4char_central
+拿不出手	na2 bu4 chu1 shou3	4	ADJ	0.0	bu4_4char_central
+拿你没办法	na2 ni3 mei2 ban4 fa3	5	NOUN	0.0	mei2_5char_central
+拿你没辙	na2 ni3 mei2 zhe2	4	NOUN	0.0	mei2_4char_central
+持不同政见	chi2 bu4 tong2 zheng4 jian4	5	VERB	0.0	bu4_5char_central
+接触不良	jie1 chu4 bu4 liang2	4	NOUN	0.0	bu4_4char_central
+插不上手	cha1 bu5 shang4 shou3	4	VERB	0.0	bu4_4char_central
+摸不着边	mo1 bu5 zhao2 bian1	4	NOUN	0.0	bu4_4char_central
+撩是生非	liao2 shi4 sheng1 fei1	4	VERB	0.0	fei1_4char_final
+支付不起	zhi1 fu4 bu4 qi3	4	VERB	0.0	bu4_4char_central
+放不下心	fang4 bu5 xia4 xin1	4	NOUN	0.0	bu4_4char_central
+数不过来	shu3 bu4 guo4 lai2	4	VERB	0.0	bu4_4char_central
+无人不晓	wu2 ren2 bu4 xiao3	4	NOUN	0.0	bu4_4char_central
+无人不知	wu2 ren2 bu4 zhi1	4	NOUN	0.0	bu4_4char_central
+无可无不可	wu2 ke3 wu2 bu4 ke3	5	NOUN	0.0	bu4_5char_central
+无所不卖	wu2 suo3 bu4 mai4	4	VERB	0.0	bu4_4char_central
+无针不引线	wu2 zhen1 bu4 yin3 xian4	5	NOUN	0.0	bu4_5char_central
+早走不贪黑	zao3 zou3 bu4 tan1 hei1	5	VERB	0.0	bu4_5char_central
+时间不早了	shi2 jian1 bu4 zao3 le5	5	VERB	0.0	bu4_5char_central
+最低公倍式	zui4 di1 gong1 bei4 shi4	5	NOUN	0.0	zui_5char_superlative_adverbial
+最低工资	zui4 di1 gong1 zi1	4	NOUN	0.0	zui_4char_superlative_adverbial
+最低消费额	zui4 di1 xiao1 fei4 e2	5	NOUN	0.0	zui_5char_superlative_adverbial
+最低点	zui4 di1 dian3	3	NOUN	0.0	zui_3char_superlative_adverbial
+最低限度	zui4 di1 xian4 du4	4	NOUN	0.0	zui_4char_superlative_adverbial
+最低音	zui4 di1 yin1	3	NOUN	0.0	zui_3char_superlative_adverbial
+最后一天	zui4 hou4 yi1 tian1	4	NOUN	0.0	zui_4char_superlative_adverbial
+最后晚餐	zui4 hou4 wan3 can1	4	NOUN	0.0	zui_4char_superlative_adverbial
+最后期限	zui4 hou4 qi1 xian4	4	NOUN	0.0	zui_4char_superlative_adverbial
+最后的审判	zui4 hou4 de5 shen3 pan4	5	PROPN	0.0	zui_5char_superlative_adverbial
+最喜爱	zui4 xi3 ai4	3	NOUN	0.0	zui_3char_superlative_adverbial
+最大公因子	zui4 da4 gong1 yin1 zi3	5	NOUN	0.0	zui_5char_superlative_adverbial
+最大公约数	zui4 da4 gong1 yue1 shu4	5	NOUN	0.0	zui_5char_superlative_adverbial
+最大速率	zui4 da4 su4 lu:4	4	NOUN	0.0	zui_4char_superlative_adverbial
+最好是	zui4 hao3 shi4	3	ADJ	0.0	zui_3char_superlative_adverbial
+最密堆积	zui4 mi4 dui1 ji1	4	NOUN	0.0	zui_4char_superlative_adverbial
+最小二乘	zui4 xiao3 er4 cheng2	4	NOUN	0.0	zui_4char_superlative_adverbial
+最小二乘法	zui4 xiao3 er4 cheng2 fa3	5	NOUN	0.0	zui_5char_superlative_adverbial
+最小公倍数	zui4 xiao3 gong1 bei4 shu4	5	NOUN	0.0	zui_5char_superlative_adverbial
+最小公分母	zui4 xiao3 gong1 fen1 mu3	5	NOUN	0.0	zui_5char_superlative_adverbial
+最小平方法	zui4 xiao3 ping2 fang1 fa3	5	NOUN	0.0	zui_5char_superlative_adverbial
+最年长	zui4 nian2 zhang3	3	NOUN	0.0	zui_3char_superlative_adverbial
+最惠国待遇	zui4 hui4 guo2 dai4 yu4	5	NOUN	0.0	zui_5char_superlative_adverbial
+最敬礼	zui4 jing4 li3	3	NOUN	0.0	zui_3char_superlative_adverbial
+最简分数	zui4 jian3 fen1 shu4	4	NOUN	0.0	zui_4char_superlative_adverbial
+最近几年	zui4 jin4 ji3 nian2	4	NOUN	0.0	zui_4char_superlative_adverbial
+最高公约式	zui4 gao1 gong1 yue1 shi4	5	NOUN	0.0	zui_5char_superlative_adverbial
+最高容许量	zui4 gao1 rong2 xu3 liang4	5	NOUN	0.0	zui_5char_superlative_adverbial
+最高法院	zui4 gao1 fa3 yuan4	4	NOUN	0.0	zui_4char_superlative_adverbial
+最高限额	zui4 gao1 xian4 e2	4	NOUN	0.0	zui_4char_superlative_adverbial
+有不少名堂	you3 bu4 shao3 ming2 tang5	5	NOUN	0.0	bu4_5char_central
+有嘴没舌	you3 zui3 mo4 she2	4	NOUN	0.0	mei2_4char_central
+有的没有的	you3 de5 mei2 you3 de5	5	VERB	0.0	mei2_5char_central
+有罪不罚	you3 zui4 bu4 fa2	4	NOUN	0.0	bu4_4char_central
+有苦说不出	you3 ku3 shuo1 bu5 chu1	5	NOUN	0.0	bu4_5char_central
+未置可否	wei4 zhi4 ke3 fou3	4	VERB	0.0	fou3_4char_idiom
+机不离手	ji1 bu4 li2 shou3	4	VERB	0.0	bu4_4char_central
+来路不明	lai2 lu4 bu4 ming2	4	NOUN	0.0	bu4_4char_central
+核不扩散	he2 bu4 kuo4 san4	4	NOUN	0.0	bu4_4char_central
+桀骜不逊	jie2 ao4 bu4 xun4	4	NOUN	0.0	bu4_4char_central
+桀骜不顺	jie2 ao4 bu4 shun4	4	NOUN	0.0	bu4_4char_central
+概而不论	gai4 er2 bu4 lun4	4	NOUN	0.0	bu4_4char_central
+欲速而不达	yu4 su4 er2 bu4 da2	5	NOUN	0.0	bu4_5char_central
+此言不虚	ci3 yan2 bu4 xu1	4	NOUN	0.0	bu4_4char_central
+此路不通	ci3 lu4 bu4 tong1	4	VERB	0.0	bu4_4char_central
+死不要脸	si3 bu4 yao4 lian3	4	VERB	0.0	bu4_4char_central
+死人不管	si3 ren2 bu4 guan3	4	VERB	0.0	bu4_4char_central
+死因不明	si3 yin1 bu4 ming2	4	NOUN	0.0	bu4_4char_central
+毫不客气	hao2 bu4 ke4 qi5	4	NOUN	0.0	bu4_4char_central
+毫不怀疑	hao2 bu4 huai2 yi2	4	NOUN	0.0	bu4_4char_central
+毫不逊色	hao2 bu4 xun4 se4	4	NOUN	0.0	bu4_4char_central
+气不忿儿	qi4 bu4 fen4 r5	4	ADJ	0.0	bu4_4char_central
+沉没成本	chen2 mo4 cheng2 ben3	4	NOUN	0.0	mei2_4char_central
+没亲没故	mei2 qin1 mei2 gu4	4	NOUN	0.0	mei2_4char_central
+深不见底	shen1 bu4 jian4 di3	4	NOUN	0.0	bu4_4char_central
+渴不可耐	ke3 bu4 ke3 nai4	4	VERB	0.0	bu4_4char_central
+滴水不羼	di1 shui3 bu4 chan4	4	NOUN	0.0	bu4_4char_central
+漫不经意	man4 bu4 jing1 yi4	4	NOUN	0.0	bu4_4char_central
+灰不喇唧	hui1 bu4 la3 ji1	4	NOUN	0.0	bu4_4char_central
+灰不溜秋	hui1 bu5 liu1 qiu1	4	NOUN	0.0	bu4_4char_central
+烟酒不沾	yan1 jiu3 bu4 zhan1	4	NOUN	0.0	bu4_4char_central
+焦虑不安	jiao1 lu:4 bu4 an1	4	ADJ	0.0	bu4_4char_central
+照买不误	zhao4 mai3 bu4 wu4	4	VERB	0.0	bu4_4char_central
+物质不灭律	wu4 zhi2 bu4 mie4 lu:4	5	NOUN	0.0	bu4_5char_central
+牵扯不清	qian1 che3 bu4 qing1	4	ADJ	0.0	bu4_4char_central
+狼狈不堪	lang2 bei4 bu4 kan1	4	VERB	0.0	bu4_4char_central
+王不留行	wang2 bu4 liu2 xing2	4	NOUN	0.0	bu4_4char_central
+玩儿不转	wan2 r5 bu4 zhuan4	4	VERB	0.0	bu4_4char_central
+琴瑟不调	qin2 se4 bu4 tiao2	4	NOUN	0.0	bu4_4char_central
+疲惫不堪	pi2 bei4 bu4 kan1	4	VERB	0.0	bu4_4char_central
+目不忍见	mu4 bu4 ren3 jian4	4	NOUN	0.0	bu4_4char_central
+盲目不盲心	mang2 mu4 bu4 mang2 xin1	5	NOUN	0.0	bu4_5char_central
+看不习惯	kan4 bu4 xi2 guan4	4	ADJ	0.0	bu4_4char_central
+看不过去	kan4 bu5 guo4 qu5	4	VERB	0.0	bu4_4char_central
+看不过眼儿	kan4 bu5 guo4 yan3 r5	5	NOUN	0.0	bu4_5char_central
+看不顺眼	kan4 bu4 shun4 yan3	4	NOUN	0.0	bu4_4char_central
+看着不管	kan4 zhe5 bu4 guan3	4	VERB	0.0	bu4_4char_central
+真否定句	zhen1 fou3 ding4 ju4	4	ADJ	0.0	fou3_4char_idiom
+眼丝儿不见	yan3 si1 r5 bu4 jian4	5	ADV	0.0	bu4_5char_central
+眼神不好	yan3 shen2 bu4 hao3	4	VERB	0.0	bu4_4char_central
+眼神不济	yan3 shen2 bu4 ji4	4	VERB	0.0	bu4_4char_central
+着三不着两	zhao2 san1 bu4 zhao2 liang3	5	ADJ	0.0	bu4_5char_central
+知恩不报	zhi1 en1 bu4 bao4	4	ADJ	0.0	bu4_4char_central
+离不开人儿	li2 bu4 kai1 ren2 r5	5	NOUN	0.0	bu4_5char_central
+离不开手儿	li2 bu4 kai1 shou3 r5	5	NOUN	0.0	bu4_5char_central
+离不开眼儿	li2 bu4 kai1 yan3 r5	5	NOUN	0.0	bu4_5char_central
+笑不可抑	xiao4 bu4 ke3 yi4	4	VERB	0.0	bu4_4char_central
+等周不等式	deng3 zhou1 bu4 deng3 shi4	5	NOUN	0.0	bu4_5char_central
+纠缠不清	jiu1 chan2 bu4 qing1	4	VERB	0.0	bu4_4char_central
+纹风不动	wen2 feng1 bu4 dong4	4	ADV	0.0	bu4_4char_central
+经不起推究	jing1 bu4 qi3 tui1 jiu1	5	NOUN	0.0	bu4_5char_central
+给脸不要脸	gei3 lian3 bu4 yao4 lian3	5	VERB	0.0	bu4_5char_central
+缠绵不已	chan2 mian2 bu4 yi3	4	VERB	0.0	bu4_4char_central
+缴枪不杀	jiao3 qiang1 bu4 sha1	4	ADJ	0.0	bu4_4char_central
+胜之不武	sheng4 zhi1 bu4 wu3	4	VERB	0.0	bu4_4char_central
+能说不能干	neng2 shuo1 bu4 neng2 gan4	5	ADJ	0.0	bu4_5char_central
+能量不灭律	neng2 liang4 bu4 mie4 lu:4	5	NOUN	0.0	bu4_5char_central
+脚不点地	jiao3 bu4 dian3 di4	4	NOUN	0.0	bu4_4char_central
+脱不了身	tuo1 bu4 liao3 shen1	4	ADJ	0.0	bu4_4char_central
+自讨没趣	zi4 tao3 mei2 qu4	4	VERB	0.0	mei2_4char_central
+花不棱登	hua1 bu5 leng1 deng1 / hua1 bu4 leng2 deng1	4	ADJ	0.0	bu4_4char_central
+苦不唧儿	ku3 bu5 ji1 r5	4	NOUN	0.0	bu4_4char_central
+荒怪不经	huang1 guai4 bu4 jing1	4	NOUN	0.0	bu4_4char_central
+莫不逾侈	mo4 bu4 yu2 chi3	4	ADJ	0.0	bu4_4char_central
+莫可名状	mo4 ke3 ming2 zhuang4	4	ADJ	0.0	mo4_4char_idiom
+莫可指数	mo4 ke3 zhi3 shu3	4	NOUN	0.0	mo4_4char_idiom
+莫扎里拉	mo4 zha1 li3 la1	4	NOUN	0.0	mo4_4char_idiom
+莫达非尼	mo4 da2 fei1 ni2	4	NOUN	0.0	mo4_4char_idiom
+营养不良	ying2 yang3 bu4 liang2	4	NOUN	0.0	bu4_4char_central
+虚不受补	xu1 bu4 shou4 bu3	4	NOUN	0.0	bu4_4char_central
+要死不活	yao4 si3 bu4 huo2	4	ADJ	0.0	bu4_4char_central
+要言不烦	yao4 yan2 bu4 fan2	4	VERB	0.0	bu4_4char_central
+言不可传	yan2 bu4 ke3 chuan2	4	NOUN	0.0	bu4_4char_central
+誓不反悔	shi4 bu4 fan3 hui3	4	VERB	0.0	bu4_4char_central
+认识不能	ren4 shi5 bu4 neng2	4	NOUN	0.0	bu4_4char_central
+让一不让二	rang4 yi1 bu4 rang4 er4	5	VERB	0.0	bu4_5char_central
+词不达意	ci2 bu4 da2 yi4	4	NOUN	0.0	bu4_4char_central
+说三不接两	shuo1 san1 bu4 jie1 liang3	5	VERB	0.0	bu4_5char_central
+说不出话来	shuo1 bu4 chu1 hua4 lai2	5	ADJ	0.0	bu4_5char_central
+说不过去	shuo1 bu5 guo4 qu4	4	ADJ	0.0	bu4_4char_central
+说话不当话	shuo1 hua4 bu4 dang4 hua4	5	VERB	0.0	bu4_5char_central
+请勿吸烟	qing3 wu4 xi1 yan1	4	NOUN	0.0	wu4_4char_phrase
+谩上不谩下	man2 shang4 bu4 man2 xia4	5	VERB	0.0	bu4_5char_central
+负担不起	fu4 dan1 bu5 qi3	4	VERB	0.0	bu4_4char_central
+踌躇不决	chou2 chu2 bu4 jue2	4	VERB	0.0	bu4_4char_central
+踏步不前	ta4 bu4 bu4 qian2	4	VERB	0.0	bu4_4char_central
+踟蹰不前	chi2 chu2 bu5 qian2	4	NOUN	0.0	bu4_4char_central
+蹒跚不前	pan2 shan1 bu4 qian2	4	VERB	0.0	bu4_4char_central
+身不由主	shen1 bu4 you2 zhu3	4	NOUN	0.0	bu4_4char_central
+迷惑不解	mi2 huo4 bu4 jie3	4	VERB	0.0	bu4_4char_central
+逡巡不前	qun1 xun2 bu4 qian2	4	VERB	0.0	bu4_4char_central
+酸不溜丢	suan1 bu5 liu1 diu1	4	NOUN	0.0	bu4_4char_central
+酸不溜秋	suan1 bu5 liu1 qiu1	4	NOUN	0.0	bu4_4char_central
+锐不可当	rui4 bu4 ke3 dang1 / rui4 bu4 ke3 dang3	4	ADJ	0.0	bu4_4char_central
+门儿都没有	men2 r5 dou1 mei2 you3	5	INTJ	0.0	mei2_5char_central
+隐忍不言	yin3 ren3 bu4 yan2	4	VERB	0.0	bu4_4char_central
+隐情不报	yin3 qing2 bu4 bao4	4	VERB	0.0	bu4_4char_central
+隐病不报	yin3 bing4 bu4 bao4	4	NOUN	0.0	bu4_4char_central
+隐瞒不报	yin3 man2 bu4 bao4	4	VERB	0.0	bu4_4char_central
+静坐不动	jing4 zuo4 bu4 dong4	4	VERB	0.0	bu4_4char_central
+静坐不能	jing4 zuo4 bu4 neng2	4	NOUN	0.0	bu4_4char_central
+顺应不良	shun4 ying4 bu4 liang2	4	VERB	0.0	bu4_4char_central
+风波不断	feng1 bo1 bu4 duan4	4	NOUN	0.0	bu4_4char_central
+高攀不上	gao1 pan1 bu4 shang4	4	VERB	0.0	bu4_4char_central
+黄不溜秋	huang2 bu4 liu1 qiu1	4	NOUN	0.0	bu4_4char_central
+黄土不露天	huang2 tu3 bu4 lu4 tian1	5	NOUN	0.0	bu4_5char_central

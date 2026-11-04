@@ -258,7 +258,6 @@ headword	pinyin	ab_candidate	bc_candidate	reason
 下半身	xia4 ban4 shen1	下半	半身	both_valid_words_tied
 关进来	guan1 jin4 lai2	关进	进来	both_valid_words_tied
 动手术	dong4 shou3 shu4	动手	手术	both_valid_words_tied
-否则是	fou3 ze2 shi4	否则	则是	both_valid_words_tied
 回头路	hui2 tou2 lu4	回头	头路	both_valid_words_tied
 固定住	gu4 ding4 zhu4	固定	定住	both_valid_words_tied
 坐下去	zuo4 xia4 qu5	坐下	下去	both_valid_words_tied
@@ -316,7 +315,6 @@ headword	pinyin	ab_candidate	bc_candidate	reason
 链球菌	lian4 qiu2 jun1	链球	球菌	both_valid_words_tied
 防火墙	fang2 huo3 qiang2	防火	火墙	both_valid_words_tied
 一口气	yi1 kou3 qi4	一口	口气	both_valid_words_tied
-否认为	fou3 ren4 wei2	否认	认为	both_valid_words_tied
 大力士	da4 li4 shi4	大力	力士	both_valid_words_tied
 拦下来	lan2 xia4 lai2	拦下	下来	both_valid_words_tied
 接收到	jie1 shou1 dao4	接收	收到	both_valid_words_tied
@@ -745,7 +743,6 @@ headword	pinyin	ab_candidate	bc_candidate	reason
 救火车	jiu4 huo3 che1	救火	火车	both_valid_words_tied
 方向盘	fang1 xiang4 pan2	方向	向盘	both_valid_words_tied
 无限制	wu2 xian4 zhi4	无限	限制	both_valid_words_tied
-最高等	zui4 gao1 deng3	最高	高等	both_valid_words_tied
 核能源	he2 neng2 yuan2	核能	能源	both_valid_words_tied
 横膈膜	heng2 ge2 mo2	横膈	膈膜	both_valid_words_tied
 死硬派	si3 ying4 pai4	死硬	硬派	both_valid_words_tied
@@ -1128,7 +1125,6 @@ headword	pinyin	ab_candidate	bc_candidate	reason
 无生命	wu2 sheng1 ming4	无生	生命	both_valid_words_tied
 星相图	xing1 xiang4 tu2	星相	相图	both_valid_words_tied
 暖色调	nuan3 se4 diao4	暖色	色调	both_valid_words_tied
-最高音	zui4 gao1 yin1	最高	高音	both_valid_words_tied
 有利于	you3 li4 yu2	有利	利于	both_valid_words_tied
 有意义	you3 yi4 yi4	有意	意义	both_valid_words_tied
 有意识	you3 yi4 shi2	有意	意识	both_valid_words_tied
@@ -2475,7 +2471,6 @@ headword	pinyin	ab_candidate	bc_candidate	reason
 更生人	geng4 sheng1 ren2	更生	生人	both_valid_words_tied
 曾祖母	zeng1 zu3 mu3	曾祖	祖母	both_valid_words_tied
 曾祖父	zeng1 zu3 fu4	曾祖	祖父	both_valid_words_tied
-最好是	zui4 hao3 shi4	最好	好是	both_valid_words_tied
 月利率	yue4 li4 lu:4	月利	利率	both_valid_words_tied
 月桂冠	yue4 gui4 guan1	月桂	桂冠	both_valid_words_tied
 月黑天	yue4 hei1 tian1	月黑	黑天	both_valid_words_tied
