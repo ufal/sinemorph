@@ -51,7 +51,7 @@ flowchart TD
 | **5** | `neo4j/split_ambiguous_words.py` | Nodes & Edges | **1,631** ambiguous parents<br>**3,381** child `:word` nodes<br>**3,381** `[:word_ambiguity]` | Splits letter-differing words by pronunciation; resolves POS via Moedict |
 | **5b**| `neo4j/split_pos_ambiguous_words.py` | Nodes & Edges | **34,657** ambiguous parents<br>**83,490** child `:word` nodes<br>**82,579** `[:pos_ambiguity]` | Splits multi-POS words into umbrella parents (`main_pos: '#AMBIGUOUS'`) and child POS nodes |
 | **6** | `neo4j/connect_bound_morphemes.py` | Nodes & Edges | **2,482** bound morpheme flags<br>**299** combined 2-char `:morpheme` nodes<br>**598** `[:combines_into]`<br>**39** `[:abbreviation_of]` | Merges 2-char cranberry morphemes (连绵词) and connects constituent morphemes |
-| **7** | `neo4j/connect_word_derivations.py` | Edges: `:word` $\rightarrow$ `:word` | **3,374** `[:derived_from]`<br>**14,569** `[:compound_of]` | Links complex words to constituent base words (Signal 1 WFS; **9,079** connect to umbrella parents, **8,864** to specific readings) |
+| **7** | `neo4j/connect_word_derivations.py` | Edges: `:word` $\rightarrow$ `:word` | **1,440** `[:derived_from]`<br>**16,033** `[:compound_of]` | Links complex words to constituent base words (Signal 1 WFS; **8,648** connect to POS umbrella parents, **8,825** connect to specific reading nodes with phonetic precision) |
 
 ---
 
@@ -127,12 +127,12 @@ flowchart TD
 ### H. Relationship `[:derived_from]`
 * Direction: `(:word {headword: compound})-[:derived_from {affix: <char>, affix_type: <prefix|suffix>, branching: <left|right>}]->(:word {headword: base})`
 * Connects complex words formed via affixation to their free base words (e.g. `(:word {headword: '人性化'})-[:derived_from {affix: '化', affix_type: 'suffix', branching: 'left'}]->(:word {headword: '人性'})`).
-* Targets the umbrella parent node (`{base}_#AMBIGUOUS`) if the base word has multiple base-letter pronunciations or multiple POS tags.
+* **Phonetic Precision Targeting**: Connects directly to the specific pronunciation child node (e.g. `(:word {word_id: '说得_shuo1 de5'})-[:derived_from]->(:word {word_id: '说_shuo1'})`) matching the constituent's reading. Connects to the umbrella parent node (`{base}_#AMBIGUOUS`) only for POS-ambiguous words or if the pronunciation variant is genuinely unresolved.
 
 ### I. Relationship `[:compound_of]`
 * Direction: `(:word {headword: compound})-[:compound_of {attached_morpheme: <char>, branching: <left|right>, rule_reason: <reason>}]->(:word {headword: base})`
 * Connects complex words formed by root combining, bound morphemes, or cranberry units to their base words (e.g. `(:word {headword: '碎玻璃'})-[:compound_of {attached_morpheme: '碎', branching: 'right'}]->(:word {headword: '玻璃'})`).
-* Targets the umbrella parent node (`{base}_#AMBIGUOUS`) if the base word has multiple base-letter pronunciations or multiple POS tags.
+* **Phonetic Precision Targeting**: Connects directly to the specific pronunciation child node (e.g. `(:word {word_id: '垃圾桶_la1 ji1 tong3'})-[:compound_of]->(:word {word_id: '垃圾_la1 ji1'})`) matching the constituent's reading. Connects to the umbrella parent node (`{base}_#AMBIGUOUS`) only for POS-ambiguous words or if the pronunciation variant is genuinely unresolved.
 
 
 ---

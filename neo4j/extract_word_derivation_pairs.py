@@ -110,18 +110,27 @@ def load_lexicon() -> Dict[str, Dict[str, Any]]:
     return lexicon
 
 
-def load_reference_data():
-    """Loads umbrella parents, strictly bound morphemes, and cranberry pairs."""
-    umbrella_parents = set()
+def load_reference_data() -> Tuple[Dict[str, List[Dict[str, str]]], Set[str], Set[str], Set[str]]:
+    """Loads phonetic splits, POS umbrella parents, strictly bound morphemes, and cranberry pairs."""
+    phonetic_splits: Dict[str, List[Dict[str, str]]] = {}
     if os.path.exists(SPLIT_REVIEW_PATH):
         with open(SPLIT_REVIEW_PATH, 'r', encoding='utf-8') as f:
             for r in csv.DictReader(f, delimiter='\t'):
-                umbrella_parents.add(r['headword'])
+                hw = r['headword']
+                if hw not in phonetic_splits:
+                    phonetic_splits[hw] = []
+                phonetic_splits[hw].append({
+                    'child_word_id': r['child_word_id'],
+                    'child_pinyin': r['child_pinyin']
+                })
+    print(f"Loaded {len(phonetic_splits):,} phonetic ambiguous headwords.")
+
+    pos_parents = set()
     if os.path.exists(SPLIT_POS_REVIEW_PATH):
         with open(SPLIT_POS_REVIEW_PATH, 'r', encoding='utf-8') as f:
             for r in csv.DictReader(f, delimiter='\t'):
-                umbrella_parents.add(r['headword'])
-    print(f"Loaded {len(umbrella_parents):,} total umbrella parent headwords.")
+                pos_parents.add(r['headword'])
+    print(f"Loaded {len(pos_parents):,} POS umbrella parent headwords.")
 
     strictly_bound = set()
     if os.path.exists(UNIFIED_BOUND_PATH):
@@ -151,58 +160,93 @@ def load_reference_data():
                                 cranberry_words.add(t2s.convert(w))
     print(f"Loaded {len(cranberry_words):,} multi-character bound host words.")
 
-    return umbrella_parents, strictly_bound, cranberry_words
+    return phonetic_splits, pos_parents, strictly_bound, cranberry_words
+
+
+def match_phonetic_child(
+    hw: str,
+    pinyin: str,
+    phonetic_splits: Dict[str, List[Dict[str, str]]]
+) -> Optional[Tuple[str, str]]:
+    """Matches an expected pinyin against the phonetic children of hw."""
+    if hw not in phonetic_splits:
+        return None
+    children = phonetic_splits[hw]
+    p_strip = pinyin.strip()
+    p_base = get_base_letters(p_strip)
+
+    # 1. Exact match
+    for ch in children:
+        ch_p = ch['child_pinyin']
+        readings = [x.strip() for x in ch_p.split('/')]
+        if any(r == p_strip for r in readings):
+            return ch['child_word_id'], ch['child_pinyin']
+
+    # 2. Base letters match (tone variants/sandhi/neutral tone)
+    for ch in children:
+        ch_p = ch['child_pinyin']
+        readings = [x.strip() for x in ch_p.split('/')]
+        if any(get_base_letters(r) == p_base for r in readings):
+            return ch['child_word_id'], ch['child_pinyin']
+
+    return None
 
 
 def match_base_node(
     base_hw: str,
     expected_sub_pinyin: str,
     lexicon: Dict[str, Dict[str, Any]],
-    umbrella_parents: Set[str]
+    phonetic_splits: Dict[str, List[Dict[str, str]]],
+    pos_parents: Set[str]
 ) -> Tuple[Optional[str], Optional[str], bool]:
     """
     Finds the target :word node in Neo4j matching the base word and pinyin.
     Rule:
-      If base_hw is an umbrella parent word (#AMBIGUOUS or multi-POS split),
-      connect to the parent umbrella node: '{base_hw}_#AMBIGUOUS'.
-      Otherwise, match the specific :word node whose base-letter reading matches.
+      1. If base_hw has phonetic splits (multiple pronunciations, e.g. 说 -> shuo1, shui4, yue4),
+         match the specific child node whose reading matches expected_sub_pinyin.
+         If matched, return (child_word_id, child_pinyin, False).
+         Fallback to umbrella '{base_hw}_#AMBIGUOUS' only if reading cannot be matched.
+      2. If base_hw is a POS-ambiguous umbrella parent, connect to '{base_hw}_#AMBIGUOUS'.
+      3. Otherwise, match the specific :word node: '{base_hw}_{raw_pronunc}'.
     """
     if base_hw not in lexicon:
         return None, None, False
 
     base_entry = lexicon[base_hw]
 
-    # Rule: Connect to parent if it is an umbrella word
-    if base_hw in umbrella_parents:
+    # Rule 1: Phonetic polyphones -> match specific pronunciation child
+    if base_hw in phonetic_splits:
+        match = match_phonetic_child(base_hw, expected_sub_pinyin, phonetic_splits)
+        if match:
+            return match[0], match[1], False
+        # Fallback to parent umbrella node if reading is genuinely unresolved
         return f"{base_hw}_#AMBIGUOUS", "#AMBIGUOUS", True
 
-    # Otherwise match specific reading node in Neo4j
-    # For non-umbrella words (single-reading or tone-only), word_id is f"{base_hw}_{raw_pronunc}"
+    # Rule 2: POS-ambiguous words -> connect to POS umbrella parent
+    if base_hw in pos_parents:
+        return f"{base_hw}_#AMBIGUOUS", "#AMBIGUOUS", True
+
+    # Rule 3: Regular word
     raw_pron = base_entry['pronunc']
     target_word_id = f"{base_hw}_{raw_pron}"
     return target_word_id, raw_pron, False
 
 
-def process_word(
+def _decompose_single_reading(
     hw: str,
+    compound_word_id: str,
+    primary_pinyin: str,
+    sylls: List[str],
     entry: Dict[str, Any],
     lexicon: Dict[str, Dict[str, Any]],
-    umbrella_parents: Set[str],
+    phonetic_splits: Dict[str, List[Dict[str, str]]],
+    pos_parents: Set[str],
     strictly_bound: Set[str],
     cranberry_words: Set[str]
 ) -> Tuple[List[Dict[str, Any]], Optional[Dict[str, Any]]]:
-    """Evaluates Signal 1 decomposition for a single multi-character word."""
+    """Internal core decomposition logic for a single reading variant."""
     L = len(hw)
-    if L < 2:
-        return [], None
-
-    primary_pinyin = entry['primary_reading']
-    sylls = primary_pinyin.split()
-    if len(sylls) != L:
-        return [], None
-
     results = []
-    compound_word_id = f"{hw}_#AMBIGUOUS" if hw in umbrella_parents else f"{hw}_{entry['pronunc']}"
 
     # =========================================================================
     # A0. 2-Character Words: Intermediate Potential Stems (V得 -> V)
@@ -213,7 +257,7 @@ def process_word(
             if v in lexicon:
                 has_de5 = any(len(r.split()) == 2 and ('de5' in r.split()[1] or r.split()[1] == 'de') for r in entry['readings'])
                 if has_de5:
-                    node_id, pyn, is_parent = match_base_node(v, sylls[0], lexicon, umbrella_parents)
+                    node_id, pyn, is_parent = match_base_node(v, sylls[0], lexicon, phonetic_splits, pos_parents)
                     if node_id:
                         results.append({
                             "compound_headword": hw,
@@ -253,7 +297,7 @@ def process_word(
             # Invalidate false BC matches (e.g. 得过, 得起, 得出, 得来, 得了)
             in_bc = False
             if in_ab:
-                node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, umbrella_parents)
+                node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, phonetic_splits, pos_parents)
                 if node_id:
                     results.append({
                         "compound_headword": hw,
@@ -277,7 +321,7 @@ def process_word(
         # Case 1A: Multi-character morpheme protection on [ab]
         # (e.g. 蜘蛛网, 咖啡厅 -> 蜘蛛/咖啡 are bound multi-char morphemes, cannot be split, must be [AB] + C)
         if in_ab and ab_is_multichar and not (in_bc and bc_is_multichar):
-            node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, umbrella_parents)
+            node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, phonetic_splits, pos_parents)
             if node_id:
                 results.append({
                     "compound_headword": hw,
@@ -298,7 +342,7 @@ def process_word(
         # Case 1B: Multi-character morpheme protection on [bc]
         # (e.g. 碎[玻璃] -> 玻璃 is a bound multi-char morpheme, cannot be split, must be A + [BC])
         if in_bc and bc_is_multichar and not (in_ab and ab_is_multichar):
-            node_id, pyn, is_parent = match_base_node(bc, sub_pinyin_bc, lexicon, umbrella_parents)
+            node_id, pyn, is_parent = match_base_node(bc, sub_pinyin_bc, lexicon, phonetic_splits, pos_parents)
             if node_id:
                 results.append({
                     "compound_headword": hw,
@@ -318,7 +362,7 @@ def process_word(
 
         # Case 2: Suffix Affix on c3 (e.g. 人性化 -> [人性] + 化)
         if in_ab and is_valid_suffix(c3, sylls[2]) and not in_bc:
-            node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, umbrella_parents)
+            node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, phonetic_splits, pos_parents)
             if node_id:
                 results.append({
                     "compound_headword": hw,
@@ -338,7 +382,7 @@ def process_word(
 
         # Case 3: Prefix Affix on c1 (e.g. 超声波 -> 超 + [声波])
         if in_bc and c1 in PREFIXES and not in_ab:
-            node_id, pyn, is_parent = match_base_node(bc, sub_pinyin_bc, lexicon, umbrella_parents)
+            node_id, pyn, is_parent = match_base_node(bc, sub_pinyin_bc, lexicon, phonetic_splits, pos_parents)
             if node_id:
                 results.append({
                     "compound_headword": hw,
@@ -368,7 +412,7 @@ def process_word(
 
             # Suffix priority vs Prefix
             if c3_is_suffix and not c1_is_prefix:
-                node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, umbrella_parents)
+                node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, phonetic_splits, pos_parents)
                 if node_id:
                     results.append({
                         "compound_headword": hw,
@@ -387,7 +431,7 @@ def process_word(
                     return results, None
 
             elif c1_is_prefix and not c3_is_suffix:
-                node_id, pyn, is_parent = match_base_node(bc, sub_pinyin_bc, lexicon, umbrella_parents)
+                node_id, pyn, is_parent = match_base_node(bc, sub_pinyin_bc, lexicon, phonetic_splits, pos_parents)
                 if node_id:
                     results.append({
                         "compound_headword": hw,
@@ -418,7 +462,7 @@ def process_word(
         # Case 5: Only [ab] is in lexicon
         if in_ab and not in_bc:
             is_affix = is_valid_suffix(c3, sylls[2])
-            node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, umbrella_parents)
+            node_id, pyn, is_parent = match_base_node(ab, sub_pinyin_ab, lexicon, phonetic_splits, pos_parents)
             if node_id:
                 results.append({
                     "compound_headword": hw,
@@ -439,7 +483,7 @@ def process_word(
         # Case 6: Only [bc] is in lexicon
         if in_bc and not in_ab:
             is_affix = c1 in PREFIXES
-            node_id, pyn, is_parent = match_base_node(bc, sub_pinyin_bc, lexicon, umbrella_parents)
+            node_id, pyn, is_parent = match_base_node(bc, sub_pinyin_bc, lexicon, phonetic_splits, pos_parents)
             if node_id:
                 results.append({
                     "compound_headword": hw,
@@ -478,7 +522,7 @@ def process_word(
         # Suffix peeling on 4-char word
         if allow_suffix_peeling:
             sub_p = ' '.join(sylls[:-1])
-            node_id, pyn, is_parent = match_base_node(stem_left, sub_p, lexicon, umbrella_parents)
+            node_id, pyn, is_parent = match_base_node(stem_left, sub_p, lexicon, phonetic_splits, pos_parents)
             if node_id:
                 results.append({
                     "compound_headword": hw,
@@ -499,7 +543,7 @@ def process_word(
         # Prefix peeling on 4-char word
         if c1 in PREFIXES and stem_right in lexicon:
             sub_p = ' '.join(sylls[1:])
-            node_id, pyn, is_parent = match_base_node(stem_right, sub_p, lexicon, umbrella_parents)
+            node_id, pyn, is_parent = match_base_node(stem_right, sub_p, lexicon, phonetic_splits, pos_parents)
             if node_id:
                 results.append({
                     "compound_headword": hw,
@@ -520,20 +564,65 @@ def process_word(
     return results, None
 
 
+def process_word(
+    hw: str,
+    entry: Dict[str, Any],
+    lexicon: Dict[str, Dict[str, Any]],
+    phonetic_splits: Dict[str, List[Dict[str, str]]],
+    pos_parents: Set[str],
+    strictly_bound: Set[str],
+    cranberry_words: Set[str]
+) -> Tuple[List[Dict[str, Any]], Optional[Dict[str, Any]]]:
+    """Evaluates Signal 1 decomposition for a multi-character word across its phonetic variants."""
+    L = len(hw)
+    if L < 2:
+        return [], None
+
+    # Determine evaluation variants:
+    # If the word itself has phonetic splits (multiple pronunciations, e.g. 说服力, 垃圾桶),
+    # evaluate decomposition for each phonetic child variant separately.
+    if hw in phonetic_splits:
+        eval_items = []
+        for ch in phonetic_splits[hw]:
+            p_canon = ch['child_pinyin'].split('/')[0].strip()
+            eval_items.append((ch['child_word_id'], p_canon))
+    else:
+        compound_word_id = f"{hw}_#AMBIGUOUS" if hw in pos_parents else f"{hw}_{entry['pronunc']}"
+        eval_items = [(compound_word_id, entry['primary_reading'])]
+
+    all_results = []
+    first_tie = None
+
+    for comp_id, pinyin_str in eval_items:
+        sylls = pinyin_str.split()
+        if len(sylls) != L:
+            continue
+        res, tie = _decompose_single_reading(
+            hw, comp_id, pinyin_str, sylls, entry, lexicon,
+            phonetic_splits, pos_parents, strictly_bound, cranberry_words
+        )
+        if res:
+            all_results.extend(res)
+        if tie and not first_tie:
+            first_tie = tie
+
+    return all_results, first_tie
+
+
 def main():
     print("=" * 80)
     print("EXTRACTING WORD-TO-WORD BASE DERIVATION & COMPOUNDING PAIRS (SIGNAL 1)")
     print("=" * 80)
 
     lexicon = load_lexicon()
-    umbrella_parents, strictly_bound, cranberry_words = load_reference_data()
+    phonetic_splits, pos_parents, strictly_bound, cranberry_words = load_reference_data()
 
     all_pairs = []
     held_off_ties = []
 
     for hw, entry in lexicon.items():
         pairs, tie = process_word(
-            hw, entry, lexicon, umbrella_parents, strictly_bound, cranberry_words
+            hw, entry, lexicon, phonetic_splits, pos_parents, strictly_bound, cranberry_words
         )
         if pairs:
             all_pairs.extend(pairs)

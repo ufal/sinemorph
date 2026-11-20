@@ -5101,7 +5101,6 @@ headword	char_length	ambiguous_construction	reason
 地毯	2	False	two_character_word
 村子	2	False	two_character_word
 防卫	2	False	two_character_word
-不是吗	3	True	unresolved_three_char
 乐园	2	False	two_character_word
 后方	2	False	two_character_word
 急救	2	False	two_character_word
@@ -78017,7 +78016,6 @@ headword	char_length	ambiguous_construction	reason
 不领情	3	False	resolved_base_derivation
 不题	2	False	two_character_word
 不首先使用	5	True	five_character_compound
-不香吗	3	True	unlisted_base_neither_exists
 与世永别	4	True	four_character_compound
 与时消息	4	True	four_character_compound
 与时间赛跑	5	True	five_character_compound
@@ -108862,7 +108860,6 @@ headword	char_length	ambiguous_construction	reason
 纤道	2	False	two_character_word
 约会对象	4	True	four_character_compound
 约分数	3	True	tied_candidates_both_exist
-约吗	2	False	two_character_word
 约契	2	False	two_character_word
 约当现金	4	True	four_character_compound
 约指	2	False	two_character_word
