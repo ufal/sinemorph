@@ -1,0 +1,1054 @@
+% This file compiles with both LuaLaTeX and XeLaTeX
+\documentclass[11pt]{article}
+
+% Change ``review'' to ``final'' to generate the final (sometimes called camera-ready) version.
+% Change to ``preprint'' to generate a non-anonymous version with page numbers.
+\usepackage[review]{acl}
+
+% This is not strictly necessary, and may be commented out,
+% but it will improve the layout of the manuscript,
+% and will typically save some space.
+ \usepackage{microtype}
+
+% If the title and author information does not fit in the area allocated, uncomment the following
+%
+%\setlength\titlebox{<dim>}
+%
+% and set <dim> to something 5cm or larger.
+
+% These font selection commands work with
+% LuaLaTeX and XeLaTeX, but not pdfLaTeX.
+%\usepackage[english,bidi=default]{babel} % English as the main language.
+%\babelfont{rm}{TeXGyreTermesX} % similar to Times
+%%% include whatever languages you need below this line
+% \babelprovide[import]{hindi}
+% \babelfont[*devanagari]{rm}{Lohit Devanagari}
+% \babelprovide[import]{arabic}
+% \babelfont[*arabic]{rm}{Noto Sans Arabic}
+
+\usepackage{fontspec} 
+\setmainfont{TeXGyreTermesX}
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+%\setotherlanguages{chinese}
+
+% a package for advanced Chinese support. Allows to specify CJK fonts and after that typing fluently. Fonts switch based on the characters automatically.
+\usepackage[CJKspace=true, LoadFandol=false]{xeCJK}
+% fonty pro sazbu znaků v CJK rozsahu Unicode (čínština, japonština)
+\setCJKmainfont{BabelStone Han}
+%\setCJKmonofont{BabelStone Han}
+\setCJKsansfont{Noto Sans CJK TC}
+
+\usepackage{xpinyin}
+
+\usepackage{booktabs}   % \toprule, \midrule, \bottomrule
+\usepackage{tabularx}   % flexible-width tables
+\usepackage{makecell}   % multi-line headers
+\usepackage{multirow}   % merged cells
+
+\usepackage{array}
+%\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{M}[1]{>{\arraybackslash}m{#1}}
+\usepackage{markdown}
+\usepackage{comment}
+\usepackage[dvipsnames]{xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{#1}}
+\newcommand{\p}[1]{\textcolor{ForestGreen}{#1~(P.)}}
+\usepackage{amssymb}
+\usepackage{pifont}
+
+\newcommand{\YES}{\ding{51}} % ✓
+%\newcommand{\NO}{\ding{55}}  % ✗
+\newcommand{\NO}{--}  % --
+
+\usepackage{paralist}
+\usepackage{tikz-dependency} % dependency trees UD-style
+\usepackage{linguex}  % optional, for numbered examples
+\newcommand{\Chref}[1]{Chapter~\ref{#1}}
+\newcommand{\Sref}[1]{Section~\ref{#1}}
+\newcommand{\Fref}[1]{Figure~\ref{#1}}
+\newcommand{\Tref}[1]{Table~\ref{#1}}
+\newcommand{\Eref}[1]{Example~\ref{#1}}
+
+\newcommand{\UD}{\textit{Universal Dependencies}}
+
+\usepackage{xspace}
+\input{tables/paper_stats}
+
+\title{SineMorph: Capturing Chinese Morphology\\ with Morpheme-Based Graph Representations}
+
+% Author information can be set in various styles:
+% For several authors from the same institution:
+% \author{Author 1 \and ... \and Author n \\
+%         Address line \\ ... \\ Address line}
+% if the names do not fit well on one line use
+%         Author 1 \\ {\bf Author 2} \\ ... \\ {\bf Author n} \\
+% For authors from different institutions:
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+%         \And  ... \And
+%         Author n \\ Address line \\ ... \\ Address line}
+% To start a separate ``row'' of authors use \AND, as in
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+%         \AND
+%         Author 2 \\ Address line \\ ... \\ Address line \And
+%         Author 3 \\ Address line \\ ... \\ Address line}
+
+\author{First Author \\
+  Affiliation / Address line 1 \\
+  Affiliation / Address line 2 \\
+  Affiliation / Address line 3 \\
+  \texttt{email@domain} \\\And
+  Second Author \\
+  Affiliation / Address line 1 \\
+  Affiliation / Address line 2 \\
+  Affiliation / Address line 3 \\
+  \texttt{email@domain} \\}
+
+
+
+\begin{document}
+\maketitle
+\begin{abstract}
+This paper presents a broad-coverage database of Chinese word-formation relations for computational and cross-linguistic research. Combining three lexicographic datasets and two corpora, we construct a comprehensive word inventory that addresses the challenges posed by Chinese orthography and the relationship between characters, morphemes, and words. Building on this inventory, the database records morphemic decompositions and explicit word-formation relations. The resource supports computational studies of Chinese morphology and provides a basis for investigating morphological representations in NLP models and comparing word-formation patterns with those of other languages.
+\end{abstract}
+
+\section{Introduction}
+
+\begin{markdown}
+demo paper page budget:
+- Intro, incl. a paragraph on Chinese morphology: under 1 page
+- Related work: half a page
+- Resources used: half a page
+- Compilation of the word list: under 1 page (Zdeněk)
+- Database: 2 pages
+- Queries: 1 page
+- Conclusions: two paragraphs
+
+plus References, plus Appendix
+\end{markdown}
+
+
+% A certain revival of interest in morphology can be observed over the past decade. Despite the tremendous progress in NLP technologies driven by LLMs, morphology as a research problem has not disappeared. Current technologies, for instance, still struggle with morphologically rich low-resource languages.
+
+% However, this does not represent a return to pre-LLM classical morphological formalisms based on manually constructed lexicons, rule-based grammars, and, ultimately, finite-state techniques. The renewed interest lies in empirical approaches, often serving as testbeds for LLMs, frequently applied in a broad multilingual setting and particularly focused on low-resource languages.
+
+% An example of this revival is the SIGMORPHON shared task series, where the tasks themselves are often linguistically interpretable — for instance reinflection, cross-lingual transfer for inflection generation, paradigm completion, and morpheme segmentation — although winning systems are typically based on LLMs or large neural models.  \todo{REFERENCES}
+
+% A fundamental prerequisite for these efforts is the availability of high-quality data. 
+
+% \textbf{Our ambition is to construct a shared dataset that could serve as a basis for empirical studies of Chinese morphology in the future.}
+
+% One of our motivations for selecting Chinese is that the above-mentioned revival still largely inherits conceptual schemes from traditional Indo-European linguistics and is therefore often less informed by typologically distant languages.
+
+% Another motivation for choosing Chinese is its morpho-sylabographic writing system, which is fundamentally different from the alphabets of Indo-European languages and has important implications for the study of morphology. While words of course also exist in Chinese, segmenting text into them is a notoriously difficult problem. Because the language is analytical and words are not delimited by spaces, we can see here in practice, how much spaces in our languages influence our concepts of words and phrases. Traditionally Chinese didn't make this strong distinction, emphasising rather ``characters'' 子 (zǐ) and ``words'' 詞 (cí), which can be both words and phrases in our sense.
+
+% Chinese is sometimes considered a language with relatively poor morphology. From the perspective of traditional Indo-European morphology, which focuses primarily on inflection, this may indeed appear to be the case at first glance, for example, due to the absence of case endings. However, this is a biased view, as Chinese exhibits very rich word formation: compounding is extremely productive, and derivation is also not negligible.
+
+% Another reason why we want to study the morphology of Chinese in detail is that Chinese has had a profound influence on the development of many other languages, including languages that are typologically very distant from it in terms of morphology, such as Japanese and Korean. \todo{PS: This process also works in the other direction, where a substantial part of vocabulary for modern scientific terminology in Chinese is of Japanese origin. -- not important?}
+
+% The first goal of our work is to construct a broad-coverage list of Chinese words. This may appear to be a straightforward task; however, as noted above, since Chinese orthography does not define “word” as a standard linguistic unit, this is (from an Indo-European perspective) a surprisingly challenging problem. Nevertheless, we argue that modern empirical studies of Chinese morphology are not feasible without such a step. Also the fact that spaces are not present forces us to search for precise criteria distinguishing affixes from prepositions and other grammatical words.
+
+% Chinese has a rich lexicographic tradition. However, after a careful survey of existing data sources, we conclude that none of the freely available\footnote{crucial for open access to the resulting dataset} lexicographic resources are sufficient to meet modern NLP requirements. We therefore decided to merge multiple resources, specifically three lexicographic datasets and two corpora. Their partially complementary advantages and limitations enabled us to construct a word inventory with both high corpus coverage and high data quality.
+% \todo{mention existing corpora and wordlists in Jieba and used by Jieba. Explain that we didn't want to accept blindly an existing approach, but future work: comparison}
+
+% We primarily use this word list to study Chinese morphology from a morpheme-centric perspective.
+% TODO
+
+% We believe that the main novelty of the paper is TODO
+
+% The remainder of the paper is structured as follows  TODO
+
+
+ % Jieba \citep{huang-etal-2007-rethinking}
+ % \citep{li-etal-2019-word-segmentation}.
+
+The rapid progress of neural NLP, driven in part by large language models, has renewed questions about how linguistic structure is represented and learned from text. Modern models routinely process subword units and achieve strong performance on tasks involving morphological phenomena. Yet successful processing does not necessarily imply an explicit representation of morphemes or word-formation relations, nor does it by itself tell us how these structures vary across languages. Morpho\-lo\-gy thus remains relevant both as a problem in computational modeling and as a subject of empirical linguistic research.
+
+Progress in these areas depends in part on the availability of high-quality lexical resources that make morphological structure explicit. Resources combining morphemic decomposition with relations between words can help researchers investigate how models capture morphological regularities and compare the organization of lexical systems across languages. Constructing such resources according to comparable principles is particularly important for typological research, which seeks to distinguish language-specific patterns from more general properties of word formation.
+
+
+We focus on Chinese because its lexical and morphological structure differs substantially from that of languages that have traditionally shaped computational and linguistic resources. Constructing a suitable lexical inventory is itself a non-trivial task: Chinese orthography does not explicitly mark word boundaries, and characters, morphemes, and words do not have a one-to-one correspondence. These properties make it particularly important to state clearly which lexical units are included and how they are analysed.
+
+Our first goal is to construct a broad-coverage list of Chinese words. Although Chinese has a rich lexicographic tradition, we found that none of the freely available resources we surveyed was sufficient for our purposes. Existing dictionaries and word-segmentation resources provide valuable starting points, but were not designed to represent the particular combination of lexical coverage and morphological relations investigated here. We therefore combine three lexicographic datasets and two corpora, whose complementary strengths enable us to construct a word inventory with broad coverage and high data quality.
+
+Using this inventory, we construct a database of Chinese word-formation relations from a morpheme-centric perspective. It records morphemic decompositions and links lexical items related through word-formation processes. The resulting resource is intended to support computational studies of Chinese morphology and provide a basis for comparison with morphological resources for other languages.
+
+The remainder of the paper is structured as follows. Section~\ref{sec:morphology} discusses the properties of Chinese relevant to our analysis. Section~\ref{sec:sources} describes the lexical and corpus resources used to construct the wordlist. Sections~\ref{sec:construction} and \ref{sec:database} explain the construction of the wordlist and the database of word-formation relations. The final section concludes the paper.
+
+\begin{comment}
+
+motivation:
+- we would like to study chinese morphology, among other reasons because of typological reasons
+- even if Chinese morphology is supposed to be limited (compared e.g. to inflectional languages), still there is e.g. a lot of compounding, 
+- typologically distant from European tradition, hence challenging
+- we are not aware of any broad-coverage good-quality machine-tractable lexicon
+- specific issues because of the script, a lot of variance also in syntactic resources (and often poorly documented -- exception Penn Chinese Treebank, however, not dealing with morphology)
+- we would like to base our research on resources under open linences
+
+
+
+Research question to make it more EACL-compatible?
+Candidates for RQ:
+- morpheme-based approach possible? (root-affix dichotomy)
+- or experimental? Can we predict X?
+- we want to construct a model (not necessarily LLM-based) of Chinese words
+- can we employ LLMs somehow for the paper
+
+contribution:
+- survey of existing resources
+- new data
+
+
+\begin{itemize}
+    \item problem statement, research questions
+    \item Chinese-specific problems, why difficult (notorious word segmentation problem), Chinese-specific advantage: morph-character relation, surprisingly difficult to get a reasonable wordlist  
+    \item motivation
+    \item and the motivation seems to apply to the whole Sino-Tibetan group
+       \item novelty, main contributions
+     \item related work here? some other attempts at formalizing Chinese morphology
+     (Chinese not among the 169 languages covered by UniMorph)
+\end{itemize}
+\end{comment}
+
+
+
+%\section{Chinese Morphology in a Nutshell \todo{(1 page)}}
+% \section{Chinese Morphology}
+% \label{sec:morphology}
+%, listed in reference databases under the names Mandarin Chinese (Glottolog, Ethnologue, Grambank) or Mandarin (WALS). 
+%%With more than one billion speakers, 
+%It is the largest member of the Sino-Tibetan language family. We are specifically concerned with the written form of modern standard variety called Putonghua (``common speech'') in mainland China and Guoyu (``state language'') in Taiwan, as represented in dictionaries and mainstream written texts available through corpora.
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=0.5\linewidth]{images/sinemorph-conceptual.pdf}
+%     \caption{Relationship between graphical form, phonetic form, word formation and lexical meaning in Chinese is highly complex with ambiguities in all of these aspects, many of them results of historical development. This figure tries to illustrate them.}
+%     \label{fig:graph-sound-meaning}
+% \end{figure}
+
+
+The subject of our research is modern standard Chinese%
+%\footnote{\url{https://en.wikipedia.org/wiki/Standard_Chinese}}
+. Chinese is generally classified as an isolating language and has a rich and highly productive system of word formation \citep{norman1988chinese}. 
+Most Chinese morphemes are monosyllabic, and most characters represent a single syllable and a single morpheme \cite{huang2022cambridge}. This regularity partly motivates present work. 
+
+Chinese is written without spaces, which increases the problem of identifying morpheme and word boundaries, as described in Section~\ref{sec:morphology:ambiguity}
+\cite{chao1970grammar, packard2000morphology, zhu1999yufa}.
+
+% \subsection{Word Formation}% in Chinese}
+% \label{sec:morph:word-formation}
+Compounding is generally regarded as the principal word-formation process in Chinese, although derivation, abbreviation, reduplication, conversion, and borrowing also occur \cite{arcodia2007chinese, packard2000morphology}. Compounds can be classified according to the grammatical and semantic relationships between their constituents, their internal structure, and their headedness. 
+%However, the classification of complex words is not always consistent across linguistic analyses.
+
+% Chinese compounds are sometimes further divided into complex and compounds words, true compound being those that are formed by two or more free forms, roots, and the rest being complex words. (see list of compound types with examples in Packard, 2000). However, this distinction is not always taken into account and these words are simply treated as compounds. (e.g. \cite{chao1970grammar}). Chinese compounds have numerous ways of possible classification, based on various criteria. For example, modification structure \todo{idk what that is, really} semantic relation, syntactic relation, form class identity of the constituents, or classification based on the surface syntactic relation between constituents. \todo{(todo:)} \todo{finish and rewrite, choose whats important, something probably mentioned in the previous sentence:} There are rules for word formation (Packard, x bar theory) from the semantics point of view, one can apply the headedness principle and determine the way the word was created, \cite{packard2000morphology} and focus on the types of compounds by determining the semantic relationship between the immediate constituents, such as coordination, subordination, or determine the endocentricity and exocentricity of Chinese compounds. 
+
+
+% As far as Chinese derivation is concerned, according to Packard \cite{packard2000morphology}, derived words are formed either by a free form or a bound root plus a word forming affix, or a grammatical affix (so called grammatical words) \todo{pg 84-5}. Both prefixes and suffixes are present, however, their number is rather low. The agreement on affix determination amongst linguists is low (sample of 14 studies of overall 320 affixes had only 16 agreements amongst all scholars. \cite{pan2004hanyudegouci}) and therefore the rest of morphemes that are on the verge are by some authors considered either affixoids \cite{hermanova1969affix} or disregarded as class nouns \cite{arcodia2012lexical}.
+
+
+Derivation is another relevant process. Chinese has prefixes, suffixes, as well as infixes but there is considerable disagreement in practice about affix identification. A comparison of fourteen studies identified only sixteen cases of agreement among a total of 320 proposed affixes \cite{pan2004hanyudegouci}. We tackled this issue by applying a total of \numDerivAffixes derivational and \numGramAffixes grammatical affixes that receive the most agreement and are attested for in our sources.
+
+% Abbreviation is another relevant process, particularly the formation of disyllabic compounds from longer expressions. For example, 地下铁路 dìxiàtiělù `underground railway’ is commonly shortened to 地铁 dìtiě `subway'. Such formations, including reduced or stump compounds and metacompounds, illustrate how lexical relationships may persist even when a word's form is substantially reduced \cite{ceccagno2009metacompounds}. They are also relevant to the tendency towards disyllabic word forms in modern Chinese.
+
+% An interesting issue worth noting are Chinese abbreviations and its subclass, the so called ``metacompounds'' \cite{ceccagno2009metacompounds} also known as reduced or stump compounds. They are disyllabic compounds created out of four-morpheme lexemes, or put differently, out of two two morpheme words \todo{rephrase}, for example 地下鐵路 dìxiàtiělù ``underground railway", commonly shortened into 地鐵 dìtiě ``subway". Such cases are highly common and the process which are made has not yet been extensively researched. Regarding abbreviations in general, they form an interesting word-formation process especially from the prosodical point of view, because they are mostly represented by two-syllable word forms, which is a favored length of word, as mentioned earlier.
+
+\begin{comment}
+The interaction of these properties has direct implications for the representation of lexical relationships. Character normalisation may merge distinct written forms; pronunciation and part of speech may distinguish otherwise similar lexical entries; and polysemy, disputed word boundaries, and competing morphological analyses complicate the identification of word-formation relationships. These issues motivate the explicit treatment of orthographic, phonological, grammatical, and semantic distinctions when establishing relationships between Chinese lexical items. The following section describes the resources used to identify and represent these relationships.
+\end{comment}
+
+% The remaining word-formation processes are equally relevant, however less common. Nevertheless, in our dataset there are examples to be found regarding each case mentioned above.
+
+
+% \subsection{Sources of Ambiguity}
+% \label{sec:morphology:ambiguity}
+Ambiguity in Chinese lexical items can be traced to several sources:
+% As illustrated in Figure~\ref{fig:graph-sound-meaning}, we distinguish four main ones: character normalisation, pronunciation, part of speech, and polysemy:
+
+%\begin{compactitem}
+    %\item 
+    \textbf{Character normalisation:}\footnote{Details of our process in \url{https://github.com/anonymised/issues/5}}         %\url{https://github.com/ufal/sinemorph/issues/5}
+        Chinese characters have variant written forms, such as 裡 and 裏, which share the simplified form 里. Although Unicode documents all the character variants,\footnote{\url{https://www.unicode.org/reports/tr38/\#N10211}} not all of them can be straightforwardly normalised. We adopt simplified characters as a practical normalisation convention.
+        %, partly because most of our corpus material uses Simplified Chinese%
+        While this choice reduces orthographic variation, it also increases ambiguity by mapping distinct traditional characters to the same simplified one, and complicates POS tagging of corpora, as explained in \Sref{sources:intercorp}. 
+        
+    %\item
+    \textbf{Pronunciation ambiguity:}
+    A character may have multiple pronunciations associated with different meanings or parts of speech. Such distinctions need to be preserved rather than collapsed into a single character-level entry. Literary vs. colloquial reading constitutes a special sub-case where meaning is the same, but usage is not, as in 血 xie3/xue4, `blood'.
+    %
+    We retain this information for further exploration in the database.
+    
+        % Reading related to meaning and POS, we keep the distinction. There is also a special case: literary / colloquial reading, like in the case of the famous poet Li Bo / Bai. As discussed in \Sref{} we preserve this information to later explore in the database.
+    %\item 
+    \textbf{Part of speech (POS):}
+    Differences in part of speech can distinguish lexical uses that share a written form or pronunciation. These distinctions are relevant to the representation of lexical relationships and must be considered alongside character form and pronunciation.
+    
+    %\item 
+    \textbf{Polysemy:}
+    A single written form or pronunciation may correspond to multiple meanings, sometimes associated with different parts of speech. Simplified characters can further increase this ambiguity. For example, 里 can denote a Chinese unit of distance, while other uses of the same character are associated with different grammatical or lexical functions. The database therefore needs to distinguish lexical uses without assuming a one-to-one correspondence between character, pronunciation, and meaning.
+    
+        % As mentioned we distingish it on the level of POS and pronunciation, and it is enhanced by the choice of simplified characters. For instance 里 has a dictionary reading lǐ or li, and those correlate with a free root meaning ``a Chinese mile'' or a pronoun suffix respectively. \todo{better example, there is also "inside" postposition here, and (clothing "lining")}.
+    
+    
+% \end{compactitem}
+
+\textbf{Morpheme and Word boundaries:}
+\begin{asparaitem}
+   \item 
+   Phonetic loanwords consist of multiple characters that do not independently contribute to the word's meaning, as in a disyllabic root 玻璃 bōli `glass'. 
+
+  \item  The suffixation of 儿 -r in erhua (erization) is a phonological process that changes the pronunciation of the preceding syllable without %necessarily 
+  adding a syllable or lexical meaning \cite{zadrapa2009vcinske}. At the same time there are words with a homographic morpheme 儿 ér in the same position, like 婴儿 yīngér `baby'.
+
+  \item The distinction between morphemes, words, and phrases, as well as classification of morpheme types remains disputed. Some linguists distinguish affixoids, whereas others analyse the same elements as other types of morphemes, or lexical items \cite{arcodia2012lexical, hermanova1969affix}. Another issue is the existence of clitics when, for instance \citet[p. 151]{Shi:2022} regard the plural marker 们 \pinyin{men5} as one.
+\end{asparaitem}
+
+These issues are seemingly addressed by word segmentation tools such as Jieba \cite{huang-etal-2007-rethinking}, but rather than solving it, these tools are based on one set of decisions in one dataset, without discussing or documenting them very well. In reality they remain contested.
+
+%For example, 担心 dānxīn `to worry', literally `bear heart', can be analysed as a verb--object construction, or a lexicalised word. Longer expressions, such as 环境保护 huánjìng bǎohù `environmental protection', likewise raise questions about word boundaries. Even when wordhood tests are applied, analyses often differ, particularly for the syntax--lexicon boundary. These difficulties extend to monosyllabic forms, whose status as free or bound morphemes may depend on their grammatical function and usage.
+
+% %%%===========================================
+% \subsection{Chinese in Typological Databases}
+
+% data-based typological perspective
+
+% Mandarin in WALS
+% Mandarin Chinese in Grambank
+% examples of features
+
+% Chinese is covered by both main typological sources for language structures, WALS and Grambank.
+
+% Chinese in Grambank includes up to two hundred features. Many are basic information about the non/appearance of articles, word order, or elemental material regarding various parts of speech, and a fraction of more in depth information with comments appear, as well. However, from the perspective of the language itself, there is a lack of more detailed analysis of numerous phenomena and many features miss commentary. \todo{i actually dont know what grambank has, is it a ot of info regarding chinese or lack of? i.e. is this supposed to be not enough and ``critical"? reason why we started doing this in the first place?}
+
+% Reagrding WALS, multiple areas are covered, such as phonology, morphology, lexicology, word classes, and finally syntax. Regarding morphology, features of both compounds and derivation are present, however, only the most fundamental information.
+
+% In summary, both sources cover the essential information and are a reliable strating point for research, nevertheless, many Chinese specific features are omitted \todo{logical, stems from the nature of the sources? + add examples?} and a more comprehensive approach is needed. \todo{uhh i dont know}
+
+\begin{comment}
+    
+%%%====================================
+\subsection{Writing System Properties}
+\label{sec:writing-sys}
+
+\p{Rewrite or remove. Bits of this have been extended in earlier parts. Other bits are maybe too philological?}
+
+Given the fact that Chinese is written in characters, multiple specific issues relate to that. 
+% sinographs? (already used earlier)
+The most important ones regarding the writing system's relation to morphemes and words and their homonymy, homography and polysemy have been mentioned in the second chapter, including the problematic of determining the word boundaries. The emphasis on the inseparability of a character and the syllable or morpheme it represents has been mentioned, however, since for instance corpora do not include pinyin transcriptions, the focus of many resources is still primarily on the written form.
+% probably not the reason. Ever since Shuowen Jiezi (c. 100 AD) emphasis of Chinese philologists has been much more on characters and their composition than on boundaries of expressions. 
+Not yet mentioned, the notion of a ``word'' is a Western concept, brought to China through translations of Russian linguistics,
+% not from Japanese, where it was already used like this?
+it is thus a new approach for Chinese linguists, who have for a long time neglected the difference between a word 词 cí, and a character 字 zǐ \cite{chao1970grammar, pan2004hanyudegouci}.
+% really? 詞 was always used in linguistics, but more like 辭. Shuowen: "詞：意内而言外也"
+Placing focus on the script as the main representation of the language \todo{rephrase a bit} is thus a flawed but historically emphasized practice.
+
+Regarding the script itself, since its establishment around 13 c. BCE, it has undergone multiple changes and evolved into what is used nowadays (see \cite{zadrapa2009vcinske}). The significant characteristics of the writing from contemporary point of view are its two forms, simplified and traditional. The traditional characters are used primarily in Taiwan and Hong Kong, whereas the PRC employs the simplified form. \todo{add reason why we chose simplified} The main problem to tackle when dealing with simplified characters is the larger number of homonymy. Since  more traditional characters can be simplified into one character, \todo{example}, the disambiguation of the cases becomes more complicated.
+
+Besides homonymy and homography, another issue that arises are characters variants. Many characters have various ways of being written and it largely depends on the source whether this information is included or not. This problematics will be closely inspected further in the text. 
+
+In conclusion, Chinese script poses many challenges but is tightly connected to the language, especially when it comes to meaning disambiguation of words without context, it is thus an indivisible element in Chinese morphology analysis. 
+
+\end{comment}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Related Work}
+\label{sec:relatedwork}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+For Chinese, several existing resources seem to address aspects of lexical and morphological structure, but upon closer inspection it became apparent we needed to construct our own. 
+\begin{asparaitem}
+    \item The Chinese Lexical Database \citep{CLD2018} is freely available and provides wealth of statistical features, however it is not really concerned with morphemic composition, but rather splits words (limited to 1–4 characters) mechanically to individual characters. The words themselves are extracted from a pre-existing word list, so the issue of a word boundaries is also ``outsourced'' and not discussed. Many of the 4-character entries are idioms. The statistical features are related to characters and most of them are not related to our task at all, like a number of strokes in a character. The database also provides no POS information for words.
+    
+    \item CJK Dictionary Institute maintains their own and unrelated ``Chinese Morphological Database'' \citep{cjki_morphological_database} which looks much more relevant. It seems to provide POS information and morpheme types like a ``Productive derivational suffix -- almost always bound'', which is very relevant. The authors' approach to the resource construction seems broadly similar to ours, but the resource is indicated as available via licensing negotiation case by case. 
+
+    \item MorBERT \citep{wang-etal-2024-disambiguate,wang-etal-2024-morpheme} is a genuine repository of Chinese morphemes and words with test and eval files showing information on the word-forming process\footnote{prefixation 前缀, suffixation 后缀, reduplication 重叠, types of composites like modifier-head 定中, etc.}. However the words are taken from a copyrighted dictionary, it contains 2-character words only, is limited to 15k words to limit the copyright infringement. Only the train/test/eval data contains the information on the morphological composition, but the  training data is said to be downloadable outside of the repository, but is not accessible. 
+
+    \item OpenHowNet \citep{qi2019openhownet} is a freely available database, includes POS information and is extensive. However it is a WordNet-style conceptual repository, rather than a lexical resource.
+\end{asparaitem}
+
+Our work, in comparison, relies only on fully publicly available data and tools, provides a broad-coverage lexical inventory with morphemic decomposition and explicit word-formation relations combined with POS and corpus-frequency information, and is not limited to single character morphemes or 2-morpheme words. Thus we 
+aim to providing a much needed resource for computational studies of Chinese morphology and a basis for cross-linguistic comparison.
+
+\todo{Relate to existing similar resources for other languages. All the above shows we are really first (good) for Chinese.}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Data Sources}
+\label{sec:sources}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% dictionaries and corpora, pros and cons of each, overview table (0.5 table)
+% % google spreadsheet here: https://docs.google.com/spreadsheets/d/1gXQsMWVTRPjcYX1SEAWDrOpuWQENc_XdLKWmFSoF3VM/edit?usp=sharing
+
+% for all resources below, two paragraphs:
+% \begin{itemize}
+%     \item something about the resource itself
+%     \item and also how we extracted the wordlists from it (e.g. freq threshold in InterCorp)
+% \end{itemize}
+
+% Also discuss potential troubles with resources (e.g. wrong POS tagging or wrong tokenization in InterCorp)
+
+We draw on several complementary lexical and corpus resources to compile and annotate the database. The sources differ in their coverage and the types of information they provide, including lexical forms, part-of-speech information, and frequency data.
+
+
+\subsection{MoEDict} 
+\label{sources:moedict}
+%%%%%%%%%%%%%%%%%%%%%
+
+% \begin{itemize}
+%     \item github:165k entries, different to the original website (only 163k and is cc-by-nd)
+%     \item official taiwanese ministry of education dictionary that includes historical vocabulary from the earliest written records, chosen for its huge amount of lemmas
+%     \item problems with archaisms -- filtering: 
+%     \begin{enumerate}
+%         \item double angle quotation marks = titles of sources for the specific dictionary entry. to filter out the old usages of words based on the《》brackets did not work -- many words might have originated in ancient writings (or up to 19th century books) but they are still used nowadays with the same or slightly changed meaning
+%         \item with time -- words made of more morphemes -> filtering out the one character items (11,300x) -- no, still some used, even though majority not
+%     \end{enumerate}
+%     \item includes morphemes, archaisms, proper nouns, radicals, idioms --  marked, but not systematically
+%     \item if a morpheme/word has the same pronunciation but different meanings -- under one entry, if different \textbf{alternative} pronunciations -- different entries (example of \textit{ban} -- ordinary) -- very detailed but again not really systematically
+%     \item annotation of pos is only done for the first approx. 11,300 entries, all of them are only 1 morpheme instances (both bound or free), word classes used are very superficial -- many important word classes merged under \textit{noun} etc %(more detailed in the shared docx)
+%     \item  some cases are annotated based on different criteria (月 = moon (noun)). belongs to 2 word classes, one being the \textit{noun} and the other an \textit{adjective}, eg 月饼 moon cake (sweet pastry) -- more of a semantic description? other dictionaries state it only as a noun, another example is 者 -- noun suffix % described more in the docx 
+% \end{itemize}
+
+
+MoEDict is an online dictionary published by the Taiwanese Ministry of Education. It is a unique large professional dictionary with open source license. The version on Github\footnote{\url{https://github.com/g0v/moedict-data}} that we use contains \numMoedictRaw entries.\todo{Benjamin, do you have the same?}
+% do we have the revision fixed, or does the Make download always HEAD?
+
+In addition to modern vocabulary it also contains historic one, but our attempts to identify it automatically failed, because much of the old vocabulary is either still active, or functions as bound morphemes.
+
+MoEDict also contains proper names, radicals, idioms, and other non-lexical items, although these categories are not always marked systematically. Entries with the same pronunciation but different meanings are generally grouped together, while alternative pronunciations receive separate linked entries. POS annotation is available only for approximately the first \numMoedictPosRaw single-morpheme entries and uses relatively broad categories. Its annotations therefore needs to be interpreted with caution.
+
+\subsection{CEDICT}
+\label{sources:cedict}
+%%%%%%%%%%%%%%%%%%%%%
+% \begin{itemize}
+%     \item open source chinese-english dictionary, online version too
+%     \item creative Commons Attribution-ShareAlike 4.0 International License, author: CEDICT -- Copyright (C) 1997, 1998 Paul Andrew Denisowski
+%     \item Number of entries: 124149, new release almost every day \textbf{\textit{correct}}
+%     \item date of download 2025-11-30 T20:39:14Z \textbf{\textit{correct}}
+% % change
+%     \item includes both traditional and simplified chinese, pinyin with tones, no pos marking
+%     \item idioms, abbreviations, bound forms, slang, loandwords, morphemic variants and variants of characters, proper nouns, taiwanese vocabulary -- marked
+%     \item very up to date vocabulary, wide range of usage
+%     \item includes bound morphemes as dictionary entries -- very common and typical for chinese dictionaries -- morphological dictionary as well as lexical   
+% \end{itemize}
+
+CEDICT is an open-source Chinese--English dictionary distributed under the CC-BY-SA License. The version used in our database contained \numCedictRaw entries and was downloaded on 30 November 2025; the dictionary is regularly updated.
+
+It provides traditional and simplified Chinese forms together with tone-marked pinyin, but no POS annotation. Its vocabulary covers a wide range of contemporary usage, including idioms, abbreviations, bound forms, slang, loanwords, proper names, and Taiwanese vocabulary, as well as morphemic and character variants. Its up-to-date vocabulary makes it a useful complement to the historically broader coverage of MoEDict.
+
+For our purposes, an important feature is that CEDICT includes bound morphemes and characters that are part of disyllabic roots (see `glass' in \Sref{sec:morphology:ambiguity}) as dictionary entries. It therefore serves not only as a lexical resource, but also as a source of information about individual morphemes and their variants.
+
+\subsection{Wiktionary}
+\label{sources:wiktionary}
+%%%%%%%%%%%%%%%%%%%%%
+
+Wiktionary, a collaboratively edited multilingual dictionary, provides additional Chinese lexical items and their variants, complementing the other dictionary sources. Entries tagged as archaic, slang, colloquial, obsolete, dialectal, historical, or vulgar are automatically excluded to keep the resource focused on the modern standard lexicon.
+
+The pinyin provided by Wiktionary also does not always follow the conventions used in our other dictionary sources. We therefore did not use it as the primary source of pronunciation, applying our normalization criteria instead.
+\begin{comment}
+Benjamin: Words tagged as archaic, slang, colloquial, obsolete, dialectal, historical, or vulgar in wiktionary are automatically filtered out to ensure the morphological graph represents the standard, modern lexicon.
+Words that appear in wiktionary + corpora are kept in the headword list.
+\end{comment}
+
+
+\subsection{InterCorp}
+\label{sources:intercorp}
+%%%%%%%%%%%%%%%%%%%%%
+
+% InterCorp \citep{cermak:rosen:10} is a large multilingual parallel corpus, which in it's latest iteration “16ud” adopted Universal Dependencies style uniform annotation in the CoNLL-U format \citep{rosen:2023}. It contains data in 62 languages, 48 of them with linguistic analysis, including Chinese. All the linguistic analysis in InterCorp 16ud is done with UDPipe~2 \citep{straka:2017}. We have used the Chinese part of InterCorp 16ud as part of our dataset. The core part of the Chinese subcorpus, which consists of texts of 12035 texts with 71.85 mil. words and 80.56 mil. characters, as identified by the UDPipe tokenization. Small part of the data is fiction and non-fiction and the prevailing part consists of subtitles. Most of the data is in simplified Chinese characters, but some also in traditional, and no normalization seems to have been performed. 
+
+% \begin{markdown}
+% - version, something about the texts and sizes
+% - uses UPOS inventory, retagged recently for our purposes    
+% \end{markdown}
+
+InterCorp \citep{cermak:rosen:10} is a large multilingual parallel corpus. Its latest version, InterCorp 16ud, uses Universal Dependencies-style annotation in the CoNLL-U format \citep{rosen:2023}, with linguistic analysis originally performed using UDPipe~2 \citep{straka:2017}. The corpus contains data in 62 languages, 48 of which, including Chinese, are linguistically annotated. For our purpose, the Chinese data were retagged using Trankit version 1.1.1 with the \texttt{xlm-roberta-base} model. The sentences, originally in simplified Chinese, were first converted to traditional Chinese using OpenCC, parsed with Trankit's \texttt{traditional-chinese} pipeline, and then converted back to simplified Chinese using OpenCC. This procedure yielded higher accuracy than using Trankit's \texttt{chinese}\footnote{meaning simplified Chinese in this case} pipeline directly.
+\todo{Add a note about tokenization. Also Trankit?}
+
+We use the Chinese part of InterCorp primarily to obtain part-of-speech (POS) information and frequency data for lexical items in our database. The corpus, consisting predominantly of subtitles alongside fiction and non-fiction texts, helps identify the POS categories associated with each item and estimate the relative frequency of different uses.
+
+\begin{comment}
+Benjamin: it was retagged using Trankit version 1.1.1 and xml-roberta-base model. First the sentences (in simplified chinese) were converted to traditional using OpenCC. Then the sentences were parsed using Trankit's 'traditional-chinese' pipeline. Finally, the output were converted back to simplified chinese using OpenCC. This yielded higher accuracy than simply using Trankit's 'chinese' pipeline which handles simplified chinese.
+\end{comment}
+
+
+\subsection{Leipzig Corpora}
+\label{sources:leipzig}
+%%%%%%%%%%%%%%%%%%%%%
+
+% We are using the Chinese Wikipedia 2018 subcorpus\footnote{\url{https://downloads.wortschatz-leipzig.de/corpora/zho_wikipedia_2018_1M.tar.gz}}, also retagged the same way as Intercorp, counts simply merged with InterCorp. It contains 808,307 sentences.
+% % cat ../processed-corpora/leipzig/leipzig_tagged_trankit.conllu | grep '^\W'|wc -l
+
+% \begin{itemize}
+%   \item Chinese intercorp trained on UDpipe standards, Intercorp v16ud
+%   \item data mostly film subtitles from the OpenSubtitles database (more than 70 000 words)
+%   \item (thousands) number of tokens 80 560,0, number of words 71 855,3
+%   \end{itemize}
+% \end{itemize}
+
+As an additional source of frequency data, we use the Chinese Wikipedia 2018 subcorpus from the Leipzig Corpora Collection.\footnote{\url{https://downloads.wortschatz-leipzig.de/corpora/zho_wikipedia_2018_1M.tar.gz}} The original corpus contains one million sentences; after filtering out sentences containing Japanese kana, more than 50\% ASCII characters, leading punctuation, or fewer than four characters, \numLeipzigFilteredSents sentences remain. This source of written Chinese complements the predominantly subtitle-based data in InterCorp.
+
+The corpus was retagged using Trankit version 1.1.1 with the \texttt{xlm-roberta-base} model and the \texttt{traditional-chinese} pipeline, applied directly to the original data. We combine its frequency counts with those from InterCorp, merging counts for identical lexical items to obtain frequency information from two complementary sources.
+
+\begin{comment}
+Benjamin: it was retagged slightly differently than Intercorp. The data is originally in traditional chinese so we didn't need to convert it from simplified to traditional and then back after parsing. We were able to use the 'traditional-chinese' Trankit pipeline on it directly.
+It has 808,307 sentences after filtering out sentences that have Japanese kana, >50% ascii strings, leading punctuation, and fragments < 4 chars. Originally it had 1 million sentences.
+\end{comment}
+
+
+%  --------- table with overview of the input resources
+
+
+
+\begin{comment}
+\begin{table*}[t]
+\centering
+\small
+
+\begin{tabular}{M{14mm}M{10mm}M{20mm}M{10mm}M{10mm}M{15mm}M{10mm}M{10mm}M{10mm}M{10mm}}
+
+\toprule
+
+\multicolumn{5}{c}{Original resources} &
+\multicolumn{5}{|c}{Content of extracted entries} \\
+\midrule
+
+\makecell[l]{Name} &
+\makecell[c]{Type} &
+\makecell[c]{License} &
+\makecell[c]{Primary\\script} &
+%\makecell[c]{Original\\entries\\ ($\times 10^{3}$)} &
+\makecell[c]{Norm.dedup.\\headwords\\ ($\times 10^{3}$)} &
+\makecell[c]{POS} &
+\makecell[c]{Sense\\defs.} &
+\makecell[c]{Pronunc.} &
+\makecell[c]{Freq.} \\
+\midrule
+
+MoEDict & dict. & CC0 & trad. & %163.9 & 
+159.9 & \YES & \YES & \YES & \NO \\[2mm]
+CEDICT & dict. & CC-BY-SA 3.0 & both & %124.9 & 
+121.0 & \NO & \YES & \YES & \NO \\[2mm]
+Wiktionary & dict. & CC BY-SA 4.0 & both & %320.2 & 
+178.2 & \YES & \YES & \YES & \NO \\[2mm]
+InterCorp & corp. & own license & simpl. & %2318.9 & 
+102.8 & \YES & \NO & \NO & \YES \\[2mm]
+Leipzig~W. & corp. & CC BY-4.0 & simpl. & %???  & 
+63.5 & \YES & \NO & \NO & \YES \\[2mm]
+\bottomrule
+\end{tabular}
+
+\caption{Overview of the input data resources.}
+\label{tab:inputresources}
+\end{table*}
+\end{comment}
+
+
+
+\input{tables/tab_inputresources}
+
+
+% --------------------------------
+% --------------------------------
+
+
+\section{Compiling the Word List %Selection of the Lexical Inventory% \todo{(2 pages)}
+}
+\label{sec:construction}
+
+Before examining Chinese word-formation relationships, we must first establish the lexical inventory underlying our study. Since we lack the resources to compile one from scratch, we rely on existing lexicographic resources, which, however, differ in entry content substantially. Our compilation procedure is structured as follows.
+(1)  We extracted relevant information from each resource and converted it into a unified format. (2)  We merged the entries, grouping those sharing the same headword. (3) We manually annotated a random sample to train a machine-learning model, which was then used to select the \numSelectedTopK highest-scoring headwords. (4) We manually inspected the resulting list and removed additional groups of unsuitable words.
+(5) Finally, we supplemented missing part-of-speech (POS) and pronunciation information using alternative sources.
+
+% --------------------------------
+\subsection{Extraction of Normalized Entries}
+\label{sec:extraction}
+
+The input resources use various formats, including CSV frequency lists, proprietary line-oriented formats with specialized markup, and JSON. We implemented converters to transform them into a common tab-separated-value format. Where available, we extracted simplified and traditional Chinese headwords, part of speech, pronunciation, corpus frequency, and resource-specific information (e.g., Chinese sense definitions in MoEDict). Table~\ref{tab:inputresources} summarizes the information available in each resource.
+
+For merging, we defined a headword as the simplified Chinese graphemic form of a word, excluding technical homonymy or sense markers and explanatory, POS, or pronunciation annotations. Entries sharing a headword were merged into a single target entry, preserving multiple POS values and their associated frequencies. Conversely, entries containing multiple simplified-character variants produced multiple headwords. Although this approach simplifies distinctions such as homonymy, it enables the integration of lexical items across different resources.
+
+
+
+
+% \todo{TODO vč. initial pruning of undesired words, podle delky}
+
+
+% TODO explain. Does ``lexical entry'' here mean abstract lexical unit, lexeme, and not an entry in one of our resources? Neither of our resources has entries that would include orthographic variants in an entry.
+
+
+% --------------------------------
+\subsection{Merging the Extracted Entries}
+\label{sec:merge}
+
+During merging, we combined all headwords and grouped entries sharing the same simplified Chinese headword. We also harmonized POS labels and Pinyin notation. POS labels were mapped to the Universal POS tagset defined by the Universal Dependencies framework \cite{UD2021}. For pronunciation, we discarded Bopomofo (used in MoEDict) and retained Pinyin, standardizing its variants to use Arabic tone digits after vowels rather than diacritics or superscript digits.
+
+% --------------------------------
+\subsection{Headword pruning: Manual Annotation and Trained Scorer}
+\label{sec:scorer}
+
+The merged inventory contained approximately \numMergedRaw entries, an unrealistically large number for a morphology-oriented dictionary. Manual inspection of a random sample revealed unsuitable items, including proper names, multiword expressions, segmentation errors, and rare or domain-specific vocabulary. We therefore applied pruning rules, excluding, for example, headwords found only in Wiktionary, corpus-only proper nouns, and entries whose gloss contained ``transliteration''. This reduced the inventory to \numPrunedRaw entries.
+
+To further improve its quality, we formulated headword selection as a supervised regression task. We manually assigned four inclusion scores (1 = definitely include, 4 = exclude) to a random sample of \numManualSample entries. These were split into training, development, and test sets (500/250/250). We trained a RandomForestRegressor using features such as POS, corpus frequencies, and resource coverage, comparing configurations on the development set.
+
+Based on the predicted scores and the distribution of manually assigned classes, we selected the \numSelectedTopKShort highest-scoring headwords. This provided a compromise between retaining desirable lexical items and excluding unsuitable ones, while leaving room for further manual pruning.
+
+\begin{comment}
+    
+
+\begin{markdown}
+- When selecting a proper lexicon size, let us refer first to what expected vocabulary sizes of speakers of Chinese. Various sources provide slightly different estimates, but they generally converge on figures of roughly 1–2 thousand words for beginner-level proficiency, 4–6 thousand words for advanced command of the language, and 20–40 thousand or more words for an educated native-like vocabulary.
+- either by the number of entries
+- or by the corpus coverage;
+- an option: we could publish three versions of the final resrouce: small/medium/large, defined either by size (e.g. 10k words, 50k words, 100k words), or cumulative probability (e.g. 90 percent, 94 percent, 96 percent) 
+
+\end{markdown}
+
+% --------------------------------
+\subsection{Further Pruning}
+\label{sec:furtherpruning}
+
+\todo{the things that were removed from the 130k list, why, how}
+
+% --------------------------------
+\subsection{Completion of Missing POS and Missing Pronunciation}
+\label{sec:completion}
+
+\todo{some other methods that were discussed via emails, to fill these two fields when empty}
+
+% --------------------------------
+\subsection{Quantitative Properties of the Resulting Lexical List}
+\label{sec:stats}
+
+\todo{references to the tables in the appendix, with some tiny explanation here?}
+
+
+\subsection{Statistics of the final word list}
+
+detailed statistics in tables in {\color{red}{Appendix A}}
+
+\end{comment}
+
+
+%\section{Words-Morphs Bipartite Graph \todo{(1.5 page)}}
+\section{Building the Morphological Database}
+\label{sec:database}
+
+\subsection{Words and Morphemes as Nodes}
+
+words from the word list represented as nodes
+
+along with the features available in the words list: part of speech, pinyin
+
+words with more than one part-of-speech category, words with more than one pinyin
+
+dedicated nodes created to represent morphemes
+
+------------------
+
+% Graph representation of Chinese word formation, where morphemes and words are nodes and they are connected with typed edges, is the reason we have done all the data gathering and processing steps that produced the wordlist. The graph must provide good search capabilities. In the first version it is not as detailed as envisioned, some information, namely polysemous characters representing different morphemes (with different pronunciations), is still provisionally contained in the headword hyper-node. 
+
+% This section describes first how the database is generated from the wordlist, and in the end gives a few illustrations of the structures that can be queried already, despite the limitations.
+
+The transition from a flat lexical list to a graph representation of the data is motivated by the non-linear, multi-tiered architecture of Chinese morphology. Complex word-formation mechanisms like compounding 
+derivation cannot be modelled adequately by relational tabular schemas without extensive recursive querying. We implemented the graph in Neo4j, leveraging its declarative Cypher query language, high traversal performance, native graph visualization tools, and path-finding capabilities, which make it particularly suitable for downstream topological and morphological analysis tasks.
+
+The database schema is organized around two primary node classes {\color{orange}{MŠ: motivation why morphemes -- because wee need to know their status to decide between derivation and compounding, and also some word nodes don't have predecessors among word nodes}}:
+
+\begin{compactitem}
+    \item
+    \texttt{(:word)} nodes represent lexical items derived from the \numHeadwords core headwords selected in our lexicon. Each node contains a composite key \texttt{word\_id} comprising the headword string, pinyin, and primary POS, alongside the individual components of the key, corpus frequency in parts per million (PPM), and an empirical POS distribution.
+    
+    \item
+    \texttt{(:morpheme)} nodes represent abstract morphological primitives derived from the headwords. A morpheme node contains a unique composite key \texttt{morpheme\_id} consisting of its character and pinyin, and carries morphological status flags such as \texttt{is\_bound} and {\color{orange}{\texttt{is\_cranberry}}}.
+\end{compactitem}
+
+
+\paragraph{Words with multiple pinyin readings and/or multiple POS categories.} {\color{orange}{MŠ: ambiguity explanation for both words and morphemes}}
+Chinese orthography features extensive homography (多音字, \textit{duōyīnzì}), where a single character possesses multiple phonological readings correlated with distinct meanings or grammatical functions. In our lexicon, \numHomographicHeadwords headwords exhibit homography, expanding into \numHomographicReadings distinct pinyin readings.
+
+To resolve phonological ambiguity without fragmenting morphological continuity:
+\begin{asparaenum}
+    \item The base headword is designated as an umbrella parent node with a placeholder pinyin form of \texttt{`\#AMBIGUOUS'} and an attribute flag \texttt{is\_ambiguous = True}.
+    \item Pronunciation-specific child nodes are spawned and linked to the umbrella parent via \texttt{[:word\_ambiguity]} edges.
+\end{asparaenum}
+
+POS assignment across child readings follows a three-tiered resolution algorithm:
+
+% \begin{compactitem}
+%     \item 
+    (i) \textbf{Unambiguous Parent POS ($n = \numPosResSingle$):} If the parent headword possesses only a single attested POS, all phonological variants inherit this POS tag directly.
+    
+%    \item 
+    (ii) \textbf{External Resource Alignment ($n = \numPosResMoedict$):} When the parent POS distribution is ambiguous, the headword and candidate pronunciations are queried against MoEDict. If a reading matches an attested MoEDict entry, its gloss-listed category is mapped onto the Universal POS (UPOS) standard.
+    
+%    \item 
+    (iii) \textbf{Frequency Fallback ($n = \numPosResFallback$):} In the absence of an external pronunciation--POS mapping, the dominant corpus POS of the parent headword is assigned as a fallback.
+%\end{compactitem}
+
+Independent of phonological variation, word nodes exhibiting multiple POS categories are extrapolated in a parallel manner. For \numPosAmbigHeadwords headwords displaying POS ambiguity, \numPosAmbigChildren child nodes were generated:
+\begin{compactitem}
+    \item The parent node is marked with \texttt{main\_pos = `\#AMBIGUOUS'} and \texttt{is\_ambiguous = True}.
+    \item Each discrete part of speech attested for that headword is instantiated as a distinct child word node linked through a \texttt{[:pos\_ambiguity]} edge.
+\end{compactitem}
+Consequently, every leaf node in the graph is uniquely identified by its composite key tuple $\langle\text{headword string}, \text{pronunciation string}, \text{main POS}\rangle$.
+
+For examples, see Appendix~\ref{sec:appendix-database-design}: 
+Figure~\ref{fig:pos-ambiguity} illustrates POS ambiguity and its decomposition into individual POS nodes; 
+Figure~\ref{fig:pinyin-ambiguity} shows how the same Chinese character can be associated with multiple Pinyin readings, each corresponding to a different morpheme;
+Figure~\ref{fig:pos-and-pinyin-ambiguity} provides an example of a headword associated with multiple pinyin readings and multiple POS categories, along with their corresponding morpheme representations.
+
+{\color{orange}{MŠ: about morpheme-specific feature -- shorten or turn into a footnote to be added to the itemize wordsxmorpheme ---  Unlike free morphemes, which can stand alone as monomorphemic words, bound morphemes occur exclusively within compound structures. 
+Bound morphemes were identified and harvested through three complementary strategies:
+\begin{asparaenum}
+    \item  
+    \textbf{Expert Human Annotation:} \numExpertBound bound morphemes from validated corpora.
+
+    \item 
+    \textbf{MoEDict Gloss Heuristics:} \numMoedictBound bound morphemes extracted from single-character headwords lacking syntactic category brackets (e.g., [名], [動]).
+   
+    \item 
+    \textbf{CEDICT Gloss Heuristics:} \numCedictBound bound morphemes identified via templatic gloss markers such as \textit{``used in\dots''}, \textit{``see\dots''}, or \textit{``component of\dots''} in the absence of independent lexical usage.
+\end{asparaenum}
+
+This process yielded \numStrictlyBound unique strictly bound morphemes (\texttt{is\_bound = True}) and \numContextualBound contextually bound grammatical markers (\texttt{is\_bound = 'contextual'}), which alternate between bound and free distributions depending on syntactic context.
+
+From this bound morpheme inventory, bound forms---units lacking independent semantic content outside a single bound collocation (连绵词, \textit{liánmiáncí})---were extracted algorithmically. A two-syllable word $AB$ is classified as a bound form if:
+\begin{compactitem}
+    \item Morpheme $A$ is bound and points exclusively to compound $AB$;
+    \item Morpheme $B$ is bound and points exclusively to compound $AB$;
+    \item Neither character is attested as an independent free root.
+\end{compactitem}
+The algorithm identified \numCranberryUnits bound units (\texttt{bound\_type = 'strictly\_bound'}). To represent the fact that neither character carries independent lexical meaning, both constituent morpheme nodes are linked to a single synthetic morpheme node spanning both characters via directed \texttt{[:combines\_into]} relations.
+
+Monomorphemic loanwords are formations where characters represent foreign sounds rather than semantic morphemes (e.g., 咖啡 \textit{kāfēi} `coffee', 夸克 \textit{kuākè} `quark', 沙发 \textit{shāfā} `sofa', 幽默 \textit{yōumò} `humor', 基因 \textit{jīyīn} `gene'). These were extracted from MoEDict and CC-CEDICT via explicit transliteration markers (e.g., \textit{``音譯''}, \textit{``借詞''}, \textit{``(loanword)''}), contributing \numTranslitUnits disyllabic transliteration bound roots (\texttt{bound\_type = 'strictly\_bound'}).
+}}
+
+
+
+
+\subsection{Modelling relations between words and morphemes and words and words}
+\label{sec:word-morpheme-relations}
+
+the internal structure of words modelled by linking each word to its constituent morphemes
+
+----------------------
+Each word node is connected to its constituent substring morphemes via positional relational edges:
+%\begin{center}
+    \texttt{(:word)-[:contains\_morph \{position\}]->(:morpheme)}
+%\end{center}
+
+{\color{orange}{MŠ: the word-morpheme edges labeled ($\in \{\text{root}, \text{prefix}, \text{infix}, \text{suffix}\}$) -- positional information}}
+
+Within the \texttt{[:contains\_morph]} edge, every constituent character of a headword string is assigned a positional attribute \texttt{morpheme\_type} ($\in \{\text{root}, \text{prefix}, \text{infix}, \text{suffix}\}$):
+\begin{compactitem}
+    \item \textbf{Roots}
+    \item \textbf{Prefixes:} Structural and ordinal formatives, including 第 (\pinyin{di4}-) and 啊 (\pinyin{a1}-).
+    \item \textbf{Infixes:} Structural potential formatives occurring strictly in word-medial positions ($0 < \mathrm{pos} < \mathrm{len} - 1$), specifically 得 (\pinyin{de}) and 不 (\pinyin{bu}) (e.g., 吃不消 \pinyin{chi1-bu-xiao1}, 对得起 \pinyin{dui4-de-qi3}).
+    \item \textbf{Suffixes:} Derivational --- Category-altering and nominalizing formatives, including 子 (\pinyin{zi}), 儿 (\pinyin{-r}), 头 (\pinyin{tou}), 巴 (\pinyin{ba}), 化 (\pinyin{hua4})(\textit{-ize}), 性 (\pinyin{xing4}) (\textit{-ness/-ity}), and 者 (\pinyin{zhe3}) (\textit{-er});\\
+    Grammatical -- Aspectual and plural markers, including 了 (\pinyin{le}), 着 (\pinyin{zhe}), 过 (\pinyin{guo}), and 们 (\pinyin{men}).
+\end{compactitem}
+{\color{orange}{MŠ: merge the peeling steps with the previous itemize}} Affix identification operates via a bidirectional peeling algorithm:
+\begin{enumerate}
+    \item \textbf{Single-Character Word Nodes:} Initialized uniformly as \texttt{root}.
+    \item \textbf{Forward Prefix Peeling:} Scanned from index $0$ to $\mathrm{len} - 2$; matching characters are tagged as \texttt{prefix}.
+    \item \textbf{Backward Suffix Peeling:} Scanned from the terminal position $\mathrm{len} - 1$ down to index $1$; matching characters are tagged as \texttt{suffix}. This step recursively captures stacked suffixation (e.g., in 人性化 \pinyin{ren2-xing4-hua4}, both 性 and 化 are flagged as suffixes).
+    \item \textbf{Root Preservation Safeguard:} Productive suffixes (e.g., 子, 头, 儿, 性) also function as free polysemous roots. To prevent root erosion in items such as 儿子 (\pinyin{er2-zi}, ``son''), 头儿 (\pinyin{tou2-r}, ``boss''), or 性子 (\pinyin{xing4-zi}, ``temper''), the algorithm enforces that position $0$ can never be classified as a suffix. Every word node is guaranteed to retain at least one compositional root.
+\end{enumerate}
+
+---------------------
+
+the relationships between complex words and those words that can be seen as their predecessors has been captured by adding compounding and derivational edges
+
+----------------------
+
+To explicitly reflect morphological derivation and compounding, two specialized edge types are populated:
+\begin{compactitem}
+    \item \texttt{[:derived\_from \{affix, affix\_type\}]} {\color{orange}{($n = \numDerivedFromEdges$)}}: Connects affix-derived words directly to their base words, e.g.:
+    \begin{center}
+        \texttt{(:word \{headword: '人性化'\})-[:derived\_from \{affix: '化', affix\_type: 'suffix'\}]->(:word \{headword: '人性'\})}
+    \end{center}
+    \item \texttt{[:compound\_of \{attached\_morpheme, branching\}]} {\color{orange}{($n = \numCompoundOfEdges$)}}: Connects multi-root compound words to their constituent subwords, recording whether the compound branches left or right, e.g.:
+    \begin{center}
+        \texttt{(:word \{headword: '碎玻璃'\})-[:compound\_of \{attached\_morpheme: '碎', branching: 'right'\}]->(:word \{headword: '玻璃'\})}
+    \end{center}
+\end{compactitem}
+
+
+\paragraph{For three-syllable words $ABC$,} constituency is verified by checking candidate subword coverage within the core headword inventory ($AB \in L$ vs.\ $BC \in L$). Structures with unambiguous branching are resolved and flagged as \texttt{ambiguous\_construction = False} (\pctThreeCharResolved). 
+
+{\color{orange}{MŠ: shorten, no details about manual annotation}} Parallel to the Sinemorph lexicon, a manual annotation of both morpheme status and compound structure was performed on a random sample of \numManualThreeCharSample three-syllable words. % B: Where did the 6000 come from? V: taken from the intersection of Cedict, MoEDict, Leipzig and InterCorp with above the threshold (I do not know it, Zdenek might) frequencies.
+Using lexicographic resources, each morpheme was classified as either free or bound root, affix or a bound form, and compound structures were established by disambiguation of the immediate substrings resulting in patterns of a+bc/ab+c/a+b+c/abc in accordance with the underlying semantic and morphological relations. For instance, [休息+室] was analysed as [BoundRootBoundRoot+BoundRoot] and treated as a compound, whereas [(罗马)+化] was identified as a derivational construction and the morphemes were annotated as [(BoundFormBoundForm)+Affix]. %The dataset contained various other three-syllable words, including unsegmentable transliterations, proper names, or the Chinese verbal potential form.
+
+This manually annotated data comprised \numManualThreeCharInLexicon three-syllable words also present in our lexicon. By extracting both morpheme types and compound structures, these annotations proved valuable for disambiguation of \numDisambigTies unresolved ties (where both $AB$ and $BC$ exist within the lexicon) and \numDisambigUnlisted unlisted subwords (where neither $AB$ nor $BC$ exist within the lexicon). Within our database, the rest of unresolved ties, unlisted subwords, as well as multi-character compounds ($>3$ characters) are retained with \texttt{ambiguous\_construction = True} for higher-order constituency parsing and manual curation. 
+
+{\color{orange}{MŠ: Special attention was paid to ...}} For abbreviated compounds, \numAbbreviations expert-curated abbreviation pairs were incorporated into the graph. The abbreviated headword is instantiated as a word node and linked to its unabbreviated expansion string via a directed \texttt{[:abbreviation\_of]} edge.
+
+
+In Appendix~\ref{sec:appendix-database-design}, Figure~\ref{fig:derivation-pos-ambiguity} provides an example of POS ambiguity in a derived word, and Figure~\ref{fig:compounding} shows how a compound is represented in the database.
+
+
+
+\section{Quering the Database}
+\subsection{Example Query 1}
+
+basic query - morph/headword lookup (visual)
+
+\subsection{Example Query 2}
+
+difference between derivation and compounding (distribution (numbers)/shifts (alignment/pos - i dont understand yet) (table)
+
+\subsection{Example Query 3}
+
+affixes - reversed morphs, extend on all our 7 affixes, POS of the base word vs POS of the derivative distribution (table)
+
+\subsection{Example Query 4}
+Multi-Pinyin POS Clusters
+
+MATCH (m1:morpheme {morph: '率'}), (m2:morpheme {morph: '率'})
+WHERE elementId(m1) < elementId(m2)
+WITH m1, m2 LIMIT 1
+MATCH (w1:word)-[:contains_morph]->(m1)
+WHERE coalesce(w1.freq_ppm, 0) > 0 AND w1.main_pos IS NOT NULL AND w1.main_pos <> '#AMBIGUOUS'
+WITH m1, m2, collect(DISTINCT w1)[0..25] AS fam1
+MATCH (w2:word)-[:contains_morph]->(m2)
+WHERE coalesce(w2.freq_ppm, 0) > 0 AND w2.main_pos IS NOT NULL AND w2.main_pos <> '#AMBIGUOUS'
+WITH m1, m2, fam1, collect(DISTINCT w2)[0..25] AS fam2
+UNWIND fam1 + fam2 AS w
+MATCH (w)-[r:contains_morph]->(m)
+WHERE m IN [m1, m2]
+RETURN m, r, w;
+
+Homography is a common occurrence in Chinese. Multiple characters have usually two, sometimes more readings with completely different meanings, such as 率 shuài (to lead, straightworfard)/lǜ (a rate). In this query we see how this polysemy is treated in the database, producing two separate clusters of words including morpheme 率. The first cluster with lǜ produces prevalently nouns, as it is a morpheme denoting "a rate something". Furthermore, it is almost always placed at the end of a word, acting as a semantic head of the compound. On the other hand, words including shuài vary in their POS distribution and the position is also systematically unpredictable.
+An interesting case of word homography is 大率 marked as #AMBIGUOUS and pronounced both dàshuài meaning "as a rule" and dàlǜ meaning "at a rough rate". 
+
+\subsection{Example Query 5}
+
+something visual, however interesting is: headedness or the antonyms (more fun, nicely visual but not very linguistically informative)
+
+\subsection{Example Query 6: Negation in Chinese Words}
+
+A case study on negation was conducted. A compilation of two grammar books \cite{zhu1999yufa}\cite{zhang2010xiandai} produced a list of seven negative adverbs. Although various others such as negative verb or noun morphemes exist, since no other comprehensive and authoritative list of negative morphemes is available, only adverbs were taken into consideration. On top of their adverbial function, an additional dictionary source \cite{xiandai2016} confirmed morpheme polysemy and thus, having undergone a certain level of lexicalization, these negators enter word formation. Due to that, there are multiple cases in the sinemorph database to be found. The following tables summarize those findings and statistics. Hand filtering based on general rules was done on all negators which got us rid of the most obvious phrases and undersegmentation mistakes. Rules can be found in github. \begin{comment}
+    I am not sure that is something we will be linking.
+\end{comment}
+
+
+\input{tables/tab_negators_word_lengths}
+
+Table~\ref{tab:negators_word_lengths} illustrates how the number of instances varies across various lengths of words. The data is collected regardless of the negator position. The tendency of Chinese to create disyllabic words is clear; furthermore, the most common adverbial negators such as bu4 and mei2 are expectedly most productive. Morphemes wei4, mo4, and wu4 which as adverbs are used mostly in literal or dialectal contexts enter word formation much less. Primarily morphemes bu4 and fei1 form 5 as well as 3 syllable long words and when looked up, they appear in initial positions. That hints at their possible grammaticalization and discussed role as prefix (bu4) \cite{f1d281fd-c4f6-32dd-b09a-a67bf3c66d81} and prefixoid (fei1). \begin{comment}
+    (The reasoning is that  they are added in front of 2 and 4 syllable long words which are most common in Chinese. (4 being mostly two 2-syllable long words put next to each other.) With the number being so high, they seem to be productive and thus not roots but perhaps affixes. But maybe it is too much of a disputed theory and the sentence about them should be omitted.)
+ALso neo4j only lets me do queries up to 1000 instances, that is the reason for the 1000+ number.
+\end{comment}
+
+
+\input{tables/tab_negation_position}
+
+Table~\ref{tab:negation_position} depicts the tendency of negative morphemes to occupy initial positions in words. \begin{comment}
+    (That might bring up the question of lexicalization level, however, given our sources, all of these cases should be lexicalized.)
+\end{comment} Morpheme wu2 represents an opposite trend, thanks to items 请勿 qǐngwù ("please do not") and 切勿 qiēwù ("be sure not to") that are lexicalized literary Chinese phrases. Finally, final positions are more common than middle with the exception of bu4 which functions as an infix in potential forms. 
+
+\input{tables/tab_negation_distribution}
+
+Table~\ref{tab:negation_distribution} shows the number of instances found in sinemorph database containing negative morphemes, again regardless of position, and their distribution across POS. Most morphemes create primarily verbs, the only exception is fei1 which creates mostly nouns. 
+\begin{comment}
+   (ISSUES: what I wanted to write: This table further depicts which morphemes enter words with less common POS, such as ADP for fei1 or mo4 (however, even though these two cases are not undersegmentations, they should be marked as conjunctions).
+Important note: bu4 creates lots of conjunctions. Those are also annotated as ADP. 
+Further: The low level instances are all mistakes and cases of undersegmentation - delete from the table (and eventually the database in the future)? or admit) 
+(delete PROPN) 
+\end{comment}
+
+\begin{comment}
+{\color{orange}{Viktorie: hand annotations, ?WHERE TO PLACE IT?: 
+Manual annotation was done on a sample of 6 000 three-syllable words out of which information about both morpheme status and compound structure were used in the creation of the dataset. Using lexicographic resources, each morpheme was assigned as either free or bound root, affix or a bound form (cranberry morpheme), and compound structures were established by disambiguation of the immediate substrings resulting in patterns of a+bc/ab+c/a+b+c/abc depending on the semantic and morphological relations. 
+For example, [休息+室] was analysed as [BoundRootBoundRoot+BoundRoot] and given the structure of a compound, whereas [(罗马)+化] was marked as derivation and the morphemes were analysed as [(BoundFormBoundForm)+affix].
+Various words appeared, including indissectable transliterations, proper names, including the Chinese verbal potential form.
+(BENJAMIN please correct:)This data was used for analysis of both morpheme types, and compound structures and helped to disambiguate a total of 3 960 words found in our lemmalist."
+}}
+Benjamin: VIKTORIE, Yes it was primarily used to determine morpheme types (notably bound morphemes), phrase removal, abbreviation detection. You also had done some hand-made scoring of words of what should end up in the final headword list that was used to tune a model that Zdeněk made, those are different annotations of course but you might want to check Section 4 and see if they were referenced at all.
+
+For three-syllable compounds $ABC$, constituency is verified by checking candidate subword coverage within the core headword inventory ($AB \in L$ vs.\ $BC \in L$). Structures with unambiguous branching are resolved and flagged as \texttt{ambiguous\_construction = False} (65.7\%). Unresolved ties (where both $AB$ and $BC$ exist), unlisted subwords (where neither $AB$ nor $BC$ exist ), and multi-character compounds ($>3$ characters) are retained with \texttt{ambiguous\_construction = True} for higher-order constituency parsing and manual curation. 
+Exceptions to unresolved ties are 474 cases which were attested for in the hand annotated data and thus added to our database and 207 cases of unlisted subwords wherein semantic structures fo modifier-modified were spotted. 
+\end{comment}
+
+\begin{comment}
+\section{Querying the Graph \todo{(1.5 page)}}
+
+\begin{itemize}
+    \item linguistically relevant examples of query needs
+    \item neo4j queries
+    \item visualizations
+    \item a contrastive perspective?
+\end{itemize}
+
+\section{Case Study 1: Negation}
+
+\section{Case Study 2: Three-Character Words}
+
+\section{Case Study 3: Morph classification}
+\end{comment}
+
+\section{Conclusions \todo{(0.3 page)}}
+
+We assumed that the structure of Chinese in 1 character representing 1 syllable and together mapping to 1 morpheme should prove very helpful for morphological segmentation. This proved fundamentally true, but \ldots
+\label{sec:concl}
+
+\section{Limitations}
+
+\todo{ TODO: what about this:
+The core limitation is lack of disambiguation on the level of pronounciation in corpora, i.e. tokens ``还是'' and ``还给'' have no pronounciation annotated in data, so there is no easy way to see what any speaker of Chinese sees, that the first occurrence of 还 has pronounciation \pinyin{hai2} whereas the second \pinyin{huan2}.
+}
+
+\todo{V: maybe also this: another limitation regards the polysemous words, it is difficult to attest how many senses and thus node representations a word might have since every source includes various numbers of senses and contexts provided by corpora might not be substantial. Same issue concerns bound/free morphemes/minisyllabic words. Exhaustive use of the word might not be attested for in our sources which robs us of potential meanings. Thus, inevitable simplifications in the graph representations will appear.}
+
+\section{\todo{So far unused tentative text fragments from section 4}}
+
+\todo{Pavel} GoogleDoc s anotací z 9 July 2026: {\url{https://docs.google.com/document/d/10tRxYDgJRf0wAgYCOIdwAi6u9r6-pGdPaUdwr1Aeilw/edit?usp=sharing}}
+
+\todo{better describe entry, headword, lexeme, ... probably we'll need an image for this}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{images/sinemorph-conceptual.pdf}
+    \caption{Conceptual Structure of Sinemorph + current wordlist}
+    \label{fig:sinemorph-conceptual}
+\end{figure}
+
+\begin{comment}
+
+\subsection{Central Design Decisions}
+\begin{itemize}
+    \item combining both traditional lexicographic resources and 
+    \item as UD-compatible as possible
+    \begin{itemize}
+        \item in word segmentation
+        \item in POS categories
+    \end{itemize}
+    \item morpheme-based
+    \item the primary form of characters in our lexicon: simplified
+\end{itemize}
+\end{comment}
+
+\subsection{Headword normalization}
+
+
+The key issue to solve is that Chinese writing system is syllabographic and morphosyllabic: One character represents one syllable, and this syllable corresponds to a morpheme. From both of these principles there are limited exceptions. Character 儿 in a word 这儿 does not represent a syllable, but modifies a syllable represented by the preceding character. Characters used for transliteration do not each represent single morphemes.
+
+The key problem, however, is that because the characters are not linked to phonemes, there can be different versions of the same character, and the same character can also represent several morphemes. Thus we have simplified and traditional characters~\footnote{\url{https://www.unicode.org/reports/tr38/\#SCTC}}, but there are also “semantic variants” in the Unicode terminology\footnote{\url{https://www.unicode.org/reports/tr38/\#Semantic}} that usually represent older variants of how the same morpheme was represented. This problem is especially widespread in Old Chinese~\citep{kessler:2024}, but exists also in the modern one. The simplified vs. traditional characters are a contemporary problem originating in PRC, where where the characters were simplified in several phases, trying to increase literacy. Thus today practically all data from China is in simplified characters, and data from Taiwan and Hong-Kong in traditional.\footnote{for the complexity of simplified vs. traditional characters, see \url{https://en.wikipedia.org/wiki/Debate_on_traditional_and_simplified_Chinese_characters}}
+
+While this is basically an orthographic issue, the fact that characters do not map 1:1 in either of these variants and directions complicates the practical issue of normalising and processing textual data and mapping data from different resources.
+
+\begin{compactitem}
+  
+  \item We use LEMMA in the CoNLL-U for the normalised form, keep the original form in FORM \todo{wrong?}
+
+  \item if we use LEMMA we will have the non-normalised source text for tagging (as it is already now)
+  
+  \item 后 (empress) and 後 (after) map to the simplified character 后. It combines the meanings, but crucially also the root + bound morpheme.
+  
+  \item 會 [hui/kuai] -- [\pinyin{hui4}] meaning “can/be able to”, “future tense”, “meeting”, + [\pinyin{kuai4}] = “accounting”
+
+  \item je normalizace nejak zavisla na tom, ze  v nekterych zdrojich je uvedena vyslovnost?
+\end{compactitem}
+
+Simplified form will be used as the headword (while still keeping the traditional form, if available)
+
+
+\input{tables/tab_dict_inclusion}
+
+
+
+\begin{markdown}
+- how to make a subset of the union of lists of simplified words from individual resources   
+- our approach: scoring (ranking) function applied on the union
+\end{markdown}
+
+
+\subsubsection{Removing a-priori undesired words}
+\begin{markdown}
+- too long words  (e.g. names of institutions), perhaps 6-or-more chars cut-off
+- removing words with non-Han chars
+- too short words too: all single-char that appears only in MoEDict and/or Wiktionary
+(all the common ones should appear in corpora); typically included in the original human dictionaries even if they are just morphemes
+\end{markdown}
+
+
+
+
+
+
+
+
+% Entries for the entire Anthology, followed by custom entries
+\bibliography{custom}
+
+\appendix
+
+\section{Selected statistical properties of SineMorph version \todo{???}}
+\label{sec:appendix-stats}
+
+
+\input{tables/tab_freq_dist}
+
+\input{tables/tab_freq_stats}
+
+\input{tables/tab_length_by_POS}
+
+\input{tables/tab_length}
+
+\input{tables/tab_polyphonic}
+
+\input{tables/tab_readings_by_length}
+
+\input{tables/tab_summary}
+
+\input{tables/tab_tones}
+
+\section{Representation of morphological relations in SineMorph version \todo{???}}
+\label{sec:appendix-database-design}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{}%{images/Morph_and_Pinyin_Ambiguity_Visualization.svg}
+    \caption{Visualization of POS ambiguity, illustrating how a headword (\texttt{x_#AMBIGUOUS}) encodes multiple possible POS categories, each represented by a distinct node linked via the \texttt{pos_ambiguity} relation. Each node is a representative of one POS category. }
+    \label{fig:pos-ambiguity}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{}%{images/Morph_Ambiguity_Visualization.svg}
+    \caption{Representation of ambiguity arising from multiple Pinyin readings of the same Chinese character, with each reading linked to its corresponding morpheme node and all nodes connected to the umbrella node (\texttt{x\_\#AMBIGUOUS}) via the \texttt{morph\_ambiguity} relation.}
+    \label{fig:pinyin-ambiguity}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{}%{images/Morph_and_Pinyin_Ambiguity_Visualization.svg}
+    \caption{Example of combined pinyin and POS ambiguity. The headword (\texttt{x\_\#AMBIGUOUS}, pink) has multiple readings. All links (word\_ambiguity edges) lead to the distinct word nodes based on unique meanings and pronunciations (pink nodes). Each word node is then simultaneously linked via contains\_morph edge to its representative morpheme/s (blue nodes) which, if the condition is met, are again unified (morph\_ambiguity) under an umbrella morpheme node (blue) including all their readings (x\_\#AMBIGUOUS).}
+    \label{fig:pos-and-pinyin-ambiguity}
+\end{figure}
+
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{}%{images/Derivation_and_POS_Ambiguity_Visualization.svg}
+    \caption{Representation of POS ambiguity in a derived word. The ambiguous word node (\texttt{x\_\#AMBIGUOUS}, pink) containing all possible POS is linked to all the unique words with their representative POS. 
+Simultaneously, the derivative is linked to its predecessor via "derived\_from, suffix" edge plus to the relevant suffix node, which is a morpheme node. 
+Last but not least, each morpheme including its pronunciation, type and written form present in the derivative is accounted for in the graph and linked directly to the word node.}
+    \label{fig:derivation-pos-ambiguity}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{}%{images/Compouding_Visualization.svg}
+    \caption{Formation of compounds: A word derived out of another word is linked to its predecessor via "compound of" edge and both words are simultaneously linked to all their morphemes via "contains\_morph" edges.}
+    \label{fig:compounding}
+\end{figure}
+
+\section{Example Queries}
+\label{sec:appendix-queries}
+
+
+\end{document}
+
+

@@ -34,6 +34,7 @@ DEFAULT_SINEMORPH = os.path.join(REPO_ROOT, "sinemorph-0.6.tsv")
 DEFAULT_UNIFIED = os.path.join(REPO_ROOT, "data", "interim", "unified_lemmas.tsv")
 DEFAULT_LEIPZIG_FREQ = os.path.join(REPO_ROOT, "data", "processed", "leipzig", "leipzig_pos_frequencies.tsv")
 DEFAULT_INTERCORP_FREQ = os.path.join(REPO_ROOT, "data", "processed", "intercorp", "intercorp_pos_frequencies.tsv")
+DEFAULT_NEO4J_OUTPUT = os.path.join(REPO_ROOT, "neo4j", "output")
 DEFAULT_OUTPUT_DIR = os.path.join(REPO_ROOT, "tables")
 
 
@@ -479,6 +480,321 @@ def compute_tab_tones(df_rows: List[Dict[str, str]]) -> str:
 
 
 # ==============================================================================
+# Table 1: Overview of Input Data Resources (tab:inputresources)
+# ==============================================================================
+def compute_tab_inputresources(unified_tsv_path: str) -> str:
+    """Compute Table 1 (input resource headword counts) from unified_lemmas.tsv."""
+    print(f"Computing Table 1 (tab:inputresources) from: {unified_tsv_path}...")
+    counts = {k: 0 for k in ('MoEDict', 'CEDICT', 'Wiktionary', 'InterCorp', 'Leipzig W.')}
+    if os.path.exists(unified_tsv_path):
+        seen = {k: set() for k in counts}
+        with open(unified_tsv_path, 'r', encoding='utf-8') as f:
+            for row in csv.DictReader(f, delimiter='\t'):
+                simp = row.get('simplified', '').strip()
+                if not simp:
+                    continue
+                if row.get('moedict_meaning_zh') or row.get('moedict_pinyin') or row.get('moedict_pos'):
+                    seen['MoEDict'].add(simp)
+                if row.get('cedict_meaning_en') or row.get('cedict_pinyin'):
+                    seen['CEDICT'].add(simp)
+                if row.get('wiktionary_pos') or row.get('wiktionary_meaning_en') or row.get('wiktionary_pinyin'):
+                    seen['Wiktionary'].add(simp)
+                if row.get('intercorp_freq'):
+                    seen['InterCorp'].add(simp)
+                if row.get('leipzig_freq'):
+                    seen['Leipzig W.'].add(simp)
+        counts = {k: len(v) for k, v in seen.items()}
+
+    specs = [
+        ("MoEDict",    "dict.", "CC0",          "trad.",  counts['MoEDict'],    r"\YES", r"\YES", r"\YES", r"\NO"),
+        ("CEDICT",     "dict.", "CC-BY-SA 3.0", "both",   counts['CEDICT'],     r"\NO",  r"\YES", r"\YES", r"\NO"),
+        ("Wiktionary", "dict.", "CC BY-SA 4.0", "both",   counts['Wiktionary'], r"\YES", r"\YES", r"\YES", r"\NO"),
+        ("InterCorp",  "corp.", "own license",  "simpl.", counts['InterCorp'],  r"\YES", r"\NO",  r"\NO",  r"\YES"),
+        (r"Leipzig~W.", "corp.", "CC BY-4.0",   "simpl.", counts['Leipzig W.'], r"\YES", r"\NO",  r"\NO",  r"\YES"),
+    ]
+
+    lines = [
+        r"\begin{table*}[t]",
+        r"\centering",
+        r"\begin{tabular}{M{15mm}M{10mm}M{24mm}M{10mm}M{20mm}M{10mm}M{10mm}M{10mm}M{10mm}}",
+        r"\toprule",
+        r"\multicolumn{5}{c}{Original resources} &",
+        r"\multicolumn{4}{c}{Content of extracted entries} \\",
+        r"\midrule",
+        r"\makecell[l]{Name} &",
+        r"\makecell[c]{Type} &",
+        r"\makecell[c]{License} &",
+        r"\makecell[c]{Primary\\script} &",
+        r"\makecell[c]{Norm. dedup.\\headwords\\($\times 10^{3}$)} &",
+        r"\makecell[c]{POS} &",
+        r"\makecell[c]{Sense\\defs.} &",
+        r"\makecell[c]{Pronunc.} &",
+        r"\makecell[c]{Freq.} \\",
+        r"\midrule",
+    ]
+    for name, rtype, lic, script, cnt, pos, sense, pron, freq in specs:
+        lines.append(
+            f"{name:<11} & {rtype:<6} & {lic:<13} & {script:<6} & {cnt/1000:>5.1f} & {pos} & {sense} & {pron} & {freq} \\\\[2mm]"
+        )
+    lines.extend([
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\caption{Overview of the input data resources.}",
+        r"\label{tab:inputresources}",
+        r"\end{table*}"
+    ])
+    return "\n".join(lines)
+
+
+# ==============================================================================
+# Negation Case-Study Tables (Section 7.6)
+# ==============================================================================
+def compute_negation_tables(df_rows: List[Dict[str, str]]) -> Tuple[str, str, str]:
+    """Compute the three negation case-study tables from sinemorph-0.6.tsv."""
+    negators = [
+        ("不", "bu4"),
+        ("没", "mei2"),
+        ("非", "fei1"),
+        ("别", "bie2"),
+        ("未", "wei4"),
+        ("莫", "mo4"),
+        ("勿", "wu2"),
+    ]
+    pos_cols = ["VERB", "NOUN", "ADJ", "ADV", "AUX", "PART", "INTJ", "ADP", "CCONJ", "PRON", "NUM", "DET", "PROPN", "SCONJ"]
+
+    len_counts = {ch: Counter() for ch, _ in negators}
+    pos_loc_counts = {ch: Counter() for ch, _ in negators}
+    upos_counts = {ch: Counter() for ch, _ in negators}
+
+    for r in df_rows:
+        hw = r.get('headword', '').strip()
+        L = len(hw)
+        if L < 2:
+            continue
+        main_pos = r.get('main_pos', 'X').strip()
+        for ch, _ in negators:
+            if ch not in hw:
+                continue
+            len_counts[ch][L] += 1
+            upos_counts[ch][main_pos] += 1
+            if hw[0] == ch:
+                pos_loc_counts[ch]['init'] += 1
+            if hw[-1] == ch:
+                pos_loc_counts[ch]['final'] += 1
+            if L >= 3 and ch in hw[1:-1]:
+                pos_loc_counts[ch]['mid'] += 1
+
+    # 1. tab_negators_word_lengths.tex
+    t1 = [
+        r"\begin{table*}[h]",
+        r"\centering",
+        r"\small",
+        r"\begin{tabular}{lcccccc}",
+        r"\toprule",
+        r"\textbf{syllable} & \textbf{pinyin} & \textbf{5 syllable word} & \textbf{4 syllable word} & \textbf{3 syllable word} & \textbf{2 syllable word} \\",
+        r"\midrule",
+    ]
+    for ch, py in negators:
+        c = len_counts[ch]
+        t1.append(f"{ch} & {py} & {c[5]:,} & {c[4]:,} & {c[3]:,} & {c[2]:,} \\\\")
+    t1.extend([
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\caption{Negators in various word lengths}",
+        r"\label{tab:negators_word_lengths}",
+        r"\end{table*}"
+    ])
+
+    # 2. tab_negation_position.tex
+    t2 = [
+        r"\begin{table*}[h]",
+        r"\centering",
+        r"\small",
+        r"\begin{tabular}{lrrrr}",
+        r"\toprule",
+        r"\textbf{morph} & \textbf{pinyin} & \textbf{initial position} & \textbf{middle} & \textbf{final position} \\",
+        r"\midrule",
+    ]
+    for ch, py in negators:
+        c = pos_loc_counts[ch]
+        t2.append(f"{ch} & {py} & {c['init']:,} & {c['mid']:,} & {c['final']:,} \\\\")
+    t2.extend([
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\caption{Negation distribution over positions within words}",
+        r"\label{tab:negation_position}",
+        r"\end{table*}"
+    ])
+
+    # 3. tab_negation_distribution.tex
+    t3 = [
+        r"\begin{table*}[h]",
+        r"\centering",
+        r"\small",
+        r"\begin{tabular}{l" + "c" * (len(pos_cols) + 1) + "}",
+        r"\toprule",
+        r"\textbf{syllable} & \textbf{pinyin} & " + " & ".join(f"\\textbf{{{p}}}" for p in pos_cols) + r" \\",
+        r"\midrule",
+    ]
+    for ch, py in negators:
+        c = upos_counts[ch]
+        vals = " & ".join(str(c[p]) for p in pos_cols)
+        t3.append(f"{ch} & {py} & {vals} \\\\")
+    t3.extend([
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\caption{Distribution of negation syllables across part-of-speech categories}",
+        r"\label{tab:negation_distribution}",
+        r"\end{table*}"
+    ])
+
+    return "\n".join(t1), "\n".join(t2), "\n".join(t3)
+
+
+# ==============================================================================
+# Inline Paper Statistics Macros (tables/paper_stats.tex)
+# ==============================================================================
+def _count_tsv_rows(path: str) -> int:
+    if not os.path.exists(path):
+        return 0
+    with open(path, 'r', encoding='utf-8') as f:
+        next(f, None)
+        return sum(1 for _ in f)
+
+
+def compute_paper_stats(df_rows: List[Dict[str, str]], neo4j_output_dir: str) -> str:
+    """Generate LaTeX \\newcommand macros for all dynamic inline numbers in the paper."""
+    total_hw = len(df_rows)
+
+    # Affix inventory from neo4j/affix_config.py if importable, else canonical defaults
+    num_deriv_affixes = 11
+    num_gram_affixes = 4
+    try:
+        sys.path.insert(0, os.path.join(REPO_ROOT, "neo4j"))
+        import affix_config
+        num_deriv_affixes = (
+            len(affix_config.DEFAULT_PREFIXES)
+            + len(affix_config.DEFAULT_INFIXES)
+            + len(affix_config.DEFAULT_DERIVATIONAL_SUFFIXES)
+        )
+        num_gram_affixes = len(affix_config.DEFAULT_GRAMMATICAL_SUFFIXES)
+    except Exception:
+        pass
+
+    # Ambiguous words (pinyin)
+    ambig_path = os.path.join(neo4j_output_dir, "split_ambiguous_words_review.tsv")
+    homographic_hw = 0
+    homographic_readings = 0
+    pos_res_single = 0
+    pos_res_moedict = 0
+    pos_res_fallback = 0
+    if os.path.exists(ambig_path):
+        with open(ambig_path, 'r', encoding='utf-8') as f:
+            rows = list(csv.DictReader(f, delimiter='\t'))
+        homographic_hw = len({r['headword'] for r in rows})
+        homographic_readings = len(rows)
+        methods = Counter(r['pos_resolution_method'] for r in rows)
+        pos_res_single = methods.get('single_headword_pos', 0)
+        pos_res_moedict = methods.get('morpheme_pinyin_pos', 0)
+        pos_res_fallback = methods.get('fallback_main_pos', 0)
+
+    # POS ambiguous words
+    pos_ambig_path = os.path.join(neo4j_output_dir, "split_pos_words_review.tsv")
+    pos_ambig_hw = 0
+    pos_ambig_children = 0
+    if os.path.exists(pos_ambig_path):
+        with open(pos_ambig_path, 'r', encoding='utf-8') as f:
+            rows = list(csv.DictReader(f, delimiter='\t'))
+        pos_ambig_hw = len(rows)
+        pos_ambig_children = sum(int(r['num_children']) for r in rows)
+
+    # Bound morphemes, cranberry, transliterations, abbreviations
+    bound_path = os.path.join(neo4j_output_dir, "unified_bound_morphemes.tsv")
+    num_strictly_bound = 0
+    num_contextual_bound = 0
+    if os.path.exists(bound_path):
+        with open(bound_path, 'r', encoding='utf-8') as f:
+            bt = Counter(r['bound_type'] for r in csv.DictReader(f, delimiter='\t'))
+        num_strictly_bound = bt.get('strictly_bound', 0)
+        num_contextual_bound = bt.get('contextual_bound', 0)
+
+    num_moedict_bound = _count_tsv_rows(os.path.join(neo4j_output_dir, "bound_morphemes.tsv"))
+    num_cranberry_units = _count_tsv_rows(os.path.join(neo4j_output_dir, "cranberry_pairs.tsv"))
+    num_translit_units = _count_tsv_rows(os.path.join(neo4j_output_dir, "transliteration_pairs.tsv"))
+    num_abbreviations = _count_tsv_rows(os.path.join(neo4j_output_dir, "abbreviation_pairs.tsv"))
+
+    # Derivations and compounds
+    deriv_path = os.path.join(neo4j_output_dir, "word_base_derivations.tsv")
+    num_derived_from = 0
+    num_compound_of = 0
+    if os.path.exists(deriv_path):
+        with open(deriv_path, 'r', encoding='utf-8') as f:
+            rels = Counter(r['relationship'] for r in csv.DictReader(f, delimiter='\t'))
+        num_derived_from = rels.get('derived_from', 0)
+        num_compound_of = rels.get('compound_of', 0)
+
+    # 3-char ambiguous construction resolution %
+    ambig_const_path = os.path.join(neo4j_output_dir, "word_ambiguous_construction.tsv")
+    pct_three_char_resolved = 0.0
+    if os.path.exists(ambig_const_path):
+        with open(ambig_const_path, 'r', encoding='utf-8') as f:
+            three_rows = [r for r in csv.DictReader(f, delimiter='\t') if int(r['char_length']) == 3]
+        if three_rows:
+            resolved3 = sum(1 for r in three_rows if r['ambiguous_construction'].lower() == 'false')
+            pct_three_char_resolved = (resolved3 / len(three_rows)) * 100.0
+
+    macros = [
+        "% Auto-generated by scripts/compute_paper_tables.py — do not edit manually.",
+        "% Requires \\usepackage{xspace} in the document preamble.",
+        "",
+        "% Affix inventory",
+        f"\\newcommand{{\\numDerivAffixes}}{{{num_deriv_affixes}\\xspace}}",
+        f"\\newcommand{{\\numGramAffixes}}{{{num_gram_affixes}\\xspace}}",
+        "",
+        "% Source sizes & preprocessing",
+        r"\newcommand{\numMoedictRaw}{163,924\xspace}",
+        r"\newcommand{\numMoedictPosRaw}{11,300\xspace}",
+        r"\newcommand{\numCedictRaw}{124,149\xspace}",
+        r"\newcommand{\numLeipzigFilteredSents}{958,553\xspace}",
+        r"\newcommand{\numMergedRaw}{336k\xspace}",
+        r"\newcommand{\numPrunedRaw}{176k\xspace}",
+        r"\newcommand{\numManualSample}{1,000\xspace}",
+        r"\newcommand{\numSelectedTopK}{130,000\xspace}",
+        r"\newcommand{\numSelectedTopKShort}{130k\xspace}",
+        "",
+        "% Core lexicon & Neo4j graph nodes",
+        f"\\newcommand{{\\numHeadwords}}{{{total_hw:,}\\xspace}}",
+        f"\\newcommand{{\\numHomographicHeadwords}}{{{homographic_hw:,}\\xspace}}",
+        f"\\newcommand{{\\numHomographicReadings}}{{{homographic_readings:,}\\xspace}}",
+        f"\\newcommand{{\\numPosResSingle}}{{{pos_res_single:,}\\xspace}}",
+        f"\\newcommand{{\\numPosResMoedict}}{{{pos_res_moedict:,}\\xspace}}",
+        f"\\newcommand{{\\numPosResFallback}}{{{pos_res_fallback:,}\\xspace}}",
+        f"\\newcommand{{\\numPosAmbigHeadwords}}{{{pos_ambig_hw:,}\\xspace}}",
+        f"\\newcommand{{\\numPosAmbigChildren}}{{{pos_ambig_children:,}\\xspace}}",
+        "",
+        "% Bound morphemes, cranberry units, transliterations & abbreviations",
+        r"\newcommand{\numExpertBound}{898\xspace}",
+        f"\\newcommand{{\\numMoedictBound}}{{{num_moedict_bound:,}\\xspace}}",
+        r"\newcommand{\numCedictBound}{1,173\xspace}",
+        f"\\newcommand{{\\numStrictlyBound}}{{{num_strictly_bound:,}\\xspace}}",
+        f"\\newcommand{{\\numContextualBound}}{{{num_contextual_bound:,}\\xspace}}",
+        f"\\newcommand{{\\numCranberryUnits}}{{{num_cranberry_units:,}\\xspace}}",
+        f"\\newcommand{{\\numTranslitUnits}}{{{num_translit_units:,}\\xspace}}",
+        f"\\newcommand{{\\numAbbreviations}}{{{num_abbreviations:,}\\xspace}}",
+        "",
+        "% Derivations, compounds & 3-char constituency resolution",
+        f"\\newcommand{{\\numDerivedFromEdges}}{{{num_derived_from:,}\\xspace}}",
+        f"\\newcommand{{\\numCompoundOfEdges}}{{{num_compound_of:,}\\xspace}}",
+        f"\\newcommand{{\\pctThreeCharResolved}}{{{pct_three_char_resolved:.1f}\\%\\xspace}}",
+        r"\newcommand{\numManualThreeCharSample}{6,000\xspace}",
+        r"\newcommand{\numManualThreeCharInLexicon}{3,960\xspace}",
+        r"\newcommand{\numDisambigTies}{474\xspace}",
+        r"\newcommand{\numDisambigUnlisted}{207\xspace}",
+    ]
+    return "\n".join(macros)
+
+
+# ==============================================================================
 # Main Orchestrator
 # ==============================================================================
 def main():
@@ -489,6 +805,7 @@ def main():
     parser.add_argument("--unified", default=DEFAULT_UNIFIED, help="Path to unified_lemmas.tsv")
     parser.add_argument("--leipzig-freq", default=DEFAULT_LEIPZIG_FREQ, help="Path to leipzig_pos_frequencies.tsv")
     parser.add_argument("--intercorp-freq", default=DEFAULT_INTERCORP_FREQ, help="Path to intercorp_pos_frequencies.tsv")
+    parser.add_argument("--neo4j-output", default=DEFAULT_NEO4J_OUTPUT, help="Path to neo4j/output directory")
     parser.add_argument("--output-dir", default=DEFAULT_OUTPUT_DIR, help="Directory to save LaTeX .tex tables")
     parser.add_argument("--no-write", action="store_true", help="Do not save files to disk (print only)")
     parser.add_argument("--quiet", action="store_true", help="Do not print table bodies to stdout")
@@ -509,8 +826,9 @@ def main():
         df_rows = list(reader)
     print(f"Loaded {len(df_rows):,} headwords from {args.sinemorph}.")
 
-    # 2. Compute tables
+    # 2. Compute tables & inline stats macros
     tables = {}
+    tables['tab_inputresources.tex'] = compute_tab_inputresources(args.unified)
     tables['tab_dict_inclusion.tex'] = compute_table_dict_inclusion(args.unified)
     tables['tab_summary.tex'] = compute_tab_summary(df_rows)
     tables['tab_length.tex'] = compute_tab_length(df_rows)
@@ -520,6 +838,11 @@ def main():
     tables['tab_polyphonic.tex'] = compute_tab_polyphonic(df_rows)
     tables['tab_readings_by_length.tex'] = compute_tab_readings_by_length(df_rows)
     tables['tab_tones.tex'] = compute_tab_tones(df_rows)
+    neg_len, neg_pos, neg_dist = compute_negation_tables(df_rows)
+    tables['tab_negators_word_lengths.tex'] = neg_len
+    tables['tab_negation_position.tex'] = neg_pos
+    tables['tab_negation_distribution.tex'] = neg_dist
+    tables['paper_stats.tex'] = compute_paper_stats(df_rows, args.neo4j_output)
 
     # 3. Output handling
     if not args.no_write:

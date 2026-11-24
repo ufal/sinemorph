@@ -58,6 +58,8 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 DEFAULT_SINEMORPH_PATH = os.path.join(REPO_ROOT, "sinemorph-0.6.tsv")
 DEFAULT_DERIVATIONS_PATH = os.path.join(SCRIPT_DIR, "output", "word_base_derivations.tsv")
+DEFAULT_CRANBERRY_PATH = os.path.join(SCRIPT_DIR, "output", "cranberry_pairs.tsv")
+DEFAULT_TRANSLIT_PATH = os.path.join(SCRIPT_DIR, "output", "transliteration_pairs.tsv")
 DEFAULT_OUTPUT_TSV = os.path.join(SCRIPT_DIR, "output", "word_ambiguous_construction.tsv")
 
 
@@ -114,28 +116,53 @@ def parse_arguments() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def load_resolved_3char_set(derivations_path: str) -> Set[str]:
-    """Loads 3-character compounds that have been unambiguously resolved into base derivations."""
-    resolved = set()
+def load_two_char_morphemes(cranberry_path: str, translit_path: str) -> Set[str]:
+    """Loads 2-character monomorphemic units (cranberry & transliteration pairs)."""
+    units: Set[str] = set()
+    for path in (cranberry_path, translit_path):
+        if os.path.exists(path):
+            with open(path, "r", encoding="utf-8") as f:
+                for r in csv.DictReader(f, delimiter="\t"):
+                    w = r.get("word_simp", "").strip()
+                    if len(w) == 2:
+                        units.add(w)
+    return units
+
+
+def load_derivations(derivations_path: str) -> Tuple[Set[str], Dict[str, Set[str]]]:
+    """
+    Loads:
+    - resolved_3char: 3-char compounds with a resolved base derivation/compound
+    - four_char_derived_bases: mapping from 4-char derived headword -> set of base_headwords via derived_from
+    """
+    resolved_3char: Set[str] = set()
+    four_char_derived_bases: Dict[str, Set[str]] = {}
     if os.path.exists(derivations_path):
         with open(derivations_path, "r", encoding="utf-8") as f:
             for r in csv.DictReader(f, delimiter="\t"):
                 hw = r.get("compound_headword", "").strip()
+                base = r.get("base_headword", "").strip()
+                rel = r.get("relationship", "").strip()
                 if len(hw) == 3:
-                    resolved.add(hw)
-    return resolved
+                    resolved_3char.add(hw)
+                elif len(hw) == 4 and rel == "derived_from" and base:
+                    four_char_derived_bases.setdefault(hw, set()).add(base)
+    return resolved_3char, four_char_derived_bases
 
 
 def classify_words(
     sinemorph_path: str,
-    resolved_3char: Set[str]
+    resolved_3char: Set[str],
+    two_char_morphemes: Set[str],
+    four_char_derived_bases: Dict[str, Set[str]],
 ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """
     Classifies all words in Sinemorph according to constituency construction ambiguity:
     - Length 1: False (single-character root)
     - Length 2: False (two-character compound or morpheme)
-    - Length 3: True if ambiguous (both AB & BC tied or neither AB nor BC in lexicon), False if resolved
-    - Length 4 & 5: True (ambiguous multi-character compound construction)
+    - Length 3: False if resolved in word_base_derivations or contains a 2-char morpheme unit; True otherwise
+    - Length 4: False if derived_from an unambiguously resolved 3-char base word; True otherwise
+    - Length 5+: True (ambiguous multi-character compound construction)
     """
     if not os.path.exists(sinemorph_path):
         raise FileNotFoundError(f"Sinemorph lexicon not found at: {sinemorph_path}")
@@ -150,6 +177,12 @@ def classify_words(
             if hw:
                 lexicon_words.add(hw)
                 rows.append(hw)
+
+    # Effective resolved 3-char set includes 3-char words containing a 2-char morpheme unit
+    effective_resolved_3char = set(resolved_3char)
+    for hw in rows:
+        if len(hw) == 3 and (hw[:2] in two_char_morphemes or hw[1:] in two_char_morphemes):
+            effective_resolved_3char.add(hw)
 
     records = []
     stats_by_len = Counter()
@@ -166,6 +199,9 @@ def classify_words(
             if hw in resolved_3char:
                 is_ambig = False
                 reason = "resolved_base_derivation"
+            elif hw[:2] in two_char_morphemes or hw[1:] in two_char_morphemes:
+                is_ambig = False
+                reason = "two_char_morpheme_unit"
             else:
                 is_ambig = True
                 ab, bc = hw[:2], hw[1:]
@@ -177,9 +213,17 @@ def classify_words(
                     reason = "unlisted_base_neither_exists"
                 else:
                     reason = "unresolved_three_char"
-        elif L in (4, 5):
+        elif L == 4:
+            bases = four_char_derived_bases.get(hw, set())
+            if bases and any(len(b) == 3 and b in effective_resolved_3char for b in bases):
+                is_ambig = False
+                reason = "resolved_four_char_derivation"
+            else:
+                is_ambig = True
+                reason = "four_character_compound"
+        elif L == 5:
             is_ambig = True
-            reason = "four_character_compound" if L == 4 else "five_character_compound"
+            reason = "five_character_compound"
         else:
             is_ambig = True
             reason = f"{L}_character_compound"
@@ -292,10 +336,18 @@ def main():
     print("SETTING 'AMBIGUOUS CONSTRUCTION' ATTRIBUTE ON WORDS")
     print("=" * 80)
 
-    resolved_3char = load_resolved_3char_set(args.derivations_tsv)
-    print(f"Loaded {len(resolved_3char):,} resolved 3-character derivations from: {args.derivations_tsv}")
+    resolved_3char, four_char_derived_bases = load_derivations(args.derivations_tsv)
+    print(f"Loaded {len(resolved_3char):,} resolved 3-character derivations and {len(four_char_derived_bases):,} 4-character derived words from: {args.derivations_tsv}")
 
-    records, summary = classify_words(args.sinemorph_tsv, resolved_3char)
+    two_char_morphemes = load_two_char_morphemes(DEFAULT_CRANBERRY_PATH, DEFAULT_TRANSLIT_PATH)
+    print(f"Loaded {len(two_char_morphemes):,} 2-character monomorphemic units.")
+
+    records, summary = classify_words(
+        args.sinemorph_tsv,
+        resolved_3char,
+        two_char_morphemes,
+        four_char_derived_bases,
+    )
     print_summary(summary)
     export_review_tsv(records, args.output_tsv)
 
