@@ -315,13 +315,30 @@ def update_neo4j(
     dt = time.time() - start_time
     print(f"\nCompleted Neo4j property update in {dt:.2f} seconds.")
 
+    # Backfill any :word nodes created outside sinemorph-0.6.tsv (e.g., cranberry/abbreviation nodes)
+    with driver.session(database=database) as session:
+        res_false = session.run("""
+            MATCH (w:word)
+            WHERE w.ambiguous_construction IS NULL
+              AND (size(w.headword) <= 2 OR EXISTS { (w)-[:abbreviation_of]->(:word) })
+            SET w.ambiguous_construction = false
+            RETURN count(w) AS cnt
+        """).single()["cnt"]
+        res_true = session.run("""
+            MATCH (w:word)
+            WHERE w.ambiguous_construction IS NULL
+            SET w.ambiguous_construction = true
+            RETURN count(w) AS cnt
+        """).single()["cnt"]
+        if res_false or res_true:
+            print(f"Backfilled {res_false + res_true:,} non-lexicon :word nodes ({res_false:,} false, {res_true:,} true).")
+
 
 def verify_neo4j_nodes(driver: Driver, database: str):
     print("\n--- Neo4j Audit & Verification ---")
     with driver.session(database=database) as session:
         res = session.run("""
             MATCH (w:word)
-            WHERE w.ambiguous_construction IS NOT NULL
             RETURN w.ambiguous_construction AS ambig, count(w) AS cnt
             ORDER BY ambig DESC
         """)

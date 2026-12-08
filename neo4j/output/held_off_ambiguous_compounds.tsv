@@ -186,6 +186,7 @@ headword	pinyin	ab_candidate	bc_candidate	reason
 带上来	dai4 shang4 lai2	带上	上来	both_valid_words_tied
 走过来	zou3 guo4 lai2	走过	过来	both_valid_words_tied
 银行业	yin2 hang2 ye4	银行	行业	both_valid_words_tied
+干巴巴	gan1 ba1 ba1	干巴	巴巴	both_valid_words_tied
 拿出去	na2 chu1 qu5	拿出	出去	both_valid_words_tied
 煎蛋卷	jian1 dan4 juan3	煎蛋	蛋卷	both_valid_words_tied
 读出来	du2 chu1 lai5	读出	出来	both_valid_words_tied
@@ -666,6 +667,7 @@ headword	pinyin	ab_candidate	bc_candidate	reason
 方便面	fang1 bian4 mian4	方便	便面	both_valid_words_tied
 无烟煤	wu2 yan1 mei2	无烟	烟煤	both_valid_words_tied
 无穷尽	wu2 qiong2 jin4	无穷	穷尽	both_valid_words_tied
+早产儿	zao3 chan3 er2	早产	产儿	both_valid_words_tied
 有意思	you3 yi4 si5	有意	意思	both_valid_words_tied
 机动车	ji1 dong4 che1	机动	动车	both_valid_words_tied
 棒球队	bang4 qiu2 dui4	棒球	球队	both_valid_words_tied
@@ -1204,6 +1206,7 @@ headword	pinyin	ab_candidate	bc_candidate	reason
 篮板球	lan2 ban3 qiu2	篮板	板球	both_valid_words_tied
 米黄色	mi3 huang2 se4	米黄	黄色	both_valid_words_tied
 精密度	jing1 mi4 du4	精密	密度	both_valid_words_tied
+紧巴巴	jin3 ba1 ba1	紧巴	巴巴	both_valid_words_tied
 红墨水	hong2 mo4 shui3	红墨	墨水	both_valid_words_tied
 红通通	hong2 tong1 tong1	红通	通通	both_valid_words_tied
 纺织品	fang3 zhi1 pin3	纺织	织品	both_valid_words_tied

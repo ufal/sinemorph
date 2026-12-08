@@ -74,13 +74,14 @@ def is_valid_suffix(char: str, syll: str) -> bool:
     """
     Validates whether a character behaves as a derivational/grammatical suffix,
     enforcing tone constraints.
-    - '子' is only an affix when pronounced with neutral tone ('zi5' or ending in 5).
-      Tone 3 ('zi3') indicates a free root / compounding morpheme (e.g. 一分子, 阳电子).
+    - '子', '头', '儿', and '巴' are only affixes when pronounced with neutral tone
+      (ending in '5', e.g. zi5, tou5, r5, ba5). Full tones indicate free roots /
+      compounding morphemes (e.g. 电子, 回头, 女儿, 大巴).
     """
     if char not in ALL_AFFIX_SUFFIXES:
         return False
-    if char == '子':
-        return syll == 'zi5' or syll.endswith('5')
+    if char in ('子', '头', '儿', '巴'):
+        return syll.endswith('5')
     return True
 
 
@@ -249,7 +250,7 @@ def _decompose_single_reading(
     results = []
 
     # =========================================================================
-    # A0. 2-Character Words: Intermediate Potential Stems (V得 -> V)
+    # A0. 2-Character Words: Intermediate Potential Stems (V得 -> V) & Suffixation
     # =========================================================================
     if L == 2:
         if hw[1] == '得':
@@ -274,6 +275,27 @@ def _decompose_single_reading(
                             "rule_reason": "potential_infix"
                         })
                         return results, None
+
+        # 2-Character Suffix Peeling (skipping cranberry / monomorphemic pairs)
+        c1, c2 = hw[0], hw[1]
+        if hw not in cranberry_words and is_valid_suffix(c2, sylls[1]) and c1 in lexicon:
+            node_id, pyn, is_parent = match_base_node(c1, sylls[0], lexicon, phonetic_splits, pos_parents)
+            if node_id:
+                results.append({
+                    "compound_headword": hw,
+                    "compound_word_id": compound_word_id,
+                    "compound_pinyin": primary_pinyin,
+                    "relationship": "derived_from",
+                    "base_headword": c1,
+                    "target_base_word_id": node_id,
+                    "target_pinyin": pyn,
+                    "is_parent_umbrella": is_parent,
+                    "attached_morpheme": c2,
+                    "morpheme_type": "suffix",
+                    "branching": "left",
+                    "rule_reason": "affix_suffix_len2"
+                })
+                return results, None
         return [], None
 
     # =========================================================================
@@ -558,6 +580,32 @@ def _decompose_single_reading(
                     "morpheme_type": "prefix",
                     "branching": "right",
                     "rule_reason": "affix_prefix_len4"
+                })
+                return results, None
+
+    # =========================================================================
+    # C. 5-Character Words (Length 5 Suffix Peeling)
+    # =========================================================================
+    elif L == 5:
+        c5 = hw[-1]
+        stem_left = hw[:-1]
+        if is_valid_suffix(c5, sylls[-1]) and stem_left in lexicon:
+            sub_p = ' '.join(sylls[:-1])
+            node_id, pyn, is_parent = match_base_node(stem_left, sub_p, lexicon, phonetic_splits, pos_parents)
+            if node_id:
+                results.append({
+                    "compound_headword": hw,
+                    "compound_word_id": compound_word_id,
+                    "compound_pinyin": primary_pinyin,
+                    "relationship": "derived_from",
+                    "base_headword": stem_left,
+                    "target_base_word_id": node_id,
+                    "target_pinyin": pyn,
+                    "is_parent_umbrella": is_parent,
+                    "attached_morpheme": c5,
+                    "morpheme_type": "suffix",
+                    "branching": "left",
+                    "rule_reason": "affix_suffix_len5"
                 })
                 return results, None
 
