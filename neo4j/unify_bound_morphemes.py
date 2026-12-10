@@ -40,6 +40,7 @@ VIKI_ANNOTATION_PATH = os.path.join(
     REPO_ROOT, "data", "raw", "error_morph_removal",
     "Tříznaková slova a existence jejich podřetězců jako samostatných slov - new ann. for B..csv"
 )
+ABBREVIATIONS_CSV_PATH = os.path.join(REPO_ROOT, "data", "raw", "annotations", "abbreviations.csv")
 CEDICT_BOUND_PATH = os.path.join(REPO_ROOT, "data", "morphemes", "used_in_morphs.tsv")
 CEDICT_TS_PATH = os.path.join(REPO_ROOT, "data", "raw", "cedict", "cedict_ts.u8")
 SINEMORPH_PATH = os.path.join(REPO_ROOT, "sinemorph-0.6.tsv")
@@ -273,8 +274,48 @@ def load_viki_annotations():
                 })
 
     print(f"Loaded {len(entries):,} Viki bound character occurrences.")
-    print(f"Loaded {len(abbrev_pairs):,} abbreviation expansion pairs.")
+    print(f"Loaded {len(abbrev_pairs):,} abbreviation expansion pairs from Viki.")
     return entries, abbrev_pairs
+
+
+def load_curated_abbreviations() -> List[Dict[str, Any]]:
+    """Loads curated Simplified/Traditional abbreviation pairs from data/raw/annotations/abbreviations.csv."""
+    abbrev_pairs: List[Dict[str, Any]] = []
+    if not os.path.exists(ABBREVIATIONS_CSV_PATH):
+        return abbrev_pairs
+
+    with open(ABBREVIATIONS_CSV_PATH, "r", encoding="utf-8-sig") as f:
+        for row in csv.DictReader(f):
+            abbr_trad = (row.get("abbr_trad") or "").strip()
+            exp_trad = (row.get("expansion_trad") or "").strip()
+            abbr_simp = (row.get("abbr_simp") or "").strip()
+            exp_simp = (row.get("expansion_simp") or "").strip()
+            if not abbr_simp or not exp_simp:
+                continue
+
+            parts_simp = [p.replace("/", "").strip() for p in re.split(r"[+，,]", exp_simp) if p.strip()]
+            full_simp = "，".join(parts_simp) if ("，" in exp_simp or "," in exp_simp) else "".join(parts_simp)
+
+            if exp_trad and exp_trad.lower() != "more possibilities":
+                parts_trad = [p.replace("/", "").strip() for p in re.split(r"[+，,]", exp_trad) if p.strip()]
+                full_trad = "，".join(parts_trad) if ("，" in exp_trad or "," in exp_trad) else "".join(parts_trad)
+            else:
+                parts_trad = [to_trad(p) for p in parts_simp]
+                full_trad = to_trad(full_simp)
+
+            abbrev_pairs.append({
+                "abbr_trad": abbr_trad or to_trad(abbr_simp),
+                "abbr_simp": abbr_simp,
+                "full_trad": full_trad,
+                "full_simp": full_simp,
+                "components_trad": parts_trad,
+                "components_simp": parts_simp,
+                "structure": "",
+                "source_raw": exp_simp
+            })
+
+    print(f"Loaded {len(abbrev_pairs):,} curated simplified abbreviation pairs from {ABBREVIATIONS_CSV_PATH}.")
+    return abbrev_pairs
 
 
 def main():
@@ -285,7 +326,9 @@ def main():
     # 1. Load streams
     moe_entries, moe_pairs = load_moedict_bound()
     ced_entries, ced_pairs = load_cedict_bound()
-    viki_entries, abbrev_pairs = load_viki_annotations()
+    viki_entries, viki_abbrev_pairs = load_viki_annotations()
+    curated_abbrev_pairs = load_curated_abbreviations()
+    abbrev_pairs = curated_abbrev_pairs if curated_abbrev_pairs else viki_abbrev_pairs
 
     # 2. Extract Cranberry Pairs (Disyllabic monomorphemic 连绵词)
     # A cranberry pair is a 2-character word where BOTH characters are bound
@@ -455,7 +498,7 @@ def main():
                 "full_trad": ab["full_trad"],
                 "full_simp": ab["full_simp"],
                 "structure": ab["structure"],
-                "components": " + ".join(ab["components_trad"]),
+                "components": " + ".join(ab["components_simp"]),
                 "source_raw": ab["source_raw"]
             })
 

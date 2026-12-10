@@ -552,36 +552,46 @@ def compute_tab_inputresources(unified_tsv_path: str) -> str:
 def compute_negation_tables(df_rows: List[Dict[str, str]]) -> Tuple[str, str, str]:
     """Compute the three negation case-study tables from sinemorph-0.6.tsv."""
     negators = [
-        ("不", "bu4"),
-        ("没", "mei2"),
-        ("非", "fei1"),
-        ("别", "bie2"),
-        ("未", "wei4"),
-        ("莫", "mo4"),
-        ("勿", "wu2"),
+        ("不", "bu4",  {"bu1", "bu2", "bu4", "bu5"}),
+        ("没", "mei2", {"mei2"}),
+        ("非", "fei1", {"fei1"}),
+        ("别", "bie2", {"bie2"}),
+        ("未", "wei4", {"wei4"}),
+        ("莫", "mo4",  {"mo4"}),
+        ("勿", "wu4",  {"wu4"}),
     ]
     pos_cols = ["VERB", "NOUN", "ADJ", "ADV", "AUX", "PART", "INTJ", "ADP", "CCONJ", "PRON", "NUM", "DET", "PROPN", "SCONJ"]
 
-    len_counts = {ch: Counter() for ch, _ in negators}
-    pos_loc_counts = {ch: Counter() for ch, _ in negators}
-    upos_counts = {ch: Counter() for ch, _ in negators}
+    len_counts = {ch: Counter() for ch, _, _ in negators}
+    pos_loc_counts = {ch: Counter() for ch, _, _ in negators}
+    upos_counts = {ch: Counter() for ch, _, _ in negators}
 
     for r in df_rows:
         hw = r.get('headword', '').strip()
         L = len(hw)
         if L < 2:
             continue
+        pronunc = r.get('pronunc', '').strip()
+        if not pronunc:
+            continue
+        reading_list = [x.strip().split() for x in pronunc.split(' / ') if x.strip()]
         main_pos = r.get('main_pos', 'X').strip()
-        for ch, _ in negators:
+        for ch, _, readings in negators:
             if ch not in hw:
+                continue
+            matched_positions = [
+                idx for idx, c in enumerate(hw)
+                if c == ch and any(len(syls) == L and syls[idx].lower() in readings for syls in reading_list)
+            ]
+            if not matched_positions:
                 continue
             len_counts[ch][L] += 1
             upos_counts[ch][main_pos] += 1
-            if hw[0] == ch:
+            if 0 in matched_positions:
                 pos_loc_counts[ch]['init'] += 1
-            if hw[-1] == ch:
+            if (L - 1) in matched_positions:
                 pos_loc_counts[ch]['final'] += 1
-            if L >= 3 and ch in hw[1:-1]:
+            if L >= 3 and any(0 < p < L - 1 for p in matched_positions):
                 pos_loc_counts[ch]['mid'] += 1
 
     # 1. tab_negators_word_lengths.tex
@@ -594,7 +604,7 @@ def compute_negation_tables(df_rows: List[Dict[str, str]]) -> Tuple[str, str, st
         r"\textbf{syllable} & \textbf{pinyin} & \textbf{5 syllable word} & \textbf{4 syllable word} & \textbf{3 syllable word} & \textbf{2 syllable word} \\",
         r"\midrule",
     ]
-    for ch, py in negators:
+    for ch, py, _ in negators:
         c = len_counts[ch]
         t1.append(f"{ch} & {py} & {c[5]:,} & {c[4]:,} & {c[3]:,} & {c[2]:,} \\\\")
     t1.extend([
@@ -615,7 +625,7 @@ def compute_negation_tables(df_rows: List[Dict[str, str]]) -> Tuple[str, str, st
         r"\textbf{morph} & \textbf{pinyin} & \textbf{initial position} & \textbf{middle} & \textbf{final position} \\",
         r"\midrule",
     ]
-    for ch, py in negators:
+    for ch, py, _ in negators:
         c = pos_loc_counts[ch]
         t2.append(f"{ch} & {py} & {c['init']:,} & {c['mid']:,} & {c['final']:,} \\\\")
     t2.extend([
@@ -636,7 +646,7 @@ def compute_negation_tables(df_rows: List[Dict[str, str]]) -> Tuple[str, str, st
         r"\textbf{syllable} & \textbf{pinyin} & " + " & ".join(f"\\textbf{{{p}}}" for p in pos_cols) + r" \\",
         r"\midrule",
     ]
-    for ch, py in negators:
+    for ch, py, _ in negators:
         c = upos_counts[ch]
         vals = " & ".join(str(c[p]) for p in pos_cols)
         t3.append(f"{ch} & {py} & {vals} \\\\")
@@ -662,9 +672,72 @@ def _count_tsv_rows(path: str) -> int:
         return sum(1 for _ in f)
 
 
+def _query_neo4j_stats() -> Dict[str, Any]:
+    """Query live Neo4j graph for morpheme, edge, and construction-ambiguity stats."""
+    stats: Dict[str, Any] = {}
+    try:
+        try:
+            from dotenv import load_dotenv
+            env_path = os.path.join(REPO_ROOT, "neo4j", ".env")
+            if os.path.exists(env_path):
+                load_dotenv(env_path, override=False)
+        except ImportError:
+            pass
+
+        from neo4j import GraphDatabase
+        uri = os.environ.get("NEO4J_URI", "bolt://localhost:7687")
+        user = os.environ.get("NEO4J_USER", os.environ.get("NEO4J_USERNAME", "neo4j"))
+        pwd = os.environ.get("NEO4J_PASSWORD")
+        db = os.environ.get("NEO4J_DATABASE", "neo4j")
+        if not pwd:
+            return stats
+
+        driver = GraphDatabase.driver(uri, auth=(user, pwd))
+        with driver.session(database=db) as s:
+            m_rec = s.run("""
+                MATCH (m:morpheme)
+                RETURN count(DISTINCT CASE WHEN m.is_bound IS NULL OR m.is_bound = false THEN m.morph END) AS num_free,
+                       sum(CASE WHEN m.bound_type = 'strictly_bound' THEN 1 ELSE 0 END) AS num_strictly_bound,
+                       sum(CASE WHEN m.bound_type = 'bound_form' THEN 1 ELSE 0 END) AS num_bound_form,
+                       sum(CASE WHEN m.bound_type = 'contextual_bound' THEN 1 ELSE 0 END) AS num_contextual_bound
+            """).single()
+            if m_rec:
+                stats["num_free"] = m_rec["num_free"]
+                stats["num_strictly_bound"] = m_rec["num_strictly_bound"]
+                stats["num_bound_form"] = m_rec["num_bound_form"]
+                stats["num_contextual_bound"] = m_rec["num_contextual_bound"]
+
+            e_rec = s.run("""
+                RETURN count { ()-[:derived_from]->() } AS num_derived_from,
+                       count { ()-[:compound_of]->() } AS num_compound_of
+            """).single()
+            if e_rec:
+                stats["num_derived_from"] = e_rec["num_derived_from"]
+                stats["num_compound_of"] = e_rec["num_compound_of"]
+
+            w_rec = s.run("""
+                MATCH (w:word)
+                WHERE w.ambiguous_construction IS NOT NULL
+                RETURN sum(CASE WHEN w.ambiguous_construction = true THEN 1 ELSE 0 END) AS num_ambig_remaining,
+                       sum(CASE WHEN w.ambiguous_construction = true AND size(w.headword) <> 3 THEN 1 ELSE 0 END) AS num_ambig_non3,
+                       sum(CASE WHEN size(w.headword) = 3 THEN 1 ELSE 0 END) AS total3,
+                       sum(CASE WHEN size(w.headword) = 3 AND w.ambiguous_construction = false THEN 1 ELSE 0 END) AS resolved3
+            """).single()
+            if w_rec:
+                stats["num_ambig_remaining"] = w_rec["num_ambig_remaining"]
+                stats["num_ambig_non3"] = w_rec["num_ambig_non3"]
+                if w_rec["total3"]:
+                    stats["pct_three_char_resolved"] = (w_rec["resolved3"] / w_rec["total3"]) * 100.0
+        driver.close()
+    except Exception as exc:
+        print(f"Note: Neo4j live stats unavailable ({exc}); falling back to TSV files.")
+    return stats
+
+
 def compute_paper_stats(df_rows: List[Dict[str, str]], neo4j_output_dir: str) -> str:
     """Generate LaTeX \\newcommand macros for all dynamic inline numbers in the paper."""
     total_hw = len(df_rows)
+    live = _query_neo4j_stats()
 
     # Affix inventory from neo4j/affix_config.py if importable, else canonical defaults
     num_deriv_affixes = 11
@@ -711,12 +784,19 @@ def compute_paper_stats(df_rows: List[Dict[str, str]], neo4j_output_dir: str) ->
     # Bound morphemes, cranberry, transliterations, abbreviations
     bound_path = os.path.join(neo4j_output_dir, "unified_bound_morphemes.tsv")
     num_strictly_bound = 0
+    num_bound_form = 0
     num_contextual_bound = 0
     if os.path.exists(bound_path):
         with open(bound_path, 'r', encoding='utf-8') as f:
             bt = Counter(r['bound_type'] for r in csv.DictReader(f, delimiter='\t'))
         num_strictly_bound = bt.get('strictly_bound', 0)
+        num_bound_form = bt.get('bound_form', 0)
         num_contextual_bound = bt.get('contextual_bound', 0)
+
+    num_free = live.get("num_free", 0)
+    num_strictly_bound = live.get("num_strictly_bound", num_strictly_bound)
+    num_bound_form = live.get("num_bound_form", num_bound_form)
+    num_contextual_bound = live.get("num_contextual_bound", num_contextual_bound)
 
     num_moedict_bound = _count_tsv_rows(os.path.join(neo4j_output_dir, "bound_morphemes.tsv"))
     num_cranberry_units = _count_tsv_rows(os.path.join(neo4j_output_dir, "cranberry_pairs.tsv"))
@@ -732,16 +812,28 @@ def compute_paper_stats(df_rows: List[Dict[str, str]], neo4j_output_dir: str) ->
             rels = Counter(r['relationship'] for r in csv.DictReader(f, delimiter='\t'))
         num_derived_from = rels.get('derived_from', 0)
         num_compound_of = rels.get('compound_of', 0)
+    num_derived_from = live.get("num_derived_from", num_derived_from)
+    num_compound_of = live.get("num_compound_of", num_compound_of)
 
-    # 3-char ambiguous construction resolution %
+    # 3-char ambiguous construction resolution % & remaining ambiguous counts
     ambig_const_path = os.path.join(neo4j_output_dir, "word_ambiguous_construction.tsv")
     pct_three_char_resolved = 0.0
+    num_ambig_remaining = 0
+    num_ambig_non3 = 0
     if os.path.exists(ambig_const_path):
         with open(ambig_const_path, 'r', encoding='utf-8') as f:
-            three_rows = [r for r in csv.DictReader(f, delimiter='\t') if int(r['char_length']) == 3]
+            ac_rows = list(csv.DictReader(f, delimiter='\t'))
+        three_rows = [r for r in ac_rows if int(r['char_length']) == 3]
         if three_rows:
             resolved3 = sum(1 for r in three_rows if r['ambiguous_construction'].lower() == 'false')
             pct_three_char_resolved = (resolved3 / len(three_rows)) * 100.0
+        ambig_rows = [r for r in ac_rows if r['ambiguous_construction'].lower() == 'true']
+        num_ambig_remaining = len(ambig_rows)
+        num_ambig_non3 = sum(1 for r in ambig_rows if int(r['char_length']) != 3)
+
+    pct_three_char_resolved = live.get("pct_three_char_resolved", pct_three_char_resolved)
+    num_ambig_remaining = live.get("num_ambig_remaining", num_ambig_remaining)
+    num_ambig_non3 = live.get("num_ambig_non3", num_ambig_non3)
 
     macros = [
         "% Auto-generated by scripts/compute_paper_tables.py — do not edit manually.",
@@ -773,10 +865,12 @@ def compute_paper_stats(df_rows: List[Dict[str, str]], neo4j_output_dir: str) ->
         f"\\newcommand{{\\numPosAmbigChildren}}{{{pos_ambig_children:,}\\xspace}}",
         "",
         "% Bound morphemes, cranberry units, transliterations & abbreviations",
+        f"\\newcommand{{\\numFree}}{{{num_free:,}\\xspace}}",
         r"\newcommand{\numExpertBound}{898\xspace}",
         f"\\newcommand{{\\numMoedictBound}}{{{num_moedict_bound:,}\\xspace}}",
         r"\newcommand{\numCedictBound}{1,173\xspace}",
         f"\\newcommand{{\\numStrictlyBound}}{{{num_strictly_bound:,}\\xspace}}",
+        f"\\newcommand{{\\numBoundForm}}{{{num_bound_form:,}\\xspace}}",
         f"\\newcommand{{\\numContextualBound}}{{{num_contextual_bound:,}\\xspace}}",
         f"\\newcommand{{\\numCranberryUnits}}{{{num_cranberry_units:,}\\xspace}}",
         f"\\newcommand{{\\numTranslitUnits}}{{{num_translit_units:,}\\xspace}}",
@@ -788,6 +882,8 @@ def compute_paper_stats(df_rows: List[Dict[str, str]], neo4j_output_dir: str) ->
         f"\\newcommand{{\\pctThreeCharResolved}}{{{pct_three_char_resolved:.1f}\\%\\xspace}}",
         r"\newcommand{\numManualThreeCharSample}{6,000\xspace}",
         r"\newcommand{\numManualThreeCharInLexicon}{3,960\xspace}",
+        f"\\newcommand{{\\numAmbiguousRemaining}}{{{num_ambig_remaining:,}\\xspace}}",
+        f"\\newcommand{{\\numAmbiguousNonThreeChars}}{{{num_ambig_non3:,}\\xspace}}",
         r"\newcommand{\numDisambigTies}{474\xspace}",
         r"\newcommand{\numDisambigUnlisted}{207\xspace}",
     ]

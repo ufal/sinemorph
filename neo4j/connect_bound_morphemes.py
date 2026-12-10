@@ -94,6 +94,11 @@ def parse_arguments() -> argparse.Namespace:
         action="store_true",
         help="Simulate the graph enrichment and print metrics without modifying Neo4j"
     )
+    parser.add_argument(
+        "--abbreviations-only",
+        action="store_true",
+        help="Only refresh [:abbreviation_of] edges in Neo4j (skip Steps 1-3)"
+    )
     return parser.parse_args()
 
 
@@ -150,11 +155,55 @@ def run_dry_run(bound_morphs: List[Dict], cranberry_pairs: List[Dict], abbrev_pa
     print(f"\nLoaded {len(abbrev_pairs):,} Abbreviation pairs ([:abbreviation_of] edges):")
     print("  Sample Abbreviation edges to create:")
     for a in abbrev_pairs[:8]:
-        print(f"    (:word {{headword: '{a['abbr_trad']}'}}) -[:abbreviation_of {{components: '{a['components']}'}}]-> (:word {{headword: '{a['full_trad']}'}})")
+        print(f"    (:word {{headword: '{a['abbr_simp']}'}}) -[:abbreviation_of {{components: '{a['components']}'}}]-> (:word {{headword: '{a['full_simp']}'}})")
 
     print("\n[:contains_morph] Edge Refinements:")
     print("  • Edges containing strictly bound morphemes will have `r.morpheme_type = 'bound_root'` and `r.is_bound = true`.")
     print("\n[DRY RUN COMPLETE] To write these relationships to live Neo4j, run without --dry-run.")
+
+
+def apply_abbreviations_only(driver: Driver, database: str, abbrev_pairs: List[Dict]):
+    print("\n" + "=" * 80)
+    print("UPDATING SIMPLIFIED [:abbreviation_of] EDGES IN NEO4J")
+    print("=" * 80)
+    with driver.session(database=database) as session:
+        del_res = session.run("""
+            MATCH (a:word)-[r:abbreviation_of]->(f:word)
+            DELETE r
+            WITH collect(DISTINCT a) + collect(DISTINCT f) AS touched
+            UNWIND touched AS w
+            WITH DISTINCT w
+            WHERE w.word_id IS NULL AND NOT (w)--()
+            DELETE w
+            RETURN count(w) AS deleted_orphans
+        """).single()
+        print(f"  Cleaned up {del_res['deleted_orphans']:,} orphan legacy abbreviation nodes.")
+
+        cypher_abbrev = """
+        UNWIND $batch AS item
+        MERGE (w_abbr:word {headword: item.abbr_simp})
+        ON CREATE SET w_abbr.ambiguous_construction = false
+        MERGE (w_full:word {headword: item.full_simp})
+        ON CREATE SET w_full.is_expanded_form = true,
+                      w_full.ambiguous_construction = false
+        MERGE (w_abbr)-[r:abbreviation_of]->(w_full)
+        SET r.components = item.components,
+            r.source = 'abbreviations_csv',
+            r.abbr_trad = item.abbr_trad,
+            r.full_trad = item.full_trad
+        RETURN count(r) AS cnt
+        """
+        res = session.run(cypher_abbrev, batch=abbrev_pairs).single()
+        print(f"  Created {res['cnt']:,} simplified [:abbreviation_of] relationships.")
+
+        verify = session.run("""
+            MATCH (a:word)-[r:abbreviation_of]->(f:word)
+            RETURN count(r) AS total_edges,
+                   count(DISTINCT a.headword) AS distinct_abbrs,
+                   sum(CASE WHEN a.word_id IS NOT NULL THEN 1 ELSE 0 END) AS matched_existing_word_nodes,
+                   sum(CASE WHEN a.word_id IS NULL THEN 1 ELSE 0 END) AS newly_created_abbr_nodes
+        """).single()
+        print(f"  Verification: {dict(verify)}")
 
 
 def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
@@ -402,23 +451,35 @@ def apply_live_neo4j(driver: Driver, database: str, batch_size: int,
         else:
             print("  No compound/derived words needed cranberry morpheme collapse.")
 
-        # Step 4: Create [:abbreviation_of] relationships between :word nodes
-        print("\nStep 4/4: Creating [:abbreviation_of] relationships between :word nodes...")
+        # Step 4: Create [:abbreviation_of] relationships between Simplified :word nodes
+        print("\nStep 4/4: Replacing [:abbreviation_of] relationships with Simplified Chinese :word nodes...")
+        # Remove legacy [:abbreviation_of] edges and any orphan Traditional/expanded-only nodes they created
+        session.run("""
+            MATCH (a:word)-[r:abbreviation_of]->(f:word)
+            DELETE r
+            WITH collect(DISTINCT a) + collect(DISTINCT f) AS touched
+            UNWIND touched AS w
+            WITH DISTINCT w
+            WHERE w.word_id IS NULL AND NOT (w)--()
+            DELETE w
+        """)
         cypher_abbrev = """
         UNWIND $batch AS item
-        MERGE (w_abbr:word {headword: item.abbr_trad})
-        MERGE (w_full:word {headword: item.full_trad})
-        ON CREATE SET w_full.is_expanded_form = true
+        MERGE (w_abbr:word {headword: item.abbr_simp})
+        ON CREATE SET w_abbr.ambiguous_construction = false
+        MERGE (w_full:word {headword: item.full_simp})
+        ON CREATE SET w_full.is_expanded_form = true,
+                      w_full.ambiguous_construction = false
         MERGE (w_abbr)-[r:abbreviation_of]->(w_full)
         SET r.components = item.components,
-            r.source = 'viki',
-            r.abbr_simp = item.abbr_simp,
-            r.full_simp = item.full_simp
+            r.source = 'abbreviations_csv',
+            r.abbr_trad = item.abbr_trad,
+            r.full_trad = item.full_trad
         RETURN count(r) AS cnt
         """
         res = session.run(cypher_abbrev, batch=abbrev_pairs)
         abbrev_edges = res.single()["cnt"]
-        print(f"  Created {abbrev_edges:,} [:abbreviation_of] relationships between :word nodes.")
+        print(f"  Created {abbrev_edges:,} simplified [:abbreviation_of] relationships between :word nodes.")
 
     elapsed = time.time() - t0
     print("\n" + "=" * 80)
@@ -457,7 +518,10 @@ def main():
         return
 
     try:
-        apply_live_neo4j(driver, args.database, args.batch_size, bound_morphs, cranberry_pairs, abbrev_pairs)
+        if args.abbreviations_only:
+            apply_abbreviations_only(driver, args.database, abbrev_pairs)
+        else:
+            apply_live_neo4j(driver, args.database, args.batch_size, bound_morphs, cranberry_pairs, abbrev_pairs)
     finally:
         driver.close()
 
