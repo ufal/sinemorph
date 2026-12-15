@@ -549,8 +549,43 @@ def compute_tab_inputresources(unified_tsv_path: str) -> str:
 # ==============================================================================
 # Negation Case-Study Tables (Section 7.6)
 # ==============================================================================
-def compute_negation_tables(df_rows: List[Dict[str, str]]) -> Tuple[str, str, str]:
-    """Compute the three negation case-study tables from sinemorph-0.6.tsv."""
+def load_cranberry_words(neo4j_output_dir: str) -> frozenset:
+    """Headwords of the 2-character cranberry / transliteration units
+    (neo4j/output/cranberry_pairs.tsv), simplified and traditional forms.
+
+    The graph models each of them as ONE morpheme, so a character inside such a
+    unit (e.g. 莫 in 莫耳 'mole') is not an occurrence of the 1-character morpheme.
+    """
+    words = set()
+    path = os.path.join(neo4j_output_dir, "cranberry_pairs.tsv")
+    if os.path.exists(path):
+        with open(path, 'r', encoding='utf-8') as f:
+            for r in csv.DictReader(f, delimiter='\t'):
+                for key in ('word_simp', 'word_trad'):
+                    if r.get(key):
+                        words.add(r[key])
+    return frozenset(words)
+
+
+def cranberry_covered_positions(hw: str, cranberry_words: frozenset) -> set:
+    """Character indices of `hw` that lie inside an occurrence of a cranberry unit."""
+    covered = set()
+    for cw in cranberry_words:
+        start = hw.find(cw)
+        while start != -1:
+            covered.update(range(start, start + len(cw)))
+            start = hw.find(cw, start + 1)
+    return covered
+
+
+def compute_negation_tables(df_rows: List[Dict[str, str]],
+                            cranberry_words: frozenset = frozenset()) -> Tuple[str, str, str]:
+    """Compute the three negation case-study tables from sinemorph-0.6.tsv.
+
+    Characters that are part of a 2-character cranberry/transliteration unit are not
+    counted as occurrences of the negator morpheme, matching how the graph connects
+    such words (one 2-character morpheme, no 1-character edges).
+    """
     negators = [
         ("不", "bu4",  {"bu1", "bu2", "bu4", "bu5"}),
         ("没", "mei2", {"mei2"}),
@@ -576,12 +611,14 @@ def compute_negation_tables(df_rows: List[Dict[str, str]]) -> Tuple[str, str, st
             continue
         reading_list = [x.strip().split() for x in pronunc.split(' / ') if x.strip()]
         main_pos = r.get('main_pos', 'X').strip()
+        covered = cranberry_covered_positions(hw, cranberry_words) if cranberry_words else set()
         for ch, _, readings in negators:
             if ch not in hw:
                 continue
             matched_positions = [
                 idx for idx, c in enumerate(hw)
-                if c == ch and any(len(syls) == L and syls[idx].lower() in readings for syls in reading_list)
+                if c == ch and idx not in covered
+                and any(len(syls) == L and syls[idx].lower() in readings for syls in reading_list)
             ]
             if not matched_positions:
                 continue
@@ -934,7 +971,7 @@ def main():
     tables['tab_polyphonic.tex'] = compute_tab_polyphonic(df_rows)
     tables['tab_readings_by_length.tex'] = compute_tab_readings_by_length(df_rows)
     tables['tab_tones.tex'] = compute_tab_tones(df_rows)
-    neg_len, neg_pos, neg_dist = compute_negation_tables(df_rows)
+    neg_len, neg_pos, neg_dist = compute_negation_tables(df_rows, load_cranberry_words(args.neo4j_output))
     tables['tab_negators_word_lengths.tex'] = neg_len
     tables['tab_negation_position.tex'] = neg_pos
     tables['tab_negation_distribution.tex'] = neg_dist
