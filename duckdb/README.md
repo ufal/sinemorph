@@ -187,31 +187,35 @@ counts: §1's summary table says **34,657 parents / 83,490 children /
 was right, but neither documented figure for children/edges was exactly
 correct. Worth a doc-fix issue alongside #38, not filed here per scope.
 
-## Row counts vs. the Neo4j build
+## Row counts (rebuild of 2026-12-15, after the upstream pipeline update)
 
-Build time: **12.6 seconds**, single-threaded, on a laptop. All numbers
-below are from the actual run, with every foreign key checked against its
-target table (zero orphaned rows in any direction) and `headword` coverage
-verified at exactly 123,407 distinct values.
+Build time: about **23 seconds**, single-threaded, on a laptop. The reference
+column is the short COLING demo paper (its Section 6 text and the macros in the
+zip's `tables/paper_stats.tex`) where it has a figure, otherwise the earlier
+documented number. (The paper's `\numDerivedFromEdges` macro still says 2,914,
+while its Section 6 text and this build say 2,772.)
 
-| Table | This build | Neo4j README | Note |
+| Table | This build | Reference | Note |
 |---|---:|---:|---|
-| `word` | 206,344 | 206,344 (see above — not literally in the README, but `123,407 + 3,381 + 79,556` from the ground-truthed step counts) | exact match once the duplicate-row bug was fixed |
-| `morpheme` | 12,082 | ~10,732 + 1,050 + 299 ≈ 12,081 | matches (10,732 single-char + 299 cranberry + 1,051 umbrella) |
-| `contains_morph` | 298,396 | 298,394 (flattened baseline) | off by 2 once word_ambiguity repartitioning is applied — not chased down further, negligible relative to 298k rows |
-| `derived_from` | 1,567 | 3,374 | **expected to differ** — smaller affix set (issue #38 fix), unchanged by this revision |
-| `compound_of` | 15,952 | 14,569 | **expected to differ**, inversely — same characters that dropped out of `derived_from` now fall through to `compound_of` |
-| `combines_into` | 533 | 598 | 65 cranberry component characters don't appear standalone anywhere else in the lexicon, so no morpheme row exists to link from — not investigated further, lowest priority per scope |
-| `abbreviation_of` | 3 | 39 | most abbreviation *targets* are long institutional phrases (e.g. 中国共产主义青年团) that aren't their own headword in the 123k lexicon — the join to `word` correctly drops them, this isn't a bug |
-| `morph_ambiguity` | 2,231 edges / 1,051 parents | 2,229 / 1,050 | off by one parent/two edges — not chased down, negligible |
-| `word_ambiguity` | 3,381 edges / 1,631 parents | 3,381 / 1,631 | **exact match** |
-| `pos_ambiguity` | 79,556 edges / 34,657 parents | 79,556 / 34,657 (ground-truthed via `--dry-run`, not the README's own inconsistent figures — see above) | **exact match** against the actual pipeline output |
+| `word` | 205,548 rows / 122,093 distinct headwords | 122,093 headwords | headword count matches the paper |
+| `morpheme` | 12,624 | n/a | 10,729 single-char + 843 cranberry/transliteration + 1,052 umbrella parents |
+| `contains_morph` | 290,337 | n/a | after the 3-tier cranberry collapse (1,582 words) |
+| `derived_from` | 2,772 | 2,772 | **exact match** with the paper (the previous build had 1,567) |
+| `compound_of` | 16,063 | 16,063 | **exact match** with the paper (the previous build had 15,952) |
+| `combines_into` | 1,621 | n/a | 65 cranberry component characters don't appear standalone in the lexicon |
+| `abbreviation_of` | 2 | 40 | the pipeline now keeps the simplified forms; most abbreviations and nearly all expanded forms are not lexicon headwords, and Neo4j creates stub `word` nodes for them while this build drops them |
+| `morph_ambiguity` | 2,234 edges / 1,052 parents | n/a | |
+| `word_ambiguity` | 3,426 edges / 1,653 parents | 3,438 / 1,659 | in-memory split vs the pipeline's review file; 6 headwords differ |
+| `pos_ambiguity` | 80,029 edges / 34,822 parents | 80,385 / 34,985 | same remark; 163 headwords differ |
 
-`word`, `morpheme`, `contains_morph`, `word_ambiguity`, and `pos_ambiguity`
-— full schema parity on every table that doesn't depend on the issue #38
-affix-inventory choice — all match the real Neo4j pipeline's output
-exactly or within single-digit rounding. The `derived_from`/`compound_of`
-split shift is the *intended effect* of fixing issue #38, not a defect.
+The earlier version of this table reported `derived_from` 1,567 and
+`compound_of` 15,952 as an "expected difference" caused by overriding the
+affix inventory of issue #38. That override is gone: upstream now takes the
+inventory from `neo4j/affix_config.py`, and the counts agree with the paper.
+
+The paper's Section 6 queries are reproduced in the notebook (section
+"Queries from the COLING Demo paper"), together with a table comparing the
+paper, the obsolete build and the current build.
 
 ### One more honest finding: the 化 "nest size" result is unchanged by full parity
 
@@ -308,7 +312,7 @@ exception raised" — exact result sets checked, see below):
 
 ## What's rough / would need hardening for a real release
 
-- **`combines_into` (533/598) and `abbreviation_of` (3/39) gaps** weren't
+- **`combines_into` and `abbreviation_of` (2/40) gaps** weren't
   root-caused beyond the explanations above — acceptable for a feasibility
   pass given their low priority, but worth a closer look before treating row
   counts as authoritative.

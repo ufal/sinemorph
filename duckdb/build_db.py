@@ -13,11 +13,15 @@ ambiguity-splitting logic by hand.
 Deliberate deviations from the current neo4j/ scripts, documented in
 duckdb/README.md:
 
-  1. Resolves GitHub issue ufal/sinemorph#38 (two independently-drifted affix
-     inventories) by forcing neo4j/extract_word_derivation_pairs.py to use the
-     SMALLER inventory already in neo4j/connect_words_to_morphemes.py (and
-     already matching neo4j/split_ambiguous_words.py's own copy), instead of
-     its own larger one. When #38 is resolved upstream, revisit this override.
+  1. Affix inventories: ufal/sinemorph#38 (two independently-drifted affix
+     inventories) is resolved upstream by neo4j/affix_config.py, which every
+     loaded module imports; this script only asserts they agree and no longer
+     overrides anything.
+  2. Uses its own in-memory word_ambiguity / pos_ambiguity splits (steps 3-4)
+     as the phonetic_splits / pos_parents inputs of
+     extract_word_derivation_pairs.process_word(), instead of the on-disk
+     split_*_review.tsv files, so derivation targets cannot drift from the
+     word table assembled in step 6.
 
 Pipeline order (mirrors neo4j/README.md's step numbering 3 -> 4 -> 5 -> 5b ->
 7, with morph_ambiguity computed directly rather than via step "4"'s Cypher,
@@ -238,19 +242,28 @@ def main():
     # =====================================================================
     log("Loading Signal-1 WFS lexicon + reference data (cranberry/bound morphemes)...")
     lexicon = wfs_mod.load_lexicon()
-    _ignored_umbrella_from_disk, strictly_bound, cranberry_words = wfs_mod.load_reference_data()
-    # NB: load_reference_data() reads umbrella parents from the on-disk
-    # split_*_review.tsv files, which we just regenerated via steps 3-4's
-    # dry-run-equivalent calls above -- but we pass our in-memory
-    # `umbrella_parents` set directly below instead of relying on that disk
-    # round-trip, since we already have it.
+    # Upstream now returns (phonetic_splits, pos_parents, strictly_bound, cranberry_words)
+    # and process_word() takes phonetic_splits + pos_parents instead of one umbrella set.
+    # Take the first two from this build's own in-memory splits (steps 3-4) rather than
+    # from the on-disk review TSVs, so the derivation targets can't drift from the
+    # word table assembled below.
+    _splits_disk, _pos_parents_disk, strictly_bound, cranberry_words = wfs_mod.load_reference_data()
+    phonetic_splits = {
+        w["headword"]: [{"child_word_id": ch["word_id"], "child_pinyin": ch["child_pinyin"]}
+                        for ch in w["children"]]
+        for w in split_words
+    }
+    pos_parents = set(pos_ambiguity_headwords)
+    log(f"  (in-memory vs on-disk: {len(phonetic_splits):,} vs {len(_splits_disk):,} phonetic splits, "
+        f"{len(pos_parents):,} vs {len(_pos_parents_disk):,} POS parents)")
 
     log(f"Extracting derivation/compound pairs over {len(lexicon):,} lexicon entries "
         f"with the SMALLER affix inventory and the real umbrella_parents set...")
     all_pairs = []
     held_off = []
     for hw, entry in lexicon.items():
-        pairs, tie = wfs_mod.process_word(hw, entry, lexicon, umbrella_parents, strictly_bound, cranberry_words)
+        pairs, tie = wfs_mod.process_word(
+            hw, entry, lexicon, phonetic_splits, pos_parents, strictly_bound, cranberry_words)
         if pairs:
             all_pairs.extend(pairs)
         if tie:
