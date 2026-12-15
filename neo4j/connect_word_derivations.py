@@ -27,6 +27,7 @@ Usage:
 """
 
 import os
+import re
 import sys
 import csv
 import time
@@ -180,10 +181,17 @@ def clear_existing_relationships(driver: Driver, database: str):
 
 def ingest_relationships(driver: Driver, database: str, pairs: List[Dict[str, Any]], batch_size: int):
     derivations = [p for p in pairs if p["relationship"] == "derived_from"]
+    word_derivations = [p for p in derivations if p.get("target_base_label", "word") != "morpheme"]
+    bound_derivations = []
+    for p in derivations:
+        if p.get("target_base_label") == "morpheme":
+            item = dict(p)
+            item["target_base_letters"] = re.sub(r"[1-5]", "", p.get("target_pinyin", "")).strip().lower()
+            bound_derivations.append(item)
     compounds = [p for p in pairs if p["relationship"] == "compound_of"]
 
     print("\n" + "=" * 80)
-    print("INGESTING WORD-TO-WORD RELATIONSHIPS INTO NEO4J")
+    print("INGESTING WORD-TO-WORD & BOUND-BASE RELATIONSHIPS INTO NEO4J")
     print("=" * 80)
 
     # 1. Ingest [:derived_from] relationships
@@ -202,8 +210,29 @@ def ingest_relationships(driver: Driver, database: str, pairs: List[Dict[str, An
     RETURN count(r) AS cnt
     """
 
-    print(f"\nStep 1/2: Ingesting {len(derivations):,} [:derived_from] relationships...")
-    d_batches = [derivations[i:i + batch_size] for i in range(0, len(derivations), batch_size)]
+    cypher_derived_bound = """
+    UNWIND $batch AS item
+    MATCH (c:word {word_id: item.compound_word_id})
+    MATCH (b:morpheme {morph: item.base_headword})
+    WHERE b.pinyin <> '#AMBIGUOUS'
+      AND ANY(p IN split(b.pinyin, ' / ')
+              WHERE toLower(replace(replace(replace(replace(replace(trim(p),'1',''),'2',''),'3',''),'4',''),'5',''))
+                    = item.target_base_letters)
+    MERGE (c)-[r:derived_from]->(b)
+    SET r.compound = item.compound_headword,
+        r.base = item.base_headword,
+        r.affix = item.attached_morpheme,
+        r.affix_type = item.morpheme_type,
+        r.branching = item.branching,
+        r.rule_reason = item.rule_reason,
+        r.is_base_umbrella = false,
+        r.is_bound_base = true
+    RETURN count(r) AS cnt
+    """
+
+    print(f"\nStep 1/2: Ingesting {len(derivations):,} [:derived_from] relationships ({len(word_derivations):,} word-base, {len(bound_derivations):,} bound-morpheme-base)...")
+    d_batches = [word_derivations[i:i + batch_size] for i in range(0, len(word_derivations), batch_size)]
+    b_batches = [bound_derivations[i:i + batch_size] for i in range(0, len(bound_derivations), batch_size)]
     d_created = 0
     t0 = time.time()
 
@@ -214,6 +243,10 @@ def ingest_relationships(driver: Driver, database: str, pairs: List[Dict[str, An
             d_created += cnt
             pct = (d_created / len(derivations)) * 100
             print(f"  Derived batch {idx:2d}/{len(d_batches):2d} | {d_created:5,d}/{len(derivations):,d} ({pct:5.1f}%)", end="\r", flush=True)
+        for b in b_batches:
+            res = session.run(cypher_derived_bound, batch=b)
+            cnt = res.single()["cnt"]
+            d_created += cnt
 
     dt_d = time.time() - t0
     print(f"\n  Finished [:derived_from]: {d_created:,} edges created in {dt_d:.2f}s.")

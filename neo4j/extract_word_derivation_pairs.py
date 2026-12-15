@@ -278,22 +278,41 @@ def _decompose_single_reading(
 
         # 2-Character Suffix Peeling (skipping cranberry / monomorphemic pairs)
         c1, c2 = hw[0], hw[1]
-        if hw not in cranberry_words and is_valid_suffix(c2, sylls[1]) and c1 in lexicon:
-            node_id, pyn, is_parent = match_base_node(c1, sylls[0], lexicon, phonetic_splits, pos_parents)
-            if node_id:
+        if hw not in cranberry_words and is_valid_suffix(c2, sylls[1]):
+            if c1 in lexicon:
+                node_id, pyn, is_parent = match_base_node(c1, sylls[0], lexicon, phonetic_splits, pos_parents)
+                if node_id:
+                    results.append({
+                        "compound_headword": hw,
+                        "compound_word_id": compound_word_id,
+                        "compound_pinyin": primary_pinyin,
+                        "relationship": "derived_from",
+                        "base_headword": c1,
+                        "target_base_word_id": node_id,
+                        "target_base_label": "word",
+                        "target_pinyin": pyn,
+                        "is_parent_umbrella": is_parent,
+                        "attached_morpheme": c2,
+                        "morpheme_type": "suffix",
+                        "branching": "left",
+                        "rule_reason": "affix_suffix_len2"
+                    })
+                    return results, None
+            else:
                 results.append({
                     "compound_headword": hw,
                     "compound_word_id": compound_word_id,
                     "compound_pinyin": primary_pinyin,
                     "relationship": "derived_from",
                     "base_headword": c1,
-                    "target_base_word_id": node_id,
-                    "target_pinyin": pyn,
-                    "is_parent_umbrella": is_parent,
+                    "target_base_word_id": f"{c1}_{sylls[0]}",
+                    "target_base_label": "morpheme",
+                    "target_pinyin": sylls[0],
+                    "is_parent_umbrella": False,
                     "attached_morpheme": c2,
                     "morpheme_type": "suffix",
                     "branching": "left",
-                    "rule_reason": "affix_suffix_len2"
+                    "rule_reason": "affix_suffix_bound_len2"
                 })
                 return results, None
         return [], None
@@ -695,11 +714,14 @@ def main():
     # Save Output Datasets
     os.makedirs(os.path.dirname(OUTPUT_DERIVATIONS_TSV), exist_ok=True)
 
+    for p in all_pairs:
+        p.setdefault("target_base_label", "word")
+
     # 1. Base Derivations TSV & JSON
     fieldnames = [
         "compound_headword", "compound_word_id", "compound_pinyin",
-        "relationship", "base_headword", "target_base_word_id", "target_pinyin",
-        "is_parent_umbrella", "attached_morpheme", "morpheme_type",
+        "relationship", "base_headword", "target_base_word_id", "target_base_label",
+        "target_pinyin", "is_parent_umbrella", "attached_morpheme", "morpheme_type",
         "branching", "rule_reason"
     ]
     with open(OUTPUT_DERIVATIONS_TSV, "w", encoding="utf-8", newline="") as f:
