@@ -51,3 +51,6 @@ scratch/
 duckdb/output/
 duckdb/__marimo__/
 duckdb/layouts/
+
+# Marimo session data (any directory)
+__marimo__/
