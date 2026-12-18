@@ -62,3 +62,10 @@ The entire pipeline is orchestrated via a unified `Makefile`.
 *   `make append-signatures`: Runs all filtering steps and appends the final resource signatures to output the final morphological graph.
 *   `make calculate-coverage`: Analyzes the generated simplified schema and outputs a Markdown table showing the pairwise percentage overlap of all dictionaries and corpora.
 *   *(Note: Processing the full Intercorp corpus via `make tag-intercorp` requires access to an HPC GPU cluster and is meant to be executed via `scripts/run_trankit_array.sh`).*
+
+
+## License 
+
+This repository contains data and software. Each is covered by a different license:
+- All the source code is under MIT license
+- All the data is under CC-BY-NC license
